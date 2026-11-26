@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import {
   SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, COMPOSER as P,
-  APPFRAME as F, OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
+  APPFRAME as F, FRAME_ATTRS as FA, RIGHTBAR as R, OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
 } from "../src/dom-contract.js";
 /** Self-contained smoke test: node packages/codex-style/test/smoke.mjs (no deps).
  *
@@ -190,12 +190,13 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
 
   const byMarker = (marker) => createdStyles.filter((s) => (s.textContent || "").includes(marker));
   const fontSheets = byMarker("--dsw-font:");
-  const railSheets = byMarker(S.root);
+  const railSheets = byMarker("--cx-icon: 24px");
   const composerSheets = byMarker(P.card + ":has(");
-  const cardSheets = byMarker(F.frame);
-  if (createdStyles.length === 4) ok("four stylesheets registered (font-fix + rail + composer + conversation-card)");
-  else fail("expected 4 stylesheets, got " + createdStyles.length);
-  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets]]) {
+  const cardSheets = byMarker(F.frame + ":has(> " + F.centerCol);
+  const levelsSheets = byMarker(F.sidebarCol + " > " + S.root);
+  if (createdStyles.length === 5) ok("five stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels)");
+  else fail("expected 5 stylesheets, got " + createdStyles.length);
+  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets]]) {
     if (list.length === 1) ok(`stylesheet '${name}' present exactly once`);
     else fail(`stylesheet '${name}' count = ${list.length} (expected 1)`);
   }
@@ -300,6 +301,20 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     const gateCount = (css.match(new RegExp(":has\\(> " + S.scrollRegion.replace(/\./g, "\\."), "g")) || []).length;
     if (gateCount === 1) ok("structure gate declared exactly once (nested rules inherit fail-closed signature)");
     else fail(`structure gate must appear exactly once, found ${gateCount}`);
+    // 两级收起契约（2026-11-27）：收起态在门控内（轨常驻），regionArea 塌陷、
+    // 新会话转图标芯片、root 钉回 56px
+    if (!css.includes(":not(" + S.collapsed + ")")) ok("collapsed state stays inside the gate (two-level sidebar reinterpretation)");
+    else fail("gate still excludes collapsed (two-level sidebar broken)");
+    for (const marker of [
+      "width: 56px !important",
+      S.collapsed + " " + S.regionArea + " { display: none; }",
+      S.collapsed + " " + S.scrollArea + " { grid-template-columns: 56px 0; }",
+      S.collapsed + " > " + S.newSession,
+      S.collapsed + " " + S.newSessionLabel,
+    ]) {
+      if (!css.includes(marker)) fail("rail collapsed variant missing marker: " + marker);
+    }
+    ok("rail collapsed variant: 56px rail pinned, workspace column collapses, new-session becomes icon chip");
     const nestedBare = css.split("\n").filter((l) => new RegExp(S.root.slice(1).replace(/\./g, "\\.")).test(l) && !l.includes("&") && !l.includes(":has(> " + S.scrollRegion) && !l.trim().startsWith("/*"));
     if (nestedBare.length === 0) ok("no duplicated scope selector outside the single gate (nesting contract)");
     else fail("scope selector duplicated outside gate: " + nestedBare[0].slice(0, 120));
@@ -332,21 +347,55 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (compGateCount === 1 && bareComp.length === 0) ok("composer gate declared exactly once (nested rules inherit fail-closed signature)");
   else fail(`composer gating broken: gateCount=${compGateCount}, bare: ${String(bareComp[0] || "none").slice(0, 120)}`);
 
-  // ---- conversation card CSS（F1 方案 A） ----
+  // ---- conversation card CSS（v2 柔和边界模型） ----
   const cardCssText = (cardSheets[0] || {}).textContent || "";
   if (cardCssText.includes(F.frame + ":has(> " + F.centerCol + " > " + F.mainPanel + ")")) ok("conversation-card gate matches AppFrame structure signature (frame > centerCol > mainPanel)");
   else fail("conversation-card gate missing or wrong: " + cardCssText.slice(0, 160));
   const cardGateCount = (cardCssText.match(new RegExp(F.frame.replace(/\./g, "\\."), "g")) || []).length;
-  // frame 在门控声明 1 次 + 子规则 & 继承（子规则不再重复 frame scope）
   const cardBare = cardCssText.split("\n").filter((l) => l.includes(F.frame.slice(1)) && !l.includes("&") && !l.includes(":has(") && !l.trim().startsWith("/*"));
   if (cardGateCount === 1 && cardBare.length === 0) ok("conversation-card single-gate nesting contract holds");
   else fail(`conversation-card gating broken: frame mentions=${cardGateCount}, bare: ${String(cardBare[0] || "none").slice(0, 120)}`);
-  const cardRule = cardCssText.split("\n").find((l) => l.includes(F.centerCol) && l.includes("margin"));
-  if (cardRule && cardRule.includes("margin: 8px") && cardRule.includes("border-radius: 16px") && cardRule.includes("var(--dsw-alias-bg-base)") && cardRule.includes("border: 0.5px solid")) {
-    ok("conversation card: 8pt margin + 16px radius + hairline border, fill locked to bg-base (F4 sticky-mask coupling)");
-  } else fail("conversation card rule wrong: " + String(cardRule).slice(0, 160));
+  const padRule = cardCssText.split("\n").find((l) => l.includes(F.centerCol) && l.includes("padding"));
+  if (padRule && padRule.includes("padding: 8px 0 0 8px") && padRule.includes("var(--dsw-specific-sidebar-fill)")) {
+    ok("card ground padding: 8pt gutters via centerCol inset, ground material = sidebar surface (unified)");
+  } else fail("card ground padding rule wrong: " + String(padRule).slice(0, 160));
+  const bodyRule = cardCssText.split("\n").find((l) => l.includes(F.mainPanel) && l.includes("background"));
+  if (bodyRule && bodyRule.includes("var(--dsw-alias-bg-base)") && bodyRule.includes("border-radius: 16px 0 0 16px")) {
+    ok("card body: bg-base fill locked (F4 sticky-mask coupling), inner-side radius only, right/bottom bleed to window edge");
+  } else fail("card body rule wrong: " + String(bodyRule).slice(0, 160));
+  // 柔和边界契约（2026-11-27 反馈）：卡不得有描边/投影（外框感被证突兀）
+  if (!cardCssText.includes("border: ") && !cardCssText.includes("box-shadow")) ok("soft boundaries: no stroke / no shadow on the card");
+  else fail("card gained stroke or shadow (soft-boundary contract)");
+  const dockedRule = cardCssText.split("\n").find((l) => l.includes(R.panelOpen) && l.includes("padding-right"));
+  const dockedRadius = cardCssText.split("\n").find((l) => l.includes(R.panelOpen) && l.includes("border-radius: 16px;"));
+  if (dockedRule && dockedRadius) ok("rightbar docked variant: 8pt right gutter + full radius (all inner corners)");
+  else fail("rightbar docked variant missing");
+  if (!cardCssText.includes(FA.rightbarInstant) || !cardCssText.includes(FA.rightbarFullscreen)) fail("rightbar floating/fullscreen must be excluded from docked variant");
+  else ok("rightbar floating/fullscreen excluded (host overlay semantics preserved)");
+  if (cardCssText.includes("html[data-platform=darwin] & > " + F.centerCol) && cardCssText.includes("--dsw-specific-sidebar-tint")) ok("darwin gutter uses sidebar tint glass (ground-material unity)");
+  else fail("darwin gutter tint rule missing");
   if (cardCssText.includes("@supports selector(:has(*)) and selector(&)")) ok("conversation-card gated on :has() AND CSS-nesting support (arch-6 fail-closed)");
   else fail("conversation-card missing combined @supports gate");
+
+  // ---- sidebar-levels CSS（两级侧栏：图标轨常驻，只收工作区） ----
+  const levelsCss = (levelsSheets[0] || {}).textContent || "";
+  if (levelsCss.includes(F.frame + ":not(" + FA.sidebarDrawer + "):has(> " + F.sidebarCol + " > " + S.root + ")")) ok("sidebar-levels gate matches frame > sidebarCol > sidebar root (drawer excluded)");
+  else fail("sidebar-levels gate missing or wrong: " + levelsCss.slice(0, 160));
+  const levelsGateCount = (levelsCss.match(new RegExp(F.frame.replace(/\./g, "\\."), "g")) || []).length;
+  const levelsBare = levelsCss.split("\n").filter((l) => l.includes(F.frame.slice(1)) && !l.includes("&") && !l.includes(":has(") && !l.trim().startsWith("/*"));
+  if (levelsGateCount === 1 && levelsBare.length === 0) ok("sidebar-levels single-gate nesting contract holds");
+  else fail(`sidebar-levels gating broken: frame mentions=${levelsGateCount}, bare: ${String(levelsBare[0] || "none").slice(0, 120)}`);
+  const railStayRule = levelsCss.split("\n").find((l) => l.includes(F.sidebarCol) && l.includes("width: 56px"));
+  if (railStayRule && railStayRule.includes("visibility: visible") && railStayRule.includes("transform: none") && railStayRule.includes("z-index: 2")) {
+    ok("collapsed reinterpretation: 56px icon rail stays mounted over the canvas (host whole-column hide overridden)");
+  } else fail("collapsed rail-stay rule wrong: " + String(railStayRule).slice(0, 160));
+  if (levelsCss.includes("padding-left: 64px") && levelsCss.includes("html[data-platform=darwin] &")) ok("darwin collapsed gutter = rail 56 + 8pt (platform-compensated)");
+  else fail("darwin collapsed padding-left compensation missing");
+  if (levelsCss.includes(F.leadingSeat) && levelsCss.includes("display: none") && levelsCss.includes("--dsh-frame-leading-clearance: 80px")) {
+    ok("shell.leading seat hidden in collapsed (rail toggle + new-session chip take over), clearance narrowed to traffic lights");
+  } else fail("leadingSeat hide / clearance override missing");
+  if (levelsCss.includes("@supports selector(:has(*)) and selector(&)")) ok("sidebar-levels gated on :has() AND CSS-nesting support");
+  else fail("sidebar-levels missing combined @supports gate");
   for (const sheet of [railSheets[0], composerSheets[0]]) {
     const t = (sheet || {}).textContent || "";
     if (t.includes("@supports selector(:has(*)) and selector(&)")) ok("gated stylesheet probes both :has() and nesting support");

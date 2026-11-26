@@ -30,6 +30,9 @@ export const SIDEBAR = {
   brand: ".kB3qhq_brand",
   brandName: ".kB3qhq_brandName",
   newSession: ".kB3qhq_newSession",
+  newSessionContent: ".kB3qhq_newSessionContent",
+  newSessionLabel: ".kB3qhq_newSessionLabel",
+  newSessionShortcut: ".kB3qhq_newSessionShortcut",
   scrollRegion: ".kB3qhq_scrollRegion",
   scrollArea: ".kB3qhq_scrollArea",
   scrollFade: ".kB3qhq_scrollFade",
@@ -84,12 +87,31 @@ export const COMPOSER = {
 
 /**
  * 应用外框（dsh-client-ui-layout · AppFrame，0.2.2 编译哈希实测）。
- * 会话卡（styles/conversation-card.js）的结构签名与作用对象。
+ * 会话卡（styles/conversation-card.js）与两级侧栏（styles/sidebar-levels.js）
+ * 的结构签名与作用对象。
  */
 export const APPFRAME = {
   frame: ".PIRFFq_frame",
+  sidebarCol: ".PIRFFq_sidebarCol",
   centerCol: ".PIRFFq_centerCol",
   mainPanel: ".PIRFFq_mainPanel",
+  leadingSeat: ".PIRFFq_leadingSeat",
+};
+
+/**
+ * AppFrame 状态属性（JS 内联发布；升级时同批核对 index.ts 的
+ * data-sidebar-* / data-rightbar-* 发布点）。
+ */
+export const FRAME_ATTRS = {
+  sidebarCollapsed: "[data-sidebar-collapsed]",
+  sidebarDrawer: "[data-sidebar-drawer]",
+  rightbarInstant: "[data-rightbar-instant]",
+  rightbarFullscreen: "[data-rightbar-fullscreen]",
+};
+
+/** 右侧栏（dsh-client-ui-sidebar-right · SidebarRight）面板状态属性。 */
+export const RIGHTBAR = {
+  panelOpen: "[data-sidebar-right-open]",
 };
 
 /**

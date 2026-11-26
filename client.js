@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.9.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"f38fd9865cf992339e0c2a6eff87c0075d2ab221f1aff723445f03a49eace0f2","src/entry.js":"df01aa38215cff5965b60bf7aa731d34773b800dccdfcd3d00fa6733922eac33","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"aa7118461e00751d77404423fe4df97eaad4b129021fb04f15817c841d5a7714","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"7a3e041ccab68ecb91d8caccdfab7bb3a5041e5dab1348744d9a8b6b33dd49b0","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
+ * src-manifest: {"src/dom-contract.js":"fd28f774fadc1b9105cd09a2a2d0c8554ebccf422386314a5cfb9d4a8655e4b1","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"c6241ebad64e5b8ecf32c706b5f17f321708bdd3986163bb3c942aefd900fce2","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"f8e0765de2bb2a74199a83ba348044f2b8aa734cb33179e04a8d8ca1b672857c","src/styles/sidebar-levels.js":"3f05ddae4e71ca4944dbb3f12305d2824c728569efe2dea37efc34a887d49d63","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -46,6 +46,9 @@ window.__ModuleLoader__.load({
         brand: ".kB3qhq_brand",
         brandName: ".kB3qhq_brandName",
         newSession: ".kB3qhq_newSession",
+        newSessionContent: ".kB3qhq_newSessionContent",
+        newSessionLabel: ".kB3qhq_newSessionLabel",
+        newSessionShortcut: ".kB3qhq_newSessionShortcut",
         scrollRegion: ".kB3qhq_scrollRegion",
         scrollArea: ".kB3qhq_scrollArea",
         scrollFade: ".kB3qhq_scrollFade",
@@ -91,8 +94,19 @@ window.__ModuleLoader__.load({
       };
       var APPFRAME = {
         frame: ".PIRFFq_frame",
+        sidebarCol: ".PIRFFq_sidebarCol",
         centerCol: ".PIRFFq_centerCol",
-        mainPanel: ".PIRFFq_mainPanel"
+        mainPanel: ".PIRFFq_mainPanel",
+        leadingSeat: ".PIRFFq_leadingSeat"
+      };
+      var FRAME_ATTRS = {
+        sidebarCollapsed: "[data-sidebar-collapsed]",
+        sidebarDrawer: "[data-sidebar-drawer]",
+        rightbarInstant: "[data-rightbar-instant]",
+        rightbarFullscreen: "[data-rightbar-fullscreen]"
+      };
+      var RIGHTBAR = {
+        panelOpen: "[data-sidebar-right-open]"
       };
       var OWN = {
         hot: "cx-composer-hot",
@@ -229,7 +243,7 @@ window.__ModuleLoader__.load({
 
       // src/styles/rail.js
       function railCss() {
-        const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.collapsed + "):not(" + SIDEBAR.fading + "):not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
+        const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.fading + "):not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
         return [
           "/* ===== @local/codex-style \xB7 Codex \u5F0F\u56FE\u6807\u8F68\uFF08\u5355\u95E8\u63A7\u7ED3\u6784\u7B7E\u540D\u81EA\u68C0\uFF0C\u5931\u914D\u81EA\u52A8\u6574\u4F53\u56DE\u9000\uFF09 ===== */",
           "@supports selector(:has(*)) and selector(&) {",
@@ -240,7 +254,7 @@ window.__ModuleLoader__.load({
           "  & > * { grid-column: 2; }",
           "  & > " + SIDEBAR.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
           // 轨顶：logo（仅图标）+ 折叠按钮竖排
-          "  & > " + SIDEBAR.logoRow + " { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; padding: 8px 0 4px; overflow: visible; }",
+          "  & > " + SIDEBAR.logoRow + " { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; margin: 0; padding: 8px 0 4px; overflow: visible; }",
           "  & " + SIDEBAR.brandName + " { display: none; }",
           "  & " + SIDEBAR.brand + " { padding: 0; margin: 0; }",
           "  & > " + SIDEBAR.newSession + " { grid-column: 2; grid-row: 2; align-self: center; margin: 6px 4px 6px 12px; }",
@@ -254,6 +268,17 @@ window.__ModuleLoader__.load({
           "  & " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + "::-webkit-scrollbar { width: 0; }",
           // 内容栏：工作区独立滚动
           "  & " + SIDEBAR.scrollArea + " > " + SIDEBAR.regionArea + " { grid-area: 1 / 2 / 2 / 3; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-left: 8px; }",
+          // ---- 两级收起（2026-11-27）：收起=只收工作区，图标轨常驻（仿 Codex）----
+          // 宿主把 root 内联宽度收起时冻结为 lastWideWidth（实测 280px），此处钉回
+          // 56px；工作区列塌陷、新会话按钮转 40×36 图标芯片入轨。
+          "  &" + SIDEBAR.collapsed + " { padding: 6px 0; width: 56px !important; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }",
+          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.logoRow + " { grid-row: 2; margin: 0; }",
+          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.newSession + " { grid-column: 1; grid-row: 3; width: 40px; height: 36px; align-self: center; margin: 4px auto 8px; padding: 0; gap: 0; border-radius: 10px; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionLabel + ", &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionShortcut + " { display: none; }",
+          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.scrollRegion + " { grid-row: 4; }",
+          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.footArea + " { grid-row: 5; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.scrollArea + " { grid-template-columns: 56px 0; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.regionArea + " { display: none; }",
           // 轨不另铺底色：图标轨与内容列、窗体保持同一表面（统一地表），
           // 层级表达交给交互态 token 与悬停浮层（2026-11-26 会诊 F2）。
           // ---- 入口：panelEntry 即 40\u00d736 图标芯片 ----
@@ -393,17 +418,45 @@ window.__ModuleLoader__.load({
       // src/styles/conversation-card.js
       function cardCss() {
         const gate = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
+        const docked = "&:not(" + FRAME_ATTRS.rightbarInstant + "):not(" + FRAME_ATTRS.rightbarFullscreen + "):has(" + RIGHTBAR.panelOpen + ")";
         return [
-          "/* ===== @local/codex-style \xB7 \u4F1A\u8BDD\u533A\u72EC\u7ACB\u5706\u89D2\u5361\uFF08\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\u8D34\u8FB9\uFF09 ===== */",
+          "/* ===== @local/codex-style \xB7 \u4F1A\u8BDD\u533A\u5185\u5BB9\u5361\uFF08\u67D4\u548C\u8FB9\u754C\uFF0C\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\u8D34\u8FB9\uFF09 ===== */",
           "@supports selector(:has(*)) and selector(&) {",
           gate + " {",
-          // 卡片本体：地表留出 8pt 边距后浮起的 bg-base 圆角面
-          "  & > " + APPFRAME.centerCol + " { margin: 8px; background: var(--dsw-alias-bg-base); border-radius: 16px; corner-shape: round; border: 0.5px solid var(--dsw-alias-border-l2); box-shadow: 0 1px 2px rgb(25 23 18 / 0.06); }",
+          // centerCol = 地表衬垫：8pt 沟槽由内边距形成，衬垫底色即地表材质
+          "  & > " + APPFRAME.centerCol + " { padding: 8px 0 0 8px; background: var(--dsw-specific-sidebar-fill); }",
+          // mainPanel = 卡本体：无描边无投影，圆角只切靠地表一侧，右侧/底部出血
+          "  & > " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + " { background: var(--dsw-alias-bg-base); border-radius: 16px 0 0 16px; }",
+          // 右侧栏停靠：右侧沟槽出现，四边皆内角 → 全圆角
+          "  " + docked + " > " + APPFRAME.centerCol + " { padding-right: 8px; }",
+          "  " + docked + " > " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + " { border-radius: 16px; }",
+          // darwin：沟槽衬垫与侧栏同一暖玻璃材质（tint），地表一体
+          "  html[data-platform=darwin] & > " + APPFRAME.centerCol + " { background: var(--dsw-specific-sidebar-tint); }",
           "}",
           "}"
         ].join("\n");
       }
       __name(cardCss, "cardCss");
+
+      // src/styles/sidebar-levels.js
+      function sidebarLevelsCss() {
+        const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + APPFRAME.frame + ":not(" + FRAME_ATTRS.sidebarDrawer + "):has(> " + APPFRAME.sidebarCol + " > " + SIDEBAR.root + ")";
+        return [
+          "/* ===== @local/codex-style \xB7 \u4E24\u7EA7\u4FA7\u680F\uFF08\u56FE\u6807\u8F68\u5E38\u9A7B\uFF0C\u53EA\u6536\u5DE5\u4F5C\u533A\uFF0C\u5355\u95E8\u63A7\uFF09 ===== */",
+          "@supports selector(:has(*)) and selector(&) {",
+          gate + " {",
+          // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡地表上
+          "  &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; width: 56px; overflow: visible; z-index: 2; }",
+          // 收起态卡片左衬垫 = 轨 56 + 沟槽 8（仅 darwin：轨道归零的平台才需要）
+          "  html[data-platform=darwin] &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { padding-left: 64px; }",
+          // shell.leading 悬浮控件由轨内 toggle / 新会话芯片取代；让位带收窄到红绿灯
+          "  &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.leadingSeat + " { display: none; }",
+          "  &" + FRAME_ATTRS.sidebarCollapsed + " { --dsh-frame-leading-clearance: 80px; }",
+          "}",
+          "}"
+        ].join("\n");
+      }
+      __name(sidebarLevelsCss, "sidebarLevelsCss");
 
       // src/features/composer-resize.js
       var MIN_HEIGHT = 84;
@@ -653,6 +706,7 @@ window.__ModuleLoader__.load({
           }, "install")
         },
         { label: "conversation card", install: /* @__PURE__ */ __name(() => insertStylesheet(cardCss()), "install") },
+        { label: "two-level sidebar", install: /* @__PURE__ */ __name(() => insertStylesheet(sidebarLevelsCss()), "install") },
         {
           label: "warm theme tokens",
           install: /* @__PURE__ */ __name((ctx) => ctx.theme && typeof ctx.theme.overrideTokens === "function" ? ctx.theme.overrideTokens(SOURCE, TOKENS) : void 0, "install")

@@ -19,6 +19,7 @@ import { railCss } from "./styles/rail.js";
 import { fontCss } from "./styles/fonts.js";
 import { composerCss } from "./styles/composer.js";
 import { cardCss } from "./styles/conversation-card.js";
+import { sidebarLevelsCss } from "./styles/sidebar-levels.js";
 import { installComposerResize } from "./features/composer-resize.js";
 
 /**
@@ -40,6 +41,7 @@ const INSTALLABLES = [
     },
   },
   { label: "conversation card", install: () => insertStylesheet(cardCss()) },
+  { label: "two-level sidebar", install: () => insertStylesheet(sidebarLevelsCss()) },
   {
     label: "warm theme tokens",
     install: (ctx) =>

@@ -76,9 +76,10 @@ function expand(css) {
     const parts = line.head.split(",").map((s) => s.trim());
     for (const part of parts) {
       let full;
-      if (part.startsWith("&")) {
+      if (part.includes("&")) {
         if (!parent) throw new Error("& 子规则不在父规则内：" + part.slice(0, 60));
-        full = parent.selector + part.slice(1);
+        // & 可出现在任意位置（如 html[data-platform=darwin] & > .x）
+        full = part.split("&").join(parent.selector);
       } else {
         full = part;
       }
