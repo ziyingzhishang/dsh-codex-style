@@ -26,10 +26,14 @@ export const SIDEBAR = {
   shortcutModal: "[data-shortcut-modal]",
   windowsTitlebar: "[data-windows-titlebar]",
   topStrip: ".kB3qhq_topStrip",
+  toggle: ".kB3qhq_toggle",
+  panelIcon: ".kB3qhq_panelIcon",
+  railMark: ".kB3qhq_railMark",
   logoRow: ".kB3qhq_logoRow",
   brand: ".kB3qhq_brand",
   brandName: ".kB3qhq_brandName",
   newSession: ".kB3qhq_newSession",
+  newSessionRow: ".kB3qhq_newSessionRow",
   newSessionContent: ".kB3qhq_newSessionContent",
   newSessionLabel: ".kB3qhq_newSessionLabel",
   newSessionShortcut: ".kB3qhq_newSessionShortcut",
@@ -48,6 +52,19 @@ export const SIDEBAR = {
   footArea: ".kB3qhq_footArea",
   footerActions: ".kB3qhq_footerActions",
   settingsArea: ".kB3qhq_settingsArea",
+};
+
+/**
+ * 窗口 chrome 档（dsh-client-ui-sidebar · HeaderLeadingControls，挂在
+ * AppFrame 的 shell.leading 座内，frame 的直接后代、不在 sidebar root 下）。
+ * darwin 收起态宿主原生挂载：重开钮（[data-sidebar-opener]）+ New Session，
+ * 座几何 = 放大图标右侧（AppFrame 自述 "traffic lights to x 68,
+ * controls at x 88"）。
+ */
+export const LEADING = {
+  controls: ".xoYuoq_controls",
+  iconButton: ".xoYuoq_iconButton",
+  opener: "[data-sidebar-opener]",
 };
 
 /** 账户区（hjANda）与设置壳（_77Pn0W）类名。 */
@@ -128,6 +145,7 @@ export const VARS = {
   fontPreview: "--dsw-font",
   fontMonoPreview: "--dsw-font-mono",
   contentFontDelta: "--dsh-content-font-delta",
+  frameTopClearance: "--dsh-frame-top-clearance",
 };
 
 /**

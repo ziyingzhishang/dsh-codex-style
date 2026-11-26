@@ -21,7 +21,7 @@
  *
  * 纯函数：无副作用，选择器类名全部来自 dom-contract.js。
  * ========================================================================== */
-import { SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C } from "../dom-contract.js";
+import { SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, VARS } from "../dom-contract.js";
 
 /** @returns {string} 图标轨样式表全文（单门控嵌套结构）。 */
 export function railCss() {
@@ -47,7 +47,9 @@ export function railCss() {
     "  & > " + S.logoRow + " { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; margin: 0; padding: 8px 0 4px; overflow: visible; }",
     "  & " + S.brandName + " { display: none; }",
     "  & " + S.brand + " { padding: 0; margin: 0; }",
-    "  & > " + S.newSession + " { grid-column: 2; grid-row: 2; align-self: center; margin: 6px 4px 6px 12px; }",
+    // 新会话按钮包在 newSessionRow 行容器内（按钮不是 root 的直接子项），
+    // 网格定位必须挂行容器——此前挂在按钮上是死选择器（2026-11-28 修正）
+    "  & > " + S.newSessionRow + " { grid-column: 2; grid-row: 2; }",
     "  & > " + S.scrollRegion + " { grid-column: 1 / -1; grid-row: 3; min-height: 0; margin-top: 0; }",
     "  & " + S.scrollFade + " { display: none; }",
     // ---- scrollArea 改写为“轨 | 内容”两列，取消共享滚动 ----
@@ -62,12 +64,42 @@ export function railCss() {
     // :is(.collapsed, .fading)——宿主收起过渡期只挂 .fading、终态挂 .collapsed，
     // 两态统一按收起处理；root 内联宽度收起时被冻结为 lastWideWidth
     // （实测 280px），此处钉回 56px；工作区列塌陷、新会话转 40×36 图标芯片。
-    "  &:is(" + S.collapsed + ", " + S.fading + ") { padding: 6px 0; width: 56px !important; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }",
-    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.logoRow + " { grid-row: 2; margin: 0; }",
-    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.newSession + " { grid-column: 1; grid-row: 3; width: 40px; height: 36px; align-self: center; margin: 4px auto 8px; padding: 0; gap: 0; border-radius: 10px; }",
+    //
+    // 2026-11-28 顶带让位修正（用户反馈：折叠开关与 Logo 穿透红绿灯档）。
+    // 窗体顶带事实（lib/main.js trafficLightPosition {x:16,y:18} + AppFrame
+    // 自述 "traffic lights to x 68"）：三灯 12px 圆、8px 间距占 x16..68、
+    // y18..30（灯心 y=24），OS 绘制永远压在网页之上——轨内容必须让到
+    // --dsh-frame-top-clearance（AppFrame 常驻发布 48px）之下。
+    // 折叠开关不在轨内：由窗口 chrome 档 shell.leading 原生座承担
+    // （sidebar-levels.js：放大图标右侧 x88、灯心中线 y24）；轨顶只留品牌
+    // 鲸鱼（宿主「logo 即开关」惯例，静止/悬停均保持鲸面 = logo 语义）。
+    // 收起态 root 改 flex 纵排：单列 56px 轨，DOM 序即视觉序，不再硬绑行号。
+    "  &:is(" + S.collapsed + ", " + S.fading + ") { display: flex; flex-direction: column; padding: 6px 0; width: 56px !important; }",
+    // 全部子项钉 56px：root 宽度过渡（280→56）期间轨内容不横移
+    "  &:is(" + S.collapsed + ", " + S.fading + ") > * { width: 56px; }",
+    // darwin 窗体顶带让位。平台范围用结构等价锁定：topStrip 仅 darwin 桌面
+    // 挂载（SidebarRoot: darwinDesktop && topStrip）⇒ :has(> topStrip) 即
+    // 平台签名。注意：html[...] & 前缀不能用在这里——本门控以 html 开头，
+    // 组合会成 html… html… 永不匹配（v1.10.1 陷阱同款；smoke 有回归锁）。
+    // 终态（collapsed）：顶带 48px 让位 + 开关鲸鱼芯片（40×36 与轨内芯片
+    // 同规；24px 鲸居中 → 恒在 y60..84）；鲸面钉死（悬停不换面）：展开图标
+    // 在窗口 chrome 档（shell.leading 原生座），轨顶恒为 logo。
+    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " { margin: 0; height: auto; padding: var(" + VARS.frameTopClearance + ", 48px) 0 4px; justify-content: center; }",
+    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " > " + S.toggle + " { width: 40px; height: 36px; border-radius: 10px; }",
+    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.panelIcon + " { display: none; }",
+    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.railMark + " { display: inline-flex; }",
+    // 过渡态（fading，wide=true 品牌鲸在 logoRow）与终态同像素接力：
+    // 鲸鱼恒在 (x16..40, y60..84)——logoRow 自 48+6 起排、下垫 10px 使行高
+    // 与终态顶带行 88px 等价，收起全程 logo 不跳位
+    "  &:has(> " + S.topStrip + ")" + S.fading + " > " + S.topStrip + " { display: none; }",
+    "  &:has(> " + S.topStrip + ")" + S.fading + " > " + S.logoRow + " { margin: 0; padding: calc(var(" + VARS.frameTopClearance + ", 48px) + 6px) 0 10px; }",
+    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.logoRow + " { display: none; }",
+    // 新会话芯片：行容器入轨（按钮不是 root 直接子项，定位挂行容器），
+    // 按钮收 40×36 图标芯片（此前规则挂按钮上是死选择器，芯片溢出到会话区）
+    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.newSessionRow + " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: 10px; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
     "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.newSessionLabel + ", &:is(" + S.collapsed + ", " + S.fading + ") " + S.newSessionShortcut + " { display: none; }",
-    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.scrollRegion + " { grid-row: 4; }",
-    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.footArea + " { grid-row: 5; }",
     "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.scrollArea + " { grid-template-columns: 56px 0; }",
     "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.regionArea + " { display: none; }",
     // 轨不另铺底色：图标轨与内容列、窗体保持同一表面（统一地表），
@@ -90,8 +122,10 @@ export function railCss() {
     // 高分/低分屏适配：全部取整数尺寸且 24 网格 1:1——2px 描边在 1×/1.5×/2×
     // 屏上的设备像素均为整数（24→24/36/48，描边 2→2/3/4），低分屏不发虚、
     // 高分屏矢量天然清晰；另对低分屏位图做锐化补偿。
-    "  & > " + S.logoRow + " svg, & > " + S.logoRow + " img, & " + S.panelList + " svg, & " + S.panelList + " img, & > " + S.footArea + " svg, & > " + S.footArea + " img, & > " + S.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
+    "  & > " + S.logoRow + " svg, & > " + S.logoRow + " img, & " + S.panelList + " svg, & " + S.panelList + " img, & > " + S.footArea + " svg, & > " + S.footArea + " img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
     "  & > " + S.topStrip + " svg { width: var(--cx-icon-dense); height: var(--cx-icon-dense); flex: none; }",
+    // 鲸鱼品牌标识恒 24px（品牌画布规范），不随密集按钮图标 20px 缩
+    "  & > " + S.topStrip + " " + S.railMark + " svg, & > " + S.topStrip + " " + S.railMark + " img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
     "  & " + S.panelGlyph + " { width: var(--cx-icon); height: var(--cx-icon); display: inline-flex; align-items: center; justify-content: center; flex: none; }",
     "  & " + S.panelEntry + " " + S.panelUnpin + " svg { width: calc(var(--cx-icon) / 2); height: calc(var(--cx-icon) / 2); }",
     "  & " + A.avatar + " { width: var(--cx-icon); height: var(--cx-icon); border-radius: 50%; overflow: hidden; flex: none; }",

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import {
   SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, COMPOSER as P,
-  APPFRAME as F, FRAME_ATTRS as FA, RIGHTBAR as R, OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
+  APPFRAME as F, FRAME_ATTRS as FA, LEADING as L, RIGHTBAR as R, OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
 } from "../src/dom-contract.js";
 /** Self-contained smoke test: node packages/codex-style/test/smoke.mjs (no deps).
  *
@@ -251,9 +251,12 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (rootLine && rootLine.includes("--cx-icon-dense: 20px")) ok("icon size tokens: nav 24px / dense 20px");
     else fail("icon size tokens missing on root: " + String(rootLine).slice(0, 140));
     const iconLine = css.split("\n").find((l) => l.includes("panelList svg") && l.includes("width: var(--cx-icon)"));
-    if (iconLine && iconLine.includes("footArea svg") && iconLine.includes("logoRow svg") && iconLine.includes("newSession svg")) {
-      ok("rail icons unified at --cx-icon (logo/entries/foot/new-session)");
-    } else fail("icon uniformity rule missing or incomplete: " + String(iconLine).slice(0, 140));
+    if (iconLine && iconLine.includes("footArea svg") && iconLine.includes("logoRow svg") && !iconLine.includes("newSession svg")) {
+      ok("rail icons unified at --cx-icon (logo/entries/foot; new-session chip icon scoped to collapsed below)");
+    } else fail("icon uniformity rule missing or wrong: " + String(iconLine).slice(0, 140));
+    const chipIconLine = css.split("\n").find((l) => l.includes(S.newSession + " svg") && l.includes("var(--cx-icon)"));
+    if (chipIconLine && chipIconLine.includes(":is(" + S.collapsed)) ok("new-session chip icon at --cx-icon in the collapsed rail (chip icon rule is no longer a dead selector)");
+    else fail("collapsed new-session chip icon rule missing: " + String(chipIconLine).slice(0, 140));
     const denseLine = css.split("\n").find((l) => l.includes("topStrip svg") && l.includes("--cx-icon-dense"));
     if (denseLine) ok("titlebar buttons use dense 20px variant (28px button, 4px inset)");
     else fail("dense titlebar icon rule missing");
@@ -308,14 +311,31 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     for (const marker of [
       "width: 56px !important",
       ":is(" + S.collapsed + ", " + S.fading + ")",
+      "display: flex; flex-direction: column",
       S.regionArea + " { display: none; }",
       S.scrollArea + " { grid-template-columns: 56px 0; }",
-      S.newSession + " { grid-column: 1; grid-row: 3",
+      S.newSessionRow + " { margin: 4px auto 8px",
+      S.newSession + " { width: 40px; height: 36px",
       S.newSessionLabel,
     ]) {
       if (!css.includes(marker)) fail("rail collapsed variant missing marker: " + marker);
     }
-    ok("rail collapsed variant: 56px rail pinned (transition-proof), workspace collapses, new-session becomes icon chip");
+    ok("rail collapsed variant: 56px rail pinned (transition-proof), workspace collapses, new-session chip lands in the rail (row container targeting)");
+    // 顶带契约（2026-11-28）：轨内容让出窗体顶带（红绿灯 y18..30 之下），
+    // 开关/Logo 修复回归锁
+    if (css.includes("var(" + VARS.frameTopClearance + ", 48px)")) ok("rail top consumes --dsh-frame-top-clearance (window chrome band spacer, host constant)");
+    else fail("window top-strip clearance not consumed in the rail");
+    if (css.includes("calc(var(" + VARS.frameTopClearance + ", 48px) + 6px)") && css.includes(S.fading + " > " + S.topStrip + " { display: none") && css.includes(S.collapsed + " > " + S.logoRow + " { display: none")) {
+      ok("logo hand-off pixel-stable across collapse (fading logoRow brand ↔ collapsed toggle whale, same y60..84 band)");
+    } else fail("logo/top-strip hand-off rules missing");
+    // 组合陷阱回归锁（2026-11-28）：rail 门控以 html 开头，任何 `html[...] &`
+    // 前缀都会展开成 html… html… 永不匹配；平台范围只允许结构等价锁定
+    const badComp = css.split("\n").find((l) => l.includes("html[data-platform") && l.includes("&"));
+    if (!badComp) ok("rail sheet has no html-prefixed composition (html-rooted gate trap, v1.10.1 regression lock)");
+    else fail("html-prefixed composition inside rail sheet (never matches): " + badComp.slice(0, 120));
+    if (css.includes(S.railMark + " { display: inline-flex; }") && css.includes(S.panelIcon + " { display: none; }")) {
+      ok("rail-top whale keeps logo semantics (no hover morph; expand icon lives in the chrome band)");
+    } else fail("whale/logo face rules missing");
     const nestedBare = css.split("\n").filter((l) => new RegExp(S.root.slice(1).replace(/\./g, "\\.")).test(l) && !l.includes("&") && !l.includes(":has(> " + S.scrollRegion) && !l.trim().startsWith("/*"));
     if (nestedBare.length === 0) ok("no duplicated scope selector outside the single gate (nesting contract)");
     else fail("scope selector duplicated outside gate: " + nestedBare[0].slice(0, 120));
@@ -391,9 +411,16 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   } else fail("collapsed rail-stay rule wrong: " + String(railStayRule).slice(0, 160));
   if (levelsCss.includes("padding-left: 56px") && levelsCss.includes("html[data-platform=darwin] &")) ok("darwin collapsed: conversation clears the 56px rail (flush, no gutter)");
   else fail("darwin collapsed rail-clearance padding missing");
-  if (levelsCss.includes(F.leadingSeat) && levelsCss.includes("display: none") && levelsCss.includes("--dsh-frame-leading-clearance: 80px")) {
-    ok("shell.leading seat hidden in collapsed (rail toggle + new-session chip take over), clearance narrowed to traffic lights");
-  } else fail("leadingSeat hide / clearance override missing");
+  // 窗口 chrome 档契约（2026-11-28）：折叠开关=宿主原生座（放大图标右侧、
+  // 灯心中线 y24 对齐），座内 New Session 隐藏、全屏隐藏座、让位带保留
+  if (levelsCss.includes(F.leadingSeat + " { top: 10px; }")) ok("band opener midline-aligned with traffic lights (28px control top:10px = centre y24, lights y18..30)");
+  else fail("band opener midline override missing");
+  if (levelsCss.includes(L.iconButton + ":not(" + L.opener + ") { display: none; }")) ok("chrome band keeps only the reopen control (new-session lives in the rail chip)");
+  else fail("seat new-session hide missing");
+  if (levelsCss.includes("[data-fullscreen]") && levelsCss.includes(F.leadingSeat + " { display: none; }")) ok("fullscreen: band seat hidden (no lights; the rail whale-toggle owns expand)");
+  else fail("fullscreen seat hide missing");
+  if (levelsCss.includes("--dsh-frame-leading-clearance: 80px")) ok("leading clearance override kept (80px: conversation title x136 clears band x124)");
+  else fail("leading-clearance override missing");
   if (levelsCss.includes("@supports selector(:has(*)) and selector(&)")) ok("sidebar-levels gated on :has() AND CSS-nesting support");
   else fail("sidebar-levels missing combined @supports gate");
   for (const sheet of [railSheets[0], composerSheets[0]]) {

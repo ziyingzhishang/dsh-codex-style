@@ -6,8 +6,16 @@
  * 本模块把收起态**重释**为两级形态：
  *  - 最左 56px 图标轨常驻（rail.js 的收起变体负责轨内布局）；
  *  - 只收 sidebar 对应的工作区（regionArea 塌陷）；
- *  - shell.leading 座隐藏（重开/新会话由轨内 toggle 与新会话芯片承担），
- *    内容让位带 --dsh-frame-leading-clearance 160→80px（红绿灯至 x68）。
+ *  - shell.leading 座 = 窗口 chrome 档的折叠开关（2026-11-28 回归）：
+ *    放大图标右侧（AppFrame 自述 "traffic lights to x 68, controls at
+ *    x 88"）、灯心中线对齐；座内 New Session 隐藏（新会话由轨内芯片承担）。
+ *
+ * 红绿灯几何（lib/main.js trafficLightPosition {x:16,y:18} + AppFrame 自述
+ * "traffic lights to x 68"）：三灯 12px 圆、8px 间距 → x16..68、y18..30，
+ * 灯心 y=24。28px 控件 top:10px 即中线 24 精确对齐（宿主 top:11px=标题行
+ * 节奏中心 25，自述与灯 level；本插件按用户"水平中线对齐"取灯心 24）。
+ * 全屏无红绿灯（html[data-fullscreen]，preload 镜像窗口态）：无 chrome 档，
+ * 座（left:12px）会压在轨上 → 隐藏，轨内鲸鱼开关即折叠开关。
  *
  * 2026-11-27 回归修正（两处实锤 bug）：
  *  1. 平台条件不得前置在以 html 开头的门控上（展开成 `html… html…` 永不
@@ -18,8 +26,9 @@
  *
  * 实现全部为 CSS 重释，不动宿主状态机，禁用即回滚。纯函数，选择器
  * 全部来自 dom-contract.js。
- * ========================================================================== */
-import { APPFRAME as F, FRAME_ATTRS as FA, SIDEBAR as S } from "../dom-contract.js";
+ * ==========================================================================
+ */
+import { APPFRAME as F, FRAME_ATTRS as FA, LEADING as L, SIDEBAR as S } from "../dom-contract.js";
 
 /** @returns {string} 两级侧栏样式表全文（单门控嵌套结构）。 */
 export function sidebarLevelsCss() {
@@ -35,8 +44,18 @@ export function sidebarLevelsCss() {
     "  " + plat + FA.sidebarCollapsed + " > " + F.sidebarCol + " { visibility: visible; transform: none; width: 56px; overflow: visible; z-index: 2; }",
     // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
     "  html[data-platform=darwin] &" + FA.sidebarCollapsed + " > " + F.centerCol + " { padding-left: 56px; }",
-    // shell.leading 悬浮控件由轨内 toggle / 新会话芯片取代；让位带收窄到红绿灯
-    "  " + plat + FA.sidebarCollapsed + " > " + F.leadingSeat + " { display: none; }",
+    // 窗口 chrome 档（2026-11-28）：折叠开关回归宿主 shell.leading 原生座——
+    // 放大图标右侧（灯组止于 x68、座 x88）、灯心中线 y24 对齐（top:10px）；
+    // 座内 New Session 隐藏（新会话由轨内芯片承担），只留重开钮
+    "  html[data-platform=darwin]:not([data-fullscreen]) &" + FA.sidebarCollapsed + " > " + F.leadingSeat + " { top: 10px; }",
+    "  html[data-platform=darwin]:not([data-fullscreen]) &" + FA.sidebarCollapsed + " > " + F.leadingSeat + " " + L.iconButton + ":not(" + L.opener + ") { display: none; }",
+    // 全屏无红绿灯、无 chrome 档：座（left:12px）会压在常驻轨上 → 隐藏，
+    // 轨内鲸鱼开关即折叠开关（rail.js 收起变体）
+    "  html[data-platform=darwin][data-fullscreen] &" + FA.sidebarCollapsed + " > " + F.leadingSeat + " { display: none; }",
+    // 让位带 80px（2026-11-28 复核后保留）：灯止 x68、座 88..116 + 8px 空气
+    // = 124px 自框架左缘；会话标题起点 = mainPanel(56) + 让位值 = 136 > 124
+    // （ConversationRoot 头部自带 20px padding + titleRow 让位 clearance−20，
+    // 合计恰为 clearance——宿主公式同源）
     "  " + plat + FA.sidebarCollapsed + " { --dsh-frame-leading-clearance: 80px; }",
     "}",
     "}",
