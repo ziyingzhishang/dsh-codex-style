@@ -1,0 +1,43 @@
+{
+  "name": "@local/codex-style",
+  "version": "1.9.0",
+  "private": true,
+  "description": "Codex-style look for the DeepSeek Harness Web UI: warm theme layer (cream canvas, white cards, warm hairline borders, ink labels, coral accent in light and dark) plus a Codex-style icon rail — entry icons in a 56px left rail with hover labels, roomier content column",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node scripts/check-nesting-equivalence.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.25.0",
+    "typescript": "^7.0.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  }
+}

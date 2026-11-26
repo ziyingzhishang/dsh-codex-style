@@ -1,0 +1,465 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join } from "node:path";
+import {
+  SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, COMPOSER as P,
+  APPFRAME as F, OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
+} from "../src/dom-contract.js";
+/** Self-contained smoke test: node packages/codex-style/test/smoke.mjs (no deps).
+ *
+ * 2026-11-26 会诊后改造（arch-3/arch-4）：
+ *  - 全部上游类名/变量名从 dom-contract.js 导入生成断言，消灭 ~30 处字面量
+ *    二次硬编码（升级改契约表即可，测试随之更新）；
+ *  - 样式表按内容标记识别（font/rail/composer/card 各恰 1），不再按下标绑定；
+ *  - 新增：WCAG 对比度契约、fail-closed 与异常隔离契约、OWN_VARS 登记契约、
+ *    强制布局 API 计数契约扩展、会话卡单门控契约。 */
+const PKG_DIR = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
+const pkg = JSON.parse(readFileSync(`${PKG_DIR}/package.json`, "utf8"));
+let failures = 0;
+const fail = (msg) => { failures++; console.log("FAIL:", msg); };
+const ok = (msg) => console.log("ok:", msg);
+
+// ---------- WCAG 对比度工具（2.x 相对亮度公式） ----------
+const lum = (hex) => {
+  const h = hex.replace("#", "");
+  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255);
+  const f = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+};
+const contrast = (a, b) => {
+  const [L1, L2] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (L1 + 0.05) / (L2 + 0.05);
+};
+
+// 1. JSON + YAML validity
+for (const f of ["package.json", "locale/en.json", "locale/zh.json"]) {
+  try { JSON.parse(readFileSync(`${PKG_DIR}/${f}`, "utf8")); ok(`JSON ${f}`); } catch (e) { fail(`JSON ${f}: ${e.message}`); }
+}
+const patchText = readFileSync(`${PKG_DIR}/cordis.patch.yml`, "utf8");
+if (/- insert:\s*\n\s*- id: codex-style\s*\n\s*name: ['"]?@local\/codex-style['"]?/.test(patchText)) ok("cordis.patch.yml row id/name");
+else fail("cordis.patch.yml shape: " + patchText);
+
+// 2. manifest checks
+if (pkg.dsh?.bundle?.patch === "./cordis.patch.yml") ok("dsh.bundle.patch");
+if (pkg.dsh?.client?.platform === "web") ok("dsh.client.platform");
+const filesListed = pkg.files || [];
+for (const f of ["index.js", "client.js", "cordis.patch.yml", "locale/en.json", "locale/zh.json", "icon.svg"]) {
+  const covered = filesListed.some((p) => p === f || (p.includes("*") && f.startsWith(p.split("*")[0])));
+  if (covered) ok(`files covers ${f}`); else fail(`files missing ${f}`);
+}
+
+// 2b. 构建工件新鲜度：client.js 必须与 src/ 同步（防"改了源码忘了构建"）。
+const clientSrc = readFileSync(`${PKG_DIR}/client.js`, "utf8");
+const manifestMatch = clientSrc.match(/src-manifest: (\{[^}]*\})/);
+if (!manifestMatch) fail("client.js missing src-manifest stamp (rebuild required)");
+else {
+  try {
+    const manifest = JSON.parse(manifestMatch[1]);
+    let stale = 0;
+    for (const [rel, digest] of Object.entries(manifest)) {
+      const actual = createHash("sha256").update(readFileSync(join(PKG_DIR, rel))).digest("hex");
+      if (actual !== digest) { stale++; fail(`stale artifact: ${rel} changed after build (npm run build)`); }
+    }
+    const srcCount = readdirSync(`${PKG_DIR}/src`, { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile() && e.name.endsWith(".js")).length;
+    if (Object.keys(manifest).length !== srcCount) fail(`src-manifest covers ${Object.keys(manifest).length} files but src/ has ${srcCount} (npm run build)`);
+    if (stale === 0 && Object.keys(manifest).length === srcCount) ok(`client.js in sync with src/ (${srcCount} modules)`);
+  } catch (e) {
+    fail("src-manifest unparseable: " + e.message);
+  }
+}
+// arch-7：banner 版本精确匹配（`${name}@${version}` 整体出现，杜绝 1.0 误过 1.0.0）
+if (clientSrc.includes(` * ${pkg.name}@${pkg.version} —`)) ok(`artifact banner carries exact version ${pkg.version}`);
+else fail(`artifact banner missing exact ${pkg.name}@${pkg.version} (npm run build)`);
+
+// 3. load client.js with loader stub
+let captured = null;
+globalThis.window = { __ModuleLoader__: { load(spec) { captured = spec; } } };
+await import(`${PKG_DIR}/client.js`);
+if (!captured) { fail("client.js did not call window.__ModuleLoader__.load"); process.exit(1); }
+if (captured.id === pkg.name) ok(`module id == package name (${captured.id})`); else fail(`module id ${captured.id} != ${pkg.name}`);
+const exportsObj = captured.factory(() => { throw new Error("require should not be needed"); });
+if (Array.isArray(exportsObj.inject) && exportsObj.inject.includes("theme")) ok("exports.inject includes theme");
+else fail("exports.inject: " + JSON.stringify(exportsObj.inject));
+if (typeof exportsObj.apply === "function") ok("exports.apply is function"); else fail("exports.apply missing");
+
+// 3b. Mock document to capture the injected stylesheets lifecycle.
+const createdStyles = [];
+globalThis.document = {
+  createElement(tag) {
+    return {
+      tag, attrs: {}, textContent: "",
+      setAttribute(k, v) { this.attrs[k] = v; },
+      remove() { this.removed = true; },
+    };
+  },
+  head: { appendChild(el) { createdStyles.push(el); } },
+};
+
+// 4. TOKENS validation via a spy on ctx.theme.overrideTokens.
+let capturedTokens = null, capturedSource = null;
+let layerLive = false, effectCleanup = null;
+const ctx = {
+  theme: {
+    overrideTokens(source, tokens) {
+      capturedSource = source; capturedTokens = tokens; layerLive = true;
+      return () => { layerLive = false; };
+    },
+  },
+  effect(fn, label) {
+    const returned = fn(); // executed immediately
+    effectCleanup = { returned, label };
+    if (typeof returned !== "function") fail("effect executor must return a disposer function");
+  },
+};
+exportsObj.apply(ctx);
+if (capturedSource === SOURCE && capturedSource === pkg.name) ok("overrideTokens source == package name (dom-contract SOURCE)");
+else fail("source: " + capturedSource);
+if (layerLive === true) ok("token layer stays registered after apply (no premature disposal)");
+else fail("layer was disposed during apply — effect semantics wrong");
+if (effectCleanup && effectCleanup.label && effectCleanup.label.startsWith("codex-style:")) ok("effect label derived from installables registry: " + effectCleanup.label);
+else fail("effect label missing/undriven: " + JSON.stringify(effectCleanup && effectCleanup.label));
+
+if (!capturedTokens) fail("overrideTokens not called");
+else {
+  const names = Object.keys(capturedTokens);
+  console.log("token count:", names.length);
+  let bad = 0;
+  for (const [name, value] of Object.entries(capturedTokens)) {
+    if (!name.startsWith("--")) { bad++; console.log("  bad name:", name); continue; }
+    if (typeof value !== "object" || value === null || typeof value.light !== "string" || typeof value.dark !== "string" || !value.light.trim() || !value.dark.trim()) {
+      bad++; console.log("  bad value:", name, JSON.stringify(value));
+    }
+    for (const mode of ["light", "dark"]) {
+      const v = value[mode];
+      const cssOk = /^#[0-9a-fA-F]{3,8}$/.test(v) || /^(rgb|hsl|color-mix|var)\(/.test(v) || v === "transparent";
+      if (!cssOk) { bad++; console.log("  suspicious css value:", name, mode, v); }
+    }
+  }
+  if (bad === 0) ok("all token entries are {light,dark} string pairs with concrete colors");
+  else fail(`${bad} malformed token entries`);
+
+  // 4b. WCAG 对比度契约（2026-11-26 会诊 F5/typography-contrast）：
+  // 文字层级与状态文字在 bg-base / sidebar-fill / bg-layer-1 三面上 ≥ AA 4.5:1。
+  // 契约随 TOKENS 自动取值——改色后不达标即红。
+  const T = capturedTokens;
+  const surfaces = ["--dsw-alias-bg-base", "--dsw-specific-sidebar-fill", "--dsw-alias-bg-layer-1"];
+  const textTokens = [
+    "--dsw-alias-label-secondary", "--dsw-alias-label-tertiary", "--dsw-alias-label-caption",
+    "--dsw-alias-state-warn-label", "--dsw-alias-state-error-primary",
+    "--dsw-alias-state-success-primary", "--dsw-alias-link",
+  ];
+  let contrastFail = 0;
+  for (const mode of ["light", "dark"]) {
+    for (const tok of textTokens) {
+      for (const bgTok of surfaces) {
+        const ratio = contrast(T[tok][mode], T[bgTok][mode]);
+        if (ratio < 4.5) { contrastFail++; console.log(`  contrast ${mode}: ${tok} on ${bgTok} = ${ratio.toFixed(2)}:1 (< 4.5)`); }
+      }
+    }
+    // 信息按钮：白字（label-primary-inverted）压 info-fill
+    const btn = contrast(T["--dsw-alias-label-primary-inverted"][mode], T["--dsw-alias-button-info-fill"][mode]);
+    if (btn < 4.5) { contrastFail++; console.log(`  contrast ${mode}: button-info text = ${btn.toFixed(2)}:1 (< 4.5)`); }
+  }
+  if (contrastFail === 0) ok("WCAG contrast contract: label/state/link tokens ≥ 4.5:1 on base/sidebar/layer-1 (light+dark)");
+  else fail(`${contrastFail} WCAG contrast pairs below AA 4.5:1`);
+}
+
+// 4c. OWN_VARS 登记契约：src/ 内出现的全部 --cx-* 字面量必须在 OWN_VARS 登记
+{
+  const registered = new Set(Object.values(OWN_VARS));
+  const unregistered = new Set();
+  const srcDir = join(PKG_DIR, "src");
+  for (const entry of readdirSync(srcDir, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
+    const text = readFileSync(join(entry.parentPath ?? entry.path, entry.name), "utf8");
+    for (const m of text.matchAll(/--cx-[a-z-]+/g)) {
+      if (!registered.has(m[0])) unregistered.add(m[0] + " @ " + entry.name);
+    }
+  }
+  if (unregistered.size === 0) ok(`OWN_VARS registry complete (all --cx-* literals registered, ${registered.size} vars)`);
+  else fail("unregistered --cx-* literal(s): " + [...unregistered].join(", "));
+}
+
+// 5. 按内容标记识别样式表（arch-3：不再按下标绑定），font/rail/composer/card 各恰 1
+if (effectCleanup && typeof effectCleanup.returned === "function") {
+  effectCleanup.returned();
+  if (layerLive === false) ok("effect teardown disposes the override layer");
+  else fail("teardown did not remove the layer");
+
+  const byMarker = (marker) => createdStyles.filter((s) => (s.textContent || "").includes(marker));
+  const fontSheets = byMarker("--dsw-font:");
+  const railSheets = byMarker(S.root);
+  const composerSheets = byMarker(P.card + ":has(");
+  const cardSheets = byMarker(F.frame);
+  if (createdStyles.length === 4) ok("four stylesheets registered (font-fix + rail + composer + conversation-card)");
+  else fail("expected 4 stylesheets, got " + createdStyles.length);
+  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets]]) {
+    if (list.length === 1) ok(`stylesheet '${name}' present exactly once`);
+    else fail(`stylesheet '${name}' count = ${list.length} (expected 1)`);
+  }
+  for (const st of createdStyles) {
+    if (st && st.attrs["data-plugin"] === pkg.name) ok("stylesheet tagged data-plugin with package id");
+    else fail("stylesheet missing or untagged");
+  }
+  const allRemoved = createdStyles.every((s) => s.removed === true);
+  if (allRemoved) ok("effect teardown removes all stylesheets");
+  else fail("stylesheet not removed at teardown");
+
+  // 字体契约（原断言保留）
+  const fontCss = (fontSheets[0] || {}).textContent || "";
+  for (const marker of ["--dsw-font:", "--dsw-font-mono:", VARS.fontFamilyText, VARS.fontFamilyCode]) {
+    if (!fontCss.includes(marker)) fail("font-fix CSS missing marker: " + marker);
+  }
+  ok("font-fix CSS defines --dsw-font / --dsw-font-mono on user font stacks");
+  const textPairLine = fontCss.split("\n").find((l) => l.includes("--cx-font-text:"));
+  const codePairLine = fontCss.split("\n").find((l) => l.includes("--cx-font-code:"));
+  if (textPairLine && textPairLine.includes("'Segoe UI'") && textPairLine.indexOf("'PingFang SC'") > textPairLine.indexOf("'Segoe UI'")) {
+    ok("text default stack pairs Western before Chinese (per-script fallback)");
+  } else fail("text pairing stack missing or wrong order: " + String(textPairLine).slice(0, 120));
+  if (codePairLine && codePairLine.includes("'SF Mono'") && codePairLine.indexOf("'PingFang SC'") > codePairLine.indexOf("'SF Mono'")) {
+    ok("code default stack pairs Western before Chinese");
+  } else fail("code pairing stack missing or wrong order: " + String(codePairLine).slice(0, 120));
+  const dswFontLine = fontCss.split("\n").find((l) => l.includes("--dsw-font:"));
+  if (dswFontLine && dswFontLine.includes(`var(${VARS.fontFamilyText},`)) ok("--dsw-font defers to user settings first");
+  else fail("--dsw-font does not defer to settings: " + String(dswFontLine).slice(0, 120));
+
+  // ---- rail CSS（契约化 marker） ----
+  const st = railSheets[0];
+  if (st) {
+    const css = st.textContent;
+    let depth = 0, balanced = true;
+    for (const ch of css) { if (ch === "{") depth++; else if (ch === "}") { depth--; if (depth < 0) balanced = false; } }
+    if (balanced && depth === 0) ok("rail CSS braces balanced");
+    else fail("rail CSS braces unbalanced");
+    for (const marker of [
+      S.root.slice(1), S.scrollArea.slice(1), S.scrollRegion.slice(1), S.panelEntry.slice(1), S.panelUnpin.slice(1),
+      S.panelRow.slice(1), "56px", "anchor-name", "aria-label", S.shortcutModal, S.windowsTitlebar, "min-width: 768px",
+      S.panelRow.slice(1) + ":hover::after", A.trigger, A.label, ":has(> " + S.scrollRegion,
+      S.footerActions.slice(1), C.badge.slice(1), C.badgeLabel.slice(1), C.hoverBadge,
+      A.triggerRow, I.updateRoot, I.connectionRoot, I.connectionLabel.slice(1),
+    ]) {
+      if (!css.includes(marker)) fail("rail CSS missing marker: " + marker);
+    }
+    const footLine = css.split("\n").find((l) => l.includes("> " + S.footArea) && l.includes("grid-column"));
+    if (footLine && footLine.includes("grid-column: 1") && footLine.includes("grid-row: 4") && footLine.includes("flex-direction: column")) {
+      ok("foot block pinned to rail column (col 1 row 4, vertical stack)");
+    } else fail("footArea placement missing or not vertical: " + String(footLine).slice(0, 140));
+    const rootLine = css.split("\n").find((l) => l.includes("--cx-icon: 24px"));
+    if (rootLine && rootLine.includes("--cx-icon-dense: 20px")) ok("icon size tokens: nav 24px / dense 20px");
+    else fail("icon size tokens missing on root: " + String(rootLine).slice(0, 140));
+    const iconLine = css.split("\n").find((l) => l.includes("panelList svg") && l.includes("width: var(--cx-icon)"));
+    if (iconLine && iconLine.includes("footArea svg") && iconLine.includes("logoRow svg") && iconLine.includes("newSession svg")) {
+      ok("rail icons unified at --cx-icon (logo/entries/foot/new-session)");
+    } else fail("icon uniformity rule missing or incomplete: " + String(iconLine).slice(0, 140));
+    const denseLine = css.split("\n").find((l) => l.includes("topStrip svg") && l.includes("--cx-icon-dense"));
+    if (denseLine) ok("titlebar buttons use dense 20px variant (28px button, 4px inset)");
+    else fail("dense titlebar icon rule missing");
+    const unpinLine = css.split("\n").find((l) => l.includes("panelUnpin svg"));
+    if (unpinLine && unpinLine.includes("calc(var(--cx-icon) / 2)")) ok("unpin glyph is half-grid 12px");
+    else fail("unpin glyph override missing");
+    // unpin 命中盒 ≥24px（WCAG 2.5.8，2026-11-26 会诊 target-size）
+    const unpinBox = css.split("\n").find((l) => l.includes(S.panelUnpin) && l.includes("width:"));
+    const boxW = unpinBox && unpinBox.match(/width: (\d+)px/);
+    if (boxW && Number(boxW[1]) >= 24) ok(`unpin hit box ≥ 24px (WCAG 2.5.8), got ${boxW[1]}px`);
+    else fail("unpin hit box below 24px: " + String(unpinBox).slice(0, 140));
+    const avatarLine = css.split("\n").find((l) => l.includes(A.avatar) && l.includes("var(--cx-icon)"));
+    if (avatarLine && avatarLine.includes("50%")) ok("account avatar unified at 24px round");
+    else fail("avatar sizing rule missing");
+    const triggerLine = css.split("\n").find((l) => l.includes(A.trigger) && l.includes("margin"));
+    if (triggerLine && triggerLine.includes("margin: 0 auto") && triggerLine.includes("width: 40px")) ok("account trigger horizontally centered in rail column (auto margins)");
+    else fail("account trigger centering missing: " + String(triggerLine).slice(0, 140));
+    const rowLine = css.split("\n").find((l) => l.includes(A.triggerRow) && l.includes("column-reverse"));
+    if (rowLine) ok("account row stacked vertically (status chips above avatar; WCAG 1.3.2 trade-off documented in rail.js)");
+    else fail("account row column-reverse rule missing");
+    const updLine = css.split("\n").find((l) => l.includes(I.updateRoot) && l.includes("width: 40px"));
+    const updTextHide = css.split("\n").find((l) => l.includes(I.updateLabel) && l.includes("display: none"));
+    const connTextHide = css.split("\n").find((l) => l.includes(I.connectionLabel) && l.includes("display: none"));
+    if (updLine && updTextHide && connTextHide) ok("update/connection indicators icon-only by default (labels hidden)");
+    else fail("indicator icon-only rules missing: " + [!updLine && "chip", !updTextHide && "update-label", !connTextHide && "conn-label"].filter(Boolean).join(","));
+    // 悬停浮层覆盖完整性：panelRow / hoverBadge / connection / update 四类都要有
+    for (const sel of [S.panelRow + ":hover::after", C.hoverBadge + ":hover::after", I.connectionRoot + ":hover::after", I.updateRoot + ":hover::after"]) {
+      if (!css.includes(sel)) fail("hover label rule missing for " + sel);
+    }
+    ok("hover label rules cover panel rows + badges + connection + update chips");
+    // 浮层排版契约：12px/18px 整数行盒（16.8px 非整数行盒回退即红）
+    if (css.includes("font-size: 12px; line-height: 18px")) ok("tooltip typography on integer line box (12/18, host rhythm)");
+    else fail("tooltip line-height regression (expected 12px/18px integer line box)");
+    const dpiLine = css.split("\n").some((l) => l.includes("max-resolution: 1.5dppx"));
+    const rasterLine = css.split("\n").some((l) => l.includes("image-rendering: -webkit-optimize-contrast"));
+    if (dpiLine && rasterLine) ok("low-DPI raster sharpening block present");
+    else fail("low-DPI adaptation missing");
+    ok("rail CSS markers present (structure-gated grid, hover labels, account avatar-only, edge scopes)");
+    // 结构自检：全部布局规则挂在 :has() 门控下
+    const scoped = css.split("\n").filter((l) => l.includes(S.root) && !l.includes("@supports") && !l.trim().startsWith("/*"));
+    const unscoped = scoped.filter((l) => !l.includes(":has(> " + S.scrollRegion));
+    if (unscoped.length === 0) ok("every root rule is structure-gated via :has() signature");
+    else fail("ungated root rule found: " + unscoped[0].slice(0, 120));
+    // 单门控契约：签名只声明一次，子规则 & 继承
+    const gateCount = (css.match(new RegExp(":has\\(> " + S.scrollRegion.replace(/\./g, "\\."), "g")) || []).length;
+    if (gateCount === 1) ok("structure gate declared exactly once (nested rules inherit fail-closed signature)");
+    else fail(`structure gate must appear exactly once, found ${gateCount}`);
+    const nestedBare = css.split("\n").filter((l) => new RegExp(S.root.slice(1).replace(/\./g, "\\.")).test(l) && !l.includes("&") && !l.includes(":has(> " + S.scrollRegion) && !l.trim().startsWith("/*"));
+    if (nestedBare.length === 0) ok("no duplicated scope selector outside the single gate (nesting contract)");
+    else fail("scope selector duplicated outside gate: " + nestedBare[0].slice(0, 120));
+    // 悬停限定：::after 内容只能悬停出现
+    const afterRules = css.split("\n").filter((l) => l.includes("::after") && l.includes("content"));
+    const unscopedAfter = afterRules.filter((l) => !l.includes(":hover"));
+    if (unscopedAfter.length === 0) ok("chip labels are hover-scoped (no always-on ::after content)");
+    else fail("always-on ::after content found: " + unscopedAfter[0]);
+    const labelHide = css.split("\n").some((l) => l.includes(A.label) && l.includes("display: none") && !l.includes("hover"));
+    if (labelHide) ok("account name hidden by default (hover reveals)");
+    else fail("account label default-hide rule missing");
+    // F2 回归锁：轨不得另铺底色（统一地表）
+    if (!css.includes("color-mix(in srgb, var(--dsw-specific-sidebar-fill), #000")) ok("rail band keeps unified surface (no opaque color-mix band)");
+    else fail("rail band color-mix background regressed (F2: must stay unified with window surface)");
+  } else fail("rail stylesheet missing");
+
+  // ---- composer CSS ----
+  const compCss = (composerSheets[0] || {}).textContent || "";
+  for (const marker of ["ns-resize", "background-clip: content-box", "border-radius: 4px", "calc(50% - 16px)", OWN.hot, OWN.dragging, "min(40vh, 480px)", P.scroll.slice(1), P.input.slice(1), P.card + ":has(", "3 * (24px"]) {
+    if (!compCss.includes(marker)) fail("composer CSS missing marker: " + marker);
+  }
+  if (compCss.includes("resize: vertical")) fail("native corner grip must be removed (top-edge drag replaces it)");
+  ok("composer CSS: 3-line default, 32x4 pill grabber (M3 2dp content radius) hidden until hover, min(40vh,480px) cap");
+  // CR-2 回归锁：拖拽锁光标不得回到 html + * 全树失效形态
+  if (!compCss.includes("html." + OWN.dragging)) ok("drag cursor lock scoped to card subtree (no html-level whole-tree invalidation)");
+  else fail("html-level dragging rule regressed (CR-2: whole-document invalidation)");
+  const compGateCount = (compCss.match(new RegExp(P.card.replace(/[[\]]/g, "\\$&") + ":has\\(", "g")) || []).length;
+  const compLines = compCss.split("\n").filter((l) => l.includes(P.scroll.slice(1)) || l.includes(P.input.slice(1)));
+  const bareComp = compLines.filter((l) => !l.includes("&") && !l.includes(P.card + ":has(") && !l.trim().startsWith("/*"));
+  if (compGateCount === 1 && bareComp.length === 0) ok("composer gate declared exactly once (nested rules inherit fail-closed signature)");
+  else fail(`composer gating broken: gateCount=${compGateCount}, bare: ${String(bareComp[0] || "none").slice(0, 120)}`);
+
+  // ---- conversation card CSS（F1 方案 A） ----
+  const cardCssText = (cardSheets[0] || {}).textContent || "";
+  if (cardCssText.includes(F.frame + ":has(> " + F.centerCol + " > " + F.mainPanel + ")")) ok("conversation-card gate matches AppFrame structure signature (frame > centerCol > mainPanel)");
+  else fail("conversation-card gate missing or wrong: " + cardCssText.slice(0, 160));
+  const cardGateCount = (cardCssText.match(new RegExp(F.frame.replace(/\./g, "\\."), "g")) || []).length;
+  // frame 在门控声明 1 次 + 子规则 & 继承（子规则不再重复 frame scope）
+  const cardBare = cardCssText.split("\n").filter((l) => l.includes(F.frame.slice(1)) && !l.includes("&") && !l.includes(":has(") && !l.trim().startsWith("/*"));
+  if (cardGateCount === 1 && cardBare.length === 0) ok("conversation-card single-gate nesting contract holds");
+  else fail(`conversation-card gating broken: frame mentions=${cardGateCount}, bare: ${String(cardBare[0] || "none").slice(0, 120)}`);
+  const cardRule = cardCssText.split("\n").find((l) => l.includes(F.centerCol) && l.includes("margin"));
+  if (cardRule && cardRule.includes("margin: 8px") && cardRule.includes("border-radius: 16px") && cardRule.includes("var(--dsw-alias-bg-base)") && cardRule.includes("border: 0.5px solid")) {
+    ok("conversation card: 8pt margin + 16px radius + hairline border, fill locked to bg-base (F4 sticky-mask coupling)");
+  } else fail("conversation card rule wrong: " + String(cardRule).slice(0, 160));
+  if (cardCssText.includes("@supports selector(:has(*)) and selector(&)")) ok("conversation-card gated on :has() AND CSS-nesting support (arch-6 fail-closed)");
+  else fail("conversation-card missing combined @supports gate");
+  for (const sheet of [railSheets[0], composerSheets[0]]) {
+    const t = (sheet || {}).textContent || "";
+    if (t.includes("@supports selector(:has(*)) and selector(&)")) ok("gated stylesheet probes both :has() and nesting support");
+    else fail("gated stylesheet missing combined @supports probe (arch-6)");
+  }
+
+  // ---- B 档 JS：拖拽记忆 + 双击复位（源码行为断言） ----
+  const src = clientSrc;
+  for (const marker of [STORAGE_KEYS.composerHeight, "pointerdown", "setPointerCapture", "dblclick", "localStorage", "MutationObserver", "requestAnimationFrame"]) {
+    if (!src.includes(marker)) fail("composer resize JS missing marker: " + marker);
+  }
+  ok("composer drag-memory JS present (top-edge drag, persist + double-click reset)");
+  // 性能契约（2026-11 卡顿走查定稿 + 2026-11-26 会诊 CR-3 扩展）：
+  // 强制布局 API 全部计数封顶——rect 只允许探针 1 处；clientHeight 仅起手/
+  // 收尾 2 处；getComputedStyle / offset* / scrollHeight 一律为 0（新增布局
+  // 读必须先过性能走查再放行计数）。
+  const count = (re) => (src.match(re) || []).length;
+  const layoutCounts = {
+    getBoundingClientRect: count(/getBoundingClientRect/g),
+    clientHeight: count(/clientHeight/g),
+    getComputedStyle: count(/getComputedStyle/g),
+    offsetTop: count(/offsetTop/g),
+    offsetHeight: count(/offsetHeight/g),
+    scrollHeight: count(/scrollHeight/g),
+  };
+  const layoutBudget = { getBoundingClientRect: 1, clientHeight: 2, getComputedStyle: 0, offsetTop: 0, offsetHeight: 0, scrollHeight: 0 };
+  let layoutBad = 0;
+  for (const [api, budget] of Object.entries(layoutBudget)) {
+    if (layoutCounts[api] > budget) { layoutBad++; console.log(`  layout read over budget: ${api}=${layoutCounts[api]} > ${budget}`); }
+  }
+  if (layoutBad === 0) ok("forced-layout API budgets held: " + JSON.stringify(layoutCounts));
+  else fail(`${layoutBad} forced-layout API(s) over budget (per-event reflow risk)`);
+  if (src.includes("ResizeObserver") && src.includes('addEventListener("scroll"')) ok("probe invalidation sources present (ResizeObserver + capture scroll)");
+  else fail("probe invalidation sources missing (ResizeObserver / scroll)");
+  if (src.includes("addedNodes") && src.includes("scheduleScan")) ok("mutation observer prefilters addedNodes before scanning (bounded subtree query, no full-tree scan)");
+  else fail("mutation observer prefilter missing");
+  // CR-1 回归锁：卸载门闩必须存在
+  if (src.includes("disposed = true") && /if \(disposed\) return/.test(src)) ok("teardown latch present (queued microtask cannot re-bind after dispose)");
+  else fail("disposed latch missing (CR-1: post-dispose re-bind leak possible)");
+  // CR-2 回归锁：拖拽态类不得挂回 documentElement
+  if (!src.includes("document.documentElement.classList")) ok("dragging class stays on card (no documentElement class churn)");
+  else fail("documentElement.classList usage regressed (CR-2)");
+  const passiveCount = count(/passive: true/g);
+  const downLine = src.split("\n").find((l) => l.includes('addEventListener("pointerdown"'));
+  if (passiveCount >= 5 && downLine && !downLine.includes("passive")) ok("passive listeners enforced (pointerdown stays non-passive for preventDefault)");
+  else fail(`passive contract broken: count=${passiveCount}, pointerdown line: ${String(downLine).trim().slice(0, 100)}`);
+  // 取证工具入仓
+  try {
+    const bench = readFileSync(`${PKG_DIR}/bench/jank-benchmark.html`, "utf8");
+    if (bench.includes("getBoundingClientRect") && bench.includes("performance.now") && bench.includes("consoleSnippet")) ok("bench/jank-benchmark.html present with A/B harness + console variant");
+    else fail("bench/jank-benchmark.html missing core benchmark markers");
+  } catch (e) {
+    fail("bench/jank-benchmark.html missing (evidence tooling must ship with the plugin)");
+  }
+} else fail("ctx.effect not used correctly");
+
+// 6. fail-closed 契约（arch-1/CR-6）：缺 ctx.effect ⇒ 不安装任何资源
+{
+  const before = createdStyles.length;
+  let themeTouched = false;
+  const bareCtx = {
+    theme: { overrideTokens() { themeTouched = true; return () => {}; } },
+    // 无 effect
+  };
+  try {
+    exportsObj.apply(bareCtx);
+    if (createdStyles.length === before && !themeTouched) ok("fail-closed: no ctx.effect ⇒ nothing installed (no orphan resources)");
+    else fail(`fail-closed broken: styles +${createdStyles.length - before}, themeTouched=${themeTouched}`);
+  } catch (e) {
+    fail("apply without effect must not throw: " + e.message);
+  }
+}
+
+// 7. 注册链异常隔离（arch-1）：overrideTokens 抛错 ⇒ 已注册样式表全部回滚
+{
+  const before = createdStyles.length;
+  const boomCtx = {
+    theme: { overrideTokens() { throw new Error("boom"); } },
+    effect(fn) { return fn(); },
+  };
+  let threw = false;
+  try { exportsObj.apply(boomCtx); } catch (e) { threw = true; }
+  const newOnes = createdStyles.slice(before);
+  const rolledBack = newOnes.length > 0 && newOnes.every((s) => s.removed === true);
+  if (threw && rolledBack) ok("registration failure rolls back all registered stylesheets (no partial orphan)");
+  else fail(`registration isolation broken: threw=${threw}, styles=${newOnes.length}, rolledBack=${rolledBack}`);
+}
+
+// 8. 销毁链异常隔离（arch-1）：一个 disposer 抛错不得中断其余释放
+{
+  const before = createdStyles.length;
+  let effectDisposer = null;
+  const ctx2 = {
+    theme: {
+      overrideTokens() {
+        return () => { throw new Error("dispose boom"); }; // 故意抛错的 disposer
+      },
+    },
+    effect(fn) { effectDisposer = fn(); },
+  };
+  exportsObj.apply(ctx2);
+  const newOnes = createdStyles.slice(before);
+  let threw = false;
+  try { effectDisposer(); } catch (e) { threw = true; }
+  const allStylesRemoved = newOnes.every((s) => s.removed === true);
+  if (threw && allStylesRemoved) ok("dispose chain isolated: throwing disposer collected, all stylesheets still removed");
+  else fail(`dispose isolation broken: threw=${threw}, stylesRemoved=${allStylesRemoved}`);
+}
+
+// 9. icon.svg basic sanity
+const svg = readFileSync(`${PKG_DIR}/icon.svg`, "utf8");
+if (svg.includes("<svg") && svg.includes("</svg>") && Buffer.byteLength(svg) < 256 * 1024) ok("icon.svg present, well-formed shell, <256KiB");
+else fail("icon.svg problem");
+
+console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECKS FAILED`);
+process.exit(failures === 0 ? 0 : 1);

@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "strict": false,
+    "noEmit": true,
+    "lib": ["es2022", "dom"],
+    "types": ["node"],
+    "target": "es2020",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.js", "scripts/**/*.mjs"],
+  "exclude": ["node_modules"]
+}

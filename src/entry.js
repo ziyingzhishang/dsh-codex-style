@@ -1,0 +1,110 @@
+/* ==========================================================================
+ * 装配层（composition root）：把各纯模块/功能模块组合成插件对象。
+ * 唯一职责是接线——不包含数据、不含行为细节。
+ *
+ * ctx.effect 语义（cordis fiber）：executor 立即执行，返回值登记为销毁
+ * 函数；因此全部资源在 executor 内注册，销毁函数逐一释放。
+ *
+ * 生命周期契约（2026-11-26 会诊 arch-1 / CR-6 加固）：
+ *  - fail-closed：宿主缺 ctx.effect 时**不安装**——静默丢弃 disposer 会
+ *    违反「插件禁用即完整回滚」（旧降级路径会泄漏样式表与监听器）；
+ *  - 注册链异常隔离：任一 install 抛错 → 已注册资源逆序回滚后再抛；
+ *  - 销毁链异常隔离：逐个 disposer 单独 try/catch，全部释放后统一抛出
+ *    收集的异常（一个 disposer 抛错不得中断其余释放）。
+ * ========================================================================== */
+import { SOURCE } from "./dom-contract.js";
+import { TOKENS } from "./theme-tokens.js";
+import { insertStylesheet } from "./stylesheet.js";
+import { railCss } from "./styles/rail.js";
+import { fontCss } from "./styles/fonts.js";
+import { composerCss } from "./styles/composer.js";
+import { cardCss } from "./styles/conversation-card.js";
+import { installComposerResize } from "./features/composer-resize.js";
+
+/**
+ * 资源注册表（单处维护：effect 标签由本表自动拼接，新增资源只改这里）。
+ * 每项 install(ctx) 返回销毁函数（可返回 undefined = 无需销毁）。
+ */
+const INSTALLABLES = [
+  { label: "font stack fix", install: () => insertStylesheet(fontCss()) },
+  { label: "Codex icon rail", install: () => insertStylesheet(railCss()) },
+  {
+    label: "composer resize",
+    install: () => {
+      const releaseCss = insertStylesheet(composerCss());
+      const releaseFeature = installComposerResize();
+      return function () {
+        releaseFeature();
+        releaseCss();
+      };
+    },
+  },
+  { label: "conversation card", install: () => insertStylesheet(cardCss()) },
+  {
+    label: "warm theme tokens",
+    install: (ctx) =>
+      ctx.theme && typeof ctx.theme.overrideTokens === "function"
+        ? ctx.theme.overrideTokens(SOURCE, TOKENS)
+        : undefined,
+  },
+];
+
+const EFFECT_LABEL = "codex-style: " + INSTALLABLES.map((x) => x.label).join(" + ");
+
+/** 逆序回滚/释放全部 disposer（逐个隔离，收集异常）。 */
+function disposeAll(disposers) {
+  const errors = [];
+  for (let i = disposers.length - 1; i >= 0; i--) {
+    const dispose = disposers[i];
+    if (typeof dispose !== "function") continue;
+    try {
+      dispose();
+    } catch (e) {
+      errors.push(e);
+    }
+  }
+  if (errors.length) {
+    throw new Error(
+      "codex-style: dispose 链有 " + errors.length + " 个 disposer 抛错（其余均已释放）",
+      { cause: errors }
+    );
+  }
+}
+
+/** 注册全部资源，返回一次性销毁函数。 */
+function installAll(ctx) {
+  const disposers = [];
+  try {
+    for (const item of INSTALLABLES) {
+      const dispose = item.install(ctx);
+      if (typeof dispose === "function") disposers.push(dispose);
+    }
+  } catch (e) {
+    try {
+      disposeAll(disposers);
+    } catch (_) {
+      /* 回滚期异常不掩盖原始注册失败原因 */
+    }
+    throw e;
+  }
+  return function () {
+    disposeAll(disposers);
+  };
+}
+
+/** 插件对象：{ inject, apply }（Client 模块契约）。 */
+export function createPlugin() {
+  return {
+    inject: ["theme"],
+    apply(ctx) {
+      // fail-closed：DSH Client 契约必有 ctx.effect（smoke 按此契约测试）；
+      // 缺失即不安装，绝不静默注册不可卸载的资源。
+      if (typeof ctx.effect !== "function") return;
+      ctx.effect(function () {
+        return installAll(ctx);
+      }, EFFECT_LABEL);
+    },
+  };
+}
+
+export const plugin = createPlugin();

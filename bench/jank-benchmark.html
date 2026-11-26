@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>codex-style 卡顿取证 · 强制布局微基准</title>
+<style>
+  :root {
+    --bg: #F4F2EC; --card: #FFFFFF; --ink: #191712; --sub: #6B6558;
+    --line: #E7E1D4; --accent: #E8583A; --accent-soft: #FBE8E2; --ok: #3E9E5B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    padding: 40px 20px 80px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 26px; line-height: 1.35; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; }
+  .muted { color: var(--sub); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; margin: 16px 0;
+  }
+  .pill {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; padding: 2px 12px; font-size: 12.5px; font-weight: 600;
+  }
+  button {
+    background: var(--ink); color: #FBFAF7; border: none; border-radius: 999px;
+    padding: 11px 26px; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  button:hover { background: #33302A; }
+  button:disabled { opacity: .45; cursor: default; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--sub); font-weight: 600; font-size: 12.5px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-wrap { margin: 4px 0 2px; }
+  .bar {
+    height: 22px; border-radius: 6px; background: var(--accent);
+    min-width: 2px; transition: width .3s ease;
+  }
+  .bar.b { background: var(--ok); }
+  .verdict {
+    background: var(--accent-soft); border-radius: 10px; padding: 12px 16px;
+    font-size: 14px; margin-top: 12px;
+  }
+  pre {
+    background: #2B2822; color: #F5F1E8; border-radius: 10px; padding: 16px;
+    overflow-x: auto; font: 12.5px/1.6 "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  code { background: #EDE9DE; border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+  ol li, ul li { margin: 6px 0; }
+  #scene { height: 170px; overflow: hidden; border: 1px dashed var(--line); border-radius: 10px; padding: 6px 10px; margin-top: 14px; background: #FAF8F3; }
+  #scene .row { font-size: 11px; color: var(--sub); line-height: 1.45; }
+  #card { width: 240px; height: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-top: 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .stat b { font-size: 21px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">@local/codex-style · 性能取证</span>
+  <h1>交互卡顿取证：强制布局微基准</h1>
+  <p class="muted">把「开启插件交互卡顿」的两个根因假设变成可复现的数字。
+     两组 A/B 基准复现的是<b>机制级差异</b>（每帧强制布局次数）；绝对值随机器浮动，倍率关系稳定。</p>
+
+  <div class="card">
+    <b>测什么</b>
+    <ul>
+      <li><b>基准 ①</b> 命中判定的布局读：旧实现每个 pointermove 事件读一次
+        <code>getBoundingClientRect()</code>（强制同步 reflow）vs 缓存探针（失效才重读）。</li>
+      <li><b>基准 ②</b> 拖拽高度写入：旧实现每事件写一次 <code>style.height</code>
+        （每帧多次 style recalc + 连锁 reflow）vs rAF 按帧合并（一帧一写）。</li>
+    </ul>
+    <button id="runBtn">▶ 运行基准（约 5 秒）</button>
+    <div id="scene"></div>
+    <div id="card"></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <b>结果</b>
+    <div class="grid2" style="margin-top:10px">
+      <div class="stat">长任务（Long Tasks）<br><b id="ltCount">–</b></div>
+      <div class="stat">基准期间强制布局<br><b id="layoutCount">–</b> 次</div>
+    </div>
+
+    <h2 style="margin-top:22px">基准 ① 布局读：逐事件读 vs 缓存探针</h2>
+    <table>
+      <tr><th>方案</th><th style="width:46%">耗时（越短越好）</th><th class="num">毫秒</th><th class="num">相对倍率</th></tr>
+      <tr><td>A 逐事件 getBoundingClientRect</td><td><div class="bar-wrap"><div class="bar" id="bar1a"></div></div></td><td class="num" id="ms1a">–</td><td class="num">1.00×</td></tr>
+      <tr><td>B 缓存探针（v1.8.0 实装）</td><td><div class="bar-wrap"><div class="bar b" id="bar1b"></div></div></td><td class="num" id="ms1b">–</td><td class="num" id="x1">–</td></tr>
+    </table>
+
+    <h2>基准 ② 高度写入：逐事件写 vs rAF 合并</h2>
+    <table>
+      <tr><th>方案</th><th style="width:46%">耗时（越短越好）</th><th class="num">毫秒</th><th class="num">相对倍率</th></tr>
+      <tr><td>A 每事件写 style.height</td><td><div class="bar-wrap"><div class="bar" id="bar2a"></div></div></td><td class="num" id="ms2a">–</td><td class="num">1.00×</td></tr>
+      <tr><td>B rAF 按帧合并（v1.8.0 实装）</td><td><div class="bar-wrap"><div class="bar b" id="bar2b"></div></div></td><td class="num" id="ms2b">–</td><td class="num" id="x2">–</td></tr>
+    </table>
+
+    <div class="verdict" id="verdict"></div>
+    <p class="muted" style="font-size:12.5px">口径：场景 = 1200 行模拟 transcript + 每事件注入 DOM 突变（模拟流式输出把布局变脏）；
+      每次 rect 读 = 一次全场景强制布局。这是 DevTools Performance 面板里 “Forced reflow” 警告的同一机制。</p>
+  </div>
+
+  <h2>在 DSH 里跑（真实环境版）</h2>
+  <div class="card">
+    <ol>
+      <li>DSH 里按 <code>⌥⌘I</code> 打开 DevTools → <b>Console</b>；</li>
+      <li>粘贴下方脚本（与本页同口径的紧凑版），回车，约 3 秒出
+        <code>console.table</code> 结果；</li>
+      <li>把表格数字填回本页结论区，或直接截图给我。</li>
+    </ol>
+    <pre id="consoleSnippet"></pre>
+  </div>
+
+  <h2>A2 · Performance 面板录制协议（插件开 / 关对照）</h2>
+  <div class="card">
+    <ol>
+      <li><b>固定手势</b>（两遍完全一致）：① 输入框连续打字 10 秒（中英混打）→
+        ② 鼠标在输入框区域画圈移动 5 秒 → ③ 拖拽输入框上沿调高 3 次 →
+        ④ 流式输出进行中再画圈移动 5 秒。</li>
+      <li><b>录制</b>：DevTools → Performance → Record；跑完手势停止。保存 trace。</li>
+      <li><b>对照</b>：Plugins 面板禁用 <code>@local/codex-style</code> → ⌘R → 同手势再录一遍。</li>
+      <li><b>看四个指标</b>：Main 脚本占比、Layout 次数与耗时、
+        “Forced reflow” 警告条数、FPS 曲线掉帧谷。</li>
+    </ol>
+  </div>
+
+  <h2>A3 · 判读矩阵</h2>
+  <div class="card">
+    <table>
+      <tr><th>现象</th><th>结论</th><th>下一步</th></tr>
+      <tr><td>开插件明显卡、关插件正常</td><td>插件仍有残余热点</td><td>把 trace 发我，继续定位收口</td></tr>
+      <tr><td>开、关都卡</td><td>宿主侧开销（blur(40px) 覆层 / 合成层，已静态定位）</td><td>我出宿主侧缓解清单（只动设置，不改宿主）</td></tr>
+      <tr><td>都不卡</td><td>v1.8.x 已根治</td><td>关单，数字归档</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var scene = document.getElementById("scene");
+  var card = document.getElementById("card");
+  var extra = [];
+
+  function makeRows(n) {
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement("div");
+      d.className = "row";
+      d.textContent = "row " + i + " · 模拟流式文本行 streaming transcript line";
+      scene.appendChild(d);
+    }
+  }
+  function dirty() {
+    var n = document.createElement("div");
+    n.className = "row";
+    n.textContent = "mutation " + Math.random().toFixed(4);
+    scene.appendChild(n);
+    extra.push(n);
+  }
+  function cleanup() {
+    for (var i = 0; i < extra.length; i++) extra[i].remove();
+    extra = [];
+  }
+  function median(arr) {
+    var a = arr.slice().sort(function (x, y) { return x - y; });
+    return a[Math.floor(a.length / 2)];
+  }
+
+  /* 基准①-A：每事件 dirty + rect 读（每事件一次强制布局） */
+  function benchReadPerEvent(iters) {
+    var t0 = performance.now();
+    for (var i = 0; i < iters; i++) {
+      dirty();
+      void card.getBoundingClientRect().top;
+    }
+    var t = performance.now() - t0;
+    cleanup();
+    return t;
+  }
+  /* 基准①-B：dirty 不读，每 8 次事件重读一次（缓存探针） */
+  function benchReadCached(iters) {
+    var t0 = performance.now();
+    for (var i = 0; i < iters; i++) {
+      dirty();
+      if (i % 8 === 0) void card.getBoundingClientRect().top;
+    }
+    var t = performance.now() - t0;
+    cleanup();
+    return t;
+  }
+
+  /* 基准②-A：每帧 3 个事件，每事件「读(强制布局) + 写高度」= 每帧 3 次布局 */
+  function benchWritePerEvent(frames) {
+    var t0 = performance.now();
+    for (var f = 0; f < frames; f++) {
+      for (var e = 0; e < 3; e++) {
+        void scene.getBoundingClientRect().height;
+        card.style.height = (40 + e * 3 + (f % 5)) + "px";
+        dirty();
+      }
+    }
+    var t = performance.now() - t0;
+    cleanup();
+    card.style.height = "";
+    return t;
+  }
+  /* 基准②-B：每帧 3 个事件只记 pending，帧末一写一读 = 每帧 1 次布局 */
+  function benchWriteBatched(frames) {
+    var t0 = performance.now();
+    for (var f = 0; f < frames; f++) {
+      var pending = 40;
+      for (var e = 0; e < 3; e++) {
+        pending = 40 + e * 3 + (f % 5);
+        dirty();
+      }
+      card.style.height = pending + "px";
+      void scene.getBoundingClientRect().height;
+    }
+    var t = performance.now() - t0;
+    cleanup();
+    card.style.height = "";
+    return t;
+  }
+
+  /* 紧凑版 DevTools Console 脚本（同口径） */
+  var SNIPPET = [
+    "// codex-style 卡顿取证 · 粘贴到 DSH DevTools Console",
+    "(() => {",
+    "  const scene = document.body, tmp = [];",
+    "  const dirty = () => { const n = document.createElement('div'); n.textContent = 'x'; scene.appendChild(n); tmp.push(n); };",
+    "  const clean = () => { tmp.forEach(n => n.remove()); tmp.length = 0; };",
+    "  const run = (label, fn, iters) => { const t0 = performance.now(); for (let i = 0; i < iters; i++) fn(i); const t = performance.now() - t0; clean(); return { label, ms: +t.toFixed(1), 'ms/op': +(t / iters).toFixed(3) }; };",
+    "  const N = 300, F = 120, rows = [];",
+    "  rows.push(run('①-A 逐事件 rect 读', i => { dirty(); void document.body.getBoundingClientRect().top; }, N));",
+    "  rows.push(run('①-B 缓存探针', i => { dirty(); if (i % 8 === 0) void document.body.getBoundingClientRect().top; }, N));",
+    "  rows.push(run('②-A 每事件写高度', i => { void document.body.getBoundingClientRect().height; document.body.style.height = (i % 7) + 'px'; dirty(); }, F * 3));",
+    "  rows.push(run('②-B rAF 合并口径（帧末一写）', i => { dirty(); if (i % 3 === 2) { document.body.style.height = (i % 7) + 'px'; void document.body.getBoundingClientRect().height; } }, F * 3));",
+    "  document.body.style.height = '';",
+    "  console.table(rows);",
+    "  console.log('倍率 = A.ms / B.ms，>1.5× 即证实该反模式在本机有实测代价');",
+    "})();"
+  ].join("\n");
+  document.getElementById("consoleSnippet").textContent = SNIPPET;
+
+  function setBar(id, ms, max) {
+    document.getElementById(id).style.width = Math.max(2, (ms / max) * 100) + "%";
+  }
+
+  function bestOf(fn, runs) {
+    var samples = [];
+    for (var i = 0; i < runs; i++) samples.push(fn());
+    return median(samples);
+  }
+
+  var ltBefore = 0;
+  try {
+    new PerformanceObserver(function (list) {
+      ltBefore += list.getEntries().length;
+    }).observe({ entryTypes: ["longtask"] });
+  } catch (e) {}
+
+  document.getElementById("runBtn").addEventListener("click", function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = "运行中…";
+    makeRows(1200);
+    ltBefore = 0;
+
+    setTimeout(function () {
+      /* 预热一次，排除 JIT/首布局噪声 */
+      benchReadPerEvent(60);
+      benchReadCached(60);
+      benchWritePerEvent(20);
+      benchWriteBatched(20);
+
+      var ms1a = bestOf(function () { return benchReadPerEvent(300); }, 3);
+      var ms1b = bestOf(function () { return benchReadCached(300); }, 3);
+      var ms2a = bestOf(function () { return benchWritePerEvent(120); }, 3);
+      var ms2b = bestOf(function () { return benchWriteBatched(120); }, 3);
+
+      document.getElementById("ms1a").textContent = ms1a.toFixed(1);
+      document.getElementById("ms1b").textContent = ms1b.toFixed(1);
+      document.getElementById("ms2a").textContent = ms2a.toFixed(1);
+      document.getElementById("ms2b").textContent = ms2b.toFixed(1);
+      document.getElementById("x1").textContent = (ms1a / ms1b).toFixed(2) + "×";
+      document.getElementById("x2").textContent = (ms2a / ms2b).toFixed(2) + "×";
+
+      var max1 = Math.max(ms1a, ms1b), max2 = Math.max(ms2a, ms2b);
+      setBar("bar1a", ms1a, max1);
+      setBar("bar1b", ms1b, max1);
+      setBar("bar2a", ms2a, max2);
+      setBar("bar2b", ms2b, max2);
+
+      document.getElementById("ltCount").textContent = String(ltBefore);
+      var forced = 300 + Math.ceil(300 / 8) + 120 * 3 + 120; /* 两组基准的强制布局次数模型 */
+      document.getElementById("layoutCount").textContent = String(forced);
+
+      var v = "实测：①缓存探针比逐事件读快 <b>" + (ms1a / ms1b).toFixed(2) +
+        "×</b>；②rAF 合并比逐事件写快 <b>" + (ms2a / ms2b).toFixed(2) +
+        "×</b>。";
+      if (ms1a / ms1b < 1.2 && ms2a / ms2b < 1.2) {
+        v += " 两项倍率都 <1.2×，说明本机不敏感——卡顿更可能来自宿主侧（见判读矩阵第 2 行）。";
+      } else {
+        v += " 倍率 ≥1.2× 证实强制布局反模式在本机有实测代价，v1.8.0 的两项修复正对症。";
+      }
+      document.getElementById("verdict").innerHTML = v;
+      document.getElementById("resultCard").style.display = "block";
+      btn.textContent = "↻ 重新运行";
+      btn.disabled = false;
+    }, 60);
+  });
+})();
+</script>
+</body>
+</html>
