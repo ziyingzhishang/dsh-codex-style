@@ -19,7 +19,7 @@
  * （AppFrame frame > centerCol > mainPanel）声明一次；平台条件以
  * `html[...] &` 前缀表达（& 不含 html 层，组合合法）。纯函数。
  * ========================================================================== */
-import { APPFRAME as F } from "../dom-contract.js";
+import { APPFRAME as F, FRAME_ATTRS as FA } from "../dom-contract.js";
 
 /** @returns {string} 会话卡样式表全文（单门控嵌套结构）。 */
 export function cardCss() {
@@ -30,11 +30,19 @@ export function cardCss() {
     "@supports selector(:has(*)) and selector(&) {",
     gate + " {",
     // centerCol = 地表衬垫：只在圆角弧口露出地表材质（无外边距/内边距）
-    "  & > " + F.centerCol + " { background: var(--dsw-specific-sidebar-fill); }",
+    // 收起态（2026-11-28 用户反馈"折叠后 sidebar 与会话区有明显色差"）：地表与
+    // 会话卡统一为 bg-base，并做 background-color 过渡（展开回落地表原色）；
+    // darwin 规则同特异性前缀，避免被下面的 tint 规则盖掉
+    "  & > " + F.centerCol + " { background: var(--dsw-specific-sidebar-fill); transition: background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+    "  &" + FA.sidebarCollapsed + " > " + F.centerCol + " { background: var(--dsw-alias-bg-base); }",
+    "  html[data-platform=darwin] &" + FA.sidebarCollapsed + " > " + F.centerCol + " { background: var(--dsw-alias-bg-base); }",
     // mainPanel = 卡本体：零外边距全面贴边，靠侧栏一侧两角 16px 圆角
     "  & > " + F.centerCol + " > " + F.mainPanel + " { background: var(--dsw-alias-bg-base); border-radius: 16px 0 0 16px; }",
     // darwin：弧口露出的地表与侧栏同一暖玻璃材质（tint），地表一体
     "  html[data-platform=darwin] & > " + F.centerCol + " { background: var(--dsw-specific-sidebar-tint); }",
+    "  @media (prefers-reduced-motion: reduce) {",
+    "    & > " + F.centerCol + " { transition: none; }",
+    "  }",
     "}",
     "}",
   ].join("\n");

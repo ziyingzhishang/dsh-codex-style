@@ -27,6 +27,7 @@ export const SIDEBAR = {
   windowsTitlebar: "[data-windows-titlebar]",
   topStrip: ".kB3qhq_topStrip",
   toggle: ".kB3qhq_toggle",
+  iconButton: ".kB3qhq_iconButton",
   panelIcon: ".kB3qhq_panelIcon",
   railMark: ".kB3qhq_railMark",
   logoRow: ".kB3qhq_logoRow",
@@ -34,6 +35,7 @@ export const SIDEBAR = {
   brandName: ".kB3qhq_brandName",
   newSession: ".kB3qhq_newSession",
   newSessionRow: ".kB3qhq_newSessionRow",
+  railIn: ".kB3qhq_railIn",
   newSessionContent: ".kB3qhq_newSessionContent",
   newSessionLabel: ".kB3qhq_newSessionLabel",
   newSessionShortcut: ".kB3qhq_newSessionShortcut",
@@ -123,6 +125,8 @@ export const FRAME_ATTRS = {
   sidebarCollapsed: "[data-sidebar-collapsed]",
   sidebarDrawer: "[data-sidebar-drawer]",
   rightbarInstant: "[data-rightbar-instant]",
+  animating: "[data-animating]",
+  dragging: "[data-dragging]",
   rightbarFullscreen: "[data-rightbar-fullscreen]",
 };
 
@@ -159,6 +163,7 @@ export const OWN_VARS = {
   fontCode: "--cx-font-code",
   anchorPanelHover: "--cx-panel-hover",
   anchorAccountHover: "--cx-account-hover",
+  railDelta: "--cx-rail-delta",
 };
 
 /** 本插件自有的类名/属性（绝不与上游冲突，全部带 cx- 前缀）。 */

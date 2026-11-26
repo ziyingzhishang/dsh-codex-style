@@ -13,7 +13,8 @@
  *
  * 展开器只支持本插件使用的 CSS 嵌套方言：门控块内的 & 前缀子规则、
  * 声明行、以及嵌套 @supports/@media 包装（方言刻意保持极小，拒绝长尾语法，
- * 失败即报错——不静默吞掉理解不了的结构）。
+ * 失败即报错——不静默吞掉理解不了的结构）。@keyframes 例外：它不参与选择器
+ * 展开（作用于无选择器的关键帧），约定单行书写并整行跳过。
  *
  * 运行：node scripts/check-nesting-equivalence.mjs（无依赖；npm test 挂载）
  */
@@ -31,6 +32,8 @@ function classify(line) {
   const t = line.trim();
   if (!t || t.startsWith("/*")) return { kind: "comment" };
   if (t === "}") return { kind: "close" };
+  // 单行 @keyframes（见文件头方言说明）：不参与选择器展开，整行跳过
+  if (t.startsWith("@keyframes")) return { kind: "keyframes" };
   if (t.endsWith("{") && !t.includes("}")) return { kind: "open", head: t.slice(0, -1).trim() };
   if (t.startsWith("@")) throw new Error("不支持的跨行 at-rule：" + t.slice(0, 60));
   const m = t.match(/^([^{}]+)\{(.*)\}$/);
@@ -52,7 +55,7 @@ function expand(css) {
   const parentRule = () => [...stack].reverse().find((e) => e.type === "rule");
   for (const raw of css.split("\n")) {
     const line = classify(raw);
-    if (line.kind === "comment") continue;
+    if (line.kind === "comment" || line.kind === "keyframes") continue;
     if (line.kind === "close") {
       if (!stack.length) throw new Error("多余的 }");
       stack.pop(); // 严格 LIFO：rule 与嵌套 @media 同栈

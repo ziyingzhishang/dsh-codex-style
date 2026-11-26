@@ -255,7 +255,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       ok("rail icons unified at --cx-icon (logo/entries/foot; new-session chip icon scoped to collapsed below)");
     } else fail("icon uniformity rule missing or wrong: " + String(iconLine).slice(0, 140));
     const chipIconLine = css.split("\n").find((l) => l.includes(S.newSession + " svg") && l.includes("var(--cx-icon)"));
-    if (chipIconLine && chipIconLine.includes(":is(" + S.collapsed)) ok("new-session chip icon at --cx-icon in the collapsed rail (chip icon rule is no longer a dead selector)");
+    if (chipIconLine && chipIconLine.includes(S.collapsed)) ok("new-session chip icon at --cx-icon in the collapsed rail (chip icon rule is no longer a dead selector)");
     else fail("collapsed new-session chip icon rule missing: " + String(chipIconLine).slice(0, 140));
     const denseLine = css.split("\n").find((l) => l.includes("topStrip svg") && l.includes("--cx-icon-dense"));
     if (denseLine) ok("titlebar buttons use dense 20px variant (28px button, 4px inset)");
@@ -306,8 +306,9 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     else fail(`structure gate must appear exactly once, found ${gateCount}`);
     // 两级收起契约（2026-11-27）：收起态在门控内（轨常驻），regionArea 塌陷、
     // 新会话转图标芯片、root 钉回 56px
-    if (!css.includes(":not(" + S.collapsed + ")") && !css.includes(":not(" + S.fading + ")")) ok("collapsed + fading states stay inside the gate (two-level sidebar, no transition self-eviction)");
-    else fail("gate still excludes collapsed/fading (two-level sidebar broken)");
+    const gateLine = css.split("\n").find((l) => l.includes(":has(> " + S.scrollRegion));
+    if (gateLine && !gateLine.includes(":not(" + S.collapsed + ")") && !gateLine.includes(":not(" + S.fading + ")")) ok("collapsed + fading states stay inside the gate (two-level sidebar, no transition self-eviction)");
+    else fail("gate still excludes collapsed/fading (two-level sidebar broken): " + String(gateLine).slice(0, 160));
     for (const marker of [
       "width: 56px !important",
       ":is(" + S.collapsed + ", " + S.fading + ")",
@@ -325,9 +326,24 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     // 开关/Logo 修复回归锁
     if (css.includes("var(" + VARS.frameTopClearance + ", 48px)")) ok("rail top consumes --dsh-frame-top-clearance (window chrome band spacer, host constant)");
     else fail("window top-strip clearance not consumed in the rail");
-    if (css.includes("calc(var(" + VARS.frameTopClearance + ", 48px) + 6px)") && css.includes(S.fading + " > " + S.topStrip + " { display: none") && css.includes(S.collapsed + " > " + S.logoRow + " { display: none")) {
-      ok("logo hand-off pixel-stable across collapse (fading logoRow brand ↔ collapsed toggle whale, same y60..84 band)");
-    } else fail("logo/top-strip hand-off rules missing");
+    // 收起动画连续化契约（2026-11-28 用户反馈"图标先消失又滑入、跃变严重"）：
+    // 过渡期保持宽态布局、轨永久元素不淡出、工作区溶解；settle 用 42px 纵向接力
+    // 替代宿主的 translateX(49px) 滑入；收起态底色过渡到会话窗体色
+    if (css.includes("> " + S.scrollRegion + ", ") && css.includes("opacity: 1; transition: none;")) {
+      ok("collapse transition keeps rail chrome opaque (overrides host .fading>* whole-content fade)");
+    } else fail("fading-phase opacity override for rail chrome missing");
+    if (css.includes(S.regionArea + " { opacity: 0; transition: opacity 150ms")) ok("workspace dissolves 150ms during collapse (no instant pop)");
+    else fail("workspace fade-out during collapse missing");
+    if (css.includes(S.railIn + " " + S.panelList) && css.includes("{ animation: none; }")) ok("host .railIn translateX(49px) slide-in neutralised (stationary rail must not fly in)");
+    else fail("host railIn slide-in not neutralised");
+    if (css.includes("cx-rail-settle") && css.includes("cx-rail-rise") && css.includes("--cx-rail-delta: 42px")) {
+      ok("rail longitudinal hand-off: 42px settle/rise keyframes with two-state layout derivation");
+    } else fail("rail settle/rise (42px) keyframes missing");
+    if (css.includes("background: var(--dsw-alias-bg-base)") && css.includes("background-color var(--ds-transition-duration-slow)")) {
+      ok("collapsed rail ground transitions to conversation surface (bg-base; expanded restores host tint)");
+    } else fail("collapsed rail background hand-off missing");
+    if (css.includes("@media (prefers-reduced-motion: reduce)") && css.includes("transition: none !important; animation: none !important;")) ok("reduced-motion: rail settle/rise disabled (host parity)");
+    else fail("reduced-motion handling missing for rail animations");
     // 组合陷阱回归锁（2026-11-28）：rail 门控以 html 开头，任何 `html[...] &`
     // 前缀都会展开成 html… html… 永不匹配；平台范围只允许结构等价锁定
     const badComp = css.split("\n").find((l) => l.includes("html[data-platform") && l.includes("&"));
@@ -389,6 +405,13 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   else fail("card gained stroke, shadow or margin (soft-boundary + flush contract)");
   if (cardCssText.includes("html[data-platform=darwin] & > " + F.centerCol) && cardCssText.includes("--dsw-specific-sidebar-tint")) ok("darwin corner-arc ground uses sidebar tint glass (ground-material unity)");
   else fail("darwin gutter tint rule missing");
+  // 收起态地表统一（2026-11-28 用户反馈"折叠后 sidebar 与会话区有明显色差"）：
+  // centerCol 地表收为 bg-base（= 会话卡填充），与侧栏 root 的同一个 token 对齐
+  if (cardCssText.includes(F.centerCol + " { background: var(--dsw-alias-bg-base); }") && cardCssText.includes(FA.sidebarCollapsed)) {
+    ok("collapsed ground unifies to conversation fill (bg-base, same token as the card)");
+  } else fail("collapsed ground unification rule missing");
+  if (cardCssText.includes("transition: background-color var(--ds-transition-duration-slow)")) ok("ground color hand-off is transitioned (no hard cut on collapse/expand)");
+  else fail("ground background-color transition missing");
   if (cardCssText.includes("@supports selector(:has(*)) and selector(&)")) ok("conversation-card gated on :has() AND CSS-nesting support (arch-6 fail-closed)");
   else fail("conversation-card missing combined @supports gate");
 
@@ -411,6 +434,16 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   } else fail("collapsed rail-stay rule wrong: " + String(railStayRule).slice(0, 160));
   if (levelsCss.includes("padding-left: 56px") && levelsCss.includes("html[data-platform=darwin] &")) ok("darwin collapsed: conversation clears the 56px rail (flush, no gutter)");
   else fail("darwin collapsed rail-clearance padding missing");
+  // 动画连续性契约（2026-11-28）：让位 padding 过渡必须同时声明在展开态基准规则
+  // 里（展开方向 after 状态才有过渡可跑），root 宽度/底色过渡镜像宿主拖拽豁免
+  if (levelsCss.includes("html[data-platform=darwin] & > " + F.centerCol + " { transition: padding-left var(--ds-transition-duration-slow)") ) {
+    ok("rail clearance padding is transitioned in the expanded baseline rule (expand direction has an after-state transition)");
+  } else fail("expanded-state padding transition missing (expand would snap)");
+  if (levelsCss.includes(F.sidebarCol + " " + S.root + " { transition: width var(--ds-transition-duration-slow)") && levelsCss.includes(":not([data-dragging])")) {
+    ok("rail root width + ground transitions mirror host animating gate (drag stays instant)");
+  } else fail("rail root width/ground transition missing on the animating path");
+  if (levelsCss.includes("@media (prefers-reduced-motion: reduce)") && levelsCss.includes("transition: none !important")) ok("reduced-motion: rail clearance/ground transitions disabled");
+  else fail("reduced-motion handling missing for rail clearance/ground transitions");
   // 窗口 chrome 档契约（2026-11-28）：折叠开关=宿主原生座（放大图标右侧、
   // 灯心中线 y24 对齐），座内 New Session 隐藏、全屏隐藏座、让位带保留
   if (levelsCss.includes(F.leadingSeat + " { top: 10px; }")) ok("band opener midline-aligned with traffic lights (28px control top:10px = centre y24, lights y18..30)");

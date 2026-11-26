@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.2 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.3 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"200139130eff8bea5487bc1d2cef3632c238a43e176427b12d16b725a1ee3fbf","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"0080f0c47e0b32a2f38d8fd3d8344bf0acbf89b397bf03f3b259c3254406daf6","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"0d0c46ef13306c613dba7ade7c7b110c8b871e56b4a88c793261cdbd499350a3","src/styles/sidebar-levels.js":"ebfebaccd87e22c12e4c169b6f4fd9e447e1e6bc5ce6c47e5d5d3654b0311d78","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
+ * src-manifest: {"src/dom-contract.js":"35e5e77b7eacc82941aa5b06a5f5f9f725fab10d39204ee12a1859ce4c36eaea","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"588a04115bbf86678c47bef11b8ba0557d532d5fc9b76aa89b41f7a017df7206","src/styles/sidebar-levels.js":"5b808946e6cf272b2dfd38fd440e9c26ca770599b25554f31bd77b6fb831ddba","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -43,6 +43,7 @@ window.__ModuleLoader__.load({
         windowsTitlebar: "[data-windows-titlebar]",
         topStrip: ".kB3qhq_topStrip",
         toggle: ".kB3qhq_toggle",
+        iconButton: ".kB3qhq_iconButton",
         panelIcon: ".kB3qhq_panelIcon",
         railMark: ".kB3qhq_railMark",
         logoRow: ".kB3qhq_logoRow",
@@ -50,6 +51,7 @@ window.__ModuleLoader__.load({
         brandName: ".kB3qhq_brandName",
         newSession: ".kB3qhq_newSession",
         newSessionRow: ".kB3qhq_newSessionRow",
+        railIn: ".kB3qhq_railIn",
         newSessionContent: ".kB3qhq_newSessionContent",
         newSessionLabel: ".kB3qhq_newSessionLabel",
         newSessionShortcut: ".kB3qhq_newSessionShortcut",
@@ -112,6 +114,8 @@ window.__ModuleLoader__.load({
         sidebarCollapsed: "[data-sidebar-collapsed]",
         sidebarDrawer: "[data-sidebar-drawer]",
         rightbarInstant: "[data-rightbar-instant]",
+        animating: "[data-animating]",
+        dragging: "[data-dragging]",
         rightbarFullscreen: "[data-rightbar-fullscreen]"
       };
       var VARS = {
@@ -262,11 +266,17 @@ window.__ModuleLoader__.load({
         const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
         return [
           "/* ===== @local/codex-style \xB7 Codex \u5F0F\u56FE\u6807\u8F68\uFF08\u5355\u95E8\u63A7\u7ED3\u6784\u7B7E\u540D\u81EA\u68C0\uFF0C\u5931\u914D\u81EA\u52A8\u6574\u4F53\u56DE\u9000\uFF09 ===== */",
+          // 轨内容纵向接力关键帧（单行形式：嵌套展开器按整行跳过 @keyframes）
+          "@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 42px)); } }",
+          "@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 42px)); } }",
+          "@keyframes cx-rail-chip-in { from { opacity: 0; } }",
+          "@keyframes cx-rail-chip-out { from { opacity: 0; transform: translateY(var(--cx-rail-delta, 42px)); } }",
           "@supports selector(:has(*)) and selector(&) {",
           "@media (min-width: 768px) {",
           gate + " {",
           // ---- root 两列网格 ----
-          "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; --cx-icon: 24px; --cx-icon-dense: 20px;",
+          // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（42px，推导见下方收起块）
+          "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
           "  & > * { grid-column: 2; }",
           "  & > " + SIDEBAR.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
           // 轨顶：logo（仅图标）+ 折叠按钮竖排
@@ -287,49 +297,80 @@ window.__ModuleLoader__.load({
           // 内容栏：工作区独立滚动
           "  & " + SIDEBAR.scrollArea + " > " + SIDEBAR.regionArea + " { grid-area: 1 / 2 / 2 / 3; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-left: 8px; }",
           // ---- 两级收起（2026-11-27）：收起=只收工作区，图标轨常驻（仿 Codex）----
-          // :is(.collapsed, .fading)——宿主收起过渡期只挂 .fading、终态挂 .collapsed，
-          // 两态统一按收起处理；root 内联宽度收起时被冻结为 lastWideWidth
-          // （实测 280px），此处钉回 56px；工作区列塌陷、新会话转 40×36 图标芯片。
+          // 收起动画连续化（2026-11-28 用户反馈"图标先消失又滑入、跃变严重"）：
+          // 宿主原生收起是两段式——0..150ms 冻结宽态布局整体淡出（.fading>* 的
+          // opacity 0），settle 时换轨布局、再从 translateX(49px) 滑入 150ms（.railIn
+          // 动画）。本插件双层布局里图标轨在宽态/收起态**同在 56px 左列**（芯片恒在
+          // x8..48），只有纵向节奏因「鲸鱼芯片 + 新会话芯片」叠入轨顶而整体下移 42px
+          // ——照搬宿主两段式就会被读成"图标先消失、又滑进侧栏"。此处改为单段连续：
+          //   1) 过渡期（.fading）保持宽态 grid 布局：工作区溶解、轨图标/鲸鱼全程不透明；
+          //   2) 图标轨在过渡期内 translateY(+42px) 滑到轨位（150ms，与淡出同窗），
+          //      settle 换布局时图标已在轨位 → 布局切换天然不可见；新会话芯片在
+          //      settle 淡入（120ms），此时图标已让出它的位置，不会互相穿越；
+          //   3) 中和宿主 .railIn 的 translateX(49px) 滑入（没动过的东西不该再飞一次）；
+          //   4) 展开方向对称（宽态 cx-rail-rise：+42px → 0，从收起位滑回）。
+          // 42px 推导（两态布局常量，--cx-rail-delta）：收起 6 + 88（顶带 48 让位 +
+          // 36 芯片 + 4）+ 48（新会话行）= 142 起排；宽态 6 + 46（宿主顶带 52px − 6px
+          // 上负边距）+ 48（行 2）= 100 起排 ⇒ 差 42px。
           //
           // 2026-11-28 顶带让位修正（用户反馈：折叠开关与 Logo 穿透红绿灯档）。
           // 窗体顶带事实（lib/main.js trafficLightPosition {x:16,y:18} + AppFrame
           // 自述 "traffic lights to x 68"）：三灯 12px 圆、8px 间距占 x16..68、
           // y18..30（灯心 y=24），OS 绘制永远压在网页之上——轨内容必须让到
           // --dsh-frame-top-clearance（AppFrame 常驻发布 48px）之下。
-          // 折叠开关不在轨内：由窗口 chrome 档 shell.leading 原生座承担
-          // （sidebar-levels.js：放大图标右侧 x88、灯心中线 y24）；轨顶只留品牌
-          // 鲸鱼（宿主「logo 即开关」惯例，静止/悬停均保持鲸面 = logo 语义）。
+          // 折叠开关不在轨内：窗口 chrome 档 shell.leading 原生座承担（x88、灯心
+          // 中线）；轨顶只留品牌鲸鱼（宿主「logo 即开关」惯例，悬停不换面）。
           // 收起态 root 改 flex 纵排：单列 56px 轨，DOM 序即视觉序，不再硬绑行号。
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") { display: flex; flex-direction: column; padding: 6px 0; width: 56px !important; }",
-          // 全部子项钉 56px：root 宽度过渡（280→56）期间轨内容不横移
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > * { width: 56px; }",
+          //
+          // 底色过渡（2026-11-28 用户反馈"折叠后 sidebar 与会话区有明显色差"）：
+          // 收起态 root 铺 --dsw-alias-bg-base（= 会话卡填充），与侧栏默认
+          // --dsw-specific-sidebar-fill 之间做 background-color 过渡；展开即回落到
+          // 宿主 darwin 透明地表（tint 叠 vibrancy），恢复原底色。
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") { width: 56px !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+          // 过渡期：轨永久元素不淡出（覆盖宿主 .fading > * 的整体淡出——它把"本该
+          // 留在原地"的图标和鲸鱼一起抹掉）；工作区（regionArea）自行溶解 150ms
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.logoRow + ", &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.scrollRegion + ", &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.footArea + " { opacity: 1; transition: none; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.regionArea + " { opacity: 0; transition: opacity 150ms var(--ds-ease-in-out); }",
+          // 终态：轨道布局（flex 纵排 + 56px 钉宽，宽度过渡 280→56 期间轨内容不横移）
+          "  &" + SIDEBAR.collapsed + " { display: flex; flex-direction: column; padding: 6px 0; }",
+          "  &" + SIDEBAR.collapsed + " > * { width: 56px; }",
           // darwin 窗体顶带让位。平台范围用结构等价锁定：topStrip 仅 darwin 桌面
           // 挂载（SidebarRoot: darwinDesktop && topStrip）⇒ :has(> topStrip) 即
           // 平台签名。注意：html[...] & 前缀不能用在这里——本门控以 html 开头，
           // 组合会成 html… html… 永不匹配（v1.10.1 陷阱同款；smoke 有回归锁）。
-          // 终态（collapsed）：顶带 48px 让位 + 开关鲸鱼芯片（40×36 与轨内芯片
-          // 同规；24px 鲸居中 → 恒在 y60..84）；鲸面钉死（悬停不换面）：展开图标
-          // 在窗口 chrome 档（shell.leading 原生座），轨顶恒为 logo。
+          // 终态：顶带 48px 让位 + 开关鲸鱼芯片（40×36；24px 鲸居中 → 恒在 y60..84）。
+          // 鲸面钉死（悬停不换面）：展开图标在窗口 chrome 档，轨顶恒为 logo。
           "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " { margin: 0; height: auto; padding: var(" + VARS.frameTopClearance + ", 48px) 0 4px; justify-content: center; }",
           "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { width: 40px; height: 36px; border-radius: 10px; }",
           "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.panelIcon + " { display: none; }",
           "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.railMark + " { display: inline-flex; }",
-          // 过渡态（fading，wide=true 品牌鲸在 logoRow）与终态同像素接力：
-          // 鲸鱼恒在 (x16..40, y60..84)——logoRow 自 48+6 起排、下垫 10px 使行高
-          // 与终态顶带行 88px 等价，收起全程 logo 不跳位
-          "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.fading + " > " + SIDEBAR.topStrip + " { display: none; }",
-          "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.fading + " > " + SIDEBAR.logoRow + " { margin: 0; padding: calc(var(" + VARS.frameTopClearance + ", 48px) + 6px) 0 10px; }",
+          // 鲸鱼像素接力：宽态鲸在 logoRow（y60..84），终态顶带芯片同像素 → 换手不可见
           "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.logoRow + " { display: none; }",
           // 新会话芯片：行容器入轨（按钮不是 root 直接子项，定位挂行容器），
           // 按钮收 40×36 图标芯片（此前规则挂按钮上是死选择器，芯片溢出到会话区）
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.newSessionRow + " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: 10px; }",
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.newSessionLabel + ", &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.newSessionShortcut + " { display: none; }",
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.scrollArea + " { grid-template-columns: 56px 0; }",
-          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.regionArea + " { display: none; }",
-          // 轨不另铺底色：图标轨与内容列、窗体保持同一表面（统一地表），
-          // 层级表达交给交互态 token 与悬停浮层（2026-11-26 会诊 F2）。
+          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.newSessionRow + " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: 10px; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionLabel + ", &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionShortcut + " { display: none; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.scrollArea + " { grid-template-columns: 56px 0; }",
+          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.regionArea + " { display: none; }",
+          // ---- 轨内容纵向接力（替代宿主淡出+滑入，2026-11-28）----
+          // 收起过渡期：图标轨从宽态位滑到轨位（+42px，150ms 与工作区溶解同窗）；
+          // settle 时新会话芯片淡入（.railIn 仅实时收起挂载，冷启动收起态不播）；
+          // 宿主 railIn 的 translateX(49px) 滑入全部中和
+          "  &" + SIDEBAR.railIn + " " + SIDEBAR.panelList + ", &" + SIDEBAR.railIn + " " + SIDEBAR.regionArea + ", &" + SIDEBAR.railIn + " " + SIDEBAR.footArea + ", &" + SIDEBAR.railIn + " " + SIDEBAR.iconButton + ", &" + SIDEBAR.railIn + " " + SIDEBAR.newSession + " { animation: none; }",
+          "  &.fading " + SIDEBAR.panelList + " { animation: cx-rail-settle 150ms var(--ds-ease-in-out) both; }",
+          "  &" + SIDEBAR.railIn + " > " + SIDEBAR.newSessionRow + " { animation: cx-rail-chip-in 120ms var(--ds-ease-in-out) both; }",
+          // 展开方向（宽态）：图标从收起位（+42px）滑回宽态位；新会话按钮淡入并上滑归位
+          "  &:not(" + SIDEBAR.collapsed + "):not(" + SIDEBAR.fading + ") " + SIDEBAR.panelList + " { animation: cx-rail-rise 150ms var(--ds-ease-in-out) both; }",
+          "  &:not(" + SIDEBAR.collapsed + "):not(" + SIDEBAR.fading + ") > " + SIDEBAR.newSessionRow + " { animation: cx-rail-chip-out 150ms var(--ds-ease-in-out) both; }",
+          // 减动效偏好：过渡与接力动画全部关掉（宿主 prefers-reduced-motion 同款处理）
+          "  @media (prefers-reduced-motion: reduce) {",
+          "    &, & > " + SIDEBAR.scrollRegion + ", & > " + SIDEBAR.newSessionRow + ", & > " + SIDEBAR.logoRow + ", & > " + SIDEBAR.footArea + ", & " + SIDEBAR.panelList + ", & " + SIDEBAR.regionArea + " { transition: none !important; animation: none !important; }",
+          "  }",
+          // 轨不另铺「第三种底色」：展开态沿用宿主透明地表（tint 叠 vibrancy），
+          // 收起态与内容列统一为 bg-base（见上方收起块）——层级表达交给交互态
+          // token 与悬停浮层（2026-11-26 会诊 F2 的"统一地表"契约仍成立）。
           // ---- 入口：panelEntry 即 40\u00d736 图标芯片 ----
           "  & " + SIDEBAR.panelEntry + " { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }",
           "  & " + SIDEBAR.panelEntryWide + " > :first-child { flex: none; }",
@@ -474,11 +515,19 @@ window.__ModuleLoader__.load({
           "@supports selector(:has(*)) and selector(&) {",
           gate + " {",
           // centerCol = 地表衬垫：只在圆角弧口露出地表材质（无外边距/内边距）
-          "  & > " + APPFRAME.centerCol + " { background: var(--dsw-specific-sidebar-fill); }",
+          // 收起态（2026-11-28 用户反馈"折叠后 sidebar 与会话区有明显色差"）：地表与
+          // 会话卡统一为 bg-base，并做 background-color 过渡（展开回落地表原色）；
+          // darwin 规则同特异性前缀，避免被下面的 tint 规则盖掉
+          "  & > " + APPFRAME.centerCol + " { background: var(--dsw-specific-sidebar-fill); transition: background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+          "  &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { background: var(--dsw-alias-bg-base); }",
+          "  html[data-platform=darwin] &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { background: var(--dsw-alias-bg-base); }",
           // mainPanel = 卡本体：零外边距全面贴边，靠侧栏一侧两角 16px 圆角
           "  & > " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + " { background: var(--dsw-alias-bg-base); border-radius: 16px 0 0 16px; }",
           // darwin：弧口露出的地表与侧栏同一暖玻璃材质（tint），地表一体
           "  html[data-platform=darwin] & > " + APPFRAME.centerCol + " { background: var(--dsw-specific-sidebar-tint); }",
+          "  @media (prefers-reduced-motion: reduce) {",
+          "    & > " + APPFRAME.centerCol + " { transition: none; }",
+          "  }",
           "}",
           "}"
         ].join("\n");
@@ -496,7 +545,16 @@ window.__ModuleLoader__.load({
           // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
           "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; width: 56px; overflow: visible; z-index: 2; }",
           // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
+          // 让位 padding 过渡（300ms ease-in-out，与轨道宽度同曲线）：会话卡左缘 =
+          // 轨道宽 + padding 恒等于 root 右缘 —— 收起/展开全程侧栏与卡片贴边无沟槽。
+          // 过渡声明必须同时存在于「展开态」（基准规则）与「收起态」（差值规则），
+          // 否则展开方向 after 状态没有过渡声明 → padding 56→0 会硬跳（卡左缘闪跳）。
+          "  html[data-platform=darwin] & > " + APPFRAME.centerCol + " { transition: padding-left var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
           "  html[data-platform=darwin] &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { padding-left: 56px; }",
+          // root 自身的宽度/底色过渡：宿主只在 [data-animating] 期间给 width 过渡，
+          // 且不含 background-color。这里补齐两属性并镜像宿主的拖拽豁免——否则
+          // 展开时 after 状态没有 bg 过渡声明，轨底色会从 bg-base 硬跳回 tint。
+          "  &" + FRAME_ATTRS.animating + ":not(" + FRAME_ATTRS.dragging + ") > " + APPFRAME.sidebarCol + " " + SIDEBAR.root + " { transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
           // 窗口 chrome 档（2026-11-28）：折叠开关回归宿主 shell.leading 原生座——
           // 放大图标右侧（灯组止于 x68、座 x88）、灯心中线 y24 对齐（top:10px）；
           // 座内 New Session 隐藏（新会话由轨内芯片承担），只留重开钮
@@ -510,6 +568,10 @@ window.__ModuleLoader__.load({
           // （ConversationRoot 头部自带 20px padding + titleRow 让位 clearance−20，
           // 合计恰为 clearance——宿主公式同源）
           "  " + plat + FRAME_ATTRS.sidebarCollapsed + " { --dsh-frame-leading-clearance: 80px; }",
+          // 减动效偏好：让位 padding 与 root 宽度/底色过渡一并关掉（宿主 grid 过渡同款）
+          "  @media (prefers-reduced-motion: reduce) {",
+          "    html[data-platform=darwin] & > " + APPFRAME.centerCol + ", &" + FRAME_ATTRS.animating + " > " + APPFRAME.sidebarCol + " " + SIDEBAR.root + " { transition: none !important; }",
+          "  }",
           "}",
           "}"
         ].join("\n");

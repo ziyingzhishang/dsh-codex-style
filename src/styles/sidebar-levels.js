@@ -43,7 +43,16 @@ export function sidebarLevelsCss() {
     // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
     "  " + plat + FA.sidebarCollapsed + " > " + F.sidebarCol + " { visibility: visible; transform: none; width: 56px; overflow: visible; z-index: 2; }",
     // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
+    // 让位 padding 过渡（300ms ease-in-out，与轨道宽度同曲线）：会话卡左缘 =
+    // 轨道宽 + padding 恒等于 root 右缘 —— 收起/展开全程侧栏与卡片贴边无沟槽。
+    // 过渡声明必须同时存在于「展开态」（基准规则）与「收起态」（差值规则），
+    // 否则展开方向 after 状态没有过渡声明 → padding 56→0 会硬跳（卡左缘闪跳）。
+    "  html[data-platform=darwin] & > " + F.centerCol + " { transition: padding-left var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
     "  html[data-platform=darwin] &" + FA.sidebarCollapsed + " > " + F.centerCol + " { padding-left: 56px; }",
+    // root 自身的宽度/底色过渡：宿主只在 [data-animating] 期间给 width 过渡，
+    // 且不含 background-color。这里补齐两属性并镜像宿主的拖拽豁免——否则
+    // 展开时 after 状态没有 bg 过渡声明，轨底色会从 bg-base 硬跳回 tint。
+    "  &" + FA.animating + ":not(" + FA.dragging + ") > " + F.sidebarCol + " " + S.root + " { transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
     // 窗口 chrome 档（2026-11-28）：折叠开关回归宿主 shell.leading 原生座——
     // 放大图标右侧（灯组止于 x68、座 x88）、灯心中线 y24 对齐（top:10px）；
     // 座内 New Session 隐藏（新会话由轨内芯片承担），只留重开钮
@@ -57,6 +66,10 @@ export function sidebarLevelsCss() {
     // （ConversationRoot 头部自带 20px padding + titleRow 让位 clearance−20，
     // 合计恰为 clearance——宿主公式同源）
     "  " + plat + FA.sidebarCollapsed + " { --dsh-frame-leading-clearance: 80px; }",
+    // 减动效偏好：让位 padding 与 root 宽度/底色过渡一并关掉（宿主 grid 过渡同款）
+    "  @media (prefers-reduced-motion: reduce) {",
+    "    html[data-platform=darwin] & > " + F.centerCol + ", &" + FA.animating + " > " + F.sidebarCol + " " + S.root + " { transition: none !important; }",
+    "  }",
     "}",
     "}",
   ].join("\n");
