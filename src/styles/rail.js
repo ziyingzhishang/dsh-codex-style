@@ -26,11 +26,13 @@ import { SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C } from "../dom-
 /** @returns {string} 图标轨样式表全文（单门控嵌套结构）。 */
 export function railCss() {
   // 唯一门控：结构签名失配 ⇒ 整块规则失效 ⇒ 完整回退原生布局。
-  // 注意：收起态（collapsed）**在**门控内（2026-11-27 两级侧栏：收起=只收
-  // 工作区、图标轨常驻，由下方 .collapsed 变体重释），不再是失配即回退。
+  // 注意：收起态（collapsed）与收起过渡态（fading，宿主状态机
+  // `wide = !collapsed || !settled` 实测：过渡期只挂 .fading 不挂 .collapsed）
+  // 都**在**门控内（2026-11-27 两级侧栏）——旧 :not(.fading) 恰在收起瞬间
+  // 把整套规则踢出门控，是「收起连轨一起消失」的根因之一。
   const gate =
     "html:not(" + S.windowsTitlebar + ") " + S.root +
-    ":not(" + S.fading + "):not(" + S.shortcutModal + ")" +
+    ":not(" + S.shortcutModal + ")" +
     ":has(> " + S.scrollRegion + " > " + S.scrollArea + " > " + S.panelList + ")";
   return [
     "/* ===== @local/codex-style \u00b7 Codex \u5f0f\u56fe\u6807\u8f68\uff08\u5355\u95e8\u63a7\u7ed3\u6784\u7b7e\u540d\u81ea\u68c0\uff0c\u5931\u914d\u81ea\u52a8\u6574\u4f53\u56de\u9000\uff09 ===== */",
@@ -57,16 +59,17 @@ export function railCss() {
     // 内容栏：工作区独立滚动
     "  & " + S.scrollArea + " > " + S.regionArea + " { grid-area: 1 / 2 / 2 / 3; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-left: 8px; }",
     // ---- 两级收起（2026-11-27）：收起=只收工作区，图标轨常驻（仿 Codex）----
-    // 宿主把 root 内联宽度收起时冻结为 lastWideWidth（实测 280px），此处钉回
-    // 56px；工作区列塌陷、新会话按钮转 40×36 图标芯片入轨。
-    "  &" + S.collapsed + " { padding: 6px 0; width: 56px !important; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }",
-    "  &" + S.collapsed + " > " + S.logoRow + " { grid-row: 2; margin: 0; }",
-    "  &" + S.collapsed + " > " + S.newSession + " { grid-column: 1; grid-row: 3; width: 40px; height: 36px; align-self: center; margin: 4px auto 8px; padding: 0; gap: 0; border-radius: 10px; }",
-    "  &" + S.collapsed + " " + S.newSessionLabel + ", &" + S.collapsed + " " + S.newSessionShortcut + " { display: none; }",
-    "  &" + S.collapsed + " > " + S.scrollRegion + " { grid-row: 4; }",
-    "  &" + S.collapsed + " > " + S.footArea + " { grid-row: 5; }",
-    "  &" + S.collapsed + " " + S.scrollArea + " { grid-template-columns: 56px 0; }",
-    "  &" + S.collapsed + " " + S.regionArea + " { display: none; }",
+    // :is(.collapsed, .fading)——宿主收起过渡期只挂 .fading、终态挂 .collapsed，
+    // 两态统一按收起处理；root 内联宽度收起时被冻结为 lastWideWidth
+    // （实测 280px），此处钉回 56px；工作区列塌陷、新会话转 40×36 图标芯片。
+    "  &:is(" + S.collapsed + ", " + S.fading + ") { padding: 6px 0; width: 56px !important; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.logoRow + " { grid-row: 2; margin: 0; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.newSession + " { grid-column: 1; grid-row: 3; width: 40px; height: 36px; align-self: center; margin: 4px auto 8px; padding: 0; gap: 0; border-radius: 10px; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.newSessionLabel + ", &:is(" + S.collapsed + ", " + S.fading + ") " + S.newSessionShortcut + " { display: none; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.scrollRegion + " { grid-row: 4; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.footArea + " { grid-row: 5; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.scrollArea + " { grid-template-columns: 56px 0; }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.regionArea + " { display: none; }",
     // 轨不另铺底色：图标轨与内容列、窗体保持同一表面（统一地表），
     // 层级表达交给交互态 token 与悬停浮层（2026-11-26 会诊 F2）。
     // ---- 入口：panelEntry 即 40\u00d736 图标芯片 ----

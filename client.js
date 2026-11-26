@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.1 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"fd28f774fadc1b9105cd09a2a2d0c8554ebccf422386314a5cfb9d4a8655e4b1","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"c6241ebad64e5b8ecf32c706b5f17f321708bdd3986163bb3c942aefd900fce2","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"f8e0765de2bb2a74199a83ba348044f2b8aa734cb33179e04a8d8ca1b672857c","src/styles/sidebar-levels.js":"3f05ddae4e71ca4944dbb3f12305d2824c728569efe2dea37efc34a887d49d63","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
+ * src-manifest: {"src/dom-contract.js":"fd28f774fadc1b9105cd09a2a2d0c8554ebccf422386314a5cfb9d4a8655e4b1","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"0080f0c47e0b32a2f38d8fd3d8344bf0acbf89b397bf03f3b259c3254406daf6","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"82a01b01738b8599ce0e8a6753aeccfe3a28053575b96dd38eaf6200dedc2568","src/styles/sidebar-levels.js":"96274d2dd260a2a556a7f303dccb35c5fdcd1bb254127dfbbce9dc67e73c0a70","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -104,9 +104,6 @@ window.__ModuleLoader__.load({
         sidebarDrawer: "[data-sidebar-drawer]",
         rightbarInstant: "[data-rightbar-instant]",
         rightbarFullscreen: "[data-rightbar-fullscreen]"
-      };
-      var RIGHTBAR = {
-        panelOpen: "[data-sidebar-right-open]"
       };
       var OWN = {
         hot: "cx-composer-hot",
@@ -243,7 +240,7 @@ window.__ModuleLoader__.load({
 
       // src/styles/rail.js
       function railCss() {
-        const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.fading + "):not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
+        const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
         return [
           "/* ===== @local/codex-style \xB7 Codex \u5F0F\u56FE\u6807\u8F68\uFF08\u5355\u95E8\u63A7\u7ED3\u6784\u7B7E\u540D\u81EA\u68C0\uFF0C\u5931\u914D\u81EA\u52A8\u6574\u4F53\u56DE\u9000\uFF09 ===== */",
           "@supports selector(:has(*)) and selector(&) {",
@@ -269,16 +266,17 @@ window.__ModuleLoader__.load({
           // 内容栏：工作区独立滚动
           "  & " + SIDEBAR.scrollArea + " > " + SIDEBAR.regionArea + " { grid-area: 1 / 2 / 2 / 3; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-left: 8px; }",
           // ---- 两级收起（2026-11-27）：收起=只收工作区，图标轨常驻（仿 Codex）----
-          // 宿主把 root 内联宽度收起时冻结为 lastWideWidth（实测 280px），此处钉回
-          // 56px；工作区列塌陷、新会话按钮转 40×36 图标芯片入轨。
-          "  &" + SIDEBAR.collapsed + " { padding: 6px 0; width: 56px !important; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }",
-          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.logoRow + " { grid-row: 2; margin: 0; }",
-          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.newSession + " { grid-column: 1; grid-row: 3; width: 40px; height: 36px; align-self: center; margin: 4px auto 8px; padding: 0; gap: 0; border-radius: 10px; }",
-          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionLabel + ", &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionShortcut + " { display: none; }",
-          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.scrollRegion + " { grid-row: 4; }",
-          "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.footArea + " { grid-row: 5; }",
-          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.scrollArea + " { grid-template-columns: 56px 0; }",
-          "  &" + SIDEBAR.collapsed + " " + SIDEBAR.regionArea + " { display: none; }",
+          // :is(.collapsed, .fading)——宿主收起过渡期只挂 .fading、终态挂 .collapsed，
+          // 两态统一按收起处理；root 内联宽度收起时被冻结为 lastWideWidth
+          // （实测 280px），此处钉回 56px；工作区列塌陷、新会话转 40×36 图标芯片。
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") { padding: 6px 0; width: 56px !important; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.logoRow + " { grid-row: 2; margin: 0; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.newSession + " { grid-column: 1; grid-row: 3; width: 40px; height: 36px; align-self: center; margin: 4px auto 8px; padding: 0; gap: 0; border-radius: 10px; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.newSessionLabel + ", &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.newSessionShortcut + " { display: none; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.scrollRegion + " { grid-row: 4; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.footArea + " { grid-row: 5; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.scrollArea + " { grid-template-columns: 56px 0; }",
+          "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.regionArea + " { display: none; }",
           // 轨不另铺底色：图标轨与内容列、窗体保持同一表面（统一地表），
           // 层级表达交给交互态 token 与悬停浮层（2026-11-26 会诊 F2）。
           // ---- 入口：panelEntry 即 40\u00d736 图标芯片 ----
@@ -418,19 +416,15 @@ window.__ModuleLoader__.load({
       // src/styles/conversation-card.js
       function cardCss() {
         const gate = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
-        const docked = "&:not(" + FRAME_ATTRS.rightbarInstant + "):not(" + FRAME_ATTRS.rightbarFullscreen + "):has(" + RIGHTBAR.panelOpen + ")";
         return [
-          "/* ===== @local/codex-style \xB7 \u4F1A\u8BDD\u533A\u5185\u5BB9\u5361\uFF08\u67D4\u548C\u8FB9\u754C\uFF0C\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\u8D34\u8FB9\uFF09 ===== */",
+          "/* ===== @local/codex-style \xB7 \u4F1A\u8BDD\u533A\u5185\u5BB9\u5361\uFF08\u96F6\u5916\u8FB9\u8DDD\u8D34\u8FB9\uFF0C\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\uFF09 ===== */",
           "@supports selector(:has(*)) and selector(&) {",
           gate + " {",
-          // centerCol = 地表衬垫：8pt 沟槽由内边距形成，衬垫底色即地表材质
-          "  & > " + APPFRAME.centerCol + " { padding: 8px 0 0 8px; background: var(--dsw-specific-sidebar-fill); }",
-          // mainPanel = 卡本体：无描边无投影，圆角只切靠地表一侧，右侧/底部出血
+          // centerCol = 地表衬垫：只在圆角弧口露出地表材质（无外边距/内边距）
+          "  & > " + APPFRAME.centerCol + " { background: var(--dsw-specific-sidebar-fill); }",
+          // mainPanel = 卡本体：零外边距全面贴边，靠侧栏一侧两角 16px 圆角
           "  & > " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + " { background: var(--dsw-alias-bg-base); border-radius: 16px 0 0 16px; }",
-          // 右侧栏停靠：右侧沟槽出现，四边皆内角 → 全圆角
-          "  " + docked + " > " + APPFRAME.centerCol + " { padding-right: 8px; }",
-          "  " + docked + " > " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + " { border-radius: 16px; }",
-          // darwin：沟槽衬垫与侧栏同一暖玻璃材质（tint），地表一体
+          // darwin：弧口露出的地表与侧栏同一暖玻璃材质（tint），地表一体
           "  html[data-platform=darwin] & > " + APPFRAME.centerCol + " { background: var(--dsw-specific-sidebar-tint); }",
           "}",
           "}"
@@ -440,18 +434,19 @@ window.__ModuleLoader__.load({
 
       // src/styles/sidebar-levels.js
       function sidebarLevelsCss() {
-        const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + APPFRAME.frame + ":not(" + FRAME_ATTRS.sidebarDrawer + "):has(> " + APPFRAME.sidebarCol + " > " + SIDEBAR.root + ")";
+        const gate = APPFRAME.frame + ":not(" + FRAME_ATTRS.sidebarDrawer + "):has(> " + APPFRAME.sidebarCol + " " + SIDEBAR.root + ")";
+        const plat = "html:not(" + SIDEBAR.windowsTitlebar + ") &";
         return [
           "/* ===== @local/codex-style \xB7 \u4E24\u7EA7\u4FA7\u680F\uFF08\u56FE\u6807\u8F68\u5E38\u9A7B\uFF0C\u53EA\u6536\u5DE5\u4F5C\u533A\uFF0C\u5355\u95E8\u63A7\uFF09 ===== */",
           "@supports selector(:has(*)) and selector(&) {",
           gate + " {",
-          // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡地表上
-          "  &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; width: 56px; overflow: visible; z-index: 2; }",
-          // 收起态卡片左衬垫 = 轨 56 + 沟槽 8（仅 darwin：轨道归零的平台才需要）
-          "  html[data-platform=darwin] &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { padding-left: 64px; }",
+          // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
+          "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; width: 56px; overflow: visible; z-index: 2; }",
+          // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
+          "  html[data-platform=darwin] &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { padding-left: 56px; }",
           // shell.leading 悬浮控件由轨内 toggle / 新会话芯片取代；让位带收窄到红绿灯
-          "  &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.leadingSeat + " { display: none; }",
-          "  &" + FRAME_ATTRS.sidebarCollapsed + " { --dsh-frame-leading-clearance: 80px; }",
+          "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.leadingSeat + " { display: none; }",
+          "  " + plat + FRAME_ATTRS.sidebarCollapsed + " { --dsh-frame-leading-clearance: 80px; }",
           "}",
           "}"
         ].join("\n");
