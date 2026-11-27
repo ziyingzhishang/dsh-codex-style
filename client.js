@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.3 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.4 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"35e5e77b7eacc82941aa5b06a5f5f9f725fab10d39204ee12a1859ce4c36eaea","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"588a04115bbf86678c47bef11b8ba0557d532d5fc9b76aa89b41f7a017df7206","src/styles/sidebar-levels.js":"5b808946e6cf272b2dfd38fd440e9c26ca770599b25554f31bd77b6fb831ddba","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
+ * src-manifest: {"src/dom-contract.js":"35e5e77b7eacc82941aa5b06a5f5f9f725fab10d39204ee12a1859ce4c36eaea","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"588a04115bbf86678c47bef11b8ba0557d532d5fc9b76aa89b41f7a017df7206","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -542,8 +542,16 @@ window.__ModuleLoader__.load({
           "/* ===== @local/codex-style \xB7 \u4E24\u7EA7\u4FA7\u680F\uFF08\u56FE\u6807\u8F68\u5E38\u9A7B\uFF0C\u53EA\u6536\u5DE5\u4F5C\u533A\uFF0C\u5355\u95E8\u63A7\uFF09 ===== */",
           "@supports selector(:has(*)) and selector(&) {",
           gate + " {",
+          // 轨道最小 56px（2026-11-29 图标闪烁根因修复，全态声明）：
+          // 收起态宿主的轨道 inline 尺寸是 0，本插件让轨常驻 56px。旧写法把 56px
+          // 只在 [data-sidebar-collapsed] 上声明 ⇒ 展开瞬间该规则失效、而轨道过渡
+          // 从 0 起算 ⇒ 列宽先被压回 0（图标被 overflow:hidden 裁掉 = "先消失"），
+          // 再随轨道动画涨回 56px（"再出现"）。改为 min-width：展开时列宽
+          // = max(轨道宽, 56) 恒 ≥ 56，图标自始至终不被裁剪；收起时列宽随轨道
+          // 收窄到 56 后停住（不再瞬间从 280 跳到 56，顺带消掉收起瞬间的左侧空洞）。
+          "  " + plat + " > " + APPFRAME.sidebarCol + " { min-width: 56px; }",
           // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
-          "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; width: 56px; overflow: visible; z-index: 2; }",
+          "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 2; }",
           // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
           // 让位 padding 过渡（300ms ease-in-out，与轨道宽度同曲线）：会话卡左缘 =
           // 轨道宽 + padding 恒等于 root 右缘 —— 收起/展开全程侧栏与卡片贴边无沟槽。
