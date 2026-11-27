@@ -42,6 +42,45 @@ function classify(line) {
   throw new Error("无法解析的 CSS 行：" + t.slice(0, 60));
 }
 
+/**
+ * 顶层逗号切分选择器列表：括号 `()`/方括号 `[]` 内与引号内的逗号**不切**。
+ * 修复 2026-11-27 基线污染：旧实现 `head.split(",")` 会把
+ * `&:is(.a, .b) > .c` 切成两段（`&:is(.a` 与 `.b) > .c`），基线随之记录
+ * 6 条语法非法的键，等于这几条收起态 :is() 规则从未被契约覆盖。
+ * 括号不配对即抛错——本展开器刻意保持"理解不了就报错"的方言。
+ */
+function splitSelectorList(head) {
+  const parts = [];
+  let depth = 0;
+  let quote = "";
+  let cur = "";
+  for (const ch of head) {
+    if (quote) {
+      cur += ch;
+      if (ch === quote) quote = "";
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      cur += ch;
+      continue;
+    }
+    if (ch === "(" || ch === "[") depth++;
+    else if (ch === ")" || ch === "]") {
+      depth--;
+      if (depth < 0) throw new Error("选择器括号不配对：" + head.slice(0, 80));
+    } else if (ch === "," && depth === 0) {
+      parts.push(cur.trim());
+      cur = "";
+      continue;
+    }
+    cur += ch;
+  }
+  if (depth !== 0) throw new Error("选择器括号不闭合：" + head.slice(0, 80));
+  if (cur.trim()) parts.push(cur.trim());
+  return parts.filter(Boolean);
+}
+
 /** 展开单个样式表 → Map<"at-chain | selector", 排序后的声明串>。 */
 function expand(css) {
   const out = new Map();
@@ -76,7 +115,7 @@ function expand(css) {
     // （同一选择器可合法出现在多条规则中——如 .dragging::before 的 opacity
     // 与 background 分写；此处归一化合并声明，语义漂移由基线 diff 兜住）
     const parent = parentRule();
-    const parts = line.head.split(",").map((s) => s.trim());
+    const parts = splitSelectorList(line.head);
     for (const part of parts) {
       let full;
       if (part.includes("&")) {

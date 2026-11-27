@@ -34,6 +34,19 @@ export function railCss() {
     "html:not(" + S.windowsTitlebar + ") " + S.root +
     ":not(" + S.shortcutModal + ")" +
     ":has(> " + S.scrollRegion + " > " + S.scrollArea + " > " + S.panelList + ")";
+  // 连接指示器作用域：契约选择器是通用状态属性（[data-phase]/[role=status]），
+  // 必须收窄到账户行直接子级，否则会在别处误命中（见 dom-contract INDICATOR）。
+  const conn = A.triggerRow + " > " + I.connectionRoot;
+  // 悬停浮层分组（双浮层修正，说明见下方 @supports 块）：
+  //  hostGated = 宿主 Tooltip 仅收起态启用（展开态禁用）→ 收起稳态让位宿主；
+  //  ownOnly   = 宿主无 Tooltip（连接指示器 / Cordis 徽章）→ 始终自绘。
+  const tipHostGated = [S.panelRow, S.moreAnchor];
+  const tipAll = tipHostGated.concat([C.hoverBadge, conn]);
+  const tipAnchorSel = tipAll.map((s) => "& " + s + ":hover").join(", ");
+  const tipAfterSel = tipAll.map((s) => "& " + s + ":hover::after").join(", ");
+  const tipSuppressSel = tipHostGated
+    .map((s) => "&" + S.collapsed + ":not(" + S.fading + ") " + s + ":hover::after")
+    .join(", ");
   return [
     "/* ===== @local/codex-style \u00b7 Codex \u5f0f\u56fe\u6807\u8f68\uff08\u5355\u95e8\u63a7\u7ed3\u6784\u7b7e\u540d\u81ea\u68c0\uff0c\u5931\u914d\u81ea\u52a8\u6574\u4f53\u56de\u9000\uff09 ===== */",
     // 轨内容纵向接力关键帧（单行形式：嵌套展开器按整行跳过 @keyframes）
@@ -170,16 +183,27 @@ export function railCss() {
     "  @media (max-resolution: 1.5dppx) {",
     "    & > " + S.logoRow + " img, & " + S.panelList + " img, & > " + S.footArea + " img { image-rendering: -webkit-optimize-contrast; }",
     "  }",
-    // ---- 悬停名称浮层（仅悬停时显示；文本取真实 aria-label）----
+    // ---- 悬停名称浮层（文本取真实 aria-label）----
     // 排版对齐宿主 12px/18px 行盒节奏（此前 1.4→16.8px 非整数行盒），
     // padding/margin 对齐 4dp 网格（2026-11-26 会诊）。
+    //
+    // 【双浮层修正 2026-11-27】宿主对轨内按钮自带 Tooltip（已安装 asar 实测）：
+    //  · panelEntry 内 panelRow / moreAnchor：Tooltip{delayMs:500, disabled:wide}
+    //    → 展开态（宿主 wide=true，本布局 = 未收起）禁用、收起稳态启用；
+    //  · 升级指示器与账户触发器：Tooltip 常开（side:top）→ 插件不再自绘；
+    //  · 连接指示器与 Cordis 徽章：宿主无 Tooltip → 插件自绘是唯一浮层。
+    // 于是浮层分两组；收起稳态另补一条 content:none 撤掉 hostGated 那组，
+    // 做到「任何状态下同一元素只有一层浮层」。
     "  @supports (anchor-name: --cx-panel-hover) {",
-    "    & " + S.panelRow + ":hover, & " + C.hoverBadge + ":hover, & " + I.connectionRoot + ":hover, & " + I.updateRoot + ":hover { anchor-name: --cx-panel-hover; }",
-    "    & " + S.panelRow + ":hover::after, & " + C.hoverBadge + ":hover::after, & " + I.connectionRoot + ":hover::after, & " + I.updateRoot + ":hover::after { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+    "    " + tipAnchorSel + " { anchor-name: --cx-panel-hover; }",
+    "    " + tipAfterSel + " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
     "  }",
     "  @supports not (anchor-name: --cx-panel-hover) {",
-    "    & " + S.panelRow + ":hover::after, & " + C.hoverBadge + ":hover::after, & " + I.connectionRoot + ":hover::after, & " + I.updateRoot + ":hover::after { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+    "    " + tipAfterSel + " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
     "  }",
+    // 收起稳态：宿主 Tooltip 启用 → 撤掉插件自绘（transition 期 .fading 不撤，
+    // 那一段宿主 wide 仍为 true，插件浮层仍是唯一来源，避免闪断）
+    "  " + tipSuppressSel + " { content: none; }",
     // ---- 轨底：全部按钮收进左轨 56px 列并竖排（操作按钮在上、账户头像在最底）----
     "  & > " + S.footArea + " { grid-column: 1; grid-row: 4; width: 56px; flex-direction: column; align-items: center; gap: 4px; }",
     "  & > " + S.footArea + " > " + S.footerActions + " { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }",
@@ -206,17 +230,19 @@ export function railCss() {
     "  & " + I.updateRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
     "  & " + I.updateIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
     "  & " + I.updateLabel + " { display: none; }",
-    // 连接指示器同规处理（瞬态出现时同样只显图标，悬停浮层给文案）
-    "  & " + I.connectionRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }",
-    "  & " + I.connectionIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
-    "  & " + I.connectionLabel + " { display: none; }",
-    "  @supports (anchor-name: --cx-account-hover) {",
-    "    & " + A.trigger + ":hover { anchor-name: --cx-account-hover; }",
-    "    & " + A.trigger + ":hover " + A.label + " { display: block; position: fixed; position-anchor: --cx-account-hover; position-area: top; margin-bottom: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
-    "  }",
-    "  @supports not (anchor-name: --cx-account-hover) {",
-    "    & " + A.trigger + ":hover " + A.label + " { display: block; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
-    "  }",
+    // 连接指示器同规处理。锚点是通用状态属性，作用域必须收窄到账户行直接
+    // 子级（conn）——否则会误伤页面别处的 [data-phase]/[role=status] 元素。
+    // 修正前（v1.10.5）这里挂的是上游构建哈希类名，在已安装 asar 中 0 命中，
+    // 三条规则静默失效 ⇒ 宿主 ~110px 文案 pill 塞进 56px 轨列被裁。
+    // 实机 A/B（真 Chromium + 真宿主 CSS，2026-11-27）：
+    //   修前：pill 156×28、x=-50（左溢出轨外）、文案可见、账户行 scrollWidth 106>56；
+    //   修后：40×36、x=8（轨内居中）、文案 display:none、scrollWidth 56==56。
+    "  & " + conn + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }",
+    "  & " + conn + " > " + I.connectionIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
+    "  & " + conn + " > " + I.connectionLabel + " { display: none; }",
+    // 账户触发器悬停浮层交给宿主：宿主 settings trigger 的 Tooltip 常开
+    // （label=trigger），插件自绘一层就会出现双浮层（2026-11-27 修正）。
+    // 账户名在设置面板内可见；轨内只保留头像（A.label 仍隐藏）。
     "}",
     "}",
     "}",

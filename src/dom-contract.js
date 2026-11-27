@@ -77,11 +77,24 @@ export const ACCOUNT = {
   triggerRow: "._77Pn0W_triggerRow",
 };
 
-/** 状态指示器：连接（_16cyo）与桌面升级（G-tjAW）。 */
+/**
+ * 状态指示器：连接（ConnectionIndicator，web-frontend 壳导出）与桌面升级
+ * （G-tjAW，settings-general）。两者都挂在账户行 _77Pn0W_triggerRow 之下
+ * （settings-general 实测：triggerRow children = [设置触发器, 连接, 升级]）。
+ *
+ * 连接指示器**刻意不用构建哈希类名**（v1.10.6 修正的死选择器根因）：
+ *  1. 它的两种状态 DOM 不同——断线/重连是 <button data-phase>，恢复态是
+ *     <div role="status" aria-label>；单靠类名无法同时覆盖；
+ *  2. 编译类名形如 _indicator_16cyo_1（文件哈希 + 序号），任何构建重排都会
+ *     让整组规则静默失效。v1.10.5 的 `._16cyo_indicator` 在已安装 asar 中
+ *     字节级 0 命中，导致宿主 ~110px 的连接文案 pill 塞进 56px 轨列被裁。
+ * 故锚定**状态属性**（跨构建稳定），子节点按 aria-hidden 区分图标/文案。
+ * 使用方务必以 triggerRow 直接子级收窄作用域（见 styles/rail.js）。
+ */
 export const INDICATOR = {
-  connectionRoot: "._16cyo_indicator",
-  connectionIcon: "._16cyo_icon",
-  connectionLabel: "._16cyo_label",
+  connectionRoot: ":is([data-phase], [role='status'][aria-label])",
+  connectionIcon: "span[aria-hidden='true']",
+  connectionLabel: "span:not([aria-hidden])",
   updateRoot: ".G-tjAW_indicator",
   updateIcon: ".G-tjAW_icon",
   updateLabel: ".G-tjAW_indicator > span + span",

@@ -34,7 +34,13 @@ export const TOKENS = {
   "--dsw-alias-button-primary-hover": { light: "#33302A", dark: "#FFFBF2" },
   "--dsw-alias-button-primary-dimmed": { light: "#F0EDE4", dark: "#332F29" },
   "--dsw-alias-button-info-fill": { light: "#C7452B", dark: "#EA5D3E" },
-  "--dsw-alias-button-info-hover": { light: "#D24A2E", dark: "#F06A4D" },
+  /* 浅色侧 hover 比 fill **更深**（#D24A2E 是更浅的红，既有"悬停变亮"的反直觉感，
+   * 也让白字落到 4.23:1 低于 AA）。改为 #BB3E25：白字 5.48:1、本插件
+   * label-primary-inverted 5.25:1，且与 fill 的明度落差给出明确的悬停反馈。
+   * 深色侧 hover 保持"变亮"（暗底上的惯常方向），白字 3.06:1 —— 信息按钮在
+   * 上游是**图标按钮**（InputBar 发送箭头，white glyph），故 3:1 非文本底线成立，
+   * 契约按此分层（见 smoke 4b）。 */
+  "--dsw-alias-button-info-hover": { light: "#BB3E25", dark: "#F06A4D" },
 
   /* ---- 交互态 ---- */
   "--dsw-alias-interactive-bg-hover": { light: "#1917120A", dark: "#FFFFFF14" },

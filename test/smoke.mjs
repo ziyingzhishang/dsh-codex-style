@@ -158,9 +158,21 @@ else {
         if (ratio < 4.5) { contrastFail++; console.log(`  contrast ${mode}: ${tok} on ${bgTok} = ${ratio.toFixed(2)}:1 (< 4.5)`); }
       }
     }
-    // 信息按钮：白字（label-primary-inverted）压 info-fill
+    // 信息按钮（info-fill / info-hover）——2026-11-27 修正：旧契约只测了 fill 态，
+    // hover 态（light #D24A2E + 白字 = 4.23:1）漏网。
+    // 真实渲染事实（宿主源码实测）：InputBar 发送键=图标按钮，字形色是
+    // `--dsw-alias-label-on-color`（纯白，两种主题都白），**不是** label-primary-inverted。
+    // 故分层设底线：
+    //  · 非文本底线 3:1（WCAG 1.4.11）——两模式、fill+hover 全覆盖；
+    //  · 浅色侧额外按 4.5:1 要求（token 可被下游作文本色使用，留 AA 余量）。
+    // 同时保留 label-primary-inverted 对 fill 的 4.5:1（插件自有墨色也要安全）。
+    for (const fill of ["--dsw-alias-button-info-fill", "--dsw-alias-button-info-hover"]) {
+      const white = contrast("#FFFFFF", T[fill][mode]);
+      const floor = mode === "light" ? 4.5 : 3.0;
+      if (white < floor) { contrastFail++; console.log(`  contrast ${mode}: white on ${fill} = ${white.toFixed(2)}:1 (< ${floor})`); }
+    }
     const btn = contrast(T["--dsw-alias-label-primary-inverted"][mode], T["--dsw-alias-button-info-fill"][mode]);
-    if (btn < 4.5) { contrastFail++; console.log(`  contrast ${mode}: button-info text = ${btn.toFixed(2)}:1 (< 4.5)`); }
+    if (btn < 4.5) { contrastFail++; console.log(`  contrast ${mode}: button-info fill vs inverted label = ${btn.toFixed(2)}:1 (< 4.5)`); }
   }
   if (contrastFail === 0) ok("WCAG contrast contract: label/state/link tokens ≥ 4.5:1 on base/sidebar/layer-1 (light+dark)");
   else fail(`${contrastFail} WCAG contrast pairs below AA 4.5:1`);
@@ -283,11 +295,29 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     const connTextHide = css.split("\n").find((l) => l.includes(I.connectionLabel) && l.includes("display: none"));
     if (updLine && updTextHide && connTextHide) ok("update/connection indicators icon-only by default (labels hidden)");
     else fail("indicator icon-only rules missing: " + [!updLine && "chip", !updTextHide && "update-label", !connTextHide && "conn-label"].filter(Boolean).join(","));
-    // 悬停浮层覆盖完整性：panelRow / hoverBadge / connection / update 四类都要有
-    for (const sel of [S.panelRow + ":hover::after", C.hoverBadge + ":hover::after", I.connectionRoot + ":hover::after", I.updateRoot + ":hover::after"]) {
+    // 悬停浮层覆盖完整性（2026-11-27 双浮层修正后的分组契约）：
+    //  · 自绘组：panelRow / moreAnchor（宿主 Tooltip 收起稳态启用，展开态禁用）
+    //    + hoverBadge / 连接指示器（宿主无 Tooltip，自绘是唯一浮层）；
+    //  · 让位组：升级指示器 / 账户触发器（宿主 Tooltip 常开）——插件若再自绘
+    //    就是双浮层，故断言「不得出现」。
+    const connTipScope = A.triggerRow + " > " + I.connectionRoot;
+    for (const sel of [S.panelRow + ":hover::after", S.moreAnchor + ":hover::after", C.hoverBadge + ":hover::after", connTipScope + ":hover::after"]) {
       if (!css.includes(sel)) fail("hover label rule missing for " + sel);
     }
-    ok("hover label rules cover panel rows + badges + connection + update chips");
+    ok("hover label rules cover panel rows + more anchor + badges + connection chip");
+    if (css.includes(I.updateRoot + ":hover::after")) fail("update chip must NOT self-draw a tooltip (host Tooltip{side:top} is always on)");
+    else ok("update chip delegates tooltip to host (no double floating layer)");
+    if (css.includes(A.trigger + ":hover " + A.label + " { display: block")) fail("account trigger must NOT self-draw a label pill (host settings-trigger Tooltip is always on)");
+    else ok("account trigger delegates tooltip to host (no double floating layer)");
+    // 收起稳态：宿主 Tooltip 启用，插件自绘必须让位（.fading 过渡期不撤）
+    const suppressLine = css.split("\n").find((l) => l.includes(S.collapsed + ":not(" + S.fading + ")") && l.includes("content: none"));
+    if (suppressLine && suppressLine.includes(S.panelRow)) ok("steady-collapsed state yields hover labels to host Tooltip (single layer in every state)");
+    else fail("steady-collapsed hover-label suppression missing (would double with host 500ms Tooltip)");
+    // 连接指示器锚定契约（v1.10.6 死选择器回归锁）：必须锚状态属性、不得锚构建哈希
+    if (I.connectionRoot.includes("[data-phase]") && I.connectionRoot.includes("[role='status']")) ok("connection indicator anchored on state attributes (button[data-phase] + div[role=status])");
+    else fail("connection indicator anchor lost state attributes: " + I.connectionRoot);
+    if (/_16cyo_|_indicator_[a-z0-9]+_|_icon_[a-z0-9]+_|_label_[a-z0-9]+_/.test(I.connectionRoot + I.connectionIcon + I.connectionLabel)) fail("connection indicator contract reintroduced build-hash class names (silently dead after rebuild)");
+    else ok("connection indicator contract free of build-hash class names");
     // 浮层排版契约：12px/18px 整数行盒（16.8px 非整数行盒回退即红）
     if (css.includes("font-size: 12px; line-height: 18px")) ok("tooltip typography on integer line box (12/18, host rhythm)");
     else fail("tooltip line-height regression (expected 12px/18px integer line box)");

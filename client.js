@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.6 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"e5087fa647af0c8a0502a56de64a268a26df0ff651eaf2d3bbb7b572a503bd7a","src/entry.js":"f57165b8fc140485ac590600a497e05dd4722e94ecf2c426e43f12620cf296bf","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"588a04115bbf86678c47bef11b8ba0557d532d5fc9b76aa89b41f7a017df7206","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
+ * src-manifest: {"src/dom-contract.js":"4bd248c275dc4114ca8a81d683c93cc66e7f88778161c0033419624cb2624ff8","src/entry.js":"f57165b8fc140485ac590600a497e05dd4722e94ecf2c426e43f12620cf296bf","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"0cbfbb0a96ee8510dfc33765bbf425734e00fc54a6718fda1b9c5c6bc5575cb9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"b3af2e3d238eaa21bc6153e57c2576ad2a64a1b65257f2300e584856c0d0d6ef"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -83,9 +83,9 @@ window.__ModuleLoader__.load({
         triggerRow: "._77Pn0W_triggerRow"
       };
       var INDICATOR = {
-        connectionRoot: "._16cyo_indicator",
-        connectionIcon: "._16cyo_icon",
-        connectionLabel: "._16cyo_label",
+        connectionRoot: ":is([data-phase], [role='status'][aria-label])",
+        connectionIcon: "span[aria-hidden='true']",
+        connectionLabel: "span:not([aria-hidden])",
         updateRoot: ".G-tjAW_indicator",
         updateIcon: ".G-tjAW_icon",
         updateLabel: ".G-tjAW_indicator > span + span"
@@ -167,7 +167,13 @@ window.__ModuleLoader__.load({
         "--dsw-alias-button-primary-hover": { light: "#33302A", dark: "#FFFBF2" },
         "--dsw-alias-button-primary-dimmed": { light: "#F0EDE4", dark: "#332F29" },
         "--dsw-alias-button-info-fill": { light: "#C7452B", dark: "#EA5D3E" },
-        "--dsw-alias-button-info-hover": { light: "#D24A2E", dark: "#F06A4D" },
+        /* 浅色侧 hover 比 fill **更深**（#D24A2E 是更浅的红，既有"悬停变亮"的反直觉感，
+         * 也让白字落到 4.23:1 低于 AA）。改为 #BB3E25：白字 5.48:1、本插件
+         * label-primary-inverted 5.25:1，且与 fill 的明度落差给出明确的悬停反馈。
+         * 深色侧 hover 保持"变亮"（暗底上的惯常方向），白字 3.06:1 —— 信息按钮在
+         * 上游是**图标按钮**（InputBar 发送箭头，white glyph），故 3:1 非文本底线成立，
+         * 契约按此分层（见 smoke 4b）。 */
+        "--dsw-alias-button-info-hover": { light: "#BB3E25", dark: "#F06A4D" },
         /* ---- 交互态 ---- */
         "--dsw-alias-interactive-bg-hover": { light: "#1917120A", dark: "#FFFFFF14" },
         "--dsw-alias-interactive-bg-hover-solid": { light: "#EDE9DF", dark: "#332F29" },
@@ -268,6 +274,12 @@ window.__ModuleLoader__.load({
       // src/styles/rail.js
       function railCss() {
         const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
+        const conn = ACCOUNT.triggerRow + " > " + INDICATOR.connectionRoot;
+        const tipHostGated = [SIDEBAR.panelRow, SIDEBAR.moreAnchor];
+        const tipAll = tipHostGated.concat([CORDIS.hoverBadge, conn]);
+        const tipAnchorSel = tipAll.map((s) => "& " + s + ":hover").join(", ");
+        const tipAfterSel = tipAll.map((s) => "& " + s + ":hover::after").join(", ");
+        const tipSuppressSel = tipHostGated.map((s) => "&" + SIDEBAR.collapsed + ":not(" + SIDEBAR.fading + ") " + s + ":hover::after").join(", ");
         return [
           "/* ===== @local/codex-style \xB7 Codex \u5F0F\u56FE\u6807\u8F68\uFF08\u5355\u95E8\u63A7\u7ED3\u6784\u7B7E\u540D\u81EA\u68C0\uFF0C\u5931\u914D\u81EA\u52A8\u6574\u4F53\u56DE\u9000\uFF09 ===== */",
           // 轨内容纵向接力关键帧（单行形式：嵌套展开器按整行跳过 @keyframes）
@@ -404,16 +416,27 @@ window.__ModuleLoader__.load({
           "  @media (max-resolution: 1.5dppx) {",
           "    & > " + SIDEBAR.logoRow + " img, & " + SIDEBAR.panelList + " img, & > " + SIDEBAR.footArea + " img { image-rendering: -webkit-optimize-contrast; }",
           "  }",
-          // ---- 悬停名称浮层（仅悬停时显示；文本取真实 aria-label）----
+          // ---- 悬停名称浮层（文本取真实 aria-label）----
           // 排版对齐宿主 12px/18px 行盒节奏（此前 1.4→16.8px 非整数行盒），
           // padding/margin 对齐 4dp 网格（2026-11-26 会诊）。
+          //
+          // 【双浮层修正 2026-11-27】宿主对轨内按钮自带 Tooltip（已安装 asar 实测）：
+          //  · panelEntry 内 panelRow / moreAnchor：Tooltip{delayMs:500, disabled:wide}
+          //    → 展开态（宿主 wide=true，本布局 = 未收起）禁用、收起稳态启用；
+          //  · 升级指示器与账户触发器：Tooltip 常开（side:top）→ 插件不再自绘；
+          //  · 连接指示器与 Cordis 徽章：宿主无 Tooltip → 插件自绘是唯一浮层。
+          // 于是浮层分两组；收起稳态另补一条 content:none 撤掉 hostGated 那组，
+          // 做到「任何状态下同一元素只有一层浮层」。
           "  @supports (anchor-name: --cx-panel-hover) {",
-          "    & " + SIDEBAR.panelRow + ":hover, & " + CORDIS.hoverBadge + ":hover, & " + INDICATOR.connectionRoot + ":hover, & " + INDICATOR.updateRoot + ":hover { anchor-name: --cx-panel-hover; }",
-          "    & " + SIDEBAR.panelRow + ":hover::after, & " + CORDIS.hoverBadge + ":hover::after, & " + INDICATOR.connectionRoot + ":hover::after, & " + INDICATOR.updateRoot + ":hover::after { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+          "    " + tipAnchorSel + " { anchor-name: --cx-panel-hover; }",
+          "    " + tipAfterSel + " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
           "  }",
           "  @supports not (anchor-name: --cx-panel-hover) {",
-          "    & " + SIDEBAR.panelRow + ":hover::after, & " + CORDIS.hoverBadge + ":hover::after, & " + INDICATOR.connectionRoot + ":hover::after, & " + INDICATOR.updateRoot + ":hover::after { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+          "    " + tipAfterSel + " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
           "  }",
+          // 收起稳态：宿主 Tooltip 启用 → 撤掉插件自绘（transition 期 .fading 不撤，
+          // 那一段宿主 wide 仍为 true，插件浮层仍是唯一来源，避免闪断）
+          "  " + tipSuppressSel + " { content: none; }",
           // ---- 轨底：全部按钮收进左轨 56px 列并竖排（操作按钮在上、账户头像在最底）----
           "  & > " + SIDEBAR.footArea + " { grid-column: 1; grid-row: 4; width: 56px; flex-direction: column; align-items: center; gap: 4px; }",
           "  & > " + SIDEBAR.footArea + " > " + SIDEBAR.footerActions + " { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }",
@@ -440,17 +463,19 @@ window.__ModuleLoader__.load({
           "  & " + INDICATOR.updateRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
           "  & " + INDICATOR.updateIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
           "  & " + INDICATOR.updateLabel + " { display: none; }",
-          // 连接指示器同规处理（瞬态出现时同样只显图标，悬停浮层给文案）
-          "  & " + INDICATOR.connectionRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }",
-          "  & " + INDICATOR.connectionIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
-          "  & " + INDICATOR.connectionLabel + " { display: none; }",
-          "  @supports (anchor-name: --cx-account-hover) {",
-          "    & " + ACCOUNT.trigger + ":hover { anchor-name: --cx-account-hover; }",
-          "    & " + ACCOUNT.trigger + ":hover " + ACCOUNT.label + " { display: block; position: fixed; position-anchor: --cx-account-hover; position-area: top; margin-bottom: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
-          "  }",
-          "  @supports not (anchor-name: --cx-account-hover) {",
-          "    & " + ACCOUNT.trigger + ":hover " + ACCOUNT.label + " { display: block; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
-          "  }",
+          // 连接指示器同规处理。锚点是通用状态属性，作用域必须收窄到账户行直接
+          // 子级（conn）——否则会误伤页面别处的 [data-phase]/[role=status] 元素。
+          // 修正前（v1.10.5）这里挂的是上游构建哈希类名，在已安装 asar 中 0 命中，
+          // 三条规则静默失效 ⇒ 宿主 ~110px 文案 pill 塞进 56px 轨列被裁。
+          // 实机 A/B（真 Chromium + 真宿主 CSS，2026-11-27）：
+          //   修前：pill 156×28、x=-50（左溢出轨外）、文案可见、账户行 scrollWidth 106>56；
+          //   修后：40×36、x=8（轨内居中）、文案 display:none、scrollWidth 56==56。
+          "  & " + conn + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }",
+          "  & " + conn + " > " + INDICATOR.connectionIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
+          "  & " + conn + " > " + INDICATOR.connectionLabel + " { display: none; }",
+          // 账户触发器悬停浮层交给宿主：宿主 settings trigger 的 Tooltip 常开
+          // （label=trigger），插件自绘一层就会出现双浮层（2026-11-27 修正）。
+          // 账户名在设置面板内可见；轨内只保留头像（A.label 仍隐藏）。
           "}",
           "}",
           "}"
