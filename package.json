@@ -1,6 +1,6 @@
 {
   "name": "@local/codex-style",
-  "version": "1.10.4",
+  "version": "1.10.5",
   "private": true,
   "description": "Codex-style look for the DeepSeek Harness Web UI: warm theme layer (cream canvas, white cards, warm hairline borders, ink labels, coral accent in light and dark) plus a Codex-style icon rail — entry icons in a 56px left rail with hover labels, roomier content column",
   "type": "module",
@@ -21,7 +21,7 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "typecheck": "tsc -p jsconfig.json",
-    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node scripts/check-nesting-equivalence.mjs"
+    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node scripts/check-nesting-equivalence.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

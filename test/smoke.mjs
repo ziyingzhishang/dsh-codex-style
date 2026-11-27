@@ -192,11 +192,12 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const fontSheets = byMarker("--dsw-font:");
   const railSheets = byMarker("--cx-icon: 24px");
   const composerSheets = byMarker(P.card + ":has(");
-  const cardSheets = byMarker(F.frame + ":has(> " + F.centerCol);
+  const cardSheets = byMarker(F.centerCol + " { background: var(--dsw-specific-sidebar-fill)");
   const levelsSheets = byMarker(F.sidebarCol + " " + S.root);
-  if (createdStyles.length === 5) ok("five stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels)");
-  else fail("expected 5 stylesheets, got " + createdStyles.length);
-  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets]]) {
+  const panelSheets = byMarker("." + OWN.panelSwitch + " { transition: none");
+  if (createdStyles.length === 6) ok("six stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels + panel-switch)");
+  else fail("expected 6 stylesheets, got " + createdStyles.length);
+  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets]]) {
     if (list.length === 1) ok(`stylesheet '${name}' present exactly once`);
     else fail(`stylesheet '${name}' count = ${list.length} (expected 1)`);
   }
@@ -466,6 +467,28 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   else fail("leading-clearance override missing");
   if (levelsCss.includes("@supports selector(:has(*)) and selector(&)")) ok("sidebar-levels gated on :has() AND CSS-nesting support");
   else fail("sidebar-levels missing combined @supports gate");
+
+  // ---- panel-switch CSS（面板 ⇄ 会话 轨道瞬移，2026-11-30 用户反馈） ----
+  const panelCss = (panelSheets[0] || {}).textContent || "";
+  if (panelCss.includes(F.frame + ":has(> " + F.centerCol + " > " + F.mainPanel + ")")) ok("panel-switch gate matches AppFrame structure signature (frame > centerCol > mainPanel)");
+  else fail("panel-switch gate missing or wrong: " + panelCss.slice(0, 160));
+  const panelGateCount = (panelCss.match(new RegExp(F.frame.replace(/\./g, "\\."), "g")) || []).length;
+  const panelBare = panelCss.split("\n").filter((l) => l.includes(F.frame.slice(1)) && !l.includes("&") && !l.includes(":has(") && !l.trim().startsWith("/*"));
+  if (panelGateCount === 1 && panelBare.length === 0) ok("panel-switch single-gate nesting contract holds");
+  else fail(`panel-switch gating broken: frame mentions=${panelGateCount}, bare: ${String(panelBare[0] || "none").slice(0, 120)}`);
+  const settleRule = panelCss.split("\n").find((l) => l.includes("." + OWN.panelSwitch));
+  if (settleRule && settleRule.includes("transition: none !important")) ok("panel-switch rule kills the track transition (overrides host .frame[data-animating] easing)");
+  else fail("panel-switch rule missing transition:none !important: " + String(settleRule).slice(0, 160));
+  if (panelCss.includes("@supports selector(:has(*)) and selector(&)")) ok("panel-switch gated on :has() AND CSS-nesting support (fail-closed)");
+  else fail("panel-switch missing combined @supports gate");
+  // 回归锁：瞬移窗口必须由面板态属性驱动（不得用常驻 !important 关掉侧栏动画）
+  const moduleText = readFileSync(`${PKG_DIR}/src/features/panel-switch.js`, "utf8");
+  if (moduleText.includes("MAIN_PANEL.globalPanel") && moduleText.includes("attributeFilter") && moduleText.includes("MutationObserver")) {
+    ok("panel-switch guard watches the panel-state attribute only (single node, single attribute)");
+  } else fail("panel-switch guard is not driven by the panel-state attribute");
+  if (!/transition\s*:\s*none/.test(moduleText) && !/style\.transition/.test(moduleText)) ok("panel-switch writes no global inline transition override (class-scoped only)");
+  else fail("panel-switch must not write inline transition overrides");
+
   for (const sheet of [railSheets[0], composerSheets[0]]) {
     const t = (sheet || {}).textContent || "";
     if (t.includes("@supports selector(:has(*)) and selector(&)")) ok("gated stylesheet probes both :has() and nesting support");

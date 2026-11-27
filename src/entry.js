@@ -20,7 +20,9 @@ import { fontCss } from "./styles/fonts.js";
 import { composerCss } from "./styles/composer.js";
 import { cardCss } from "./styles/conversation-card.js";
 import { sidebarLevelsCss } from "./styles/sidebar-levels.js";
+import { panelSwitchCss } from "./styles/panel-switch.js";
 import { installComposerResize } from "./features/composer-resize.js";
+import { installPanelSwitchGuard } from "./features/panel-switch.js";
 
 /**
  * 资源注册表（单处维护：effect 标签由本表自动拼接，新增资源只改这里）。
@@ -42,6 +44,17 @@ const INSTALLABLES = [
   },
   { label: "conversation card", install: () => insertStylesheet(cardCss()) },
   { label: "two-level sidebar", install: () => insertStylesheet(sidebarLevelsCss()) },
+  {
+    label: "panel switch settle",
+    install: () => {
+      const releaseCss = insertStylesheet(panelSwitchCss());
+      const releaseFeature = installPanelSwitchGuard();
+      return function () {
+        releaseFeature();
+        releaseCss();
+      };
+    },
+  },
   {
     label: "warm theme tokens",
     install: (ctx) =>

@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.4 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"35e5e77b7eacc82941aa5b06a5f5f9f725fab10d39204ee12a1859ce4c36eaea","src/entry.js":"c428f53f3bcadce1f9fda1c12fea9787d89d5c53e383c8b96680b6d216c4cb10","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/rail.js":"588a04115bbf86678c47bef11b8ba0557d532d5fc9b76aa89b41f7a017df7206","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
+ * src-manifest: {"src/dom-contract.js":"e5087fa647af0c8a0502a56de64a268a26df0ff651eaf2d3bbb7b572a503bd7a","src/entry.js":"f57165b8fc140485ac590600a497e05dd4722e94ecf2c426e43f12620cf296bf","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"588a04115bbf86678c47bef11b8ba0557d532d5fc9b76aa89b41f7a017df7206","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"d1962660fb0e89a3c2c0f945bcf72d76bde0021a7040843a68407d9c54b41f79"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -110,6 +110,9 @@ window.__ModuleLoader__.load({
         mainPanel: ".PIRFFq_mainPanel",
         leadingSeat: ".PIRFFq_leadingSeat"
       };
+      var MAIN_PANEL = {
+        globalPanel: "data-global-panel"
+      };
       var FRAME_ATTRS = {
         sidebarCollapsed: "[data-sidebar-collapsed]",
         sidebarDrawer: "[data-sidebar-drawer]",
@@ -130,7 +133,8 @@ window.__ModuleLoader__.load({
       };
       var OWN = {
         hot: "cx-composer-hot",
-        dragging: "cx-composer-dragging"
+        dragging: "cx-composer-dragging",
+        panelSwitch: "cx-panel-switch"
       };
       var STORAGE_KEYS = {
         composerHeight: "cx-composer-height"
@@ -586,6 +590,22 @@ window.__ModuleLoader__.load({
       }
       __name(sidebarLevelsCss, "sidebarLevelsCss");
 
+      // src/styles/panel-switch.js
+      function panelSwitchCss() {
+        const gate = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
+        return [
+          "/* ===== @local/codex-style \xB7 \u9762\u677F\u5207\u6362\u77AC\u79FB\uFF08\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\u5BBF\u4E3B\u7F13\u52A8\uFF09 ===== */",
+          "@supports selector(:has(*)) and selector(&) {",
+          gate + " {",
+          // 只在 features/panel-switch.js 打标期间生效；!important 因为要盖过
+          // 宿主 .frame[data-animating] 的轨道过渡（同类选择器、宿主晚注入）。
+          "  &." + OWN.panelSwitch + " { transition: none !important; }",
+          "}",
+          "}"
+        ].join("\n");
+      }
+      __name(panelSwitchCss, "panelSwitchCss");
+
       // src/features/composer-resize.js
       var MIN_HEIGHT = 84;
       var STRIP = 6;
@@ -818,6 +838,76 @@ window.__ModuleLoader__.load({
       }
       __name(installComposerResize, "installComposerResize");
 
+      // src/features/panel-switch.js
+      var SETTLE_MS = 450;
+      var RESCAN_MS = 150;
+      var MAX_RESCANS = 40;
+      function installPanelSwitchGuard(options) {
+        const settleMs = options && typeof options.settleMs === "number" && options.settleMs >= 0 ? options.settleMs : SETTLE_MS;
+        if (typeof document === "undefined" || typeof MutationObserver !== "function") {
+          return function() {
+          };
+        }
+        let observer = null;
+        let settleTimer = null;
+        let rescanTimer = null;
+        let disposed = false;
+        let rescans = 0;
+        function mark() {
+          if (disposed) return;
+          const frame = document.querySelector(APPFRAME.frame);
+          if (!frame) return;
+          if (settleTimer !== null) clearTimeout(settleTimer);
+          frame.classList.add(OWN.panelSwitch);
+          settleTimer = setTimeout(function() {
+            settleTimer = null;
+            const live = document.querySelector(APPFRAME.frame) || frame;
+            live.classList.remove(OWN.panelSwitch);
+          }, settleMs);
+        }
+        __name(mark, "mark");
+        function attach() {
+          rescanTimer = null;
+          if (disposed || observer !== null) return;
+          const panel = document.querySelector(APPFRAME.mainPanel);
+          if (!panel) {
+            if (rescans++ >= MAX_RESCANS) return;
+            rescanTimer = setTimeout(attach, RESCAN_MS);
+            return;
+          }
+          observer = new MutationObserver(function(records) {
+            if (disposed) return;
+            for (let i = 0; i < records.length; i++) {
+              if (records[i].attributeName === MAIN_PANEL.globalPanel) {
+                mark();
+                return;
+              }
+            }
+          });
+          observer.observe(panel, {
+            attributes: true,
+            attributeFilter: [MAIN_PANEL.globalPanel]
+          });
+        }
+        __name(attach, "attach");
+        attach();
+        return function() {
+          if (disposed) return;
+          disposed = true;
+          if (rescanTimer !== null) clearTimeout(rescanTimer);
+          if (settleTimer !== null) clearTimeout(settleTimer);
+          rescanTimer = null;
+          settleTimer = null;
+          if (observer !== null) {
+            observer.disconnect();
+            observer = null;
+          }
+          const frame = document.querySelector(APPFRAME.frame);
+          if (frame) frame.classList.remove(OWN.panelSwitch);
+        };
+      }
+      __name(installPanelSwitchGuard, "installPanelSwitchGuard");
+
       // src/entry.js
       var INSTALLABLES = [
         { label: "font stack fix", install: /* @__PURE__ */ __name(() => insertStylesheet(fontCss()), "install") },
@@ -835,6 +925,17 @@ window.__ModuleLoader__.load({
         },
         { label: "conversation card", install: /* @__PURE__ */ __name(() => insertStylesheet(cardCss()), "install") },
         { label: "two-level sidebar", install: /* @__PURE__ */ __name(() => insertStylesheet(sidebarLevelsCss()), "install") },
+        {
+          label: "panel switch settle",
+          install: /* @__PURE__ */ __name(() => {
+            const releaseCss = insertStylesheet(panelSwitchCss());
+            const releaseFeature = installPanelSwitchGuard();
+            return function() {
+              releaseFeature();
+              releaseCss();
+            };
+          }, "install")
+        },
         {
           label: "warm theme tokens",
           install: /* @__PURE__ */ __name((ctx) => ctx.theme && typeof ctx.theme.overrideTokens === "function" ? ctx.theme.overrideTokens(SOURCE, TOKENS) : void 0, "install")

@@ -118,6 +118,16 @@ export const APPFRAME = {
 };
 
 /**
+ * 主面板（mainPanel）的面板态标记。
+ * `data-global-panel` 由 AppFrame 渲染时内联发布：`panelId !== null`（打开了
+ * 插件页 / 设置页等全局面板）时为 true，回到会话时为 undefined。本插件用它
+ * 判定「面板 ⇄ 会话」这次开关（styles/panel-switch.js + features/panel-switch.js）。
+ */
+export const MAIN_PANEL = {
+  globalPanel: "data-global-panel",
+};
+
+/**
  * AppFrame 状态属性（JS 内联发布；升级时同批核对 index.ts 的
  * data-sidebar-* / data-rightbar-* 发布点）。
  */
@@ -170,6 +180,7 @@ export const OWN_VARS = {
 export const OWN = {
   hot: "cx-composer-hot",
   dragging: "cx-composer-dragging",
+  panelSwitch: "cx-panel-switch",
 };
 
 /** localStorage 键（自有命名空间）。 */
