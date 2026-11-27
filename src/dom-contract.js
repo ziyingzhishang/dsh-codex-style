@@ -185,7 +185,6 @@ export const OWN_VARS = {
   fontText: "--cx-font-text",
   fontCode: "--cx-font-code",
   anchorPanelHover: "--cx-panel-hover",
-  anchorAccountHover: "--cx-account-hover",
   railDelta: "--cx-rail-delta",
 };
 

@@ -21,7 +21,8 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "typecheck": "tsc -p jsconfig.json",
-    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node scripts/check-nesting-equivalence.mjs"
+    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node scripts/check-nesting-equivalence.mjs",
+    "audit:host": "node scripts/audit-host-contract.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

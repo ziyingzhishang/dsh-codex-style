@@ -178,20 +178,28 @@ else {
   else fail(`${contrastFail} WCAG contrast pairs below AA 4.5:1`);
 }
 
-// 4c. OWN_VARS 登记契约：src/ 内出现的全部 --cx-* 字面量必须在 OWN_VARS 登记
+// 4c. OWN_VARS 登记契约（**双向**）：
+//  正向 src 内出现的全部 --cx-* 字面量必须在 OWN_VARS 登记（防命名漂移）；
+//  反向 OWN_VARS 每条都必须在 src 里真的被使用（防死条目——v1.10.6 移除
+//  账户悬停浮层后 --cx-account-hover 成了纯登记项，即此类）。
 {
   const registered = new Set(Object.values(OWN_VARS));
   const unregistered = new Set();
   const srcDir = join(PKG_DIR, "src");
+  let srcText = "";
   for (const entry of readdirSync(srcDir, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile() || !entry.name.endsWith(".js")) continue;
     const text = readFileSync(join(entry.parentPath ?? entry.path, entry.name), "utf8");
+    srcText += text;
     for (const m of text.matchAll(/--cx-[a-z-]+/g)) {
       if (!registered.has(m[0])) unregistered.add(m[0] + " @ " + entry.name);
     }
   }
   if (unregistered.size === 0) ok(`OWN_VARS registry complete (all --cx-* literals registered, ${registered.size} vars)`);
   else fail("unregistered --cx-* literal(s): " + [...unregistered].join(", "));
+  const dead = [...registered].filter((v) => !srcText.includes(v));
+  if (dead.length === 0) ok(`OWN_VARS has no dead entries (every registered --cx-* var is used in src)`);
+  else fail("dead OWN_VARS entries (registered but never used): " + dead.join(", "));
 }
 
 // 5. 按内容标记识别样式表（arch-3：不再按下标绑定），font/rail/composer/card 各恰 1
