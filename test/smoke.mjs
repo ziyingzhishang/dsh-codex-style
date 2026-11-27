@@ -178,6 +178,22 @@ else {
   else fail(`${contrastFail} WCAG contrast pairs below AA 4.5:1`);
 }
 
+// 4b-2. F6 契约（2026-11-27）：darwin 菜单面必须暖化。
+// 宿主在 `html[data-platform='darwin'] body` 硬编码冷白 rgba(248,249,250,.94)
+// / rgba(48,49,54,.94)；插件必须显式覆盖 --dsw-specific-menu 为暖色，且保留
+// 宿主 0.94 透明度约定（alpha ≈ 0xF0/0xFF）。缺失即回归「菜单冷白」。
+{
+  const menu = (capturedTokens || {})["--dsw-specific-menu"];
+  const alphaOk = (hex) => /^#[0-9a-fA-F]{6,8}$/.test(hex) && (hex.length === 6 || parseInt(hex.slice(7), 16) >= 0xec);
+  if (menu && alphaOk(menu.light) && alphaOk(menu.dark)) {
+    ok(`F6: menu surface warmed on darwin while keeping the 0.94 alpha convention (${menu.light} / ${menu.dark})`);
+  } else fail("--dsw-specific-menu missing or lost its near-opaque alpha: " + JSON.stringify(menu));
+  // 冷白回归锁：不得再出现宿主那两个冷色值
+  const cold = Object.values(capturedTokens || {}).some((v) => v.light === "#F8F9FA" || v.light === "#F8F9FAF0");
+  if (!cold) ok("F6: no cold near-white menu token left (warm palette only)");
+  else fail("cold host menu color leaked into the warm palette");
+}
+
 // 4c. OWN_VARS 登记契约（**双向**）：
 //  正向 src 内出现的全部 --cx-* 字面量必须在 OWN_VARS 登记（防命名漂移）；
 //  反向 OWN_VARS 每条都必须在 src 里真的被使用（防死条目——v1.10.6 移除
@@ -539,6 +555,14 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (!src.includes(marker)) fail("composer resize JS missing marker: " + marker);
   }
   ok("composer drag-memory JS present (top-edge drag, persist + double-click reset)");
+  // CR-5 / 动态下限契约（2026-11-27）：
+  //  ① 高度键按槽位实例化（多分屏互不覆盖），槽位键前缀必须在契约表登记；
+  //  ② 下限读宿主 --dsh-content-font-size 派生（与 CSS calc 同源），
+  //     且**不得**用 getComputedStyle 换取（下方面板预算仍为 0）。
+  for (const marker of [STORAGE_KEYS.composerHeightSlot, VARS.contentFontSize, "heightKeyFor", "contentFontDelta", "minHeight"]) {
+    if (!src.includes(marker)) fail("composer CR-5 / dynamic-floor marker missing: " + marker);
+  }
+  ok("composer JS: per-slot height key + dynamic floor from --dsh-content-font-size (no computed-style read)");
   // 性能契约（2026-11 卡顿走查定稿 + 2026-11-26 会诊 CR-3 扩展）：
   // 强制布局 API 全部计数封顶——rect 只允许探针 1 处；clientHeight 仅起手/
   // 收尾 2 处；getComputedStyle / offset* / scrollHeight 一律为 0（新增布局

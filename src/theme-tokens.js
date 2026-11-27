@@ -111,7 +111,13 @@ export const TOKENS = {
   "--dsw-specific-sidebar-glass-fill": { light: "#FCFAF58C", dark: "#FFFFFF26" },
   "--dsw-specific-sidebar-glass-hover": { light: "#FCFAF54D", dark: "#FFFFFF33" },
 
-  /* ---- 菜单 / 浮层 ---- */
+  /* ---- 菜单 / 浮层 ----
+   * --dsw-specific-menu（F6，2026-11-27）：宿主在非 darwin 下把它指向
+   * --dsw-menu-surface-fill（已由本插件暖化），但 **darwin 会硬编码冷白**
+   * `html[data-platform='darwin'] body { --dsw-specific-menu: rgba(248,249,250,.94) }`
+   * ——暖主题里 macOS 菜单/右键菜单因此仍是冷白。这里按宿主既定透明度约定
+   * （0.94）覆盖为暖色；body 内联样式优先级高于宿主该规则，禁用即回滚。 */
+  "--dsw-specific-menu": { light: "#FCFAF5F0", dark: "#2A2722F0" },
   "--dsw-menu-surface-fill": { light: "#FFFFFFF2", dark: "#2A2722F2" },
   "--dsw-alias-menu-group-header-fill": { light: "#F6F3EBF7", dark: "#22201CF7" },
   "--dsw-alias-toast-bg": { light: "#2B2822", dark: "#F5F1E8" },

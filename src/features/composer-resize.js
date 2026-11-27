@@ -2,7 +2,8 @@
  * 输入框上边沿拖拽（B 档，极小 JS）。
  * 底部停靠对话框惯例：整条上边沿是拖动热区，**上拖增高、下拖降低**；
  * 把手隐藏式——悬停上沿浮现（.cx-composer-hot），离开即隐，拖动中常显。
- * 拖动结束记住高度（localStorage），下次进入会话恢复；双击上边沿复位。
+ * 拖动结束记住高度（localStorage，**每张卡片一个键**——多分屏互不覆盖），
+ * 下次进入会话恢复；双击上边沿复位。
  * 只写自有的 inline height / class / storage key，卸载时还原现场（非破坏）；
  * 把手经卡片 ::before 绘制并转发指针事件，不向 React 树注入任何节点。
  *
@@ -22,19 +23,58 @@
  * 结构：每个 composer 卡片一个独立 binding（多分屏各自可拖）；
  * 发现（scan）/ 绑定（bind）/ 拖拽状态机三层职责分离，无共享可变态。
  * ========================================================================== */
-import { COMPOSER, OWN, STORAGE_KEYS } from "../dom-contract.js";
+import { COMPOSER, OWN, STORAGE_KEYS, VARS } from "../dom-contract.js";
 
-/** 标准包下限：3 行（字号缩放时以 CSS min-height 为准，此处仅钳制）。 */
-const MIN_HEIGHT = 84;
+/**
+ * 下限几何（与 styles/composer.js 的 CSS 同源，2026-11-27 CR-5 修正）：
+ * CSS = calc(3 * (24px + --dsh-content-font-delta) + 12px)，JS 必须逐项对齐，
+ * 否则大字号下 JS 先截断、CSS 下限被绕过（旧版常量 84 的 6px+ 偏差）。
+ */
+const MIN_ROWS = 3;
+const LINE_HEIGHT = 24;
+const VERTICAL_PADDING = 12;
+/** 宿主默认正文字号（--dsh-content-font-delta 的基准）。 */
+const BASE_CONTENT_FONT_SIZE = 14;
 /** 上沿热区半高（px）：卡片外 6px + 卡片内 6px（WCAG 2.5.8 向 24px 目标靠拢）。 */
 const STRIP = 6;
 /** 布局读缓存兜底过期（ms）：覆盖无失效事件的 CSS 布局漂移。 */
 const REVALIDATE_MS = 250;
 
-/** 高度钳制：下限 3 行，上限 min(40vh, 480px)（与 CSS 封顶一致）。 */
-function clampHeight(px) {
-  const max = Math.max(MIN_HEIGHT, Math.round(Math.min(window.innerHeight * 0.4, 480)));
-  return Math.min(Math.max(px, MIN_HEIGHT), max);
+/**
+ * 当前字号偏移（px）：读宿主写在 body 内联样式上的 `--dsh-content-font-size`
+ * 再减基准——**不读 computed style**（避免强制布局，性能预算见 smoke）。
+ * 与 CSS 消费的是同一个变量：变量怎么变，JS 与 CSS 的下限就怎么同步变。
+ */
+function contentFontDelta() {
+  try {
+    const size = parseFloat(
+      /** @type {HTMLElement} */ (document.body).style.getPropertyValue(VARS.contentFontSize),
+    );
+    return Number.isFinite(size) ? size - BASE_CONTENT_FONT_SIZE : 0;
+  } catch (_) {
+    return 0;
+  }
+}
+
+/** 动态下限（px）：与 CSS 的 calc(3 * (24px + delta) + 12px) 同式。 */
+function minHeight() {
+  return MIN_ROWS * (LINE_HEIGHT + contentFontDelta()) + VERTICAL_PADDING;
+}
+
+/** 高度钳制：下限随字号动态，上限 min(40vh, 480px)（与 CSS 封顶一致）。 */
+function clampHeight(px, min) {
+  const max = Math.max(min, Math.round(Math.min(window.innerHeight * 0.4, 480)));
+  return Math.min(Math.max(px, min), max);
+}
+
+/**
+ * 每张卡片自己的高度键（CR-5 修复）：多分屏/多输入框各自记忆。
+ * 槽位 = 该卡片在文档序中的位置（1 起，由 scan 传入）；槽位 1 沿用历史键
+ * `cx-composer-height`，其余用 `<prefix><slot>`。已知边界：分屏关闭后重新
+ * 绑定的卡片会按新槽位取键，取不到即回落默认高度（宁可复位，不串高度）。
+ */
+function heightKeyFor(slot) {
+  return slot <= 1 ? STORAGE_KEYS.composerHeight : STORAGE_KEYS.composerHeightSlot + slot;
 }
 
 /** 帧调度：浏览器走 rAF，缺失时退化为 16ms 定时器（Node 冒烟安全）。 */
@@ -118,10 +158,14 @@ function createTopEdgeProbe(card, strip) {
 
 /**
  * 单个 composer 卡片的拖拽绑定。
+ * @param {Element} card 卡片（[data-composer-card]）
+ * @param {HTMLElement} scrollEl 卡片内的滚动盒（写 inline height 的对象）
+ * @param {number} slot 文档序槽位（1 起；决定高度记忆键，CR-5）
  * @returns {{ scrollEl: HTMLElement, dispose: () => void }} 解绑并还原现场。
  */
-function bindComposer(card, scrollEl, store) {
+function bindComposer(card, scrollEl, slot) {
   const probe = createTopEdgeProbe(card, STRIP);
+  const store = createHeightStore(heightKeyFor(slot));
   const state = {
     dragging: false,
     hot: false,
@@ -129,10 +173,12 @@ function bindComposer(card, scrollEl, store) {
     startH: 0,
     pendingY: 0,
     frame: 0,
+    /** 起手时快照的动态下限：拖拽期间字号变化不影响本次拖动的手感。 */
+    min: minHeight(),
   };
 
   const saved = store.read();
-  if (saved > 0) scrollEl.style.height = clampHeight(saved) + "px";
+  if (saved > 0) scrollEl.style.height = clampHeight(saved, minHeight()) + "px";
 
   const setHot = (on) => {
     if (state.hot === on) return;
@@ -143,7 +189,7 @@ function bindComposer(card, scrollEl, store) {
   // 写合并：一帧最多落一次高度（用本帧最后一条 pointermove 的 Y）
   const applyDragFrame = () => {
     state.frame = 0;
-    scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY)) + "px";
+    scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY), state.min) + "px";
   };
 
   const onMove = (e) => {
@@ -161,6 +207,7 @@ function bindComposer(card, scrollEl, store) {
     state.startY = e.clientY;
     state.pendingY = e.clientY;
     state.startH = scrollEl.clientHeight;
+    state.min = minHeight();
     setHot(true);
     // 拖拽态类挂在卡片上（CSS 门控内 .dragging 子树锁光标/选区；2026-11-26
     // 会诊 CR-2：不再挂 documentElement——html.cls + * 后代选择器会触发
@@ -183,7 +230,7 @@ function bindComposer(card, scrollEl, store) {
       card.releasePointerCapture(e.pointerId);
     } catch (_) {}
     card.classList.remove(OWN.dragging);
-    const h = clampHeight(scrollEl.clientHeight);
+    const h = clampHeight(scrollEl.clientHeight, state.min);
     scrollEl.style.height = h + "px";
     store.write(h);
   };
@@ -233,7 +280,6 @@ export function installComposerResize() {
     typeof document !== "undefined" && typeof document.querySelector === "function";
   if (!canRun) return function () {};
 
-  const store = createHeightStore(STORAGE_KEYS.composerHeight);
   /** @type {Map<Element, { scrollEl: HTMLElement, dispose: () => void }>} */
   const bindings = new Map();
   let scanQueued = false;
@@ -253,10 +299,14 @@ export function installComposerResize() {
         bindings.delete(card);
       }
     }
-    // 绑定新出现的 composer（多分屏各自可拖）
-    for (const el of document.querySelectorAll(COMPOSER.scroll)) {
+    // 绑定新出现的 composer（多分屏各自可拖）。
+    // 槽位取本次文档序快照（`<slot>` 决定高度键，CR-5：各卡互不覆盖）；
+    // 已绑卡片不重排——键只在 bind 时定一次，避免重扫把高度搬到别卡。
+    const scrolls = /** @type {HTMLElement[]} */ ([...document.querySelectorAll(COMPOSER.scroll)]);
+    for (let i = 0; i < scrolls.length; i++) {
+      const el = scrolls[i];
       const card = el.closest(COMPOSER.card);
-      if (card && !bindings.has(card)) bindings.set(card, bindComposer(card, el, store));
+      if (card && !bindings.has(card)) bindings.set(card, bindComposer(card, el, i + 1));
     }
   };
 

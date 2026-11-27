@@ -7,7 +7,7 @@
  * 运行：node packages/codex-style/test/unit/composer-resize.test.mjs（无依赖）
  */
 import { installComposerResize } from "../../src/features/composer-resize.js";
-import { COMPOSER, OWN, STORAGE_KEYS } from "../../src/dom-contract.js";
+import { COMPOSER, OWN, STORAGE_KEYS, VARS } from "../../src/dom-contract.js";
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log("FAIL:", msg); };
@@ -88,14 +88,18 @@ fakeWindow._isWindow = true;
 fakeWindow.innerHeight = 1000;
 
 const storage = new Map();
+/** body 内联变量（模拟宿主 `document.body.style.setProperty('--dsh-content-font-size', …)`）。 */
+const fontVars = new Map();
 function setupEnv({ storageThrows = false } = {}) {
   scrollEls = [];
   moInstance = null;
+  fontVars.clear();
   globalThis.document = {
     querySelector: () => null,
     // 真实 DOM 语义：querySelectorAll 只返回仍在文档中的节点
     querySelectorAll: () => scrollEls.filter((e) => e.isConnected && (!e._card || e._card.isConnected)),
     documentElement: new FakeElement(),
+    body: { style: { getPropertyValue: (k) => fontVars.get(k) ?? "" } },
   };
   globalThis.window = fakeWindow;
   globalThis.MutationObserver = FakeMutationObserver;
@@ -204,6 +208,71 @@ setupEnv();
   if (card.listenerCount() === 0) ok("detached composer auto-unbinds via observer scan");
   else fail("detached card still bound: " + card.listenerCount());
   dispose();
+}
+
+// ---------- 用例 6：CR-5 多卡高度键互不覆盖（每卡一个键） ----------
+setupEnv();
+{
+  const a = makeComposer(100);
+  const b = makeComposer(300);
+  scrollEls = [a.scrollEl, b.scrollEl];
+  let dispose = installComposerResize();
+  // 拖 A（槽位 1 → 历史键），拖 B（槽位 2 → 槽位键）
+  a.card.dispatch("pointerdown", evt());
+  a.scrollEl.clientHeight = 260;
+  a.card.dispatch("pointerup", evt());
+  const aKey = storage.get(STORAGE_KEYS.composerHeight);
+  b.card.dispatch("pointerdown", evt({ clientY: 300 }));
+  b.scrollEl.clientHeight = 180;
+  b.card.dispatch("pointerup", evt({ clientY: 300 }));
+  const bKey = STORAGE_KEYS.composerHeightSlot + "2";
+  if (aKey === "260" && storage.get(bKey) === "180" && aKey !== storage.get(bKey)) {
+    ok(`CR-5: each composer persists to its own key (slot1=${STORAGE_KEYS.composerHeight}=260, slot2=${bKey}=180)`);
+  } else fail(`CR-5 key collision: a=${aKey} b(slot2)=${storage.get(bKey)}`);
+  if (storage.get(STORAGE_KEYS.composerHeight) === "260") ok("CR-5: dragging the second composer leaves the first key untouched");
+  else fail("CR-5: second composer overwrote the shared legacy key");
+  dispose();
+  // 重装：各卡各自恢复自己的记忆高度
+  scrollEls = [a.scrollEl, b.scrollEl];
+  dispose = installComposerResize();
+  if (a.scrollEl.style.height === "260px" && b.scrollEl.style.height === "180px") {
+    ok("CR-5: re-install restores per-card heights (260px / 180px)");
+  } else fail(`CR-5 restore wrong: a=${a.scrollEl.style.height} b=${b.scrollEl.style.height}`);
+  dispose();
+  storage.clear();
+}
+
+// ---------- 用例 7：下限随设置字号动态（与 CSS calc 同源） ----------
+setupEnv();
+{
+  fontVars.set(VARS.contentFontSize, "16px"); // delta +2 → 3*(24+2)+12 = 90
+  const { card, scrollEl } = makeComposer(100);
+  scrollEls = [scrollEl];
+  const dispose = installComposerResize();
+  card.dispatch("pointerdown", evt());
+  card.dispatch("pointermove", evt({ clientY: 900 })); // 狂拖到远低于下限
+  await tick();
+  if (scrollEl.style.height === "90px") ok("dynamic floor: 16px content font clamps drag to 90px (3*(24+2)+12)");
+  else fail("dynamic floor (16px) wrong: " + scrollEl.style.height);
+  scrollEl.clientHeight = 90;
+  card.dispatch("pointerup", evt({ clientY: 900 }));
+  if (storage.get(STORAGE_KEYS.composerHeight) === "90") ok("dynamic floor persisted (90)");
+  else fail("dynamic floor persist wrong: " + storage.get(STORAGE_KEYS.composerHeight));
+  dispose();
+
+  // 字号缩小 → 下限同步变小（12px → 3*(24-2)+12 = 78）
+  fontVars.set(VARS.contentFontSize, "12px");
+  const small = makeComposer(100);
+  scrollEls = [small.scrollEl];
+  const dispose2 = installComposerResize();
+  small.card.dispatch("pointerdown", evt());
+  small.card.dispatch("pointermove", evt({ clientY: 900 }));
+  await tick();
+  if (small.scrollEl.style.height === "78px") ok("dynamic floor tracks smaller font: 12px → 78px");
+  else fail("dynamic floor (12px) wrong: " + small.scrollEl.style.height);
+  dispose2();
+  storage.clear();
+  fontVars.clear();
 }
 
 console.log(failures === 0 ? "\nUNIT TESTS PASSED" : `\n${failures} UNIT CHECKS FAILED`);

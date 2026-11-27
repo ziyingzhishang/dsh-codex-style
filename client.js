@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.6 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.7 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"704bab65c4cd5d8e1f624251bf330e7fd24b0be5ce4451b829b8dfa37791c3c6","src/entry.js":"f57165b8fc140485ac590600a497e05dd4722e94ecf2c426e43f12620cf296bf","src/features/composer-resize.js":"cf32da8605edfec0b3996a2d4e10ca9021a96be416132d9e06425dcc17f043ad","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"0cbfbb0a96ee8510dfc33765bbf425734e00fc54a6718fda1b9c5c6bc5575cb9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"b3af2e3d238eaa21bc6153e57c2576ad2a64a1b65257f2300e584856c0d0d6ef"}
+ * src-manifest: {"src/dom-contract.js":"4dc8ef015840358fc72ba5c969f11655f6b5fe0aa2335a01e97f79c8864fdab8","src/entry.js":"f57165b8fc140485ac590600a497e05dd4722e94ecf2c426e43f12620cf296bf","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"0cbfbb0a96ee8510dfc33765bbf425734e00fc54a6718fda1b9c5c6bc5575cb9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"c8873cb59a83f41abd78989b97bb326661fa9c8e0c1357bae27f5e821030033e"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -129,6 +129,8 @@ window.__ModuleLoader__.load({
         fontPreview: "--dsw-font",
         fontMonoPreview: "--dsw-font-mono",
         contentFontDelta: "--dsh-content-font-delta",
+        /** 会话正文字号（px，宿主写在 body 内联样式上；delta 由它派生）。 */
+        contentFontSize: "--dsh-content-font-size",
         frameTopClearance: "--dsh-frame-top-clearance"
       };
       var OWN = {
@@ -137,7 +139,9 @@ window.__ModuleLoader__.load({
         panelSwitch: "cx-panel-switch"
       };
       var STORAGE_KEYS = {
-        composerHeight: "cx-composer-height"
+        composerHeight: "cx-composer-height",
+        /** 多卡片槽位键前缀：`<prefix><slot>`（CR-5，2026-11-27）。 */
+        composerHeightSlot: "cx-composer-height-slot-"
       };
 
       // src/theme-tokens.js
@@ -237,7 +241,13 @@ window.__ModuleLoader__.load({
         "--dsw-specific-sidebar-wash-bottom-clear": { light: "#00000000", dark: "#00000000" },
         "--dsw-specific-sidebar-glass-fill": { light: "#FCFAF58C", dark: "#FFFFFF26" },
         "--dsw-specific-sidebar-glass-hover": { light: "#FCFAF54D", dark: "#FFFFFF33" },
-        /* ---- 菜单 / 浮层 ---- */
+        /* ---- 菜单 / 浮层 ----
+         * --dsw-specific-menu（F6，2026-11-27）：宿主在非 darwin 下把它指向
+         * --dsw-menu-surface-fill（已由本插件暖化），但 **darwin 会硬编码冷白**
+         * `html[data-platform='darwin'] body { --dsw-specific-menu: rgba(248,249,250,.94) }`
+         * ——暖主题里 macOS 菜单/右键菜单因此仍是冷白。这里按宿主既定透明度约定
+         * （0.94）覆盖为暖色；body 内联样式优先级高于宿主该规则，禁用即回滚。 */
+        "--dsw-specific-menu": { light: "#FCFAF5F0", dark: "#2A2722F0" },
         "--dsw-menu-surface-fill": { light: "#FFFFFFF2", dark: "#2A2722F2" },
         "--dsw-alias-menu-group-header-fill": { light: "#F6F3EBF7", dark: "#22201CF7" },
         "--dsw-alias-toast-bg": { light: "#2B2822", dark: "#F5F1E8" },
@@ -632,14 +642,37 @@ window.__ModuleLoader__.load({
       __name(panelSwitchCss, "panelSwitchCss");
 
       // src/features/composer-resize.js
-      var MIN_HEIGHT = 84;
+      var MIN_ROWS = 3;
+      var LINE_HEIGHT = 24;
+      var VERTICAL_PADDING = 12;
+      var BASE_CONTENT_FONT_SIZE = 14;
       var STRIP = 6;
       var REVALIDATE_MS = 250;
-      function clampHeight(px) {
-        const max = Math.max(MIN_HEIGHT, Math.round(Math.min(window.innerHeight * 0.4, 480)));
-        return Math.min(Math.max(px, MIN_HEIGHT), max);
+      function contentFontDelta() {
+        try {
+          const size = parseFloat(
+            /** @type {HTMLElement} */
+            document.body.style.getPropertyValue(VARS.contentFontSize)
+          );
+          return Number.isFinite(size) ? size - BASE_CONTENT_FONT_SIZE : 0;
+        } catch (_) {
+          return 0;
+        }
+      }
+      __name(contentFontDelta, "contentFontDelta");
+      function minHeight() {
+        return MIN_ROWS * (LINE_HEIGHT + contentFontDelta()) + VERTICAL_PADDING;
+      }
+      __name(minHeight, "minHeight");
+      function clampHeight(px, min) {
+        const max = Math.max(min, Math.round(Math.min(window.innerHeight * 0.4, 480)));
+        return Math.min(Math.max(px, min), max);
       }
       __name(clampHeight, "clampHeight");
+      function heightKeyFor(slot) {
+        return slot <= 1 ? STORAGE_KEYS.composerHeight : STORAGE_KEYS.composerHeightSlot + slot;
+      }
+      __name(heightKeyFor, "heightKeyFor");
       function nextFrame(fn) {
         return typeof requestAnimationFrame === "function" ? requestAnimationFrame(fn) : setTimeout(fn, 16);
       }
@@ -709,18 +742,21 @@ window.__ModuleLoader__.load({
         };
       }
       __name(createTopEdgeProbe, "createTopEdgeProbe");
-      function bindComposer(card, scrollEl, store) {
+      function bindComposer(card, scrollEl, slot) {
         const probe = createTopEdgeProbe(card, STRIP);
+        const store = createHeightStore(heightKeyFor(slot));
         const state = {
           dragging: false,
           hot: false,
           startY: 0,
           startH: 0,
           pendingY: 0,
-          frame: 0
+          frame: 0,
+          /** 起手时快照的动态下限：拖拽期间字号变化不影响本次拖动的手感。 */
+          min: minHeight()
         };
         const saved = store.read();
-        if (saved > 0) scrollEl.style.height = clampHeight(saved) + "px";
+        if (saved > 0) scrollEl.style.height = clampHeight(saved, minHeight()) + "px";
         const setHot = /* @__PURE__ */ __name((on) => {
           if (state.hot === on) return;
           state.hot = on;
@@ -728,7 +764,7 @@ window.__ModuleLoader__.load({
         }, "setHot");
         const applyDragFrame = /* @__PURE__ */ __name(() => {
           state.frame = 0;
-          scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY)) + "px";
+          scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY), state.min) + "px";
         }, "applyDragFrame");
         const onMove = /* @__PURE__ */ __name((e) => {
           if (state.dragging) {
@@ -745,6 +781,7 @@ window.__ModuleLoader__.load({
           state.startY = e.clientY;
           state.pendingY = e.clientY;
           state.startH = scrollEl.clientHeight;
+          state.min = minHeight();
           setHot(true);
           card.classList.add(OWN.dragging);
           try {
@@ -765,7 +802,7 @@ window.__ModuleLoader__.load({
           } catch (_) {
           }
           card.classList.remove(OWN.dragging);
-          const h = clampHeight(scrollEl.clientHeight);
+          const h = clampHeight(scrollEl.clientHeight, state.min);
           scrollEl.style.height = h + "px";
           store.write(h);
         }, "endDrag");
@@ -804,7 +841,6 @@ window.__ModuleLoader__.load({
         const canRun = typeof document !== "undefined" && typeof document.querySelector === "function";
         if (!canRun) return function() {
         };
-        const store = createHeightStore(STORAGE_KEYS.composerHeight);
         const bindings = /* @__PURE__ */ new Map();
         let scanQueued = false;
         let disposed = false;
@@ -817,9 +853,14 @@ window.__ModuleLoader__.load({
               bindings.delete(card);
             }
           }
-          for (const el of document.querySelectorAll(COMPOSER.scroll)) {
+          const scrolls = (
+            /** @type {HTMLElement[]} */
+            [...document.querySelectorAll(COMPOSER.scroll)]
+          );
+          for (let i = 0; i < scrolls.length; i++) {
+            const el = scrolls[i];
             const card = el.closest(COMPOSER.card);
-            if (card && !bindings.has(card)) bindings.set(card, bindComposer(card, el, store));
+            if (card && !bindings.has(card)) bindings.set(card, bindComposer(card, el, i + 1));
           }
         }, "scan");
         const scheduleScan = /* @__PURE__ */ __name(() => {

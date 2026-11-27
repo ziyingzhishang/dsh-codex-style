@@ -172,6 +172,8 @@ export const VARS = {
   fontPreview: "--dsw-font",
   fontMonoPreview: "--dsw-font-mono",
   contentFontDelta: "--dsh-content-font-delta",
+  /** 会话正文字号（px，宿主写在 body 内联样式上；delta 由它派生）。 */
+  contentFontSize: "--dsh-content-font-size",
   frameTopClearance: "--dsh-frame-top-clearance",
 };
 
@@ -195,7 +197,13 @@ export const OWN = {
   panelSwitch: "cx-panel-switch",
 };
 
-/** localStorage 键（自有命名空间）。 */
+/**
+ * localStorage 键（自有命名空间）。
+ * composer-height 是**首槽（单输入框）历史键**——升级到多槽位后仍沿用，
+ * 保证老用户拖出的高度无损迁移；槽位 n>1 见 composerHeightSlot 前缀。
+ */
 export const STORAGE_KEYS = {
   composerHeight: "cx-composer-height",
+  /** 多卡片槽位键前缀：`<prefix><slot>`（CR-5，2026-11-27）。 */
+  composerHeightSlot: "cx-composer-height-slot-",
 };
