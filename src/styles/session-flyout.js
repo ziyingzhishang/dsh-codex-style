@@ -1,0 +1,94 @@
+/* ==========================================================================
+ * 最近会话浮层（rail 图标轨悬停「新会话」图标 → 弹出最近会话，一键切换）。
+ *
+ * 为什么是浮层而不是侧栏内嵌列表：收起态宿主把工作区/会话区整块卸载
+ * （SidebarRoot `wide = drawer || !collapsed || !settled`；settle 后
+ * regionArea 显示 none），DOM 里已没有会话行可点。故本插件用宿主公开
+ * 客户端服务（sessions / workspaces / uiWorkspace / layout）取数据与导航，
+ * 自绘一层 body 级浮层（features/session-flyout.js 负责行为）。
+ *
+ * 视觉契约（与菜单同料，暖色主题延续）：
+ *  - 面 = menu 同级暖白/暖墨（--cx-flyout-surface，0.98 alpha）+ 毛玻璃；
+ *  - 边 = 发丝描边 1px（--cx-flyout-border），投影双层（近实远散）；
+ *  - 圆角 14px / 行圆角 9px（4dp 网格）；
+ *  - 行高 40px 起（≥ 24px 指针目标，WCAG 2.5.8），标题单行省略；
+ *  - 当前会话用珊瑚点标记（--cx-flyout-dot），不换文字色（保 AA 对比）；
+ *  - 12/18 行盒对齐宿主节奏；prefers-reduced-motion 关入场动画。
+ *
+ * 单层浮层契约：浮层打开期间 body 带 OWN.flyoutOpen，撤掉宿主 Tooltip
+ * （宿主对新会话按钮自带 500ms Tooltip，否则与本浮层同位置重叠）。
+ * ========================================================================== */
+import { OWN } from "../dom-contract.js";
+
+/**
+ * 浮层类名/属性（样式与行为两侧唯一出处）。
+ * 自有命名空间：一律 cx- 前缀，绝不与宿主编译哈希类名冲突。
+ */
+export const FLYOUT = {
+  root: ".cx-flyout",
+  rootClass: "cx-flyout",
+  head: ".cx-flyout-head",
+  headClass: "cx-flyout-head",
+  list: ".cx-flyout-list",
+  listClass: "cx-flyout-list",
+  row: ".cx-flyout-row",
+  rowClass: "cx-flyout-row",
+  title: ".cx-flyout-title",
+  titleClass: "cx-flyout-title",
+  meta: ".cx-flyout-meta",
+  metaClass: "cx-flyout-meta",
+  dot: ".cx-flyout-dot",
+  dotClass: "cx-flyout-dot",
+  empty: ".cx-flyout-empty",
+  emptyClass: "cx-flyout-empty",
+  all: ".cx-flyout-all",
+  allClass: "cx-flyout-all",
+  /** 行上的会话 id 属性（点击/键盘处理时读回）。 */
+  rowIdAttr: "data-cx-session-id",
+};
+
+/** @returns {string} 最近会话浮层样式表全文。 */
+export function sessionFlyoutCss() {
+  const F = FLYOUT;
+  return [
+    "/* ===== @local/codex-style \u00b7 \u6700\u8fd1\u4f1a\u8bdd\u6d6e\u5c42\uff08rail \u56fe\u6807\u60ac\u505c\u5feb\u901f\u5207\u6362\uff09 ===== */",
+    // 浮层打开期间让位宿主 Tooltip：宿主「新会话」按钮自带 500ms Tooltip，
+    // 与本浮层同一位置（轨右），不撤就会双层叠字（2026-11-27 双浮层修正在
+    // 轨内浮层的同名约定，此处沿用到 body 级浮层）。
+    "body." + OWN.flyoutOpen + " [role=\"tooltip\"] { display: none !important; }",
+    F.root + " {",
+    "  position: fixed; z-index: 120; box-sizing: border-box; width: 296px; max-height: min(62vh, 464px); padding: 6px; display: flex; flex-direction: column; gap: 2px;",
+    "  border: 1px solid var(--cx-flyout-border); border-radius: 14px;",
+    "  background: var(--cx-flyout-surface);",
+    "  box-shadow: 0 18px 44px rgba(28, 22, 12, 0.18), 0 2px 8px rgba(28, 22, 12, 0.10);",
+    "  backdrop-filter: blur(24px) saturate(1.08); -webkit-backdrop-filter: blur(24px) saturate(1.08);",
+    "  color: var(--cx-flyout-text); font-size: 12px; line-height: 18px; font-family: inherit;",
+    "  overscroll-behavior: contain;",
+    "  animation: cx-flyout-in 120ms var(--ds-ease-in-out, ease-out) both;",
+    "}",
+    "@keyframes cx-flyout-in { from { opacity: 0; transform: translateX(-4px); } }",
+    F.head + " { padding: 6px 10px 4px; font-size: 12px; line-height: 18px; letter-spacing: 0.02em; color: var(--cx-flyout-text-dim); user-select: none; }",
+    F.list + " { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }",
+    F.row + " {",
+    "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; box-sizing: border-box;",
+    "  margin: 0; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",
+    "}",
+    F.row + ":hover, " + F.row + ":focus-visible { background: var(--cx-flyout-row-hover); }",
+    F.row + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",
+    F.dot + " { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--cx-flyout-dot); visibility: hidden; }",
+    F.row + "[aria-current=\"true\"] " + F.dot + " { visibility: visible; }",
+    F.title + " { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }",
+    F.meta + " { flex: none; font-size: 11px; line-height: 16px; color: var(--cx-flyout-text-dim); font-variant-numeric: tabular-nums; }",
+    F.empty + " { padding: 14px 10px 16px; font-size: 12px; line-height: 18px; color: var(--cx-flyout-text-dim); }",
+    F.all + " {",
+    "  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 34px; box-sizing: border-box;",
+    "  margin: 2px 0 0; padding: 6px 10px; border: 0; border-top: 1px solid var(--cx-flyout-border); border-radius: 0 0 9px 9px;",
+    "  background: transparent; color: var(--cx-flyout-accent); font: inherit; font-size: 12px; line-height: 18px; cursor: pointer;",
+    "}",
+    F.all + ":hover, " + F.all + ":focus-visible { background: var(--cx-flyout-row-hover); }",
+    F.all + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",
+    "@media (prefers-reduced-motion: reduce) {",
+    "  " + F.root + " { animation: none !important; }",
+    "}",
+  ].join("\n");
+}

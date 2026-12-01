@@ -118,6 +118,16 @@ export const COMPOSER = {
 };
 
 /**
+ * 会话区（dsh-client-ui-conversation · ConversationContent，0.2.2 实测）。
+ * 对话根内联发布当前会话 id：`data-conversation-session={sessionId}`
+ * （ConversationContent.tsx:195）。最近会话浮层用它标记"当前会话"行。
+ */
+export const CONVERSATION = {
+  root: "[data-conversation-session]",
+  sessionAttr: "data-conversation-session",
+};
+
+/**
  * 应用外框（dsh-client-ui-layout · AppFrame，0.2.2 编译哈希实测）。
  * 会话卡（styles/conversation-card.js）与两级侧栏（styles/sidebar-levels.js）
  * 的结构签名与作用对象。
@@ -188,6 +198,14 @@ export const OWN_VARS = {
   fontCode: "--cx-font-code",
   anchorPanelHover: "--cx-panel-hover",
   railDelta: "--cx-rail-delta",
+  /** 最近会话浮层（styles/session-flyout.js 消费；值随主题载入 theme-tokens.js）。 */
+  flyoutSurface: "--cx-flyout-surface",
+  flyoutBorder: "--cx-flyout-border",
+  flyoutRowHover: "--cx-flyout-row-hover",
+  flyoutText: "--cx-flyout-text",
+  flyoutTextDim: "--cx-flyout-text-dim",
+  flyoutAccent: "--cx-flyout-accent",
+  flyoutDot: "--cx-flyout-dot",
 };
 
 /** 本插件自有的类名/属性（绝不与上游冲突，全部带 cx- 前缀）。 */
@@ -195,6 +213,10 @@ export const OWN = {
   hot: "cx-composer-hot",
   dragging: "cx-composer-dragging",
   panelSwitch: "cx-panel-switch",
+  /** 最近会话浮层（rail 图标悬停快速切换）。 */
+  flyout: "cx-session-flyout",
+  /** 浮层打开期间挂在 body 上：撤掉宿主 Tooltip，保证同一位置只有一层浮层。 */
+  flyoutOpen: "cx-flyout-open",
 };
 
 /**

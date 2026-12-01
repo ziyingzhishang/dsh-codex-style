@@ -1,0 +1,567 @@
+/* ==========================================================================
+ * 最近会话浮层（折叠 rail 上悬停「新会话」图标 → 弹出最近会话，一键切换）。
+ *
+ * 动机（2026-11-30 用户需求）：收起态侧栏只剩图标轨，切回旧会话必须先
+ * 展开、滚动、再点行；希望图标悬停就能直接切到最近用过的会话。
+ *
+ * 为什么必须用服务而不是 DOM：
+ *  - 宿主收起 settle 后把整个工作区/会话区卸载（SidebarRoot:
+ *    `wide = drawer || !collapsed || !settled`，settle 后 regionArea 显示
+ *    none），轨道里没有任何会话行可点；
+ *  - 故本模块只读宿主**公开客户端服务**：
+ *      sessions.list（快照：ids/byId/displayTitle/updatedAt/blank/origin）
+ *      workspaces.list（archivedSessionIds，过滤已归档）
+ *      uiWorkspace.openSession(id)（宿主唯一公开的会话导航入口；ISessions
+ *      明确"navigation belongs to view owners"）
+ *      layout.toggleSidebar()（底部「全部会话」展开侧栏）
+ *  - 任一服务缺失（宿主版本差异）⇒ 本模块安静不装，样式与主题不受影响
+ *    （fail-open：最坏退回宿主原行为，不阻断任何既有功能）。
+ *
+ * 交互时序：
+ *  - 悬停图标 320ms 打开（< 宿主 500ms Tooltip 延迟；打开即撤宿主 Tooltip，
+ *    保证同一位置只有一层浮层）；
+ *  - 指针在「图标 ↔ 浮层」之间移动有 180ms 宽限，不闪断；
+ *  - 键盘：聚焦图标（Tab）120ms 后打开；Esc 关闭并回焦图标；↑/↓ 在行间
+ *    移动；Tab 关闭；点外部/滚动/缩放/侧栏展开都会关闭（不留悬空浮层）。
+ *
+ * 性能约定（与全插件同标准）：
+ *  - 打开时一次 getBoundingClientRect（锚点定位），高度用 CSS 上限估算，
+ *    不读浮层自身布局；
+ *  - 事件全部 document 级委托，指针事件 passive；只有 pointerdown 捕获
+ *    阶段非 passive（需要在宿主处理前收起浮层）；
+ *  - 浮层正文每次重绘最多 10 行（上限常量），无子树扫描；
+ *  - 关闭即解绑订阅/观察器，卸载（dispose）后宿主行为原样恢复。
+ * ========================================================================== */
+import { SIDEBAR as S, CONVERSATION as C, OWN } from "../dom-contract.js";
+import { FLYOUT } from "../styles/session-flyout.js";
+
+/** 悬停意图延迟（ms）：短于宿主 Tooltip 的 500ms，避免两层浮层先后闪出。 */
+const OPEN_DELAY_MS = 320;
+/** 焦点进入触发按钮后的打开延迟（ms）：键盘用户不必等悬停意图。 */
+const FOCUS_OPEN_DELAY_MS = 120;
+/** 指针离开触发/浮层后的关闭宽限（ms）：跨 8px 缝隙不闪断。 */
+const CLOSE_DELAY_MS = 180;
+/** 最多展示的最近会话数。 */
+const MAX_ROWS = 10;
+/** 浮层与图标轨的水平间隙（px）。 */
+const GAP_X = 8;
+/** 浮层宽/高估算（与 styles/session-flyout.js 的 CSS 上限保持一致，仅用于定位）。 */
+const FLYOUT_WIDTH = 296;
+const FLYOUT_MAX_HEIGHT = 464;
+const FLYOUT_MAX_HEIGHT_RATIO = 0.62;
+/** 视口安全边距（px）。 */
+const EDGE = 12;
+/** rail 布局生效的最小视口宽度（与 rail 样式表的 @media 一致）。 */
+const RAIL_MEDIA = "(min-width: 768px)";
+
+/**
+ * 相对时间文案（纯函数，单测覆盖）。
+ * @param {number} updatedAt 最后更新时间（epoch ms）。
+ * @param {number} now 当前时间（epoch ms）。
+ * @param {{ justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} copy 文案表。
+ * @returns {string} 人类可读的时间标签。
+ */
+export function formatRelativeTime(updatedAt, now, copy) {
+  const stamp = typeof updatedAt === "number" && Number.isFinite(updatedAt) ? updatedAt : 0;
+  const delta = Math.max(0, now - stamp);
+  const minute = 60 * 1000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+  if (stamp === 0) return copy.justNow;
+  if (delta < minute) return copy.justNow;
+  if (delta < hour) return copy.minutes(Math.floor(delta / minute));
+  if (delta < day) return copy.hours(Math.floor(delta / hour));
+  if (delta < 30 * day) return copy.days(Math.floor(delta / day));
+  return copy.date(new Date(stamp));
+}
+
+/**
+ * 从宿主会话快照里挑出「最近会话」行（纯函数，单测覆盖）。
+ * 过滤：未归档、非空白草稿、非子代理会话；按 updatedAt 倒序，取前 limit 条。
+ * @param {{ ids?: string[], byId?: Record<string, any> } | undefined} snapshot sessions.list 快照。
+ * @param {{ archived?: string[] | Set<string>, currentId?: string | null, limit?: number }} [options] 过滤与上限。
+ * @returns {Array<{ id: string, title: string, updatedAt: number, current: boolean }>} 浮层行数据。
+ */
+export function pickRecentSessions(snapshot, options) {
+  const rows = [];
+  if (snapshot === undefined || snapshot === null) return rows;
+  if (!Array.isArray(snapshot.ids) || snapshot.byId === undefined) return rows;
+  const opts = options || {};
+  const archived = opts.archived instanceof Set ? opts.archived : new Set(opts.archived || []);
+  const currentId = typeof opts.currentId === "string" ? opts.currentId : null;
+  const limit = typeof opts.limit === "number" && opts.limit > 0 ? opts.limit : MAX_ROWS;
+  const byId = snapshot.byId;
+  for (const id of snapshot.ids) {
+    const row = byId[id];
+    if (row === undefined || row === null) continue;
+    if (row.blank === true) continue;
+    if (row.origin === "subagent") continue;
+    if (archived.has(id)) continue;
+    rows.push({
+      id,
+      title: typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
+      updatedAt: typeof row.updatedAt === "number" ? row.updatedAt : 0,
+      current: id === currentId,
+    });
+  }
+  rows.sort(function (left, right) {
+    if (right.updatedAt !== left.updatedAt) return right.updatedAt - left.updatedAt;
+    return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+  });
+  return rows.slice(0, limit);
+}
+
+/**
+ * 文案表（跟随文档语言）。
+ * @param {string} lang documentElement.lang。
+ * @returns {{ title: string, all: string, empty: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
+ */
+function copyFor(lang) {
+  const isZh = typeof lang === "string" && lang.toLowerCase().indexOf("zh") === 0;
+  if (isZh) {
+    return {
+      title: "最近会话",
+      all: "全部会话",
+      empty: "暂无最近会话",
+      justNow: "刚刚",
+      minutes: (n) => n + " 分钟前",
+      hours: (n) => n + " 小时前",
+      days: (n) => n + " 天前",
+      date: (d) => d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日",
+    };
+  }
+  return {
+    title: "Recent sessions",
+    all: "All sessions",
+    empty: "No recent sessions",
+    justNow: "just now",
+    minutes: (n) => n + "m ago",
+    hours: (n) => n + "h ago",
+    days: (n) => n + "d ago",
+    date: (d) => d.toISOString().slice(0, 10),
+  };
+}
+
+/**
+ * 安装最近会话浮层。
+ * @param {{ get?: (name: string, strict?: boolean) => any }} [ctx] 客户端根上下文（服务按需惰性解析）。
+ * @returns {() => void} 销毁函数（幂等安全）。
+ */
+export function installSessionFlyout(ctx) {
+  const doc = typeof document === "undefined" ? undefined : document;
+  const canRun = doc !== undefined
+    && typeof doc.querySelector === "function"
+    && typeof doc.addEventListener === "function"
+    && typeof window !== "undefined"
+    && typeof window.addEventListener === "function";
+  if (!canRun) return function () {};
+
+  /** @type {any} 当前打开的浮层状态（null = 关闭）。 */
+  let state = null;
+  /** @type {number | null} 打开意图计时器。 */
+  let openTimer = null;
+  /** @type {number | null} 关闭宽限计时器。 */
+  let closeTimer = null;
+  let disposed = false;
+
+  /**
+   * 惰性解析宿主客户端服务（未安装时返回 undefined，绝不抛错）。
+   * @param {string} name 服务名。
+   * @returns {any} 服务实例或 undefined。
+   */
+  const service = (name) => {
+    if (ctx === undefined || ctx === null || typeof ctx.get !== "function") return undefined;
+    try {
+      return ctx.get(name, false);
+    } catch (error) {
+      return undefined;
+    }
+  };
+
+  // 文案在每次打开时按 documentElement.lang 现取：locale 服务在插件安装之后
+  // 才把 lang 写成 zh-CN/en（dsh-client-locale:152-153），安装期快照会漏。
+  let copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
+
+  /** 清空打开意图计时器。 */
+  const cancelOpen = () => {
+    if (openTimer !== null) {
+      window.clearTimeout(openTimer);
+      openTimer = null;
+    }
+  };
+  /** 清空关闭宽限计时器。 */
+  const cancelClose = () => {
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  };
+
+  /**
+   * 是否处于「轨布局」：收起态 + 非抽屉 + 非 Windows 标题栏档 + 视口 ≥768px。
+   * 与 styles/rail.js 的门控同条件，避免在宽态/抽屉里弹出重复列表。
+   * @param {Element} button 触发按钮。
+   * @returns {boolean} 是否显示浮层。
+   */
+  const isRailMode = (button) => {
+    const root = button.closest(S.root);
+    if (root === null) return false;
+    if (!root.classList.contains(S.collapsed.slice(1))) return false;
+    if (root.hasAttribute(S.shortcutModal.slice(1, -1))) return false;
+    if (doc.documentElement.hasAttribute(S.windowsTitlebar.slice(1, -1))) return false;
+    if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches) return false;
+    return true;
+  };
+
+  /** 当前打开的会话 id（宿主在对话根内联发布）。 */
+  const currentSessionId = () => {
+    const root = doc.querySelector(C.root);
+    const id = root === null ? null : root.getAttribute(C.sessionAttr);
+    return typeof id === "string" && id !== "" ? id : null;
+  };
+
+  /** 打开一个会话（宿主公开导航入口）。 */
+  const activate = (id) => {
+    const uiWorkspace = service("uiWorkspace");
+    if (uiWorkspace === undefined || uiWorkspace === null || typeof uiWorkspace.openSession !== "function") return false;
+    try {
+      uiWorkspace.openSession(id);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  /**
+   * 构造浮层壳（不含行）。
+   * @param {boolean} includeAll 是否渲染底部「全部会话」（需 layout.toggleSidebar 可用）。
+   * @returns {{ root: Element, list: Element, all: Element | null }} 浮层节点。
+   */
+  const buildShell = (includeAll) => {
+    const root = doc.createElement("div");
+    root.className = FLYOUT.rootClass;
+    root.setAttribute("role", "dialog");
+    root.setAttribute("aria-label", copy.title);
+    root.setAttribute("data-cx-flyout", "");
+    const head = doc.createElement("div");
+    head.className = FLYOUT.headClass;
+    head.textContent = copy.title;
+    const list = doc.createElement("div");
+    list.className = FLYOUT.listClass;
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", copy.title);
+    root.appendChild(head);
+    root.appendChild(list);
+    let all = null;
+    if (includeAll) {
+      all = doc.createElement("button");
+      all.type = "button";
+      all.className = FLYOUT.allClass;
+      all.textContent = copy.all;
+      root.appendChild(all);
+    }
+    return { root, list, all };
+  };
+
+  /** 单行 DOM。 */
+  const buildRow = (entry) => {
+    const row = doc.createElement("button");
+    row.type = "button";
+    row.className = FLYOUT.rowClass;
+    row.setAttribute(FLYOUT.rowIdAttr, entry.id);
+    if (entry.current) row.setAttribute("aria-current", "true");
+    const dot = doc.createElement("span");
+    dot.className = FLYOUT.dotClass;
+    dot.setAttribute("aria-hidden", "true");
+    const title = doc.createElement("span");
+    title.className = FLYOUT.titleClass;
+    title.textContent = entry.title;
+    const meta = doc.createElement("span");
+    meta.className = FLYOUT.metaClass;
+    meta.textContent = formatRelativeTime(entry.updatedAt, Date.now(), copy);
+    row.appendChild(dot);
+    row.appendChild(title);
+    row.appendChild(meta);
+    row.addEventListener("click", () => {
+      activate(entry.id);
+      close();
+    });
+    return row;
+  };
+
+  /** 重绘行（订阅变更/首次打开时调用）。 */
+  const paint = () => {
+    if (state === null || disposed) return;
+    if (typeof state.button.isConnected === "boolean" && !state.button.isConnected) {
+      close();
+      return;
+    }
+    const sessions = service("sessions");
+    const list = sessions === undefined || sessions === null ? undefined : sessions.list;
+    const snapshot = list !== undefined && list !== null && typeof list.getSnapshot === "function" ? list.getSnapshot() : undefined;
+    const workspaces = service("workspaces");
+    const workspaceList = workspaces === undefined || workspaces === null ? undefined : workspaces.list;
+    const workspaceSnapshot = workspaceList !== undefined && workspaceList !== null && typeof workspaceList.getSnapshot === "function"
+      ? workspaceList.getSnapshot()
+      : undefined;
+    const archived = workspaceSnapshot !== undefined && Array.isArray(workspaceSnapshot.archivedSessionIds)
+      ? workspaceSnapshot.archivedSessionIds
+      : [];
+    const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS });
+    const fragment = doc.createDocumentFragment();
+    if (rows.length === 0) {
+      const empty = doc.createElement("div");
+      empty.className = FLYOUT.emptyClass;
+      empty.textContent = copy.empty;
+      fragment.appendChild(empty);
+    } else {
+      for (const entry of rows) fragment.appendChild(buildRow(entry));
+    }
+    state.list.replaceChildren(fragment);
+  };
+
+  /** 锚点定位（一次 rect：图标右上角，超出视口则上收）。 */
+  const place = (button, root) => {
+    const rect = button.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || 800;
+    const viewportWidth = window.innerWidth || 1200;
+    const estimate = Math.min(viewportHeight * FLYOUT_MAX_HEIGHT_RATIO, FLYOUT_MAX_HEIGHT);
+    let top = rect.top;
+    if (top + estimate > viewportHeight - EDGE) top = Math.max(EDGE, viewportHeight - EDGE - estimate);
+    let left = rect.right + GAP_X;
+    if (left + FLYOUT_WIDTH > viewportWidth - EDGE) left = Math.max(EDGE, viewportWidth - EDGE - FLYOUT_WIDTH);
+    root.style.left = Math.round(left) + "px";
+    root.style.top = Math.round(top) + "px";
+  };
+
+  /** 打开浮层（幂等：同按钮重复调用只重绘）。 */
+  const open = (button) => {
+    if (disposed) return;
+    if (state !== null && state.button === button) {
+      paint();
+      return;
+    }
+    close();
+    const sessions = service("sessions");
+    const uiWorkspace = service("uiWorkspace");
+    const canNavigate = uiWorkspace !== undefined && uiWorkspace !== null && typeof uiWorkspace.openSession === "function";
+    // 数据或导航任一缺失都不弹：弹出来点不动比不弹更糟（fail-open）。
+    if (sessions === undefined || sessions === null || !canNavigate) return;
+    const layout = service("layout");
+    const canExpand = layout !== undefined && layout !== null && typeof layout.toggleSidebar === "function";
+    copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
+    const shell = buildShell(canExpand);
+    state = { button, root: shell.root, list: shell.list, stops: [], observer: null };
+    if (shell.all !== null) {
+      shell.all.addEventListener("click", () => {
+        close();
+        try {
+          layout.toggleSidebar();
+        } catch (error) {
+          /* 展开失败不影响已完成的收起动作 */
+        }
+      });
+    }
+    paint();
+    doc.body.appendChild(shell.root);
+    place(button, shell.root);
+    doc.body.classList.add(OWN.flyoutOpen);
+    const list = sessions.list;
+    if (list !== undefined && list !== null && typeof list.subscribe === "function") {
+      try {
+        const stop = list.subscribe(paint);
+        if (typeof stop === "function") state.stops.push(stop);
+      } catch (error) {
+        /* 订阅失败仍可用（首次 paint 已渲染） */
+      }
+    }
+    const root = button.closest(S.root);
+    if (root !== null && typeof MutationObserver === "function") {
+      state.observer = new MutationObserver(() => {
+        if (state === null || root.classList.contains(S.collapsed.slice(1))) return;
+        close();
+      });
+      state.observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    }
+  };
+
+  /** 关闭浮层并释放订阅/观察器（幂等）。 */
+  const close = () => {
+    cancelOpen();
+    cancelClose();
+    if (state === null) return;
+    const current = state;
+    state = null;
+    if (current.observer !== null) current.observer.disconnect();
+    for (const stop of current.stops) {
+      try {
+        stop();
+      } catch (error) {
+        /* 单个订阅释放失败不阻断其余清理 */
+      }
+    }
+    if (current.root.parentNode !== null) current.root.parentNode.removeChild(current.root);
+    doc.body.classList.remove(OWN.flyoutOpen);
+  };
+
+  /**
+   * 安排打开（重复意图重置计时）。
+   * @param {Element} button 触发按钮。
+   * @param {number} [delay] 延迟（ms），缺省 OPEN_DELAY_MS。
+   */
+  const scheduleOpen = (button, delay) => {
+    cancelOpen();
+    cancelClose();
+    openTimer = window.setTimeout(() => {
+      openTimer = null;
+      if (disposed) return;
+      open(button);
+    }, delay === undefined ? OPEN_DELAY_MS : delay);
+  };
+
+  /** 安排关闭（宽限内再次进入会取消；同时撤销尚未落地的打开意图）。 */
+  const scheduleClose = () => {
+    cancelOpen();
+    cancelClose();
+    closeTimer = window.setTimeout(() => {
+      closeTimer = null;
+      close();
+    }, CLOSE_DELAY_MS);
+  };
+
+  /** 在行间移动焦点。 */
+  const moveFocus = (step) => {
+    if (state === null) return;
+    const rows = Array.prototype.slice.call(state.root.querySelectorAll(FLYOUT.row));
+    if (rows.length === 0) return;
+    const index = rows.indexOf(doc.activeElement);
+    const next = index === -1 ? 0 : Math.min(rows.length - 1, Math.max(0, index + step));
+    if (typeof rows[next].focus === "function") rows[next].focus();
+  };
+
+  const onPointerOver = (event) => {
+    if (disposed) return;
+    const target = event.target;
+    if (target === null || target === undefined || typeof target.closest !== "function") return;
+    if (state !== null && state.root.contains(target)) {
+      cancelClose();
+      return;
+    }
+    const button = target.closest(S.newSession);
+    if (button === null || !isRailMode(button)) return;
+    cancelClose();
+    if (state !== null && state.button === button) return;
+    scheduleOpen(button);
+  };
+
+  const onPointerOut = (event) => {
+    if (disposed) return;
+    const target = event.target;
+    if (target === null || target === undefined || typeof target.closest !== "function") return;
+    const inTrigger = target.closest(S.newSession) !== null;
+    const inFlyout = state !== null && state.root.contains(target);
+    if (!inTrigger && !inFlyout) return;
+    scheduleClose();
+  };
+
+  const onPointerDown = (event) => {
+    if (disposed || state === null) return;
+    const target = event.target;
+    if (target === null || target === undefined || typeof target.closest !== "function") return;
+    if (state.root.contains(target)) return;
+    close();
+  };
+
+  /** 点击外部/触发按钮本身即收起（键盘 Enter 与程序化点击不走 pointerdown）。 */
+  const onClick = (event) => {
+    if (disposed || state === null) return;
+    const target = event.target;
+    if (target !== null && target !== undefined && typeof state.root.contains === "function" && state.root.contains(target)) return;
+    close();
+  };
+
+  const onKeyDown = (event) => {
+    if (disposed) return;
+    const target = event.target;
+    if (target === null || target === undefined || typeof target.closest !== "function") return;
+    if (state === null) {
+      if (event.key !== "ArrowDown") return;
+      const button = target.closest(S.newSession);
+      if (button === null || !isRailMode(button)) return;
+      event.preventDefault();
+      open(button);
+      moveFocus(1);
+      return;
+    }
+    // Esc 一律关闭（悬停打开时焦点可能仍在 body，不做包含判断）
+    if (event.key === "Escape") {
+      event.preventDefault();
+      const button = state.button;
+      close();
+      if (typeof button.focus === "function") button.focus();
+      return;
+    }
+    if (state.root.contains(target) || target.closest(S.newSession) === state.button) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        moveFocus(event.key === "ArrowDown" ? 1 : -1);
+        return;
+      }
+      if (event.key === "Tab") close();
+    }
+  };
+
+  const onFocusIn = (event) => {
+    if (disposed) return;
+    const target = event.target;
+    if (target === null || target === undefined || typeof target.closest !== "function") return;
+    if (state !== null && state.root.contains(target)) {
+      cancelClose();
+      return;
+    }
+    const button = target.closest(S.newSession);
+    // 焦点离开「触发按钮 + 浮层」这一组：收起浮层（不遮挡新焦点处的操作）
+    if (button === null) {
+      if (state !== null) close();
+      return;
+    }
+    if (!isRailMode(button)) return;
+    cancelClose();
+    scheduleOpen(button, FOCUS_OPEN_DELAY_MS);
+  };
+
+  /** 视口变化：浮层位置/列表锚定会失效，直接收起（避免悬空错位）。 */
+  const onResize = () => {
+    if (state !== null) close();
+  };
+  /** 捕获阶段滚动：浮层自身列表的滚动不算（否则一滚就关）。 */
+  const onScroll = (event) => {
+    if (state === null) return;
+    const target = event.target;
+    if (target !== null && target !== undefined && typeof state.root.contains === "function" && state.root.contains(target)) return;
+    close();
+  };
+
+  doc.addEventListener("pointerover", onPointerOver, { passive: true });
+  doc.addEventListener("pointerout", onPointerOut, { passive: true });
+  doc.addEventListener("pointerdown", onPointerDown, true);
+  doc.addEventListener("click", onClick, true);
+  doc.addEventListener("keydown", onKeyDown, true);
+  doc.addEventListener("focusin", onFocusIn, true);
+  doc.addEventListener("scroll", onScroll, { capture: true, passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
+
+  return function () {
+    if (disposed) return;
+    disposed = true;
+    close();
+    doc.removeEventListener("pointerover", onPointerOver);
+    doc.removeEventListener("pointerout", onPointerOut);
+    doc.removeEventListener("pointerdown", onPointerDown, true);
+    doc.removeEventListener("click", onClick, true);
+    doc.removeEventListener("keydown", onKeyDown, true);
+    doc.removeEventListener("focusin", onFocusIn, true);
+    doc.removeEventListener("scroll", onScroll, { capture: true });
+    window.removeEventListener("resize", onResize);
+  };
+}

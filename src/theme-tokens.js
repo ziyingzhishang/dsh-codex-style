@@ -123,8 +123,25 @@ export const TOKENS = {
   "--dsw-alias-toast-bg": { light: "#2B2822", dark: "#F5F1E8" },
   "--dsw-alias-toast-label": { light: "#FBFAF7", dark: "#1A1815" },
   "--dsw-alias-tooltip-bg": { light: "#2B2822", dark: "#F5F1E8" },
+  // 【v1.10.8 修正】宿主 --dsw-alias-tooltip-label 在两种主题下都是冷白
+  // （design-platform.css:304/458 = neutral-bluish-00），靠深色 tooltip 底
+  // 才读得出来；本插件把 dark 的 tooltip 底暖化成了 #F5F1E8（近白）却没接管
+  // label ⇒ 深色主题下宿主 Tooltip 白字白底、完全不可见（用户 2026-11-30
+  // 反馈"悬浮 tips 文字与背景融为一体"）。浅色底 #2B2822 保持白字可读。
+  "--dsw-alias-tooltip-label": { light: "#FBFAF7", dark: "#1A1815" },
   "--dsw-alias-tooltip-key-bg": { light: "#464136", dark: "#FFF6E8" },
   "--dsw-alias-switch-thumb": { light: "#FFFFFF", dark: "#B8B0A0" },
+
+  /* ---- 最近会话浮层（rail 图标悬停快速切换；自有 --cx-* 随主题双档发布）----
+   * 与 menu 同料：暖白/暖墨纸面 + 发丝描边 + 大圆角，靠 alpha 面 + 投影漂浮。
+   * 行悬停用暖灰、当前会话用珊瑚点标记（不改文字色，保持标题对比 ≥ AA）。 */
+  "--cx-flyout-surface": { light: "#FFFDF8FA", dark: "#2A2620FA" },
+  "--cx-flyout-border": { light: "#E7E1D4", dark: "#FFFFFF24" },
+  "--cx-flyout-row-hover": { light: "#F1EDE4", dark: "#FFFFFF12" },
+  "--cx-flyout-text": { light: "#24211C", dark: "#F2EDE2" },
+  "--cx-flyout-text-dim": { light: "#6F6A5E", dark: "#A39C8F" },
+  "--cx-flyout-accent": { light: "#C34E33", dark: "#F08A6B" },
+  "--cx-flyout-dot": { light: "#C34E33", dark: "#F08A6B" },
 
   /* ---- 滚动条 ---- */
   "--dsw-alias-scrollbar-bg-l1": { light: "#D8D2C4", dark: "#4A453C" },

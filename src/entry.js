@@ -21,8 +21,10 @@ import { composerCss } from "./styles/composer.js";
 import { cardCss } from "./styles/conversation-card.js";
 import { sidebarLevelsCss } from "./styles/sidebar-levels.js";
 import { panelSwitchCss } from "./styles/panel-switch.js";
+import { sessionFlyoutCss } from "./styles/session-flyout.js";
 import { installComposerResize } from "./features/composer-resize.js";
 import { installPanelSwitchGuard } from "./features/panel-switch.js";
+import { installSessionFlyout } from "./features/session-flyout.js";
 
 /**
  * 资源注册表（单处维护：effect 标签由本表自动拼接，新增资源只改这里）。
@@ -49,6 +51,19 @@ const INSTALLABLES = [
     install: () => {
       const releaseCss = insertStylesheet(panelSwitchCss());
       const releaseFeature = installPanelSwitchGuard();
+      return function () {
+        releaseFeature();
+        releaseCss();
+      };
+    },
+  },
+  {
+    // 最近会话浮层：样式 + 行为；服务缺失（宿主版本差异）时行为模块自行
+    // no-op（fail-open），样式表仍挂载（无浮层即无消费者，不影响宿主）。
+    label: "recent-session flyout",
+    install: (ctx) => {
+      const releaseCss = insertStylesheet(sessionFlyoutCss());
+      const releaseFeature = installSessionFlyout(ctx);
       return function () {
         releaseFeature();
         releaseCss();

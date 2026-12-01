@@ -3,8 +3,10 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import {
   SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, COMPOSER as P,
-  APPFRAME as F, FRAME_ATTRS as FA, LEADING as L, RIGHTBAR as R, OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
+  APPFRAME as F, FRAME_ATTRS as FA, LEADING as L, RIGHTBAR as R, CONVERSATION as CV,
+  OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
 } from "../src/dom-contract.js";
+import { FLYOUT } from "../src/styles/session-flyout.js";
 /** Self-contained smoke test: node packages/codex-style/test/smoke.mjs (no deps).
  *
  * 2026-11-26 会诊后改造（arch-3/arch-4）：
@@ -231,9 +233,10 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const cardSheets = byMarker(F.centerCol + " { background: var(--dsw-specific-sidebar-fill)");
   const levelsSheets = byMarker(F.sidebarCol + " " + S.root);
   const panelSheets = byMarker("." + OWN.panelSwitch + " { transition: none");
-  if (createdStyles.length === 6) ok("six stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels + panel-switch)");
-  else fail("expected 6 stylesheets, got " + createdStyles.length);
-  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets]]) {
+  const flyoutSheets = byMarker(FLYOUT.root + " {");
+  if (createdStyles.length === 7) ok("seven stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels + panel-switch + session-flyout)");
+  else fail("expected 7 stylesheets, got " + createdStyles.length);
+  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets], ["session-flyout", flyoutSheets]]) {
     if (list.length === 1) ok(`stylesheet '${name}' present exactly once`);
     else fail(`stylesheet '${name}' count = ${list.length} (expected 1)`);
   }
@@ -543,6 +546,67 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (!/transition\s*:\s*none/.test(moduleText) && !/style\.transition/.test(moduleText)) ok("panel-switch writes no global inline transition override (class-scoped only)");
   else fail("panel-switch must not write inline transition overrides");
 
+  // ---- 最近会话浮层 CSS（rail 悬停新会话 → 最近 10 条快速切换，2026-11-30）----
+  const flyoutCss = (flyoutSheets[0] || {}).textContent || "";
+  for (const marker of [FLYOUT.root, FLYOUT.row, FLYOUT.title, FLYOUT.meta, FLYOUT.dot, FLYOUT.all, FLYOUT.empty,
+    OWN.flyoutOpen, "--cx-flyout-surface", "--cx-flyout-border", "--cx-flyout-row-hover",
+    "--cx-flyout-text", "--cx-flyout-dot", "min-height: 40px", "prefers-reduced-motion"]) {
+    if (!flyoutCss.includes(marker)) fail("session-flyout CSS missing marker: " + marker);
+  }
+  ok("session-flyout CSS: warm floating card, 40px rows (pointer target), reduced-motion guard");
+  // 单层浮层契约：打开期间撤掉宿主 Tooltip（宿主对新会话按钮带 500ms Tooltip）
+  const layerLine = flyoutCss.split("\n").find((l) => l.includes("body." + OWN.flyoutOpen) && l.includes("[role=\"tooltip\"]"));
+  if (layerLine && layerLine.includes("display: none !important")) ok("session-flyout suppresses the host Tooltip while open (single floating layer, host 500ms tooltip)");
+  else fail("session-flyout must hide host [role=tooltip] while open: " + String(layerLine).slice(0, 140));
+  // 定位契约：fixed 浮层（不受侧栏滚动/裁剪影响）
+  if (flyoutCss.includes("position: fixed") && flyoutCss.includes("z-index: 120")) ok("session-flyout is viewport-fixed above rail chrome (z-index 120)");
+  else fail("session-flyout must be position: fixed with a z-index above the rail");
+
+  // ---- 最近会话浮层行为（源码断言：只读服务 + 只用一个 rect + 无全局 class churn） ----
+  const flyoutModule = readFileSync(`${PKG_DIR}/src/features/session-flyout.js`, "utf8");
+  for (const marker of ["sessions", "workspaces", "uiWorkspace", "layout", "openSession", "archivedSessionIds",
+    "CONVERSATION as C", "C.root", "C.sessionAttr", "formatRelativeTime", "pickRecentSessions", "MAX_ROWS = 10", "Escape", "ArrowDown"]) {
+    if (!flyoutModule.includes(marker)) fail("session-flyout JS missing marker: " + marker);
+  }
+  ok("session-flyout JS: reads host services only (sessions/workspaces/uiWorkspace/layout), 10-row cap, keyboard nav");
+  if (flyoutModule.includes("document.documentElement.classList")) fail("session-flyout must not churn documentElement classes");
+  else ok("session-flyout keeps body-level class only (no documentElement churn)");
+  // 无资源泄漏契约：订阅/观察器在 close/dispose 中释放
+  if (flyoutModule.includes("disconnect()") && flyoutModule.includes("removeEventListener")) ok("session-flyout releases observer + listeners on dispose");
+  else fail("session-flyout teardown incomplete (observer/listener release)");
+
+  // ---- 浮层 token 契约（v1.10.8 用户反馈"悬浮 tips 白字白底不可见"）----
+  {
+    const T = capturedTokens || {};
+    const label = T["--dsw-alias-tooltip-label"];
+    // 宿主两种主题都把 tooltip label 定为冷白（neutral-bluish-00），靠深底读出；
+    // 插件把 dark 的 tooltip 底暖化成近白（#F5F1E8），必须同时接管 label，
+    // 否则深色主题下白字白底 = 完全不可见。
+    const labelOk = label !== undefined
+      && typeof label.light === "string" && typeof label.dark === "string"
+      && label.dark !== "#FFFFFF";
+    if (labelOk) ok(`tooltip label overridden for the warm near-white ground (light ${label.light} / dark ${label.dark})`);
+    else fail("--dsw-alias-tooltip-label missing (host cold-white label on warm near-white tooltip = invisible)");
+    if (labelOk) {
+      for (const mode of ["light", "dark"]) {
+        const ground = T["--dsw-alias-tooltip-bg"];
+        const ratio = ground === undefined ? 0 : contrast(label[mode], ground[mode]);
+        if (ratio < 4.5) fail(`tooltip label contrast ${mode} = ${ratio.toFixed(2)}:1 (< 4.5)`);
+      }
+    }
+    let flyoutTokenBad = 0;
+    for (const key of ["--cx-flyout-surface", "--cx-flyout-border", "--cx-flyout-row-hover",
+      "--cx-flyout-text", "--cx-flyout-text-dim", "--cx-flyout-accent", "--cx-flyout-dot"]) {
+      const value = T[key];
+      if (value === undefined || typeof value.light !== "string" || typeof value.dark !== "string") {
+        flyoutTokenBad++;
+        console.log("  missing flyout token:", key);
+      }
+    }
+    if (flyoutTokenBad === 0) ok("flyout surface/text/hover/accent/dot tokens defined for both palettes");
+    else fail(`${flyoutTokenBad} flyout token(s) missing`);
+  }
+
   for (const sheet of [railSheets[0], composerSheets[0]]) {
     const t = (sheet || {}).textContent || "";
     if (t.includes("@supports selector(:has(*)) and selector(&)")) ok("gated stylesheet probes both :has() and nesting support");
@@ -576,7 +640,9 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     offsetHeight: count(/offsetHeight/g),
     scrollHeight: count(/scrollHeight/g),
   };
-  const layoutBudget = { getBoundingClientRect: 1, clientHeight: 2, getComputedStyle: 0, offsetTop: 0, offsetHeight: 0, scrollHeight: 0 };
+  // getBoundingClientRect 预算 2：① composer 探针 1 处；②最近会话浮层打开时
+  // 锚点定位 1 处（仅用户悬停/焦点手势时触发，非逐帧）。
+  const layoutBudget = { getBoundingClientRect: 2, clientHeight: 2, getComputedStyle: 0, offsetTop: 0, offsetHeight: 0, scrollHeight: 0 };
   let layoutBad = 0;
   for (const [api, budget] of Object.entries(layoutBudget)) {
     if (layoutCounts[api] > budget) { layoutBad++; console.log(`  layout read over budget: ${api}=${layoutCounts[api]} > ${budget}`); }

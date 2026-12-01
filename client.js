@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.7 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.8 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"4dc8ef015840358fc72ba5c969f11655f6b5fe0aa2335a01e97f79c8864fdab8","src/entry.js":"f57165b8fc140485ac590600a497e05dd4722e94ecf2c426e43f12620cf296bf","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"0cbfbb0a96ee8510dfc33765bbf425734e00fc54a6718fda1b9c5c6bc5575cb9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"c8873cb59a83f41abd78989b97bb326661fa9c8e0c1357bae27f5e821030033e"}
+ * src-manifest: {"src/dom-contract.js":"9592a53c877fe8899910f8e558aeb3c987555c1c4ffa8543c85f1fc98daf9852","src/entry.js":"67d9cae9bda2d8b61f9ec765525950a4cfadb23cc362871706f4e2c11fb97e79","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"2be51a99e268ecd9006a4ca797762d3bfb5e3229070933aea40bc20e14f8ac4b","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"5fa02a524c094caf4a88082512e0cf21ae900bf95cb59f749b13c1a020e96173","src/styles/session-flyout.js":"7ef0ae0a9f7a6ebc796027483cc133109da5015af16efeba648b7ae6fb5fb5d4","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -103,6 +103,10 @@ window.__ModuleLoader__.load({
         scroll: ".JZLxKW_scroll",
         input: ".JZLxKW_input"
       };
+      var CONVERSATION = {
+        root: "[data-conversation-session]",
+        sessionAttr: "data-conversation-session"
+      };
       var APPFRAME = {
         frame: ".PIRFFq_frame",
         sidebarCol: ".PIRFFq_sidebarCol",
@@ -136,7 +140,11 @@ window.__ModuleLoader__.load({
       var OWN = {
         hot: "cx-composer-hot",
         dragging: "cx-composer-dragging",
-        panelSwitch: "cx-panel-switch"
+        panelSwitch: "cx-panel-switch",
+        /** 最近会话浮层（rail 图标悬停快速切换）。 */
+        flyout: "cx-session-flyout",
+        /** 浮层打开期间挂在 body 上：撤掉宿主 Tooltip，保证同一位置只有一层浮层。 */
+        flyoutOpen: "cx-flyout-open"
       };
       var STORAGE_KEYS = {
         composerHeight: "cx-composer-height",
@@ -253,8 +261,24 @@ window.__ModuleLoader__.load({
         "--dsw-alias-toast-bg": { light: "#2B2822", dark: "#F5F1E8" },
         "--dsw-alias-toast-label": { light: "#FBFAF7", dark: "#1A1815" },
         "--dsw-alias-tooltip-bg": { light: "#2B2822", dark: "#F5F1E8" },
+        // 【v1.10.8 修正】宿主 --dsw-alias-tooltip-label 在两种主题下都是冷白
+        // （design-platform.css:304/458 = neutral-bluish-00），靠深色 tooltip 底
+        // 才读得出来；本插件把 dark 的 tooltip 底暖化成了 #F5F1E8（近白）却没接管
+        // label ⇒ 深色主题下宿主 Tooltip 白字白底、完全不可见（用户 2026-11-30
+        // 反馈"悬浮 tips 文字与背景融为一体"）。浅色底 #2B2822 保持白字可读。
+        "--dsw-alias-tooltip-label": { light: "#FBFAF7", dark: "#1A1815" },
         "--dsw-alias-tooltip-key-bg": { light: "#464136", dark: "#FFF6E8" },
         "--dsw-alias-switch-thumb": { light: "#FFFFFF", dark: "#B8B0A0" },
+        /* ---- 最近会话浮层（rail 图标悬停快速切换；自有 --cx-* 随主题双档发布）----
+         * 与 menu 同料：暖白/暖墨纸面 + 发丝描边 + 大圆角，靠 alpha 面 + 投影漂浮。
+         * 行悬停用暖灰、当前会话用珊瑚点标记（不改文字色，保持标题对比 ≥ AA）。 */
+        "--cx-flyout-surface": { light: "#FFFDF8FA", dark: "#2A2620FA" },
+        "--cx-flyout-border": { light: "#E7E1D4", dark: "#FFFFFF24" },
+        "--cx-flyout-row-hover": { light: "#F1EDE4", dark: "#FFFFFF12" },
+        "--cx-flyout-text": { light: "#24211C", dark: "#F2EDE2" },
+        "--cx-flyout-text-dim": { light: "#6F6A5E", dark: "#A39C8F" },
+        "--cx-flyout-accent": { light: "#C34E33", dark: "#F08A6B" },
+        "--cx-flyout-dot": { light: "#C34E33", dark: "#F08A6B" },
         /* ---- 滚动条 ---- */
         "--dsw-alias-scrollbar-bg-l1": { light: "#D8D2C4", dark: "#4A453C" },
         "--dsw-alias-scrollbar-bg-l2": { light: "#D8D2C4", dark: "#4A453C" },
@@ -439,10 +463,10 @@ window.__ModuleLoader__.load({
           // 做到「任何状态下同一元素只有一层浮层」。
           "  @supports (anchor-name: --cx-panel-hover) {",
           "    " + tipAnchorSel + " { anchor-name: --cx-panel-hover; }",
-          "    " + tipAfterSel + " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+          "    " + tipAfterSel + " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
           "  }",
           "  @supports not (anchor-name: --cx-panel-hover) {",
-          "    " + tipAfterSel + " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-toast-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+          "    " + tipAfterSel + " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
           "  }",
           // 收起稳态：宿主 Tooltip 启用 → 撤掉插件自绘（transition 期 .fading 不撤，
           // 那一段宿主 wide 仍为 true，插件浮层仍是唯一来源，避免闪断）
@@ -640,6 +664,75 @@ window.__ModuleLoader__.load({
         ].join("\n");
       }
       __name(panelSwitchCss, "panelSwitchCss");
+
+      // src/styles/session-flyout.js
+      var FLYOUT = {
+        root: ".cx-flyout",
+        rootClass: "cx-flyout",
+        head: ".cx-flyout-head",
+        headClass: "cx-flyout-head",
+        list: ".cx-flyout-list",
+        listClass: "cx-flyout-list",
+        row: ".cx-flyout-row",
+        rowClass: "cx-flyout-row",
+        title: ".cx-flyout-title",
+        titleClass: "cx-flyout-title",
+        meta: ".cx-flyout-meta",
+        metaClass: "cx-flyout-meta",
+        dot: ".cx-flyout-dot",
+        dotClass: "cx-flyout-dot",
+        empty: ".cx-flyout-empty",
+        emptyClass: "cx-flyout-empty",
+        all: ".cx-flyout-all",
+        allClass: "cx-flyout-all",
+        /** 行上的会话 id 属性（点击/键盘处理时读回）。 */
+        rowIdAttr: "data-cx-session-id"
+      };
+      function sessionFlyoutCss() {
+        const F = FLYOUT;
+        return [
+          "/* ===== @local/codex-style \xB7 \u6700\u8FD1\u4F1A\u8BDD\u6D6E\u5C42\uFF08rail \u56FE\u6807\u60AC\u505C\u5FEB\u901F\u5207\u6362\uFF09 ===== */",
+          // 浮层打开期间让位宿主 Tooltip：宿主「新会话」按钮自带 500ms Tooltip，
+          // 与本浮层同一位置（轨右），不撤就会双层叠字（2026-11-27 双浮层修正在
+          // 轨内浮层的同名约定，此处沿用到 body 级浮层）。
+          "body." + OWN.flyoutOpen + ' [role="tooltip"] { display: none !important; }',
+          F.root + " {",
+          "  position: fixed; z-index: 120; box-sizing: border-box; width: 296px; max-height: min(62vh, 464px); padding: 6px; display: flex; flex-direction: column; gap: 2px;",
+          "  border: 1px solid var(--cx-flyout-border); border-radius: 14px;",
+          "  background: var(--cx-flyout-surface);",
+          "  box-shadow: 0 18px 44px rgba(28, 22, 12, 0.18), 0 2px 8px rgba(28, 22, 12, 0.10);",
+          "  backdrop-filter: blur(24px) saturate(1.08); -webkit-backdrop-filter: blur(24px) saturate(1.08);",
+          "  color: var(--cx-flyout-text); font-size: 12px; line-height: 18px; font-family: inherit;",
+          "  overscroll-behavior: contain;",
+          "  animation: cx-flyout-in 120ms var(--ds-ease-in-out, ease-out) both;",
+          "}",
+          "@keyframes cx-flyout-in { from { opacity: 0; transform: translateX(-4px); } }",
+          F.head + " { padding: 6px 10px 4px; font-size: 12px; line-height: 18px; letter-spacing: 0.02em; color: var(--cx-flyout-text-dim); user-select: none; }",
+          F.list + " { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }",
+          F.row + " {",
+          "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; box-sizing: border-box;",
+          "  margin: 0; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",
+          "}",
+          F.row + ":hover, " + F.row + ":focus-visible { background: var(--cx-flyout-row-hover); }",
+          F.row + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",
+          F.dot + " { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--cx-flyout-dot); visibility: hidden; }",
+          F.row + '[aria-current="true"] ' + F.dot + " { visibility: visible; }",
+          F.title + " { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }",
+          F.meta + " { flex: none; font-size: 11px; line-height: 16px; color: var(--cx-flyout-text-dim); font-variant-numeric: tabular-nums; }",
+          F.empty + " { padding: 14px 10px 16px; font-size: 12px; line-height: 18px; color: var(--cx-flyout-text-dim); }",
+          F.all + " {",
+          "  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 34px; box-sizing: border-box;",
+          "  margin: 2px 0 0; padding: 6px 10px; border: 0; border-top: 1px solid var(--cx-flyout-border); border-radius: 0 0 9px 9px;",
+          "  background: transparent; color: var(--cx-flyout-accent); font: inherit; font-size: 12px; line-height: 18px; cursor: pointer;",
+          "}",
+          F.all + ":hover, " + F.all + ":focus-visible { background: var(--cx-flyout-row-hover); }",
+          F.all + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",
+          "@media (prefers-reduced-motion: reduce) {",
+          "  " + F.root + " { animation: none !important; }",
+          "}"
+        ].join("\n");
+      }
+      __name(sessionFlyoutCss, "sessionFlyoutCss");
 
       // src/features/composer-resize.js
       var MIN_ROWS = 3;
@@ -974,6 +1067,428 @@ window.__ModuleLoader__.load({
       }
       __name(installPanelSwitchGuard, "installPanelSwitchGuard");
 
+      // src/features/session-flyout.js
+      var OPEN_DELAY_MS = 320;
+      var FOCUS_OPEN_DELAY_MS = 120;
+      var CLOSE_DELAY_MS = 180;
+      var MAX_ROWS = 10;
+      var GAP_X = 8;
+      var FLYOUT_WIDTH = 296;
+      var FLYOUT_MAX_HEIGHT = 464;
+      var FLYOUT_MAX_HEIGHT_RATIO = 0.62;
+      var EDGE = 12;
+      var RAIL_MEDIA = "(min-width: 768px)";
+      function formatRelativeTime(updatedAt, now, copy) {
+        const stamp = typeof updatedAt === "number" && Number.isFinite(updatedAt) ? updatedAt : 0;
+        const delta = Math.max(0, now - stamp);
+        const minute = 60 * 1e3;
+        const hour = 60 * minute;
+        const day = 24 * hour;
+        if (stamp === 0) return copy.justNow;
+        if (delta < minute) return copy.justNow;
+        if (delta < hour) return copy.minutes(Math.floor(delta / minute));
+        if (delta < day) return copy.hours(Math.floor(delta / hour));
+        if (delta < 30 * day) return copy.days(Math.floor(delta / day));
+        return copy.date(new Date(stamp));
+      }
+      __name(formatRelativeTime, "formatRelativeTime");
+      function pickRecentSessions(snapshot, options) {
+        const rows = [];
+        if (snapshot === void 0 || snapshot === null) return rows;
+        if (!Array.isArray(snapshot.ids) || snapshot.byId === void 0) return rows;
+        const opts = options || {};
+        const archived = opts.archived instanceof Set ? opts.archived : new Set(opts.archived || []);
+        const currentId = typeof opts.currentId === "string" ? opts.currentId : null;
+        const limit = typeof opts.limit === "number" && opts.limit > 0 ? opts.limit : MAX_ROWS;
+        const byId = snapshot.byId;
+        for (const id of snapshot.ids) {
+          const row = byId[id];
+          if (row === void 0 || row === null) continue;
+          if (row.blank === true) continue;
+          if (row.origin === "subagent") continue;
+          if (archived.has(id)) continue;
+          rows.push({
+            id,
+            title: typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
+            updatedAt: typeof row.updatedAt === "number" ? row.updatedAt : 0,
+            current: id === currentId
+          });
+        }
+        rows.sort(function(left, right) {
+          if (right.updatedAt !== left.updatedAt) return right.updatedAt - left.updatedAt;
+          return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+        });
+        return rows.slice(0, limit);
+      }
+      __name(pickRecentSessions, "pickRecentSessions");
+      function copyFor(lang) {
+        const isZh = typeof lang === "string" && lang.toLowerCase().indexOf("zh") === 0;
+        if (isZh) {
+          return {
+            title: "\u6700\u8FD1\u4F1A\u8BDD",
+            all: "\u5168\u90E8\u4F1A\u8BDD",
+            empty: "\u6682\u65E0\u6700\u8FD1\u4F1A\u8BDD",
+            justNow: "\u521A\u521A",
+            minutes: /* @__PURE__ */ __name((n) => n + " \u5206\u949F\u524D", "minutes"),
+            hours: /* @__PURE__ */ __name((n) => n + " \u5C0F\u65F6\u524D", "hours"),
+            days: /* @__PURE__ */ __name((n) => n + " \u5929\u524D", "days"),
+            date: /* @__PURE__ */ __name((d) => d.getFullYear() + " \u5E74 " + (d.getMonth() + 1) + " \u6708 " + d.getDate() + " \u65E5", "date")
+          };
+        }
+        return {
+          title: "Recent sessions",
+          all: "All sessions",
+          empty: "No recent sessions",
+          justNow: "just now",
+          minutes: /* @__PURE__ */ __name((n) => n + "m ago", "minutes"),
+          hours: /* @__PURE__ */ __name((n) => n + "h ago", "hours"),
+          days: /* @__PURE__ */ __name((n) => n + "d ago", "days"),
+          date: /* @__PURE__ */ __name((d) => d.toISOString().slice(0, 10), "date")
+        };
+      }
+      __name(copyFor, "copyFor");
+      function installSessionFlyout(ctx) {
+        const doc = typeof document === "undefined" ? void 0 : document;
+        const canRun = doc !== void 0 && typeof doc.querySelector === "function" && typeof doc.addEventListener === "function" && typeof window !== "undefined" && typeof window.addEventListener === "function";
+        if (!canRun) return function() {
+        };
+        let state = null;
+        let openTimer = null;
+        let closeTimer = null;
+        let disposed = false;
+        const service = /* @__PURE__ */ __name((name) => {
+          if (ctx === void 0 || ctx === null || typeof ctx.get !== "function") return void 0;
+          try {
+            return ctx.get(name, false);
+          } catch (error) {
+            return void 0;
+          }
+        }, "service");
+        let copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
+        const cancelOpen = /* @__PURE__ */ __name(() => {
+          if (openTimer !== null) {
+            window.clearTimeout(openTimer);
+            openTimer = null;
+          }
+        }, "cancelOpen");
+        const cancelClose = /* @__PURE__ */ __name(() => {
+          if (closeTimer !== null) {
+            window.clearTimeout(closeTimer);
+            closeTimer = null;
+          }
+        }, "cancelClose");
+        const isRailMode = /* @__PURE__ */ __name((button) => {
+          const root = button.closest(SIDEBAR.root);
+          if (root === null) return false;
+          if (!root.classList.contains(SIDEBAR.collapsed.slice(1))) return false;
+          if (root.hasAttribute(SIDEBAR.shortcutModal.slice(1, -1))) return false;
+          if (doc.documentElement.hasAttribute(SIDEBAR.windowsTitlebar.slice(1, -1))) return false;
+          if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches) return false;
+          return true;
+        }, "isRailMode");
+        const currentSessionId = /* @__PURE__ */ __name(() => {
+          const root = doc.querySelector(CONVERSATION.root);
+          const id = root === null ? null : root.getAttribute(CONVERSATION.sessionAttr);
+          return typeof id === "string" && id !== "" ? id : null;
+        }, "currentSessionId");
+        const activate = /* @__PURE__ */ __name((id) => {
+          const uiWorkspace = service("uiWorkspace");
+          if (uiWorkspace === void 0 || uiWorkspace === null || typeof uiWorkspace.openSession !== "function") return false;
+          try {
+            uiWorkspace.openSession(id);
+            return true;
+          } catch (error) {
+            return false;
+          }
+        }, "activate");
+        const buildShell = /* @__PURE__ */ __name((includeAll) => {
+          const root = doc.createElement("div");
+          root.className = FLYOUT.rootClass;
+          root.setAttribute("role", "dialog");
+          root.setAttribute("aria-label", copy.title);
+          root.setAttribute("data-cx-flyout", "");
+          const head = doc.createElement("div");
+          head.className = FLYOUT.headClass;
+          head.textContent = copy.title;
+          const list = doc.createElement("div");
+          list.className = FLYOUT.listClass;
+          list.setAttribute("role", "group");
+          list.setAttribute("aria-label", copy.title);
+          root.appendChild(head);
+          root.appendChild(list);
+          let all = null;
+          if (includeAll) {
+            all = doc.createElement("button");
+            all.type = "button";
+            all.className = FLYOUT.allClass;
+            all.textContent = copy.all;
+            root.appendChild(all);
+          }
+          return { root, list, all };
+        }, "buildShell");
+        const buildRow = /* @__PURE__ */ __name((entry) => {
+          const row = doc.createElement("button");
+          row.type = "button";
+          row.className = FLYOUT.rowClass;
+          row.setAttribute(FLYOUT.rowIdAttr, entry.id);
+          if (entry.current) row.setAttribute("aria-current", "true");
+          const dot = doc.createElement("span");
+          dot.className = FLYOUT.dotClass;
+          dot.setAttribute("aria-hidden", "true");
+          const title = doc.createElement("span");
+          title.className = FLYOUT.titleClass;
+          title.textContent = entry.title;
+          const meta = doc.createElement("span");
+          meta.className = FLYOUT.metaClass;
+          meta.textContent = formatRelativeTime(entry.updatedAt, Date.now(), copy);
+          row.appendChild(dot);
+          row.appendChild(title);
+          row.appendChild(meta);
+          row.addEventListener("click", () => {
+            activate(entry.id);
+            close();
+          });
+          return row;
+        }, "buildRow");
+        const paint = /* @__PURE__ */ __name(() => {
+          if (state === null || disposed) return;
+          if (typeof state.button.isConnected === "boolean" && !state.button.isConnected) {
+            close();
+            return;
+          }
+          const sessions = service("sessions");
+          const list = sessions === void 0 || sessions === null ? void 0 : sessions.list;
+          const snapshot = list !== void 0 && list !== null && typeof list.getSnapshot === "function" ? list.getSnapshot() : void 0;
+          const workspaces = service("workspaces");
+          const workspaceList = workspaces === void 0 || workspaces === null ? void 0 : workspaces.list;
+          const workspaceSnapshot = workspaceList !== void 0 && workspaceList !== null && typeof workspaceList.getSnapshot === "function" ? workspaceList.getSnapshot() : void 0;
+          const archived = workspaceSnapshot !== void 0 && Array.isArray(workspaceSnapshot.archivedSessionIds) ? workspaceSnapshot.archivedSessionIds : [];
+          const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS });
+          const fragment = doc.createDocumentFragment();
+          if (rows.length === 0) {
+            const empty = doc.createElement("div");
+            empty.className = FLYOUT.emptyClass;
+            empty.textContent = copy.empty;
+            fragment.appendChild(empty);
+          } else {
+            for (const entry of rows) fragment.appendChild(buildRow(entry));
+          }
+          state.list.replaceChildren(fragment);
+        }, "paint");
+        const place = /* @__PURE__ */ __name((button, root) => {
+          const rect = button.getBoundingClientRect();
+          const viewportHeight = window.innerHeight || 800;
+          const viewportWidth = window.innerWidth || 1200;
+          const estimate = Math.min(viewportHeight * FLYOUT_MAX_HEIGHT_RATIO, FLYOUT_MAX_HEIGHT);
+          let top = rect.top;
+          if (top + estimate > viewportHeight - EDGE) top = Math.max(EDGE, viewportHeight - EDGE - estimate);
+          let left = rect.right + GAP_X;
+          if (left + FLYOUT_WIDTH > viewportWidth - EDGE) left = Math.max(EDGE, viewportWidth - EDGE - FLYOUT_WIDTH);
+          root.style.left = Math.round(left) + "px";
+          root.style.top = Math.round(top) + "px";
+        }, "place");
+        const open = /* @__PURE__ */ __name((button) => {
+          if (disposed) return;
+          if (state !== null && state.button === button) {
+            paint();
+            return;
+          }
+          close();
+          const sessions = service("sessions");
+          const uiWorkspace = service("uiWorkspace");
+          const canNavigate = uiWorkspace !== void 0 && uiWorkspace !== null && typeof uiWorkspace.openSession === "function";
+          if (sessions === void 0 || sessions === null || !canNavigate) return;
+          const layout = service("layout");
+          const canExpand = layout !== void 0 && layout !== null && typeof layout.toggleSidebar === "function";
+          copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
+          const shell = buildShell(canExpand);
+          state = { button, root: shell.root, list: shell.list, stops: [], observer: null };
+          if (shell.all !== null) {
+            shell.all.addEventListener("click", () => {
+              close();
+              try {
+                layout.toggleSidebar();
+              } catch (error) {
+              }
+            });
+          }
+          paint();
+          doc.body.appendChild(shell.root);
+          place(button, shell.root);
+          doc.body.classList.add(OWN.flyoutOpen);
+          const list = sessions.list;
+          if (list !== void 0 && list !== null && typeof list.subscribe === "function") {
+            try {
+              const stop = list.subscribe(paint);
+              if (typeof stop === "function") state.stops.push(stop);
+            } catch (error) {
+            }
+          }
+          const root = button.closest(SIDEBAR.root);
+          if (root !== null && typeof MutationObserver === "function") {
+            state.observer = new MutationObserver(() => {
+              if (state === null || root.classList.contains(SIDEBAR.collapsed.slice(1))) return;
+              close();
+            });
+            state.observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+          }
+        }, "open");
+        const close = /* @__PURE__ */ __name(() => {
+          cancelOpen();
+          cancelClose();
+          if (state === null) return;
+          const current = state;
+          state = null;
+          if (current.observer !== null) current.observer.disconnect();
+          for (const stop of current.stops) {
+            try {
+              stop();
+            } catch (error) {
+            }
+          }
+          if (current.root.parentNode !== null) current.root.parentNode.removeChild(current.root);
+          doc.body.classList.remove(OWN.flyoutOpen);
+        }, "close");
+        const scheduleOpen = /* @__PURE__ */ __name((button, delay) => {
+          cancelOpen();
+          cancelClose();
+          openTimer = window.setTimeout(() => {
+            openTimer = null;
+            if (disposed) return;
+            open(button);
+          }, delay === void 0 ? OPEN_DELAY_MS : delay);
+        }, "scheduleOpen");
+        const scheduleClose = /* @__PURE__ */ __name(() => {
+          cancelOpen();
+          cancelClose();
+          closeTimer = window.setTimeout(() => {
+            closeTimer = null;
+            close();
+          }, CLOSE_DELAY_MS);
+        }, "scheduleClose");
+        const moveFocus = /* @__PURE__ */ __name((step) => {
+          if (state === null) return;
+          const rows = Array.prototype.slice.call(state.root.querySelectorAll(FLYOUT.row));
+          if (rows.length === 0) return;
+          const index = rows.indexOf(doc.activeElement);
+          const next = index === -1 ? 0 : Math.min(rows.length - 1, Math.max(0, index + step));
+          if (typeof rows[next].focus === "function") rows[next].focus();
+        }, "moveFocus");
+        const onPointerOver = /* @__PURE__ */ __name((event) => {
+          if (disposed) return;
+          const target = event.target;
+          if (target === null || target === void 0 || typeof target.closest !== "function") return;
+          if (state !== null && state.root.contains(target)) {
+            cancelClose();
+            return;
+          }
+          const button = target.closest(SIDEBAR.newSession);
+          if (button === null || !isRailMode(button)) return;
+          cancelClose();
+          if (state !== null && state.button === button) return;
+          scheduleOpen(button);
+        }, "onPointerOver");
+        const onPointerOut = /* @__PURE__ */ __name((event) => {
+          if (disposed) return;
+          const target = event.target;
+          if (target === null || target === void 0 || typeof target.closest !== "function") return;
+          const inTrigger = target.closest(SIDEBAR.newSession) !== null;
+          const inFlyout = state !== null && state.root.contains(target);
+          if (!inTrigger && !inFlyout) return;
+          scheduleClose();
+        }, "onPointerOut");
+        const onPointerDown = /* @__PURE__ */ __name((event) => {
+          if (disposed || state === null) return;
+          const target = event.target;
+          if (target === null || target === void 0 || typeof target.closest !== "function") return;
+          if (state.root.contains(target)) return;
+          close();
+        }, "onPointerDown");
+        const onClick = /* @__PURE__ */ __name((event) => {
+          if (disposed || state === null) return;
+          const target = event.target;
+          if (target !== null && target !== void 0 && typeof state.root.contains === "function" && state.root.contains(target)) return;
+          close();
+        }, "onClick");
+        const onKeyDown = /* @__PURE__ */ __name((event) => {
+          if (disposed) return;
+          const target = event.target;
+          if (target === null || target === void 0 || typeof target.closest !== "function") return;
+          if (state === null) {
+            if (event.key !== "ArrowDown") return;
+            const button = target.closest(SIDEBAR.newSession);
+            if (button === null || !isRailMode(button)) return;
+            event.preventDefault();
+            open(button);
+            moveFocus(1);
+            return;
+          }
+          if (event.key === "Escape") {
+            event.preventDefault();
+            const button = state.button;
+            close();
+            if (typeof button.focus === "function") button.focus();
+            return;
+          }
+          if (state.root.contains(target) || target.closest(SIDEBAR.newSession) === state.button) {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              moveFocus(event.key === "ArrowDown" ? 1 : -1);
+              return;
+            }
+            if (event.key === "Tab") close();
+          }
+        }, "onKeyDown");
+        const onFocusIn = /* @__PURE__ */ __name((event) => {
+          if (disposed) return;
+          const target = event.target;
+          if (target === null || target === void 0 || typeof target.closest !== "function") return;
+          if (state !== null && state.root.contains(target)) {
+            cancelClose();
+            return;
+          }
+          const button = target.closest(SIDEBAR.newSession);
+          if (button === null) {
+            if (state !== null) close();
+            return;
+          }
+          if (!isRailMode(button)) return;
+          cancelClose();
+          scheduleOpen(button, FOCUS_OPEN_DELAY_MS);
+        }, "onFocusIn");
+        const onResize = /* @__PURE__ */ __name(() => {
+          if (state !== null) close();
+        }, "onResize");
+        const onScroll = /* @__PURE__ */ __name((event) => {
+          if (state === null) return;
+          const target = event.target;
+          if (target !== null && target !== void 0 && typeof state.root.contains === "function" && state.root.contains(target)) return;
+          close();
+        }, "onScroll");
+        doc.addEventListener("pointerover", onPointerOver, { passive: true });
+        doc.addEventListener("pointerout", onPointerOut, { passive: true });
+        doc.addEventListener("pointerdown", onPointerDown, true);
+        doc.addEventListener("click", onClick, true);
+        doc.addEventListener("keydown", onKeyDown, true);
+        doc.addEventListener("focusin", onFocusIn, true);
+        doc.addEventListener("scroll", onScroll, { capture: true, passive: true });
+        window.addEventListener("resize", onResize, { passive: true });
+        return function() {
+          if (disposed) return;
+          disposed = true;
+          close();
+          doc.removeEventListener("pointerover", onPointerOver);
+          doc.removeEventListener("pointerout", onPointerOut);
+          doc.removeEventListener("pointerdown", onPointerDown, true);
+          doc.removeEventListener("click", onClick, true);
+          doc.removeEventListener("keydown", onKeyDown, true);
+          doc.removeEventListener("focusin", onFocusIn, true);
+          doc.removeEventListener("scroll", onScroll, { capture: true });
+          window.removeEventListener("resize", onResize);
+        };
+      }
+      __name(installSessionFlyout, "installSessionFlyout");
+
       // src/entry.js
       var INSTALLABLES = [
         { label: "font stack fix", install: /* @__PURE__ */ __name(() => insertStylesheet(fontCss()), "install") },
@@ -996,6 +1511,19 @@ window.__ModuleLoader__.load({
           install: /* @__PURE__ */ __name(() => {
             const releaseCss = insertStylesheet(panelSwitchCss());
             const releaseFeature = installPanelSwitchGuard();
+            return function() {
+              releaseFeature();
+              releaseCss();
+            };
+          }, "install")
+        },
+        {
+          // 最近会话浮层：样式 + 行为；服务缺失（宿主版本差异）时行为模块自行
+          // no-op（fail-open），样式表仍挂载（无浮层即无消费者，不影响宿主）。
+          label: "recent-session flyout",
+          install: /* @__PURE__ */ __name((ctx) => {
+            const releaseCss = insertStylesheet(sessionFlyoutCss());
+            const releaseFeature = installSessionFlyout(ctx);
             return function() {
               releaseFeature();
               releaseCss();
