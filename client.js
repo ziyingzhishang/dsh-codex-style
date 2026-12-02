@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.11.4 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.11.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"4d2822a932b6eb847d1a279913e5c1e19a1c4475bbd3aa36b5112ee4a521ac96","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"7d850e9da93292da37b921c317de3b611af8d93913ce667575d4fedb63ed81be","src/styles/session-flyout.js":"786a8a8cc79c7f11a65cf07e3c7c2c50d61c1c118980a89fdef10ce1c67eb4ef","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"4d2822a932b6eb847d1a279913e5c1e19a1c4475bbd3aa36b5112ee4a521ac96","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"76cf1be7aab060706ac6c8b97a2f6a85286f8b2969b8584e8be160ee58710fd7","src/styles/session-flyout.js":"786a8a8cc79c7f11a65cf07e3c7c2c50d61c1c118980a89fdef10ce1c67eb4ef","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -352,9 +352,37 @@ window.__ModuleLoader__.load({
         gate + " {",
         // ---- root 两列网格 ----
         // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（42px，推导见下方收起块）
-        "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
+        // position: relative：折叠开关（absolute）的包含块。用 root 而不是 topStrip，
+        // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
+        // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
+        "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
         "  & > * { grid-column: 2; }",
         "  & > " + SIDEBAR.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
+        // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
+        // 最左、再跟着宽度动画滑回展开位）------------------------------------------
+        // 根因（实机几何取证，非猜测）：开关在 darwin 挂在 topStrip 里，宿主用
+        // 常规流排版——宽态 `justify-content:flex-end`（右上角），收起态靠本插件
+        // 的 padding-top 让位（轨顶 chrome 带下方）。两态的**位置来源完全不同**
+        // （一个是 flex 右对齐、一个由 padding 撑出），而 topStrip 自身没有过渡：
+        // 展开瞬间 topStrip 换回宽态布局 ⇒ 开关在一帧内被搬到「56px 宽条带的右端
+        // = 窗口 chrome 线的最左」（x≈28、y≈11、28×28），随后只有 sidebar 宽度在
+        // 动画，右对齐的开关被"带着"滑到 x≈244 —— 读起来就是「先穿出限制回到最
+        // 左侧，再跟随动画回到展开位」。收起方向对称：过渡期 .fading 仍是宽态几何，
+        // settle 换轨布局时开关再跳一次（该方向被 .fading>* 的淡出掩住，故用户只
+        // 报展开方向）。
+        //
+        // 修法：开关脱离 topStrip 的常规流（absolute），两态几何**由本插件显式
+        // 声明**并对同一组属性（top / right / width / height / transform）声明过渡。
+        // 于是：
+        //   · 展开方向的起点 = 收起态芯片的真实几何（轨顶 x8、y54、40×36），
+        //     终点 = 宿主右上角（x244、y11、28×28）——首帧不再跳；
+        //   · 横向仍随 sidebar 宽度动画滑动（right 锚在条带右缘），纵向与尺寸走
+        //     同一条 300ms 曲线，开关沿"右下→左上"的对角收敛，不经过红绿灯带
+        //     （轨迹自检：t=0.1 时 y≈46 > 灯带下沿 30）；
+        //   · 收起方向把 .fading 也钉成芯片几何 ⇒ settle 换轨时零位移（终点连续）。
+        // 两态稳态几何与改动前逐像素一致（244,11,28×28 / 8,54,40×36，smoke 锁）。
+        // 平台签名用结构等价 `:has(> topStrip)`（topStrip 仅 darwin 桌面挂载）。
+        "  & > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { position: absolute; top: 11px; right: 12px; width: 28px; height: 28px; transition: top var(--ds-transition-duration-slow) var(--ds-ease-in-out), right var(--ds-transition-duration-slow) var(--ds-ease-in-out), width var(--ds-transition-duration-slow) var(--ds-ease-in-out), height var(--ds-transition-duration-slow) var(--ds-ease-in-out), transform var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
         // 轨顶：logo（仅图标）+ 折叠按钮竖排
         "  & > " + SIDEBAR.logoRow + " { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; margin: 0; padding: 8px 0 4px; overflow: visible; }",
         "  & " + SIDEBAR.brandName + " { display: none; }",
@@ -416,8 +444,12 @@ window.__ModuleLoader__.load({
         // 组合会成 html… html… 永不匹配（v1.10.1 陷阱同款；smoke 有回归锁）。
         // 终态：顶带 48px 让位 + 开关鲸鱼芯片（40×36；24px 鲸居中 → 恒在 y60..84）。
         // 鲸面钉死（悬停不换面）：展开图标在窗口 chrome 档，轨顶恒为 logo。
-        "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " { margin: 0; height: auto; padding: var(" + VARS.frameTopClearance + ", 48px) 0 4px; justify-content: center; }",
-        "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { width: 40px; height: 36px; border-radius: 10px; }",
+        // 收起态顶带：高度 = 窗口 chrome 让位 + 芯片高 + 4px 呼吸（原为
+        // padding-top 撑高，芯片是常规流子项；改成 absolute 后必须显式声明高度，
+        // 否则顶带塌成 0 会把轨顶后续行顶上来）。全屏（clearance→0）自动退化为 40px。
+        "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " { margin: 0; height: calc(var(" + VARS.frameTopClearance + ", 48px) + 40px); padding: 0; }",
+        // 芯片几何（收起稳态 + 收起过渡期共用：settle 换轨时零位移，见上方运动学注释）
+        "  &:has(> " + SIDEBAR.topStrip + "):is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: 10px; }",
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.panelIcon + " { display: none; }",
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.railMark + " { display: inline-flex; }",
         // 鲸鱼像素接力：宽态鲸在 logoRow（y60..84），终态顶带芯片同像素 → 换手不可见
@@ -442,7 +474,7 @@ window.__ModuleLoader__.load({
         "  &:not(" + SIDEBAR.collapsed + "):not(" + SIDEBAR.fading + ") > " + SIDEBAR.newSessionRow + " { animation: cx-rail-chip-out 150ms var(--ds-ease-in-out) both; }",
         // 减动效偏好：过渡与接力动画全部关掉（宿主 prefers-reduced-motion 同款处理）
         "  @media (prefers-reduced-motion: reduce) {",
-        "    &, & > " + SIDEBAR.scrollRegion + ", & > " + SIDEBAR.newSessionRow + ", & > " + SIDEBAR.logoRow + ", & > " + SIDEBAR.footArea + ", & " + SIDEBAR.panelList + ", & " + SIDEBAR.regionArea + " { transition: none !important; animation: none !important; }",
+        "    &, & > " + SIDEBAR.scrollRegion + ", & > " + SIDEBAR.newSessionRow + ", & > " + SIDEBAR.logoRow + ", & > " + SIDEBAR.footArea + ", & " + SIDEBAR.panelList + ", & " + SIDEBAR.regionArea + ", & > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { transition: none !important; animation: none !important; }",
         "  }",
         // 轨不另铺「第三种底色」：展开态沿用宿主透明地表（tint 叠 vibrancy），
         // 收起态与内容列统一为 bg-base（见上方收起块）——层级表达交给交互态

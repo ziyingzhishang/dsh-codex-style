@@ -420,6 +420,36 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     // 开关/Logo 修复回归锁
     if (css.includes("var(" + VARS.frameTopClearance + ", 48px)")) ok("rail top consumes --dsh-frame-top-clearance (window chrome band spacer, host constant)");
     else fail("window top-strip clearance not consumed in the rail");
+    // 折叠开关运动学契约（2026-12-02 用户反馈"展开时开关先穿到 chrome 线最左、
+    // 再跟随宽度动画回到展开位"）：开关必须脱离 topStrip 常规流、两态几何显式
+    // 声明且可过渡；展开方向起点 = 收起芯片几何（top 6+clearance / right 8 /
+    // 40×36），终点 = 宿主右上角（top 11 / right 12 / 28×28）。
+    const baseToggleLine = css.split("\n").find((l) => l.includes("> " + S.topStrip + " > " + S.toggle) && l.includes("position: absolute"));
+    if (baseToggleLine && /top: 11px/.test(baseToggleLine) && /right: 12px/.test(baseToggleLine) && /width: 28px/.test(baseToggleLine) && /height: 28px/.test(baseToggleLine)) {
+      ok("collapse toggle: absolutely positioned in the expanded state at host chrome geometry (top 11 / right 12 / 28×28)");
+    } else fail("expanded toggle geometry not declared on an absolute rule: " + String(baseToggleLine).slice(0, 160));
+    if (baseToggleLine && /transition:.*top .*right .*width .*height .*transform/.test(baseToggleLine)) {
+      ok("collapse toggle: transition covers top/right/width/height/transform (motion is its own, not only the sidebar width)");
+    } else fail("collapse toggle transition list incomplete: " + String(baseToggleLine).slice(0, 200));
+    const chipLine = css.split("\n").find((l) => l.includes(":is(" + S.collapsed + ", " + S.fading + ") > " + S.topStrip + " > " + S.toggle));
+    if (chipLine && chipLine.includes("top: calc(6px + var(" + VARS.frameTopClearance + ", 48px))") && chipLine.includes("right: 8px") && chipLine.includes("width: 40px") && chipLine.includes("height: 36px")) {
+      // 几何自检：芯片顶 6+48=54、中心 54+18=72（鲸鱼 24px 居中 → y60..84，换手不可见）
+      const chipTop = 6 + 48, chipCenter = chipTop + 36 / 2;
+      if (chipCenter === 72) ok("collapsed chip geometry: top 54 / y-center 72 == whale band center (rail chip hand-off pixel-exact)");
+      else fail("collapsed chip y-center drift: " + chipCenter);
+    } else fail("collapsed chip geometry missing (top 6+clearance / right 8 / 40×36): " + String(chipLine).slice(0, 200));
+    if (chipLine && chipLine.includes("transform: none")) ok("collapsed chip neutralises the host translate(4px) (no 4px jump at settle)");
+    else fail("collapsed chip does not reset transform");
+    const stripReserveLine = css.split("\n").find((l) => l.includes("> " + S.topStrip + " {") && l.includes("height:"));
+    if (stripReserveLine && stripReserveLine.includes("height: calc(var(" + VARS.frameTopClearance + ", 48px) + 40px)")) {
+      ok("collapsed top strip reserves clearance+40px by height (absolute chip left the flow; strip must not collapse)");
+    } else fail("collapsed top strip height reservation missing: " + String(stripReserveLine).slice(0, 160));
+    const rootRelLine = css.split("\n").find((l) => l.includes("--cx-rail-delta: 42px"));
+    if (rootRelLine && rootRelLine.includes("position: relative")) ok("rail root is the toggle containing block (topStrip box differs between states, so it must not anchor the chip)");
+    else fail("rail root is not position:relative");
+    const rmBlock = css.slice(css.indexOf("prefers-reduced-motion: reduce"));
+    if (rmBlock.includes("> " + S.topStrip + " > " + S.toggle)) ok("reduced motion: toggle transitions disabled");
+    else fail("reduced motion does not disable the toggle transition");
     // 收起动画连续化契约（2026-11-28 用户反馈"图标先消失又滑入、跃变严重"）：
     // 过渡期保持宽态布局、轨永久元素不淡出、工作区溶解；settle 用 42px 纵向接力
     // 替代宿主的 translateX(49px) 滑入；收起态底色过渡到会话窗体色

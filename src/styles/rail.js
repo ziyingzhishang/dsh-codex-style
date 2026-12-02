@@ -70,9 +70,37 @@ export function railCss() {
     gate + " {",
     // ---- root 两列网格 ----
     // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（42px，推导见下方收起块）
-    "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
+    // position: relative：折叠开关（absolute）的包含块。用 root 而不是 topStrip，
+    // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
+    // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
+    "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
     "  & > * { grid-column: 2; }",
     "  & > " + S.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
+    // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
+    // 最左、再跟着宽度动画滑回展开位）------------------------------------------
+    // 根因（实机几何取证，非猜测）：开关在 darwin 挂在 topStrip 里，宿主用
+    // 常规流排版——宽态 `justify-content:flex-end`（右上角），收起态靠本插件
+    // 的 padding-top 让位（轨顶 chrome 带下方）。两态的**位置来源完全不同**
+    // （一个是 flex 右对齐、一个由 padding 撑出），而 topStrip 自身没有过渡：
+    // 展开瞬间 topStrip 换回宽态布局 ⇒ 开关在一帧内被搬到「56px 宽条带的右端
+    // = 窗口 chrome 线的最左」（x≈28、y≈11、28×28），随后只有 sidebar 宽度在
+    // 动画，右对齐的开关被"带着"滑到 x≈244 —— 读起来就是「先穿出限制回到最
+    // 左侧，再跟随动画回到展开位」。收起方向对称：过渡期 .fading 仍是宽态几何，
+    // settle 换轨布局时开关再跳一次（该方向被 .fading>* 的淡出掩住，故用户只
+    // 报展开方向）。
+    //
+    // 修法：开关脱离 topStrip 的常规流（absolute），两态几何**由本插件显式
+    // 声明**并对同一组属性（top / right / width / height / transform）声明过渡。
+    // 于是：
+    //   · 展开方向的起点 = 收起态芯片的真实几何（轨顶 x8、y54、40×36），
+    //     终点 = 宿主右上角（x244、y11、28×28）——首帧不再跳；
+    //   · 横向仍随 sidebar 宽度动画滑动（right 锚在条带右缘），纵向与尺寸走
+    //     同一条 300ms 曲线，开关沿"右下→左上"的对角收敛，不经过红绿灯带
+    //     （轨迹自检：t=0.1 时 y≈46 > 灯带下沿 30）；
+    //   · 收起方向把 .fading 也钉成芯片几何 ⇒ settle 换轨时零位移（终点连续）。
+    // 两态稳态几何与改动前逐像素一致（244,11,28×28 / 8,54,40×36，smoke 锁）。
+    // 平台签名用结构等价 `:has(> topStrip)`（topStrip 仅 darwin 桌面挂载）。
+    "  & > " + S.topStrip + " > " + S.toggle + " { position: absolute; top: 11px; right: 12px; width: 28px; height: 28px; transition: top var(--ds-transition-duration-slow) var(--ds-ease-in-out), right var(--ds-transition-duration-slow) var(--ds-ease-in-out), width var(--ds-transition-duration-slow) var(--ds-ease-in-out), height var(--ds-transition-duration-slow) var(--ds-ease-in-out), transform var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
     // 轨顶：logo（仅图标）+ 折叠按钮竖排
     "  & > " + S.logoRow + " { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; margin: 0; padding: 8px 0 4px; overflow: visible; }",
     "  & " + S.brandName + " { display: none; }",
@@ -134,8 +162,12 @@ export function railCss() {
     // 组合会成 html… html… 永不匹配（v1.10.1 陷阱同款；smoke 有回归锁）。
     // 终态：顶带 48px 让位 + 开关鲸鱼芯片（40×36；24px 鲸居中 → 恒在 y60..84）。
     // 鲸面钉死（悬停不换面）：展开图标在窗口 chrome 档，轨顶恒为 logo。
-    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " { margin: 0; height: auto; padding: var(" + VARS.frameTopClearance + ", 48px) 0 4px; justify-content: center; }",
-    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " > " + S.toggle + " { width: 40px; height: 36px; border-radius: 10px; }",
+    // 收起态顶带：高度 = 窗口 chrome 让位 + 芯片高 + 4px 呼吸（原为
+    // padding-top 撑高，芯片是常规流子项；改成 absolute 后必须显式声明高度，
+    // 否则顶带塌成 0 会把轨顶后续行顶上来）。全屏（clearance→0）自动退化为 40px。
+    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " { margin: 0; height: calc(var(" + VARS.frameTopClearance + ", 48px) + 40px); padding: 0; }",
+    // 芯片几何（收起稳态 + 收起过渡期共用：settle 换轨时零位移，见上方运动学注释）
+    "  &:has(> " + S.topStrip + "):is(" + S.collapsed + ", " + S.fading + ") > " + S.topStrip + " > " + S.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: 10px; }",
     "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.panelIcon + " { display: none; }",
     "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.railMark + " { display: inline-flex; }",
     // 鲸鱼像素接力：宽态鲸在 logoRow（y60..84），终态顶带芯片同像素 → 换手不可见
@@ -160,7 +192,7 @@ export function railCss() {
     "  &:not(" + S.collapsed + "):not(" + S.fading + ") > " + S.newSessionRow + " { animation: cx-rail-chip-out 150ms var(--ds-ease-in-out) both; }",
     // 减动效偏好：过渡与接力动画全部关掉（宿主 prefers-reduced-motion 同款处理）
     "  @media (prefers-reduced-motion: reduce) {",
-    "    &, & > " + S.scrollRegion + ", & > " + S.newSessionRow + ", & > " + S.logoRow + ", & > " + S.footArea + ", & " + S.panelList + ", & " + S.regionArea + " { transition: none !important; animation: none !important; }",
+    "    &, & > " + S.scrollRegion + ", & > " + S.newSessionRow + ", & > " + S.logoRow + ", & > " + S.footArea + ", & " + S.panelList + ", & " + S.regionArea + ", & > " + S.topStrip + " > " + S.toggle + " { transition: none !important; animation: none !important; }",
     "  }",
     // 轨不另铺「第三种底色」：展开态沿用宿主透明地表（tint 叠 vibrancy），
     // 收起态与内容列统一为 bg-base（见上方收起块）——层级表达交给交互态
