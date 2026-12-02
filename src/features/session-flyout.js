@@ -24,7 +24,11 @@
  *    保证同一位置只有一层浮层）；
  *  - 指针在「图标 ↔ 浮层」之间移动有 180ms 宽限，不闪断；
  *  - 键盘：聚焦图标（Tab）120ms 后打开；Esc 关闭并回焦图标；↑/↓ 在行间
- *    移动；Tab 关闭；点外部/滚动/缩放/侧栏展开都会关闭（不留悬空浮层）。
+ *    移动；Tab 关闭；点外部/缩放/侧栏展开都会关闭（不留悬空浮层）。
+ *  - 滚动按来源分类（2026-12 用户裁定）：滚动容器**是锚点（图标）的祖先**
+ *    （图标轨滚动列、文档滚动）才收起；与锚点无关的滚动（会话正文/工作区
+ *    内容区）**一律忽略**——浮层是 fixed 定位、锚点没动就无需重排，悬停中
+ *    内容区流式滚动不该把浮层从指针下抽走。
  *
  * 性能约定（与全插件同标准）：
  *  - 打开时一次 getBoundingClientRect（锚点定位），高度用 CSS 上限估算，
@@ -134,6 +138,30 @@ export function pickRecentSessions(snapshot, options) {
     return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
   });
   return rows.slice(0, limit);
+}
+
+/**
+ * 滚动来源是否会移动浮层锚点（纯函数，单测覆盖）。
+ *
+ * 判据只有一条：**滚动容器是否是锚点按钮的祖先**（含 document 本身，
+ * `document.contains(button) === true`）。会话正文/工作区内容区与 rail 图标
+ * 不在同一滚动链上，它们的滚动事件命中捕获阶段时也绝不该关闭浮层。
+ *
+ * @param {any} target scroll 事件目标（document / Element / window / null）。
+ * @param {any} button 浮层锚点（触发按钮）。
+ * @returns {boolean} true = 可能移动锚点，需要重定位（或锚点出视口后收起）；
+ *   false = 与锚点无关，浮层保持原样。
+ */
+export function scrollMovesAnchor(target, button) {
+  if (button === null || button === undefined) return true;
+  if (target === null || target === undefined) return true;
+  // window 没有 contains：文档级滚动交给调用方按「视口变化」处理。
+  if (typeof target.contains !== "function") return true;
+  try {
+    return target.contains(button) === true;
+  } catch (error) {
+    return true;
+  }
 }
 
 /**
@@ -619,11 +647,18 @@ export function installSessionFlyout(ctx) {
   const onResize = () => {
     if (state !== null) close();
   };
-  /** 捕获阶段滚动：浮层自身列表的滚动不算（否则一滚就关）。 */
+  /**
+   * 捕获阶段滚动：只处理「会移动锚点」的滚动。
+   *  1) 浮层自身列表滚动 → 不算（否则一滚就关）；
+   *  2) 会话正文/工作区内容区滚动 → **忽略**（与锚点无关；fixed 浮层无需重排。
+   *     2026-12 用户裁定：悬停中内容区流式滚动不该把浮层从指针下抽走）；
+   *  3) 图标轨滚动列 / 文档滚动 → 收起（锚点位置已变，不留悬空浮层）。
+   */
   const onScroll = (event) => {
-    if (state === null) return;
+    if (state === null || disposed) return;
     const target = event.target;
     if (target !== null && target !== undefined && typeof state.root.contains === "function" && state.root.contains(target)) return;
+    if (!scrollMovesAnchor(target, state.button)) return;
     close();
   };
 

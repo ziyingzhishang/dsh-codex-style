@@ -8,9 +8,11 @@
  *  2. formatRelativeTime 的分档（刚刚/分钟/小时/天/日期）与脏输入兜底；
  *  3. 契约：行数据只含浮层需要的字段（不把宿主快照泄漏给 DOM 层）；
  *  4. 运行态归并：uiSession.sessionStatus 的 running/completionUnread → 行内
- *     running/completed（running 优先、列表快照 running 兜底、Map/普通对象都接）。
+ *     running/completed（running 优先、列表快照 running 兜底、Map/普通对象都接）；
+ *  5. 滚动归因：scrollMovesAnchor 只对「锚点的滚动祖先」返回 true——会话正文
+ *     滚动（2026-12 用户裁定场景）必须返回 false，浮层不被抽走。
  */
-import { pickRecentSessions, lookupStatus, formatRelativeTime } from "../../src/features/session-flyout.js";
+import { pickRecentSessions, lookupStatus, formatRelativeTime, scrollMovesAnchor } from "../../src/features/session-flyout.js";
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log("FAIL:", msg); };
@@ -100,6 +102,20 @@ else fail("absolute date fallback wrong: " + dateLabel);
 eq(formatRelativeTime(0, now, copy), "刚刚", "unknown timestamp degrades to just now (no NaN)");
 eq(formatRelativeTime(Number.NaN, now, copy), "刚刚", "NaN timestamp degrades to just now");
 eq(formatRelativeTime(now + 60_000, now, copy), "刚刚", "future timestamps clamp to just now");
+
+// ---------- 5. scrollMovesAnchor（滚动来源归因） ----------
+const button = { id: "rail-icon" };
+const ancestor = { contains: (node) => node === button, id: "rail-scroll-column" };
+const contentArea = { contains: () => false, id: "conversation-scroller" };
+const docLike = { contains: (node) => node === button, id: "document" };
+eq(scrollMovesAnchor(ancestor, button), true, "rail scroll column owns the anchor → flyout closes (anchor moved)");
+eq(scrollMovesAnchor(contentArea, button), false, "conversation-area scroll does not own the anchor → keep the flyout (user ruling 2026-12)");
+eq(scrollMovesAnchor(docLike, button), true, "document scroll owns the anchor → flyout closes");
+eq(scrollMovesAnchor(null, button), true, "unknown scroll target degrades to close (conservative)");
+eq(scrollMovesAnchor(ancestor, null), true, "missing anchor degrades to close");
+eq(scrollMovesAnchor({}, button), true, "window-like target without contains() degrades to close");
+const throwing = { contains: () => { throw new Error("boom"); } };
+eq(scrollMovesAnchor(throwing, button), true, "throwing contains() degrades to close (never keeps a floating card on a bad host object)");
 
 console.log(failures === 0 ? "\nALL FLYOUT UNIT CHECKS PASSED" : `\n${failures} FLYOUT UNIT CHECKS FAILED`);
 process.exit(failures === 0 ? 0 : 1);

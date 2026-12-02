@@ -670,6 +670,15 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   // 无资源泄漏契约：订阅/观察器在 close/dispose 中释放
   if (flyoutModule.includes("disconnect()") && flyoutModule.includes("removeEventListener")) ok("session-flyout releases observer + listeners on dispose");
   else fail("session-flyout teardown incomplete (observer/listener release)");
+  // 滚动归因契约（2026-12 用户裁定）：会话正文滚动不得关闭浮层；只有能移动
+  // 锚点的滚动才收起（fixed 浮层锚点没动就无需重排，故不引入第二次布局读）。
+  const scrollBody = flyoutModule.slice(flyoutModule.indexOf("const onScroll ="), flyoutModule.indexOf("doc.addEventListener(\"scroll\""));
+  if (scrollBody.includes("scrollMovesAnchor(target, state.button)") && scrollBody.includes("close()") && !scrollBody.includes("scheduleReposition"))
+    ok("session-flyout scroll handler gates on the scroll source: unrelated (content-area) scroll keeps the flyout open");
+  else fail("session-flyout onScroll must gate on scrollMovesAnchor before closing (content-area scroll must not close it): " + scrollBody.slice(0, 240));
+  if (flyoutModule.includes("export function scrollMovesAnchor"))
+    ok("session-flyout exports the pure scroll-attribution predicate (unit-tested)");
+  else fail("session-flyout must export scrollMovesAnchor for unit testing");
 
   // ---- 浮层 token 契约（v1.10.8 用户反馈"悬浮 tips 白字白底不可见"）----
   {
