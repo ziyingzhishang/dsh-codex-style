@@ -45,21 +45,65 @@ function serviceOf(ctx, name) {
 }
 
 /**
- * 打开宿主设置面板首页（公开输入路径：触发 settings.open 命令）。
- * 命令不在（极旧宿主 / 尚未注册）时回退到「插件」面板并打开本包详情页。
+ * 读取最顶层模态名（与快捷键层同口径：宿主 Modal 的 `data-shortcut-modal`）。
+ * 返回 null 表示当前没有模态；读取失败也按「无模态」处理。
+ * @returns {string|null} 模态名。
+ */
+function topModalName() {
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return null;
+  try {
+    const dialogs = document.querySelectorAll("[data-shortcut-modal]");
+    const top = dialogs[dialogs.length - 1];
+    if (top === undefined) return null;
+    const name = top.getAttribute("data-shortcut-modal");
+    return name && name.length > 0 ? name : "other";
+  } catch (_error) {
+    return null;
+  }
+}
+
+/**
+ * 通过宿主的命令表执行 `settings.open`（打开 DSH 设置面板）。
+ *
+ * 为什么不是 `ctx.shortcuts.invoke(...)`：ShortcutsService 的门面只暴露
+ * register/describeBinding 等**注册侧**方法，真正的命令执行器在其公开字段
+ * `registry`（ShortcutRegistry）上；宿主自己的菜单输入适配也是
+ * `registry.invoke(commandId, context)`（见 dsh-client-ui-shortcuts）。
+ * 这里先用 `registry.commands` 确认命令已注册，避免静默空转。
+ * @param {any} ctx 插件上下文。
+ * @returns {boolean} 是否已把「打开设置」交给宿主命令表。
+ */
+function invokeSettingsOpen(ctx) {
+  const shortcuts = serviceOf(ctx, "shortcuts");
+  if (shortcuts === undefined || shortcuts === null) return false;
+  const registry = shortcuts.registry;
+  const invoke = typeof shortcuts.invoke === "function"
+    ? shortcuts.invoke.bind(shortcuts)
+    : registry !== undefined && registry !== null && typeof registry.invoke === "function"
+      ? registry.invoke.bind(registry)
+      : undefined;
+  if (invoke === undefined) return false;
+  const commands = registry?.commands;
+  if (commands !== undefined && commands !== null && typeof commands.has === "function" && !commands.has("settings.open")) {
+    return false;
+  }
+  /* settings.open 的 resolve 只读 { modal }：null＝无模态，放行后自己 open()。 */
+  invoke("settings.open", { modal: topModalName() });
+  return true;
+}
+
+/**
+ * 左下角入口点击：打开宿主设置面板；已打开时不做 toggle（避免误关）。
+ * 命令不可用（极旧宿主 / settings 条目未挂载）时才回退到插件页。
  * @param {any} ctx 插件上下文。
  * @returns {void}
  */
 function openSettingsHome(ctx) {
-  const shortcuts = serviceOf(ctx, "shortcuts");
+  if (topModalName() === "settings") return;
   try {
-    if (shortcuts !== undefined && shortcuts !== null && typeof shortcuts.invoke === "function") {
-      /* resolve 只读 { modal }：null 表示当前无模态，命令放行后自己 open()。 */
-      shortcuts.invoke("settings.open", { modal: null });
-      return;
-    }
+    if (invokeSettingsOpen(ctx)) return;
   } catch (_error) {
-    /* 命令不可用时走回退路径 */
+    /* 命令表调用异常时继续走回退路径 */
   }
   try {
     const navigation = serviceOf(ctx, "pluginNavigation");

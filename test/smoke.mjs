@@ -819,14 +819,23 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       return () => {};
     },
   };
-  const makeCtx = () => {
+  // 真实门面：ShortcutsService 不暴露 invoke，命令执行器在其公开字段 registry 上
+  const shortcutsStub = {
+    registry: {
+      commands: new Map([["settings.open", {}]]),
+      invoke(id, context) { invocations.push({ id, context }); },
+    },
+  };
+  const fallbacks = [];
+  const makeCtx = (overrides = {}) => {
     let cleanup = null;
     const ctx = {
       theme: { overrideTokens() { return () => {}; } },
       effect(fn) { cleanup = fn(); },
       get(name) {
         if (name === "slots") return slotsStub;
-        if (name === "shortcuts") return { invoke: (id, context) => { invocations.push({ id, context }); } };
+        if (name === "shortcuts") return overrides.shortcuts !== undefined ? overrides.shortcuts : shortcutsStub;
+        if (name === "pluginNavigation") return overrides.pluginNavigation;
         return undefined;
       },
     };
@@ -854,8 +863,10 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (typeof entryProps.openSettings === "function") {
     entryProps.openSettings();
     const invocation = invocations.find((item) => item.id === "settings.open");
-    if (invocation && invocation.context && invocation.context.modal === null) ok("appearance entry opens settings through the public settings.open command (modal: null)");
-    else fail("appearance entry did not invoke settings.open with an empty modal context");
+    if (invocation && invocation.context && invocation.context.modal === null) ok("appearance entry executes settings.open through the shortcut registry (command table, modal: null)");
+    else fail("appearance entry did not execute settings.open through the shortcut registry");
+    if (fallbacks.length === 0) ok("settings command path wins over the plugin-page fallback");
+    else fail("fallback ran even though settings.open was available: " + JSON.stringify(fallbacks));
   } else fail("appearance entry inject face missing openSettings");
 
   const sectionRegistration = registrations.find((entry) => entry.options.name === "settings.section");
@@ -865,6 +876,26 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
 
   const firstCleanup = first.run();
   if (typeof firstCleanup === "function") firstCleanup();
+
+  // (a2) 命令表不可用（极旧宿主）→ 才回退到插件详情页，且 openBundle 用包名作 key
+  {
+    const before = registrations.length;
+    const fallbackCtx = makeCtx({
+      shortcuts: { registry: undefined },
+      pluginNavigation: { openBundle(name) { fallbacks.push(name); } },
+    });
+    exportsObj.apply(fallbackCtx.ctx);
+    const fallbackEntry = registrations.slice(before).find((entry) => entry.options.name === "sidebar.footer.action");
+    const fallbackProps = fallbackEntry && typeof fallbackEntry.options.inject === "function" ? fallbackEntry.options.inject() : {};
+    if (typeof fallbackProps.openSettings === "function") {
+      fallbackProps.openSettings();
+      if (fallbacks.length === 1 && fallbacks[0] === "@local/codex-style") ok("missing settings command falls back to the plugin page with the bundle key");
+      else fail("fallback did not open the plugin page: " + JSON.stringify(fallbacks));
+    } else fail("fallback entry missing openSettings");
+    const fallbackCleanup = fallbackCtx.run();
+    if (typeof fallbackCleanup === "function") fallbackCleanup();
+    fallbacks.length = 0;
+  }
 
   // (b) 已保存 logo：占用 brand.mark，且字体覆盖写进 appearance layer
   const previousStorage = globalThis.localStorage;
