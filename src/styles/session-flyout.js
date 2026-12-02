@@ -14,6 +14,9 @@
  *  - 行高 40px 起（≥ 24px 指针目标，WCAG 2.5.8），标题单行省略；
  *  - 行距 40px（行间 0 间隙，v1.10.9 用户反馈"行间距再小一点"）；
  *  - 当前会话用珊瑚点标记（--cx-flyout-dot），不换文字色（保 AA 对比）；
+ *  - 运行态指示器（v1.10.11）：行尾 6px 状态点——运行中＝brand 蓝点脉冲，
+ *    运行结束但还没打开＝绿点（宿主 SessionStatusDots 的 ongoing/done 同构，
+ *    颜色直接取宿主 --dsw-alias-state-* 语义 token，随主题走）；
  *  - 滚动条：细（thin）+ 默认全透明隐藏，指针进入列表才显形，颜色取暖灰
  *    滚动条 token（--dsw-alias-scrollbar-bg-l1），显隐不引起行宽抖动；
  *  - 滚动条贴右：列表用负外边距吃掉浮层内边距（--cx-flyout-inset），再用
@@ -44,6 +47,13 @@ export const FLYOUT = {
   metaClass: "cx-flyout-meta",
   dot: ".cx-flyout-dot",
   dotClass: "cx-flyout-dot",
+  /** 行尾运行态指示器容器（运行中 / 已结束未打开 的 6px 状态点）。 */
+  status: ".cx-flyout-status",
+  statusClass: "cx-flyout-status",
+  statusDot: ".cx-flyout-status-dot",
+  statusDotClass: "cx-flyout-status-dot",
+  /** 状态点取值属性：running（运行中）/ done（结束未打开）。 */
+  statusStateAttr: "data-cx-status",
   empty: ".cx-flyout-empty",
   emptyClass: "cx-flyout-empty",
   all: ".cx-flyout-all",
@@ -98,6 +108,15 @@ export function sessionFlyoutCss() {
     F.row + "[aria-current=\"true\"] " + F.dot + " { visibility: visible; }",
     F.title + " { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }",
     F.meta + " { flex: none; font-size: 11px; line-height: 16px; color: var(--cx-flyout-text-dim); font-variant-numeric: tabular-nums; }",
+    // 运行态指示器：6px 点（与宿主 status dots 同尺寸）钉在行尾固定 10px 槽里
+    // ——槽位常驻（无状态时点 visibility:hidden），状态切换不会让时间/标题左右跳。
+    // 运行中＝brand 蓝 + 1.6s 脉冲（呼吸式，不抢标题）；结束未打开＝成功绿常亮。
+    F.status + " { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 10px; }",
+    F.statusDot + " { display: block; width: 6px; height: 6px; border-radius: 50%; visibility: hidden; }",
+    F.statusDot + "[" + FLYOUT.statusStateAttr + "] { visibility: visible; }",
+    F.statusDot + "[" + FLYOUT.statusStateAttr + "=\"running\"] { background: var(--dsw-alias-state-business-primary); animation: cx-flyout-pulse 1.6s ease-in-out infinite; }",
+    F.statusDot + "[" + FLYOUT.statusStateAttr + "=\"done\"] { background: var(--dsw-alias-state-success-primary); }",
+    "@keyframes cx-flyout-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.72); } }",
     F.empty + " { padding: 14px 10px 16px; font-size: 12px; line-height: 18px; color: var(--cx-flyout-text-dim); }",
     F.all + " {",
     "  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 34px; box-sizing: border-box;",
@@ -108,6 +127,7 @@ export function sessionFlyoutCss() {
     F.all + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",
     "@media (prefers-reduced-motion: reduce) {",
     "  " + F.root + " { animation: none !important; }",
+    "  " + F.statusDot + " { animation: none !important; }",
     "}",
   ].join("\n");
 }

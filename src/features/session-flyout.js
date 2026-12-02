@@ -9,7 +9,9 @@
  *    `wide = drawer || !collapsed || !settled`，settle 后 regionArea 显示
  *    none），轨道里没有任何会话行可点；
  *  - 故本模块只读宿主**公开客户端服务**：
- *      sessions.list（快照：ids/byId/displayTitle/updatedAt/blank/origin）
+ *      sessions.list（快照：ids/byId/displayTitle/updatedAt/blank/origin/running）
+ *      uiSession.sessionStatus（运行态 Map：running / completionUnread，
+ *        宿主 SessionStatusDots 的同一份数据源）
  *      workspaces.list（archivedSessionIds，过滤已归档）
  *      uiWorkspace.openSession(id)（宿主唯一公开的会话导航入口；ISessions
  *      明确"navigation belongs to view owners"）
@@ -58,7 +60,7 @@ const RAIL_MEDIA = "(min-width: 768px)";
  * 相对时间文案（纯函数，单测覆盖）。
  * @param {number} updatedAt 最后更新时间（epoch ms）。
  * @param {number} now 当前时间（epoch ms）。
- * @param {{ justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} copy 文案表。
+ * @param {{ justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} copy 文案表（仅用时间相关字段）。
  * @returns {string} 人类可读的时间标签。
  */
 export function formatRelativeTime(updatedAt, now, copy) {
@@ -76,11 +78,27 @@ export function formatRelativeTime(updatedAt, now, copy) {
 }
 
 /**
+ * 读取一个会话的运行态条目（纯函数）。
+ * @param {any} statuses uiSession.sessionStatus 快照（Map 或普通对象；缺失为 undefined）。
+ * @param {string} id 会话 id。
+ * @returns {any} 状态条目，缺失时 undefined。
+ */
+export function lookupStatus(statuses, id) {
+  if (statuses === undefined || statuses === null) return undefined;
+  if (typeof statuses.get === "function") {
+    const entry = statuses.get(id);
+    return entry === undefined || entry === null ? undefined : entry;
+  }
+  const entry = statuses[id];
+  return entry === undefined || entry === null ? undefined : entry;
+}
+
+/**
  * 从宿主会话快照里挑出「最近会话」行（纯函数，单测覆盖）。
  * 过滤：未归档、非空白草稿、非子代理会话；按 updatedAt 倒序，取前 limit 条。
  * @param {{ ids?: string[], byId?: Record<string, any> } | undefined} snapshot sessions.list 快照。
- * @param {{ archived?: string[] | Set<string>, currentId?: string | null, limit?: number }} [options] 过滤与上限。
- * @returns {Array<{ id: string, title: string, updatedAt: number, current: boolean }>} 浮层行数据。
+ * @param {{ archived?: string[] | Set<string>, currentId?: string | null, limit?: number, statuses?: Iterable<[string, any]> | Record<string, any> }} [options] 过滤与上限；statuses 为 uiSession.sessionStatus 快照。
+ * @returns {Array<{ id: string, title: string, updatedAt: number, current: boolean, running: boolean, completed: boolean }>} 浮层行数据。
  */
 export function pickRecentSessions(snapshot, options) {
   const rows = [];
@@ -91,17 +109,24 @@ export function pickRecentSessions(snapshot, options) {
   const currentId = typeof opts.currentId === "string" ? opts.currentId : null;
   const limit = typeof opts.limit === "number" && opts.limit > 0 ? opts.limit : MAX_ROWS;
   const byId = snapshot.byId;
+  const statuses = opts.statuses;
   for (const id of snapshot.ids) {
     const row = byId[id];
     if (row === undefined || row === null) continue;
     if (row.blank === true) continue;
     if (row.origin === "subagent") continue;
     if (archived.has(id)) continue;
+    // 运行态：uiSession.sessionStatus 为权威（宿主同源），缺失时退回列表快照
+    // 自带的 running 位；completed 只认 completionUnread（结束但还没被打开）。
+    const status = lookupStatus(statuses, id);
+    const running = status !== undefined && typeof status.running === "boolean" ? status.running : row.running === true;
     rows.push({
       id,
       title: typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
       updatedAt: typeof row.updatedAt === "number" ? row.updatedAt : 0,
       current: id === currentId,
+      running: running === true,
+      completed: running !== true && status !== undefined && status.completionUnread === true,
     });
   }
   rows.sort(function (left, right) {
@@ -114,7 +139,7 @@ export function pickRecentSessions(snapshot, options) {
 /**
  * 文案表（跟随文档语言）。
  * @param {string} lang documentElement.lang。
- * @returns {{ title: string, all: string, empty: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
+ * @returns {{ title: string, all: string, empty: string, running: string, completed: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
  */
 function copyFor(lang) {
   const isZh = typeof lang === "string" && lang.toLowerCase().indexOf("zh") === 0;
@@ -123,6 +148,8 @@ function copyFor(lang) {
       title: "最近会话",
       all: "全部会话",
       empty: "暂无最近会话",
+      running: "运行中",
+      completed: "运行结束，未打开",
       justNow: "刚刚",
       minutes: (n) => n + " 分钟前",
       hours: (n) => n + " 小时前",
@@ -134,6 +161,8 @@ function copyFor(lang) {
     title: "Recent sessions",
     all: "All sessions",
     empty: "No recent sessions",
+    running: "Running",
+    completed: "Finished, not opened",
     justNow: "just now",
     minutes: (n) => n + "m ago",
     hours: (n) => n + "h ago",
@@ -213,6 +242,23 @@ export function installSessionFlyout(ctx) {
     return true;
   };
 
+  /**
+   * 运行态快照：uiSession.sessionStatus 是宿主 SessionStatusDots 的同一份数据
+   * （running / completionUnread）。服务或快照缺失时返回 undefined（=不显示状态点）。
+   * @returns {any} ReadonlyMap<SessionId, {running?: boolean, completionUnread: boolean}> 或 undefined。
+   */
+  const statusesSnapshot = () => {
+    const uiSession = service("uiSession");
+    if (uiSession === undefined || uiSession === null) return undefined;
+    const source = uiSession.sessionStatus;
+    if (source === undefined || source === null || typeof source.getSnapshot !== "function") return undefined;
+    try {
+      return source.getSnapshot();
+    } catch (error) {
+      return undefined;
+    }
+  };
+
   /** 当前打开的会话 id（宿主在对话根内联发布）。 */
   const currentSessionId = () => {
     const root = doc.querySelector(C.root);
@@ -282,11 +328,48 @@ export function installSessionFlyout(ctx) {
     row.appendChild(dot);
     row.appendChild(title);
     row.appendChild(meta);
+    // 运行态指示器：槽位常驻（无状态时点 visibility:hidden），避免状态切换时
+    // 标题/时间左右跳。running 优先（宿主语义：运行中不显示 done）。
+    const runState = entry.running === true ? "running" : entry.completed === true ? "done" : null;
+    const status = doc.createElement("span");
+    status.className = FLYOUT.statusClass;
+    const statusDot = doc.createElement("span");
+    statusDot.className = FLYOUT.statusDotClass;
+    if (runState !== null) {
+      statusDot.setAttribute(FLYOUT.statusStateAttr, runState);
+      statusDot.setAttribute("role", "img");
+      statusDot.setAttribute("aria-label", runState === "running" ? copy.running : copy.completed);
+    } else {
+      statusDot.setAttribute("aria-hidden", "true");
+    }
+    status.appendChild(statusDot);
+    row.appendChild(status);
     row.addEventListener("click", () => {
       activate(entry.id);
       close();
     });
     return row;
+  };
+
+  /**
+   * 惰性绑定运行态订阅：uiSession 可能在插件安装后才就绪，故每次绘制都试一次；
+   * 绑定成功后只绑一次（state.statusesBound）。
+   */
+  const bindStatuses = () => {
+    if (state === null || state.statusesBound === true) return;
+    const uiSession = service("uiSession");
+    if (uiSession === undefined || uiSession === null) return;
+    const source = uiSession.sessionStatus;
+    if (source === undefined || source === null || typeof source.subscribe !== "function") return;
+    try {
+      const stop = source.subscribe(paint);
+      if (typeof stop === "function") {
+        state.stops.push(stop);
+        state.statusesBound = true;
+      }
+    } catch (error) {
+      /* 订阅失败不影响静态渲染 */
+    }
   };
 
   /** 重绘行（订阅变更/首次打开时调用）。 */
@@ -307,7 +390,8 @@ export function installSessionFlyout(ctx) {
     const archived = workspaceSnapshot !== undefined && Array.isArray(workspaceSnapshot.archivedSessionIds)
       ? workspaceSnapshot.archivedSessionIds
       : [];
-    const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS });
+    const statuses = statusesSnapshot();
+    const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS, statuses });
     const fragment = doc.createDocumentFragment();
     if (rows.length === 0) {
       const empty = doc.createElement("div");
@@ -318,6 +402,7 @@ export function installSessionFlyout(ctx) {
       for (const entry of rows) fragment.appendChild(buildRow(entry));
     }
     state.list.replaceChildren(fragment);
+    bindStatuses();
   };
 
   /** 锚点定位（一次 rect：图标右上角，超出视口则上收）。 */
@@ -351,7 +436,7 @@ export function installSessionFlyout(ctx) {
     const canExpand = layout !== undefined && layout !== null && typeof layout.toggleSidebar === "function";
     copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
     const shell = buildShell(canExpand);
-    state = { button, root: shell.root, list: shell.list, stops: [], observer: null };
+    state = { button, root: shell.root, list: shell.list, stops: [], observer: null, statusesBound: false };
     if (shell.all !== null) {
       shell.all.addEventListener("click", () => {
         close();

@@ -6,9 +6,11 @@
  *  1. pickRecentSessions 的过滤（归档/空白草稿/子代理）与排序（updatedAt 倒序、
  *     同刻按 id 稳定）与上限；
  *  2. formatRelativeTime 的分档（刚刚/分钟/小时/天/日期）与脏输入兜底；
- *  3. 契约：行数据只含浮层需要的字段（不把宿主快照泄漏给 DOM 层）。
+ *  3. 契约：行数据只含浮层需要的字段（不把宿主快照泄漏给 DOM 层）；
+ *  4. 运行态归并：uiSession.sessionStatus 的 running/completionUnread → 行内
+ *     running/completed（running 优先、列表快照 running 兜底、Map/普通对象都接）。
  */
-import { pickRecentSessions, formatRelativeTime } from "../../src/features/session-flyout.js";
+import { pickRecentSessions, lookupStatus, formatRelativeTime } from "../../src/features/session-flyout.js";
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log("FAIL:", msg); };
@@ -55,7 +57,37 @@ eq(pickRecentSessions({ ids: [], byId: {} }, {}), [], "handles an empty snapshot
 eq(pickRecentSessions({ ids: ["missing"], byId: {} }, {}), [], "ignores ids without a byId row");
 const setArchived = pickRecentSessions(snapshot, { archived: new Set(["s-old", "s-archived"]) });
 eq(setArchived.map((r) => r.id), ["s-new", "s-dup", "s-mid"], "accepts a Set for archived ids");
-eq(Object.keys(rows[0]).sort(), ["current", "id", "title", "updatedAt"], "row shape is minimal (no host snapshot leakage)");
+eq(Object.keys(rows[0]).sort(), ["completed", "current", "id", "running", "title", "updatedAt"], "row shape is minimal (no host snapshot leakage)");
+
+// ---------- 1b. 运行态（uiSession.sessionStatus → running / completed） ----------
+eq(rows.map((r) => r.running), [false, false, false, false], "no statuses: nothing claims to be running");
+eq(rows.map((r) => r.completed), [false, false, false, false], "no statuses: nothing claims an unread completion");
+const statuses = new Map([
+  ["s-new", { running: true, completionUnread: false }],
+  ["s-mid", { running: false, completionUnread: true }],
+  ["s-dup", { running: false, completionUnread: false }],
+]);
+const withStatus = pickRecentSessions(snapshot, { archived: ["s-archived"], currentId: "s-new", statuses, limit: 10 });
+eq(withStatus.map((r) => r.id), ["s-new", "s-dup", "s-mid", "s-old"], "statuses do not change ordering");
+eq(withStatus.map((r) => r.running), [true, false, false, false], "Map status marks the running session");
+eq(withStatus.map((r) => r.completed), [false, false, true, false], "Map status marks the finished-but-unopened session");
+eq(withStatus[3].running, false, "absent status entry does not invent a running flag");
+const runningUnknown = pickRecentSessions(
+  { ids: ["s-run"], byId: { "s-run": { displayTitle: "跑着", updatedAt: now, blank: false, running: true } } },
+  { statuses: new Map() },
+);
+eq(runningUnknown[0].running, true, "falls back to the list snapshot running bit when the status map is silent");
+eq(runningUnknown[0].completed, false, "list-snapshot running does not imply unread completion");
+const bothFlags = pickRecentSessions(
+  { ids: ["s-both"], byId: { "s-both": { displayTitle: "都有", updatedAt: now, blank: false } } },
+  { statuses: { "s-both": { running: true, completionUnread: true } } },
+);
+eq(bothFlags[0].running, true, "plain-object statuses are accepted (Map or Record)");
+eq(bothFlags[0].completed, false, "running suppresses completed (host clears the done reminder while running)");
+eq(lookupStatus(undefined, "x"), undefined, "lookupStatus tolerates a missing source");
+eq(lookupStatus(new Map([["x", { running: true }]]), "x").running, true, "lookupStatus reads a Map entry");
+eq(lookupStatus({ x: { running: false } }, "x").running, false, "lookupStatus reads a plain-object entry");
+eq(lookupStatus({ x: null }, "x"), undefined, "lookupStatus treats null entries as absent");
 
 // ---------- 2. formatRelativeTime ----------
 eq(formatRelativeTime(now - 5_000, now, copy), "刚刚", "under a minute reads just now");

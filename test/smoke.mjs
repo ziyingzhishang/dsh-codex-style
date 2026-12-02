@@ -583,6 +583,29 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   else fail("session-flyout must reveal the scrollbar on list hover/focus: " + String(revealLine).slice(0, 160));
   if (!flyoutCss.includes("::-webkit-scrollbar")) ok("session-flyout keeps a single scrollbar contract (no shadowed ::-webkit-* rules)");
   else fail("session-flyout must not mix ::-webkit-scrollbar with standard scrollbar props (dead code in Chromium 121+)");
+  // 运行态指示器（v1.10.11 用户需求）：运行中＝brand 蓝脉冲，结束未打开＝成功绿常亮。
+  // 颜色直接复用宿主语义 token（随主题/暗色自动走），尺寸 6px 与宿主 status dots 同档。
+  for (const marker of [FLYOUT.status, FLYOUT.statusDot, FLYOUT.statusStateAttr, "cx-flyout-pulse",
+    "--dsw-alias-state-business-primary", "--dsw-alias-state-success-primary"]) {
+    if (!flyoutCss.includes(marker)) fail("session-flyout status CSS missing marker: " + marker);
+  }
+  const runningDot = flyoutCss.split("\n").find((l) => l.includes(FLYOUT.statusDot) && l.includes("running") && l.includes("background:"));
+  if (runningDot && runningDot.includes("--dsw-alias-state-business-primary") && runningDot.includes("animation: cx-flyout-pulse"))
+    ok("session-flyout running session shows a pulsing brand dot (6px, animation cx-flyout-pulse)");
+  else fail("session-flyout running dot rule wrong: " + String(runningDot).slice(0, 180));
+  const doneDot = flyoutCss.split("\n").find((l) => l.includes(FLYOUT.statusDot) && l.includes("done") && l.includes("background:"));
+  if (doneDot && doneDot.includes("--dsw-alias-state-success-primary") && !doneDot.includes("animation"))
+    ok("session-flyout finished-but-unopened session shows a static success dot (no animation)");
+  else fail("session-flyout done dot rule wrong: " + String(doneDot).slice(0, 180));
+  const statusSlot = flyoutCss.split("\n").find((l) => l.startsWith(FLYOUT.status + " {"));
+  if (statusSlot && statusSlot.includes("width: 10px")) ok("session-flyout reserves a fixed status slot (time/title never shift when a state appears)");
+  else fail("session-flyout status slot must be a fixed 10px box: " + String(statusSlot).slice(0, 140));
+  const dotBase = flyoutCss.split("\n").find((l) => l.startsWith(FLYOUT.statusDot + " {"));
+  if (dotBase && dotBase.includes("visibility: hidden") && dotBase.includes("width: 6px")) ok("session-flyout status dot is 6px and hidden until it has a state");
+  else fail("session-flyout status dot base rule wrong: " + String(dotBase).slice(0, 140));
+  const reduceBlock = flyoutCss.slice(flyoutCss.indexOf("@media (prefers-reduced-motion: reduce)"));
+  if (reduceBlock.includes(FLYOUT.statusDot + " { animation: none !important; }")) ok("session-flyout status pulse honours prefers-reduced-motion");
+  else fail("session-flyout status pulse must be disabled under prefers-reduced-motion");
   // 单层浮层契约：打开期间撤掉宿主 Tooltip（宿主对新会话按钮带 500ms Tooltip）
   const layerLine = flyoutCss.split("\n").find((l) => l.includes("body." + OWN.flyoutOpen) && l.includes("[role=\"tooltip\"]"));
   if (layerLine && layerLine.includes("display: none !important")) ok("session-flyout suppresses the host Tooltip while open (single floating layer, host 500ms tooltip)");
@@ -594,10 +617,18 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   // ---- 最近会话浮层行为（源码断言：只读服务 + 只用一个 rect + 无全局 class churn） ----
   const flyoutModule = readFileSync(`${PKG_DIR}/src/features/session-flyout.js`, "utf8");
   for (const marker of ["sessions", "workspaces", "uiWorkspace", "layout", "openSession", "archivedSessionIds",
-    "CONVERSATION as C", "C.root", "C.sessionAttr", "formatRelativeTime", "pickRecentSessions", "MAX_ROWS = 10", "Escape", "ArrowDown"]) {
+    "CONVERSATION as C", "C.root", "C.sessionAttr", "formatRelativeTime", "pickRecentSessions", "MAX_ROWS = 10", "Escape", "ArrowDown",
+    "uiSession", "sessionStatus", "completionUnread", "lookupStatus", "statusesBound", "statusStateAttr"]) {
     if (!flyoutModule.includes(marker)) fail("session-flyout JS missing marker: " + marker);
   }
-  ok("session-flyout JS: reads host services only (sessions/workspaces/uiWorkspace/layout), 10-row cap, keyboard nav");
+  ok("session-flyout JS: reads host services only (sessions/workspaces/uiWorkspace/layout/uiSession), 10-row cap, keyboard nav");
+  // 运行态订阅：uiSession.sessionStatus 订阅必须和 sessions.list 一样在关闭时释放
+  if (flyoutModule.includes("source.subscribe(paint)") && flyoutModule.includes("state.stops.push(stop)"))
+    ok("session-flyout subscribes to uiSession.sessionStatus and releases it through the same stop list");
+  else fail("session-flyout must subscribe to uiSession.sessionStatus on the shared stop list");
+  if (flyoutModule.includes("entry.running === true") && flyoutModule.includes("entry.completed === true"))
+    ok("session-flyout rows render the running/completed indicator (running wins, host parity)");
+  else fail("session-flyout rows must render running/completed states");
   if (flyoutModule.includes("document.documentElement.classList")) fail("session-flyout must not churn documentElement classes");
   else ok("session-flyout keeps body-level class only (no documentElement churn)");
   // 无资源泄漏契约：订阅/观察器在 close/dispose 中释放

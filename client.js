@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.10 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.11 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"81ce9b1131b2f1f8a5683efdf5536f8b751dc2607d37a010040ddec07b58a6f2","src/entry.js":"67d9cae9bda2d8b61f9ec765525950a4cfadb23cc362871706f4e2c11fb97e79","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"2be51a99e268ecd9006a4ca797762d3bfb5e3229070933aea40bc20e14f8ac4b","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"5fa02a524c094caf4a88082512e0cf21ae900bf95cb59f749b13c1a020e96173","src/styles/session-flyout.js":"fa6dcc54c2a6dc495b6eaafc265f37535590fc2ffd938873a6a4bc77ab06fba6","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"81ce9b1131b2f1f8a5683efdf5536f8b751dc2607d37a010040ddec07b58a6f2","src/entry.js":"67d9cae9bda2d8b61f9ec765525950a4cfadb23cc362871706f4e2c11fb97e79","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"56623564a1c7d3f085c953c3e91daaaeb6dd6c3af3854a19a2396df0762e51ba","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"5fa02a524c094caf4a88082512e0cf21ae900bf95cb59f749b13c1a020e96173","src/styles/session-flyout.js":"a9af63f5da0d6212531707716b615cc07810ac9c99eaacd5b317c8a19273efe9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -681,6 +681,13 @@ window.__ModuleLoader__.load({
         metaClass: "cx-flyout-meta",
         dot: ".cx-flyout-dot",
         dotClass: "cx-flyout-dot",
+        /** 行尾运行态指示器容器（运行中 / 已结束未打开 的 6px 状态点）。 */
+        status: ".cx-flyout-status",
+        statusClass: "cx-flyout-status",
+        statusDot: ".cx-flyout-status-dot",
+        statusDotClass: "cx-flyout-status-dot",
+        /** 状态点取值属性：running（运行中）/ done（结束未打开）。 */
+        statusStateAttr: "data-cx-status",
         empty: ".cx-flyout-empty",
         emptyClass: "cx-flyout-empty",
         all: ".cx-flyout-all",
@@ -733,6 +740,15 @@ window.__ModuleLoader__.load({
           F.row + '[aria-current="true"] ' + F.dot + " { visibility: visible; }",
           F.title + " { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; }",
           F.meta + " { flex: none; font-size: 11px; line-height: 16px; color: var(--cx-flyout-text-dim); font-variant-numeric: tabular-nums; }",
+          // 运行态指示器：6px 点（与宿主 status dots 同尺寸）钉在行尾固定 10px 槽里
+          // ——槽位常驻（无状态时点 visibility:hidden），状态切换不会让时间/标题左右跳。
+          // 运行中＝brand 蓝 + 1.6s 脉冲（呼吸式，不抢标题）；结束未打开＝成功绿常亮。
+          F.status + " { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 10px; }",
+          F.statusDot + " { display: block; width: 6px; height: 6px; border-radius: 50%; visibility: hidden; }",
+          F.statusDot + "[" + FLYOUT.statusStateAttr + "] { visibility: visible; }",
+          F.statusDot + "[" + FLYOUT.statusStateAttr + '="running"] { background: var(--dsw-alias-state-business-primary); animation: cx-flyout-pulse 1.6s ease-in-out infinite; }',
+          F.statusDot + "[" + FLYOUT.statusStateAttr + '="done"] { background: var(--dsw-alias-state-success-primary); }',
+          "@keyframes cx-flyout-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.72); } }",
           F.empty + " { padding: 14px 10px 16px; font-size: 12px; line-height: 18px; color: var(--cx-flyout-text-dim); }",
           F.all + " {",
           "  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 34px; box-sizing: border-box;",
@@ -743,6 +759,7 @@ window.__ModuleLoader__.load({
           F.all + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",
           "@media (prefers-reduced-motion: reduce) {",
           "  " + F.root + " { animation: none !important; }",
+          "  " + F.statusDot + " { animation: none !important; }",
           "}"
         ].join("\n");
       }
@@ -1106,6 +1123,16 @@ window.__ModuleLoader__.load({
         return copy.date(new Date(stamp));
       }
       __name(formatRelativeTime, "formatRelativeTime");
+      function lookupStatus(statuses, id) {
+        if (statuses === void 0 || statuses === null) return void 0;
+        if (typeof statuses.get === "function") {
+          const entry2 = statuses.get(id);
+          return entry2 === void 0 || entry2 === null ? void 0 : entry2;
+        }
+        const entry = statuses[id];
+        return entry === void 0 || entry === null ? void 0 : entry;
+      }
+      __name(lookupStatus, "lookupStatus");
       function pickRecentSessions(snapshot, options) {
         const rows = [];
         if (snapshot === void 0 || snapshot === null) return rows;
@@ -1115,17 +1142,22 @@ window.__ModuleLoader__.load({
         const currentId = typeof opts.currentId === "string" ? opts.currentId : null;
         const limit = typeof opts.limit === "number" && opts.limit > 0 ? opts.limit : MAX_ROWS;
         const byId = snapshot.byId;
+        const statuses = opts.statuses;
         for (const id of snapshot.ids) {
           const row = byId[id];
           if (row === void 0 || row === null) continue;
           if (row.blank === true) continue;
           if (row.origin === "subagent") continue;
           if (archived.has(id)) continue;
+          const status = lookupStatus(statuses, id);
+          const running = status !== void 0 && typeof status.running === "boolean" ? status.running : row.running === true;
           rows.push({
             id,
             title: typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
             updatedAt: typeof row.updatedAt === "number" ? row.updatedAt : 0,
-            current: id === currentId
+            current: id === currentId,
+            running: running === true,
+            completed: running !== true && status !== void 0 && status.completionUnread === true
           });
         }
         rows.sort(function(left, right) {
@@ -1142,6 +1174,8 @@ window.__ModuleLoader__.load({
             title: "\u6700\u8FD1\u4F1A\u8BDD",
             all: "\u5168\u90E8\u4F1A\u8BDD",
             empty: "\u6682\u65E0\u6700\u8FD1\u4F1A\u8BDD",
+            running: "\u8FD0\u884C\u4E2D",
+            completed: "\u8FD0\u884C\u7ED3\u675F\uFF0C\u672A\u6253\u5F00",
             justNow: "\u521A\u521A",
             minutes: /* @__PURE__ */ __name((n) => n + " \u5206\u949F\u524D", "minutes"),
             hours: /* @__PURE__ */ __name((n) => n + " \u5C0F\u65F6\u524D", "hours"),
@@ -1153,6 +1187,8 @@ window.__ModuleLoader__.load({
           title: "Recent sessions",
           all: "All sessions",
           empty: "No recent sessions",
+          running: "Running",
+          completed: "Finished, not opened",
           justNow: "just now",
           minutes: /* @__PURE__ */ __name((n) => n + "m ago", "minutes"),
           hours: /* @__PURE__ */ __name((n) => n + "h ago", "hours"),
@@ -1200,6 +1236,17 @@ window.__ModuleLoader__.load({
           if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches) return false;
           return true;
         }, "isRailMode");
+        const statusesSnapshot = /* @__PURE__ */ __name(() => {
+          const uiSession = service("uiSession");
+          if (uiSession === void 0 || uiSession === null) return void 0;
+          const source = uiSession.sessionStatus;
+          if (source === void 0 || source === null || typeof source.getSnapshot !== "function") return void 0;
+          try {
+            return source.getSnapshot();
+          } catch (error) {
+            return void 0;
+          }
+        }, "statusesSnapshot");
         const currentSessionId = /* @__PURE__ */ __name(() => {
           const root = doc.querySelector(CONVERSATION.root);
           const id = root === null ? null : root.getAttribute(CONVERSATION.sessionAttr);
@@ -1258,12 +1305,41 @@ window.__ModuleLoader__.load({
           row.appendChild(dot);
           row.appendChild(title);
           row.appendChild(meta);
+          const runState = entry.running === true ? "running" : entry.completed === true ? "done" : null;
+          const status = doc.createElement("span");
+          status.className = FLYOUT.statusClass;
+          const statusDot = doc.createElement("span");
+          statusDot.className = FLYOUT.statusDotClass;
+          if (runState !== null) {
+            statusDot.setAttribute(FLYOUT.statusStateAttr, runState);
+            statusDot.setAttribute("role", "img");
+            statusDot.setAttribute("aria-label", runState === "running" ? copy.running : copy.completed);
+          } else {
+            statusDot.setAttribute("aria-hidden", "true");
+          }
+          status.appendChild(statusDot);
+          row.appendChild(status);
           row.addEventListener("click", () => {
             activate(entry.id);
             close();
           });
           return row;
         }, "buildRow");
+        const bindStatuses = /* @__PURE__ */ __name(() => {
+          if (state === null || state.statusesBound === true) return;
+          const uiSession = service("uiSession");
+          if (uiSession === void 0 || uiSession === null) return;
+          const source = uiSession.sessionStatus;
+          if (source === void 0 || source === null || typeof source.subscribe !== "function") return;
+          try {
+            const stop = source.subscribe(paint);
+            if (typeof stop === "function") {
+              state.stops.push(stop);
+              state.statusesBound = true;
+            }
+          } catch (error) {
+          }
+        }, "bindStatuses");
         const paint = /* @__PURE__ */ __name(() => {
           if (state === null || disposed) return;
           if (typeof state.button.isConnected === "boolean" && !state.button.isConnected) {
@@ -1277,7 +1353,8 @@ window.__ModuleLoader__.load({
           const workspaceList = workspaces === void 0 || workspaces === null ? void 0 : workspaces.list;
           const workspaceSnapshot = workspaceList !== void 0 && workspaceList !== null && typeof workspaceList.getSnapshot === "function" ? workspaceList.getSnapshot() : void 0;
           const archived = workspaceSnapshot !== void 0 && Array.isArray(workspaceSnapshot.archivedSessionIds) ? workspaceSnapshot.archivedSessionIds : [];
-          const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS });
+          const statuses = statusesSnapshot();
+          const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS, statuses });
           const fragment = doc.createDocumentFragment();
           if (rows.length === 0) {
             const empty = doc.createElement("div");
@@ -1288,6 +1365,7 @@ window.__ModuleLoader__.load({
             for (const entry of rows) fragment.appendChild(buildRow(entry));
           }
           state.list.replaceChildren(fragment);
+          bindStatuses();
         }, "paint");
         const place = /* @__PURE__ */ __name((button, root) => {
           const rect = button.getBoundingClientRect();
@@ -1316,7 +1394,7 @@ window.__ModuleLoader__.load({
           const canExpand = layout !== void 0 && layout !== null && typeof layout.toggleSidebar === "function";
           copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
           const shell = buildShell(canExpand);
-          state = { button, root: shell.root, list: shell.list, stops: [], observer: null };
+          state = { button, root: shell.root, list: shell.list, stops: [], observer: null, statusesBound: false };
           if (shell.all !== null) {
             shell.all.addEventListener("click", () => {
               close();
