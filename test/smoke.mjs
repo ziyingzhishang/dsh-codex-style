@@ -564,10 +564,20 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   else fail("session-flyout list must declare scrollbar-width: thin: " + String(listRule).slice(0, 160));
   if (listRule.includes("scrollbar-color: transparent transparent")) ok("session-flyout scrollbar is invisible by default (transparent thumb + track)");
   else fail("session-flyout scrollbar must be hidden by default (scrollbar-color: transparent transparent)");
-  if (listRule.includes("scrollbar-gutter: stable")) ok("session-flyout reserves the gutter (no row reflow when the thumb appears)");
-  else fail("session-flyout list must set scrollbar-gutter: stable");
+  // 槽位：transparent 只改漆色不删占位 ⇒ 溢出时槽位常驻，显隐不抖行宽；
+  // 但不得加 scrollbar-gutter: stable（短列表不溢出时白占一条，右缩进偏斜）。
+  if (!listRule.includes("scrollbar-gutter: stable"))
+    ok("session-flyout does not reserve a gutter on short lists (rows stay symmetric; the transparent thumb already holds its slot while overflowing)");
+  else fail("session-flyout must not set scrollbar-gutter: stable (short lists get an off-centre right inset)");
   if (listRule.includes("gap: 0")) ok("session-flyout rows sit flush (40px pitch, tightened from 42px)");
   else fail("session-flyout row gap must be 0 (tightened row rhythm): " + String(listRule).slice(0, 160));
+  // 贴右：负右边距吃掉 root 内边距，+等量右内边距补回行位（v1.10.10 用户要求滑块贴边）。
+  if (listRule.includes("margin-right: calc(var(--cx-flyout-inset) * -1)") && listRule.includes("padding-right: var(--cx-flyout-inset)"))
+    ok("session-flyout thumb hugs the panel edge (list eats the root inset, rows keep their place)");
+  else fail("session-flyout list must hug the right edge (negative margin-right + equal padding-right): " + String(listRule).slice(0, 200));
+  if (flyoutCss.includes("--cx-flyout-inset: 6px") && flyoutCss.includes("padding: var(--cx-flyout-inset)"))
+    ok("session-flyout inset is declared once (root padding + list offset share --cx-flyout-inset)");
+  else fail("session-flyout must declare --cx-flyout-inset once and use it for its own padding");
   const revealLine = flyoutLines.find((l) => l.includes(FLYOUT.list + ":hover") && l.includes("scrollbar-color:"));
   if (revealLine && revealLine.includes("var(--dsw-alias-scrollbar-bg-l1)")) ok("session-flyout scrollbar reveals on list hover/focus with the warm grey thumb token");
   else fail("session-flyout must reveal the scrollbar on list hover/focus: " + String(revealLine).slice(0, 160));

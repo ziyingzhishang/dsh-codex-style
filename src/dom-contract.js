@@ -206,6 +206,8 @@ export const OWN_VARS = {
   flyoutTextDim: "--cx-flyout-text-dim",
   flyoutAccent: "--cx-flyout-accent",
   flyoutDot: "--cx-flyout-dot",
+  /** 浮层内容内边距（结构性像素值，只在此声明一次；列表用它把滑块推到右框）。 */
+  flyoutInset: "--cx-flyout-inset",
 };
 
 /** 本插件自有的类名/属性（绝不与上游冲突，全部带 cx- 前缀）。 */

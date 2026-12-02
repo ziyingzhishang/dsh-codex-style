@@ -16,6 +16,8 @@
  *  - 当前会话用珊瑚点标记（--cx-flyout-dot），不换文字色（保 AA 对比）；
  *  - 滚动条：细（thin）+ 默认全透明隐藏，指针进入列表才显形，颜色取暖灰
  *    滚动条 token（--dsw-alias-scrollbar-bg-l1），显隐不引起行宽抖动；
+ *  - 滚动条贴右：列表用负外边距吃掉浮层内边距（--cx-flyout-inset），再用
+ *    等量右内边距把行补回来 ⇒ 滑块贴浮层右框，行盒位置不变（v1.10.10）；
  *  - 12/18 行盒对齐宿主节奏；prefers-reduced-motion 关入场动画。
  *
  * 单层浮层契约：浮层打开期间 body 带 OWN.flyoutOpen，撤掉宿主 Tooltip
@@ -60,7 +62,8 @@ export function sessionFlyoutCss() {
     // 轨内浮层的同名约定，此处沿用到 body 级浮层）。
     "body." + OWN.flyoutOpen + " [role=\"tooltip\"] { display: none !important; }",
     F.root + " {",
-    "  position: fixed; z-index: 120; box-sizing: border-box; width: 296px; max-height: min(62vh, 464px); padding: 6px; display: flex; flex-direction: column; gap: 2px;",
+    // 内容内边距只在这里定义一次：列表要用等量负外边距把滚动条推到右框上。
+    "  position: fixed; z-index: 120; box-sizing: border-box; width: 296px; max-height: min(62vh, 464px); --cx-flyout-inset: 6px; padding: var(--cx-flyout-inset); display: flex; flex-direction: column; gap: 2px;",
     "  border: 1px solid var(--cx-flyout-border); border-radius: 14px;",
     "  background: var(--cx-flyout-surface);",
     "  box-shadow: 0 18px 44px rgba(28, 22, 12, 0.18), 0 2px 8px rgba(28, 22, 12, 0.10);",
@@ -73,12 +76,17 @@ export function sessionFlyoutCss() {
     F.head + " { padding: 6px 10px 4px; font-size: 12px; line-height: 18px; letter-spacing: 0.02em; color: var(--cx-flyout-text-dim); user-select: none; }",
     // 行距：40px 行高 + 0 间隙 ⇒ 行距 40px（原 42px）；指针目标由行高 40px
     // 兜底（≥ 24px，WCAG 2.5.8），不会因收紧行距变难点。
-    // 滚动条：细（thin）+ 默认 transparent 全透明，指针进入列表才显形；
-    // transparent 仍占位、scrollbar-gutter: stable 兜底无溢出场景，显隐不抖行宽。
+    // 滚动条：细（thin）+ 默认 transparent 全透明，指针进入列表才显形。
+    // 不用 scrollbar-gutter: stable——transparent 只改漆色不删占位，溢出时槽位
+    // 本来就一直占着，悬停显形不会挤行宽；加了 stable 反而在**不溢出**的短列表
+    // 上也白占一条（实测 4 行时右缩进 17px vs 左 6px，明显偏斜），故去掉。
+    // 贴右：负右边距吃掉 root 内边距 → 列表盒贴到浮层右框（滑块随之贴边）；
+    // 等量右内边距补回行盒位置 ⇒ 行、滑块、文字基线都不动，只挪滑块。
     // 只走 Chromium 121+ 标准属性：本应用 Electron 为 Chromium 152，标准属性一旦
     // 设置即忽略 ::-webkit-scrollbar，故不维护第二套伪元素样式（避免死代码）。
     F.list + " { display: flex; flex-direction: column; gap: 0; min-height: 0; overflow-y: auto; overflow-x: hidden;",
-    "  scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: transparent transparent; }",
+    "  margin-right: calc(var(--cx-flyout-inset) * -1); padding-right: var(--cx-flyout-inset);",
+    "  scrollbar-width: thin; scrollbar-color: transparent transparent; }",
     F.list + ":hover, " + F.list + ":focus-within { scrollbar-color: var(--dsw-alias-scrollbar-bg-l1) transparent; }",
     F.row + " {",
     "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; box-sizing: border-box;",
