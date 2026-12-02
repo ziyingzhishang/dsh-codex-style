@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.10.8 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.10.9 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"9592a53c877fe8899910f8e558aeb3c987555c1c4ffa8543c85f1fc98daf9852","src/entry.js":"67d9cae9bda2d8b61f9ec765525950a4cfadb23cc362871706f4e2c11fb97e79","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"2be51a99e268ecd9006a4ca797762d3bfb5e3229070933aea40bc20e14f8ac4b","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"5fa02a524c094caf4a88082512e0cf21ae900bf95cb59f749b13c1a020e96173","src/styles/session-flyout.js":"7ef0ae0a9f7a6ebc796027483cc133109da5015af16efeba648b7ae6fb5fb5d4","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"9592a53c877fe8899910f8e558aeb3c987555c1c4ffa8543c85f1fc98daf9852","src/entry.js":"67d9cae9bda2d8b61f9ec765525950a4cfadb23cc362871706f4e2c11fb97e79","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"2be51a99e268ecd9006a4ca797762d3bfb5e3229070933aea40bc20e14f8ac4b","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"5fa02a524c094caf4a88082512e0cf21ae900bf95cb59f749b13c1a020e96173","src/styles/session-flyout.js":"d059ec45490a68e3e55185167f9360fece6aa8e55e647315e7c9662308972773","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -708,7 +708,15 @@ window.__ModuleLoader__.load({
           "}",
           "@keyframes cx-flyout-in { from { opacity: 0; transform: translateX(-4px); } }",
           F.head + " { padding: 6px 10px 4px; font-size: 12px; line-height: 18px; letter-spacing: 0.02em; color: var(--cx-flyout-text-dim); user-select: none; }",
-          F.list + " { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }",
+          // 行距：40px 行高 + 0 间隙 ⇒ 行距 40px（原 42px）；指针目标由行高 40px
+          // 兜底（≥ 24px，WCAG 2.5.8），不会因收紧行距变难点。
+          // 滚动条：细（thin）+ 默认 transparent 全透明，指针进入列表才显形；
+          // transparent 仍占位、scrollbar-gutter: stable 兜底无溢出场景，显隐不抖行宽。
+          // 只走 Chromium 121+ 标准属性：本应用 Electron 为 Chromium 152，标准属性一旦
+          // 设置即忽略 ::-webkit-scrollbar，故不维护第二套伪元素样式（避免死代码）。
+          F.list + " { display: flex; flex-direction: column; gap: 0; min-height: 0; overflow-y: auto; overflow-x: hidden;",
+          "  scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: transparent transparent; }",
+          F.list + ":hover, " + F.list + ":focus-within { scrollbar-color: var(--dsw-alias-scrollbar-bg-l1) transparent; }",
           F.row + " {",
           "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; box-sizing: border-box;",
           "  margin: 0; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",

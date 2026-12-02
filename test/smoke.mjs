@@ -554,6 +554,25 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (!flyoutCss.includes(marker)) fail("session-flyout CSS missing marker: " + marker);
   }
   ok("session-flyout CSS: warm floating card, 40px rows (pointer target), reduced-motion guard");
+  // v1.10.9 用户反馈（2026-12-02）：滚动条更细、默认隐藏、指针进入才显；行距收紧。
+  // 只走 Chromium 标准属性（Electron 152 ⊃ Chromium 121+），不维护 ::-webkit-scrollbar 死代码。
+  // 规则体可能折行（属性分组），把 list 规则起始行起的 3 行拼成一块再断言。
+  const flyoutLines = flyoutCss.split("\n");
+  const listAt = flyoutLines.findIndex((l) => l.startsWith(FLYOUT.list + " {"));
+  const listRule = listAt < 0 ? "" : flyoutLines.slice(listAt, listAt + 3).join(" ");
+  if (listRule.includes("scrollbar-width: thin")) ok("session-flyout scrollbar is thin (scrollbar-width: thin)");
+  else fail("session-flyout list must declare scrollbar-width: thin: " + String(listRule).slice(0, 160));
+  if (listRule.includes("scrollbar-color: transparent transparent")) ok("session-flyout scrollbar is invisible by default (transparent thumb + track)");
+  else fail("session-flyout scrollbar must be hidden by default (scrollbar-color: transparent transparent)");
+  if (listRule.includes("scrollbar-gutter: stable")) ok("session-flyout reserves the gutter (no row reflow when the thumb appears)");
+  else fail("session-flyout list must set scrollbar-gutter: stable");
+  if (listRule.includes("gap: 0")) ok("session-flyout rows sit flush (40px pitch, tightened from 42px)");
+  else fail("session-flyout row gap must be 0 (tightened row rhythm): " + String(listRule).slice(0, 160));
+  const revealLine = flyoutLines.find((l) => l.includes(FLYOUT.list + ":hover") && l.includes("scrollbar-color:"));
+  if (revealLine && revealLine.includes("var(--dsw-alias-scrollbar-bg-l1)")) ok("session-flyout scrollbar reveals on list hover/focus with the warm grey thumb token");
+  else fail("session-flyout must reveal the scrollbar on list hover/focus: " + String(revealLine).slice(0, 160));
+  if (!flyoutCss.includes("::-webkit-scrollbar")) ok("session-flyout keeps a single scrollbar contract (no shadowed ::-webkit-* rules)");
+  else fail("session-flyout must not mix ::-webkit-scrollbar with standard scrollbar props (dead code in Chromium 121+)");
   // 单层浮层契约：打开期间撤掉宿主 Tooltip（宿主对新会话按钮带 500ms Tooltip）
   const layerLine = flyoutCss.split("\n").find((l) => l.includes("body." + OWN.flyoutOpen) && l.includes("[role=\"tooltip\"]"));
   if (layerLine && layerLine.includes("display: none !important")) ok("session-flyout suppresses the host Tooltip while open (single floating layer, host 500ms tooltip)");

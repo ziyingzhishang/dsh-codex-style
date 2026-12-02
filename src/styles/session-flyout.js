@@ -12,7 +12,10 @@
  *  - 边 = 发丝描边 1px（--cx-flyout-border），投影双层（近实远散）；
  *  - 圆角 14px / 行圆角 9px（4dp 网格）；
  *  - 行高 40px 起（≥ 24px 指针目标，WCAG 2.5.8），标题单行省略；
+ *  - 行距 40px（行间 0 间隙，v1.10.9 用户反馈"行间距再小一点"）；
  *  - 当前会话用珊瑚点标记（--cx-flyout-dot），不换文字色（保 AA 对比）；
+ *  - 滚动条：细（thin）+ 默认全透明隐藏，指针进入列表才显形，颜色取暖灰
+ *    滚动条 token（--dsw-alias-scrollbar-bg-l1），显隐不引起行宽抖动；
  *  - 12/18 行盒对齐宿主节奏；prefers-reduced-motion 关入场动画。
  *
  * 单层浮层契约：浮层打开期间 body 带 OWN.flyoutOpen，撤掉宿主 Tooltip
@@ -68,7 +71,15 @@ export function sessionFlyoutCss() {
     "}",
     "@keyframes cx-flyout-in { from { opacity: 0; transform: translateX(-4px); } }",
     F.head + " { padding: 6px 10px 4px; font-size: 12px; line-height: 18px; letter-spacing: 0.02em; color: var(--cx-flyout-text-dim); user-select: none; }",
-    F.list + " { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }",
+    // 行距：40px 行高 + 0 间隙 ⇒ 行距 40px（原 42px）；指针目标由行高 40px
+    // 兜底（≥ 24px，WCAG 2.5.8），不会因收紧行距变难点。
+    // 滚动条：细（thin）+ 默认 transparent 全透明，指针进入列表才显形；
+    // transparent 仍占位、scrollbar-gutter: stable 兜底无溢出场景，显隐不抖行宽。
+    // 只走 Chromium 121+ 标准属性：本应用 Electron 为 Chromium 152，标准属性一旦
+    // 设置即忽略 ::-webkit-scrollbar，故不维护第二套伪元素样式（避免死代码）。
+    F.list + " { display: flex; flex-direction: column; gap: 0; min-height: 0; overflow-y: auto; overflow-x: hidden;",
+    "  scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: transparent transparent; }",
+    F.list + ":hover, " + F.list + ":focus-within { scrollbar-color: var(--dsw-alias-scrollbar-bg-l1) transparent; }",
     F.row + " {",
     "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; box-sizing: border-box;",
     "  margin: 0; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",
