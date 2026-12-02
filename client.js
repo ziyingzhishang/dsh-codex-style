@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.11.3 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.11.4 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"4d2822a932b6eb847d1a279913e5c1e19a1c4475bbd3aa36b5112ee4a521ac96","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"df695f64b1950565559ddbde53f071eb86c450df821acadc7a08dee9408dd656","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"7d850e9da93292da37b921c317de3b611af8d93913ce667575d4fedb63ed81be","src/styles/session-flyout.js":"a9af63f5da0d6212531707716b615cc07810ac9c99eaacd5b317c8a19273efe9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"4d2822a932b6eb847d1a279913e5c1e19a1c4475bbd3aa36b5112ee4a521ac96","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"7d850e9da93292da37b921c317de3b611af8d93913ce667575d4fedb63ed81be","src/styles/session-flyout.js":"786a8a8cc79c7f11a65cf07e3c7c2c50d61c1c118980a89fdef10ce1c67eb4ef","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -719,7 +719,17 @@ window.__ModuleLoader__.load({
       all: ".cx-flyout-all",
       allClass: "cx-flyout-all",
       /** 行上的会话 id 属性（点击/键盘处理时读回）。 */
-      rowIdAttr: "data-cx-session-id"
+      rowIdAttr: "data-cx-session-id",
+      /** 目录分组容器（一个工作区/目录一组，role=group）。 */
+      group: ".cx-flyout-group",
+      groupClass: "cx-flyout-group",
+      /** 分组标识行（目录名 + 会话数）。 */
+      groupHead: ".cx-flyout-group-head",
+      groupHeadClass: "cx-flyout-group-head",
+      groupName: ".cx-flyout-group-name",
+      groupNameClass: "cx-flyout-group-name",
+      groupCount: ".cx-flyout-group-count",
+      groupCountClass: "cx-flyout-group-count"
     };
     function sessionFlyoutCss() {
       const F = FLYOUT;
@@ -742,8 +752,8 @@ window.__ModuleLoader__.load({
         "}",
         "@keyframes cx-flyout-in { from { opacity: 0; transform: translateX(-4px); } }",
         F.head + " { padding: 6px 10px 4px; font-size: 12px; line-height: 18px; letter-spacing: 0.02em; color: var(--cx-flyout-text-dim); user-select: none; }",
-        // 行距：40px 行高 + 0 间隙 ⇒ 行距 40px（原 42px）；指针目标由行高 40px
-        // 兜底（≥ 24px，WCAG 2.5.8），不会因收紧行距变难点。
+        // 行距：32px 行高 + 0 间隙 ⇒ 行距 32px（40 → 32，v1.11.4）；指针目标由
+        // 行高 32px 兜底（≥ 24px，WCAG 2.5.8；M3 dense menu item 即 32dp）。
         // 滚动条：细（thin）+ 默认 transparent 全透明，指针进入列表才显形。
         // 不用 scrollbar-gutter: stable——transparent 只改漆色不删占位，溢出时槽位
         // 本来就一直占着，悬停显形不会挤行宽；加了 stable 反而在**不溢出**的短列表
@@ -756,9 +766,15 @@ window.__ModuleLoader__.load({
         "  margin-right: calc(var(--cx-flyout-inset) * -1); padding-right: var(--cx-flyout-inset);",
         "  scrollbar-width: thin; scrollbar-color: transparent transparent; }",
         F.list + ":hover, " + F.list + ":focus-within { scrollbar-color: var(--dsw-alias-scrollbar-bg-l1) transparent; }",
+        // 目录分组：组离上一组一条发丝线（第一组不加），组头一行 11px 暖灰标签；
+        // 行数右对齐并走 tabular-nums，组头高度不随数字位数跳动。
+        F.group + " + " + F.group + " { border-top: 1px solid var(--cx-flyout-border); margin-top: 2px; }",
+        F.groupHead + " { display: flex; align-items: center; gap: 6px; padding: 5px 10px 2px; color: var(--cx-flyout-text-dim); user-select: none; }",
+        F.groupName + " { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 16px; letter-spacing: 0.03em; }",
+        F.groupCount + " { flex: none; font-size: 11px; line-height: 16px; color: var(--cx-flyout-text-dim); font-variant-numeric: tabular-nums; opacity: 0.75; }",
         F.row + " {",
-        "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; box-sizing: border-box;",
-        "  margin: 0; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",
+        "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; box-sizing: border-box;",
+        "  margin: 0; padding: 3px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",
         "}",
         F.row + ":hover, " + F.row + ":focus-visible { background: var(--cx-flyout-row-hover); }",
         F.row + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",
@@ -1181,6 +1197,9 @@ window.__ModuleLoader__.load({
           id,
           title: typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
           updatedAt: typeof row.updatedAt === "number" ? row.updatedAt : 0,
+          // 宿主列表快照自带会话的项目目录（dsh-api-session-controller 的
+          // projectList：`cwd` 为可选字段），分组只依赖它，不额外取服务。
+          cwd: typeof row.cwd === "string" && row.cwd !== "" ? row.cwd : null,
           current: id === currentId,
           running: running === true,
           completed: running !== true && status !== void 0 && status.completionUnread === true
@@ -1193,6 +1212,51 @@ window.__ModuleLoader__.load({
       return rows.slice(0, limit);
     }
     __name(pickRecentSessions, "pickRecentSessions");
+    function directoryNameOf(path) {
+      if (typeof path !== "string") return "";
+      const trimmed = path.replace(/[\\/]+$/, "");
+      if (trimmed === "") return typeof path === "string" ? path : "";
+      const cut = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
+      const name = cut === -1 ? trimmed : trimmed.slice(cut + 1);
+      return name === "" ? trimmed : name;
+    }
+    __name(directoryNameOf, "directoryNameOf");
+    function normalizePath(path) {
+      return typeof path === "string" ? path.replace(/\\/g, "/").replace(/\/+$/, "") : "";
+    }
+    __name(normalizePath, "normalizePath");
+    function groupRecentSessions(rows, workspaceSnapshot, ungroupedLabel) {
+      const groups = [];
+      if (!Array.isArray(rows) || rows.length === 0) return groups;
+      const items = workspaceSnapshot !== void 0 && workspaceSnapshot !== null && Array.isArray(workspaceSnapshot.items) ? workspaceSnapshot.items : [];
+      const ownerBySession = /* @__PURE__ */ new Map();
+      const byPath = /* @__PURE__ */ new Map();
+      for (const workspace of items) {
+        if (workspace === void 0 || workspace === null) continue;
+        if (Array.isArray(workspace.sessionIds)) {
+          for (const sessionId of workspace.sessionIds) ownerBySession.set(sessionId, workspace);
+        }
+        const workspacePath = normalizePath(workspace.path);
+        if (workspacePath !== "") byPath.set(workspacePath, workspace);
+      }
+      const index = /* @__PURE__ */ new Map();
+      for (const row of rows) {
+        const cwdPath = normalizePath(row.cwd);
+        const workspace = ownerBySession.get(row.id) || (cwdPath === "" ? void 0 : byPath.get(cwdPath));
+        const key = workspace !== void 0 && typeof workspace.workspaceId === "string" && workspace.workspaceId !== "" ? "ws:" + workspace.workspaceId : cwdPath !== "" ? "dir:" + cwdPath : "ungrouped";
+        const label = workspace !== void 0 && typeof workspace.title === "string" && workspace.title !== "" ? workspace.title : cwdPath !== "" ? directoryNameOf(row.cwd) : ungroupedLabel;
+        const path = workspace !== void 0 && typeof workspace.path === "string" && workspace.path !== "" ? workspace.path : cwdPath;
+        let group = index.get(key);
+        if (group === void 0) {
+          group = { key, label, path, rows: [] };
+          index.set(key, group);
+          groups.push(group);
+        }
+        group.rows.push(row);
+      }
+      return groups;
+    }
+    __name(groupRecentSessions, "groupRecentSessions");
     function scrollMovesAnchor(target, button) {
       if (button === null || button === void 0) return true;
       if (target === null || target === void 0) return true;
@@ -1211,6 +1275,7 @@ window.__ModuleLoader__.load({
           title: "\u6700\u8FD1\u4F1A\u8BDD",
           all: "\u5168\u90E8\u4F1A\u8BDD",
           empty: "\u6682\u65E0\u6700\u8FD1\u4F1A\u8BDD",
+          ungrouped: "\u672A\u5206\u7EC4",
           running: "\u8FD0\u884C\u4E2D",
           completed: "\u8FD0\u884C\u7ED3\u675F\uFF0C\u672A\u6253\u5F00",
           justNow: "\u521A\u521A",
@@ -1224,6 +1289,7 @@ window.__ModuleLoader__.load({
         title: "Recent sessions",
         all: "All sessions",
         empty: "No recent sessions",
+        ungrouped: "Ungrouped",
         running: "Running",
         completed: "Finished, not opened",
         justNow: "just now",
@@ -1362,6 +1428,26 @@ window.__ModuleLoader__.load({
         });
         return row;
       }, "buildRow");
+      const buildGroup = /* @__PURE__ */ __name((group) => {
+        const box = doc.createElement("div");
+        box.className = FLYOUT.groupClass;
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", group.label + " (" + group.rows.length + ")");
+        const head = doc.createElement("div");
+        head.className = FLYOUT.groupHeadClass;
+        if (group.path !== "") head.title = group.path;
+        const name = doc.createElement("span");
+        name.className = FLYOUT.groupNameClass;
+        name.textContent = group.label;
+        const count = doc.createElement("span");
+        count.className = FLYOUT.groupCountClass;
+        count.textContent = String(group.rows.length);
+        head.appendChild(name);
+        head.appendChild(count);
+        box.appendChild(head);
+        for (const entry of group.rows) box.appendChild(buildRow(entry));
+        return box;
+      }, "buildGroup");
       const bindStatuses = /* @__PURE__ */ __name(() => {
         if (state === null || state.statusesBound === true) return;
         const uiSession = service("uiSession");
@@ -1399,7 +1485,8 @@ window.__ModuleLoader__.load({
           empty.textContent = copy.empty;
           fragment.appendChild(empty);
         } else {
-          for (const entry of rows) fragment.appendChild(buildRow(entry));
+          const groups = groupRecentSessions(rows, workspaceSnapshot, copy.ungrouped);
+          for (const group of groups) fragment.appendChild(buildGroup(group));
         }
         state.list.replaceChildren(fragment);
         bindStatuses();

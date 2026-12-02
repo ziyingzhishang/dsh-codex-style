@@ -586,10 +586,29 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const flyoutCss = (flyoutSheets[0] || {}).textContent || "";
   for (const marker of [FLYOUT.root, FLYOUT.row, FLYOUT.title, FLYOUT.meta, FLYOUT.dot, FLYOUT.all, FLYOUT.empty,
     OWN.flyoutOpen, "--cx-flyout-surface", "--cx-flyout-border", "--cx-flyout-row-hover",
-    "--cx-flyout-text", "--cx-flyout-dot", "min-height: 40px", "prefers-reduced-motion"]) {
+    "--cx-flyout-text", "--cx-flyout-dot", "min-height: 32px", "prefers-reduced-motion",
+    FLYOUT.group, FLYOUT.groupHead, FLYOUT.groupName, FLYOUT.groupCount]) {
     if (!flyoutCss.includes(marker)) fail("session-flyout CSS missing marker: " + marker);
   }
-  ok("session-flyout CSS: warm floating card, 40px rows (pointer target), reduced-motion guard");
+  ok("session-flyout CSS: warm floating card, 32px rows (M3 dense menu item, > WCAG 2.5.8 24px), directory group headers, reduced-motion guard");
+  // 目录分组：组间一条发丝分隔（第一组不加），组头 11px 暖灰 + 右对齐计数。
+  if (flyoutCss.includes(FLYOUT.group + " + " + FLYOUT.group) && flyoutCss.includes("border-top: 1px solid var(--cx-flyout-border)"))
+    ok("session-flyout separates directory groups with a hairline (first group not preceded by one)");
+  else fail("session-flyout must draw a hairline between directory groups");
+  // 从「选择器 {」截到对应规则体的第一个 "}"：组名/计数的规则体各 1~2 行。
+  const ruleOf = (selector) => {
+    const at = flyoutCss.indexOf(selector + " {");
+    if (at < 0) return "";
+    const end = flyoutCss.indexOf("}", at);
+    return end < 0 ? flyoutCss.slice(at) : flyoutCss.slice(at, end);
+  };
+  const groupNameRule = ruleOf(FLYOUT.groupName);
+  const groupCountRule = ruleOf(FLYOUT.groupCount);
+  if (groupNameRule.includes("font-size: 11px") && groupNameRule.includes("text-overflow: ellipsis"))
+    ok("session-flyout group label is 11px, single line, ellipsised (long workspace names truncate)");
+  else fail("session-flyout group label rule wrong: " + String(groupNameRule).slice(0, 200));
+  if (groupCountRule.includes("tabular-nums")) ok("session-flyout group count uses tabular-nums (no header jitter as counts change)");
+  else fail("session-flyout group count must use tabular-nums: " + String(groupCountRule).slice(0, 200));
   // v1.10.9 用户反馈（2026-12-02）：滚动条更细、默认隐藏、指针进入才显；行距收紧。
   // 只走 Chromium 标准属性（Electron 152 ⊃ Chromium 121+），不维护 ::-webkit-scrollbar 死代码。
   // 规则体可能折行（属性分组），把 list 规则起始行起的 3 行拼成一块再断言。
@@ -605,7 +624,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (!listRule.includes("scrollbar-gutter: stable"))
     ok("session-flyout does not reserve a gutter on short lists (rows stay symmetric; the transparent thumb already holds its slot while overflowing)");
   else fail("session-flyout must not set scrollbar-gutter: stable (short lists get an off-centre right inset)");
-  if (listRule.includes("gap: 0")) ok("session-flyout rows sit flush (40px pitch, tightened from 42px)");
+  if (listRule.includes("gap: 0")) ok("session-flyout rows sit flush (32px pitch, tightened from 40px in v1.11.4)");
   else fail("session-flyout row gap must be 0 (tightened row rhythm): " + String(listRule).slice(0, 160));
   // 贴右：负右边距吃掉 root 内边距，+等量右内边距补回行位（v1.10.10 用户要求滑块贴边）。
   if (listRule.includes("margin-right: calc(var(--cx-flyout-inset) * -1)") && listRule.includes("padding-right: var(--cx-flyout-inset)"))
@@ -676,6 +695,13 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (scrollBody.includes("scrollMovesAnchor(target, state.button)") && scrollBody.includes("close()") && !scrollBody.includes("scheduleReposition"))
     ok("session-flyout scroll handler gates on the scroll source: unrelated (content-area) scroll keeps the flyout open");
   else fail("session-flyout onScroll must gate on scrollMovesAnchor before closing (content-area scroll must not close it): " + scrollBody.slice(0, 240));
+  for (const marker of ["groupRecentSessions", "directoryNameOf", "buildGroup", "copy.ungrouped", "workspaceSnapshot"]) {
+    if (!flyoutModule.includes(marker)) fail("session-flyout JS missing directory-grouping marker: " + marker);
+  }
+  ok("session-flyout JS: groups rows by session directory (workspace snapshot authoritative, cwd fallback)");
+  if (flyoutModule.includes("for (const group of groups) fragment.appendChild(buildGroup(group))"))
+    ok("session-flyout renders one DOM group per directory (MAX_ROWS still counts session rows only)");
+  else fail("session-flyout must render grouped rows through buildGroup");
   if (flyoutModule.includes("export function scrollMovesAnchor"))
     ok("session-flyout exports the pure scroll-attribution predicate (unit-tested)");
   else fail("session-flyout must export scrollMovesAnchor for unit testing");

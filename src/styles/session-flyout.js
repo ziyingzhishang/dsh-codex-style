@@ -11,8 +11,11 @@
  *  - 面 = menu 同级暖白/暖墨（--cx-flyout-surface，0.98 alpha）+ 毛玻璃；
  *  - 边 = 发丝描边 1px（--cx-flyout-border），投影双层（近实远散）；
  *  - 圆角 14px / 行圆角 9px（4dp 网格）；
- *  - 行高 40px 起（≥ 24px 指针目标，WCAG 2.5.8），标题单行省略；
- *  - 行距 40px（行间 0 间隙，v1.10.9 用户反馈"行间距再小一点"）；
+ *  - 行高 32px（Material 3 dense menu item = 32dp；≥ WCAG 2.5.8 的 24px
+ *    指针目标），行距 32px（行间 0 间隙）——v1.11.4 用户第二次反馈"间距再小
+ *    一点"后从 40px 收到 32px；
+ *  - 目录分组（v1.11.4 用户需求）：按会话所在工作区/目录分组，组头 11px 暖灰
+ *    标签 + 同组会话数，组与组之间一条发丝分隔线（第一组不加）；
  *  - 当前会话用珊瑚点标记（--cx-flyout-dot），不换文字色（保 AA 对比）；
  *  - 运行态指示器（v1.10.11）：行尾 6px 状态点——运行中＝brand 蓝点脉冲，
  *    运行结束但还没打开＝绿点（宿主 SessionStatusDots 的 ongoing/done 同构，
@@ -60,6 +63,16 @@ export const FLYOUT = {
   allClass: "cx-flyout-all",
   /** 行上的会话 id 属性（点击/键盘处理时读回）。 */
   rowIdAttr: "data-cx-session-id",
+  /** 目录分组容器（一个工作区/目录一组，role=group）。 */
+  group: ".cx-flyout-group",
+  groupClass: "cx-flyout-group",
+  /** 分组标识行（目录名 + 会话数）。 */
+  groupHead: ".cx-flyout-group-head",
+  groupHeadClass: "cx-flyout-group-head",
+  groupName: ".cx-flyout-group-name",
+  groupNameClass: "cx-flyout-group-name",
+  groupCount: ".cx-flyout-group-count",
+  groupCountClass: "cx-flyout-group-count",
 };
 
 /** @returns {string} 最近会话浮层样式表全文。 */
@@ -84,8 +97,8 @@ export function sessionFlyoutCss() {
     "}",
     "@keyframes cx-flyout-in { from { opacity: 0; transform: translateX(-4px); } }",
     F.head + " { padding: 6px 10px 4px; font-size: 12px; line-height: 18px; letter-spacing: 0.02em; color: var(--cx-flyout-text-dim); user-select: none; }",
-    // 行距：40px 行高 + 0 间隙 ⇒ 行距 40px（原 42px）；指针目标由行高 40px
-    // 兜底（≥ 24px，WCAG 2.5.8），不会因收紧行距变难点。
+    // 行距：32px 行高 + 0 间隙 ⇒ 行距 32px（40 → 32，v1.11.4）；指针目标由
+    // 行高 32px 兜底（≥ 24px，WCAG 2.5.8；M3 dense menu item 即 32dp）。
     // 滚动条：细（thin）+ 默认 transparent 全透明，指针进入列表才显形。
     // 不用 scrollbar-gutter: stable——transparent 只改漆色不删占位，溢出时槽位
     // 本来就一直占着，悬停显形不会挤行宽；加了 stable 反而在**不溢出**的短列表
@@ -98,9 +111,15 @@ export function sessionFlyoutCss() {
     "  margin-right: calc(var(--cx-flyout-inset) * -1); padding-right: var(--cx-flyout-inset);",
     "  scrollbar-width: thin; scrollbar-color: transparent transparent; }",
     F.list + ":hover, " + F.list + ":focus-within { scrollbar-color: var(--dsw-alias-scrollbar-bg-l1) transparent; }",
+    // 目录分组：组离上一组一条发丝线（第一组不加），组头一行 11px 暖灰标签；
+    // 行数右对齐并走 tabular-nums，组头高度不随数字位数跳动。
+    F.group + " + " + F.group + " { border-top: 1px solid var(--cx-flyout-border); margin-top: 2px; }",
+    F.groupHead + " { display: flex; align-items: center; gap: 6px; padding: 5px 10px 2px; color: var(--cx-flyout-text-dim); user-select: none; }",
+    F.groupName + " { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 16px; letter-spacing: 0.03em; }",
+    F.groupCount + " { flex: none; font-size: 11px; line-height: 16px; color: var(--cx-flyout-text-dim); font-variant-numeric: tabular-nums; opacity: 0.75; }",
     F.row + " {",
-    "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; box-sizing: border-box;",
-    "  margin: 0; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",
+    "  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; box-sizing: border-box;",
+    "  margin: 0; padding: 3px 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;",
     "}",
     F.row + ":hover, " + F.row + ":focus-visible { background: var(--cx-flyout-row-hover); }",
     F.row + ":focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -2px; }",

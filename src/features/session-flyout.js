@@ -35,7 +35,9 @@
  *    不读浮层自身布局；
  *  - 事件全部 document 级委托，指针事件 passive；只有 pointerdown 捕获
  *    阶段非 passive（需要在宿主处理前收起浮层）；
- *  - 浮层正文每次重绘最多 10 行（上限常量），无子树扫描；
+ *  - 浮层正文每次重绘最多 10 行（上限常量），按会话所在目录分组渲染
+ *    （v1.11.4 用户需求；分组键取自 sessions.list 的 cwd + workspaces.list
+ *    的 items，均为宿主公开快照字段），无子树扫描；
  *  - 关闭即解绑订阅/观察器，卸载（dispose）后宿主行为原样恢复。
  * ========================================================================== */
 import { SIDEBAR as S, CONVERSATION as C, OWN } from "../dom-contract.js";
@@ -102,7 +104,7 @@ export function lookupStatus(statuses, id) {
  * 过滤：未归档、非空白草稿、非子代理会话；按 updatedAt 倒序，取前 limit 条。
  * @param {{ ids?: string[], byId?: Record<string, any> } | undefined} snapshot sessions.list 快照。
  * @param {{ archived?: string[] | Set<string>, currentId?: string | null, limit?: number, statuses?: Iterable<[string, any]> | Record<string, any> }} [options] 过滤与上限；statuses 为 uiSession.sessionStatus 快照。
- * @returns {Array<{ id: string, title: string, updatedAt: number, current: boolean, running: boolean, completed: boolean }>} 浮层行数据。
+ * @returns {Array<{ id: string, title: string, updatedAt: number, cwd: string | null, current: boolean, running: boolean, completed: boolean }>} 浮层行数据。
  */
 export function pickRecentSessions(snapshot, options) {
   const rows = [];
@@ -128,6 +130,9 @@ export function pickRecentSessions(snapshot, options) {
       id,
       title: typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
       updatedAt: typeof row.updatedAt === "number" ? row.updatedAt : 0,
+      // 宿主列表快照自带会话的项目目录（dsh-api-session-controller 的
+      // projectList：`cwd` 为可选字段），分组只依赖它，不额外取服务。
+      cwd: typeof row.cwd === "string" && row.cwd !== "" ? row.cwd : null,
       current: id === currentId,
       running: running === true,
       completed: running !== true && status !== undefined && status.completionUnread === true,
@@ -138,6 +143,85 @@ export function pickRecentSessions(snapshot, options) {
     return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
   });
   return rows.slice(0, limit);
+}
+
+/**
+ * 路径末级目录名（纯函数，单测覆盖）：分组标题的兜底来源。
+ * 兼容 `/` 与 `\`；尾部斜杠忽略；根或空路径退回原值（如 `/` 仍是 `/`）。
+ * @param {string} path 目录路径。
+ * @returns {string} 末级目录名。
+ */
+export function directoryNameOf(path) {
+  if (typeof path !== "string") return "";
+  const trimmed = path.replace(/[\\/]+$/, "");
+  if (trimmed === "") return typeof path === "string" ? path : "";
+  const cut = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
+  const name = cut === -1 ? trimmed : trimmed.slice(cut + 1);
+  return name === "" ? trimmed : name;
+}
+
+/**
+ * 路径归一化（分组键去重）：去尾部斜杠、Windows 反斜杠转正斜杠。
+ * @param {string} path 目录路径。
+ * @returns {string} 归一化路径。
+ */
+function normalizePath(path) {
+  return typeof path === "string" ? path.replace(/\\/g, "/").replace(/\/+$/, "") : "";
+}
+
+/**
+ * 按会话所在目录分组（纯函数，单测覆盖）。
+ *
+ * 归属优先级：① 工作区快照里 `sessionIds` 命中该会话的工作区（宿主权威，
+ * 覆盖"会话被移动/目录改名"）；② `cwd` 与工作区 `path` 精确相等；③ 只有
+ * `cwd` ⇒ 用末级目录名当组名；④ 都没有 ⇒ ungrouped 组。
+ * 组的顺序 = 行首次出现的顺序（行已按 updatedAt 倒序 ⇒ 最近活跃的目录在前）。
+ *
+ * @param {Array<{ id: string, cwd?: string | null, [key: string]: any }>} rows pickRecentSessions 的行。
+ * @param {{ items?: Array<{ workspaceId?: string, path?: string, title?: string, sessionIds?: string[] }> } | undefined} workspaceSnapshot workspaces.list 快照。
+ * @param {string} ungroupedLabel 未分组文案。
+ * @returns {Array<{ key: string, label: string, path: string, rows: any[] }>} 分组（每组至少一行）。
+ */
+export function groupRecentSessions(rows, workspaceSnapshot, ungroupedLabel) {
+  const groups = [];
+  if (!Array.isArray(rows) || rows.length === 0) return groups;
+  const items = workspaceSnapshot !== undefined && workspaceSnapshot !== null && Array.isArray(workspaceSnapshot.items)
+    ? workspaceSnapshot.items
+    : [];
+  const ownerBySession = new Map();
+  const byPath = new Map();
+  for (const workspace of items) {
+    if (workspace === undefined || workspace === null) continue;
+    if (Array.isArray(workspace.sessionIds)) {
+      for (const sessionId of workspace.sessionIds) ownerBySession.set(sessionId, workspace);
+    }
+    const workspacePath = normalizePath(workspace.path);
+    if (workspacePath !== "") byPath.set(workspacePath, workspace);
+  }
+  const index = new Map();
+  for (const row of rows) {
+    const cwdPath = normalizePath(row.cwd);
+    const workspace = ownerBySession.get(row.id) || (cwdPath === "" ? undefined : byPath.get(cwdPath));
+    const key = workspace !== undefined && typeof workspace.workspaceId === "string" && workspace.workspaceId !== ""
+      ? "ws:" + workspace.workspaceId
+      : cwdPath !== ""
+        ? "dir:" + cwdPath
+        : "ungrouped";
+    const label = workspace !== undefined && typeof workspace.title === "string" && workspace.title !== ""
+      ? workspace.title
+      : cwdPath !== ""
+        ? directoryNameOf(row.cwd)
+        : ungroupedLabel;
+    const path = workspace !== undefined && typeof workspace.path === "string" && workspace.path !== "" ? workspace.path : cwdPath;
+    let group = index.get(key);
+    if (group === undefined) {
+      group = { key, label, path, rows: [] };
+      index.set(key, group);
+      groups.push(group);
+    }
+    group.rows.push(row);
+  }
+  return groups;
 }
 
 /**
@@ -167,7 +251,7 @@ export function scrollMovesAnchor(target, button) {
 /**
  * 文案表（跟随文档语言）。
  * @param {string} lang documentElement.lang。
- * @returns {{ title: string, all: string, empty: string, running: string, completed: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
+ * @returns {{ title: string, all: string, empty: string, ungrouped: string, running: string, completed: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
  */
 function copyFor(lang) {
   const isZh = typeof lang === "string" && lang.toLowerCase().indexOf("zh") === 0;
@@ -176,6 +260,7 @@ function copyFor(lang) {
       title: "最近会话",
       all: "全部会话",
       empty: "暂无最近会话",
+      ungrouped: "未分组",
       running: "运行中",
       completed: "运行结束，未打开",
       justNow: "刚刚",
@@ -189,6 +274,7 @@ function copyFor(lang) {
     title: "Recent sessions",
     all: "All sessions",
     empty: "No recent sessions",
+    ungrouped: "Ungrouped",
     running: "Running",
     completed: "Finished, not opened",
     justNow: "just now",
@@ -380,6 +466,33 @@ export function installSessionFlyout(ctx) {
   };
 
   /**
+   * 一个目录分组：组头（目录名 + 会话数）+ 组内会话行。
+   * @param {{ key: string, label: string, path: string, rows: any[] }} group groupRecentSessions 的分组。
+   * @returns {Element} 分组容器。
+   */
+  const buildGroup = (group) => {
+    const box = doc.createElement("div");
+    box.className = FLYOUT.groupClass;
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", group.label + " (" + group.rows.length + ")");
+    const head = doc.createElement("div");
+    head.className = FLYOUT.groupHeadClass;
+    // 组名可能被 truncate：完整目录路径挂原生 title，指针停下可读全文。
+    if (group.path !== "") head.title = group.path;
+    const name = doc.createElement("span");
+    name.className = FLYOUT.groupNameClass;
+    name.textContent = group.label;
+    const count = doc.createElement("span");
+    count.className = FLYOUT.groupCountClass;
+    count.textContent = String(group.rows.length);
+    head.appendChild(name);
+    head.appendChild(count);
+    box.appendChild(head);
+    for (const entry of group.rows) box.appendChild(buildRow(entry));
+    return box;
+  };
+
+  /**
    * 惰性绑定运行态订阅：uiSession 可能在插件安装后才就绪，故每次绘制都试一次；
    * 绑定成功后只绑一次（state.statusesBound）。
    */
@@ -427,7 +540,10 @@ export function installSessionFlyout(ctx) {
       empty.textContent = copy.empty;
       fragment.appendChild(empty);
     } else {
-      for (const entry of rows) fragment.appendChild(buildRow(entry));
+      // 按会话所在目录分组（工作区快照是权威归属，cwd 兜底）：
+      // MAX_ROWS 仍按会话行计，组头不占行数预算。
+      const groups = groupRecentSessions(rows, workspaceSnapshot, copy.ungrouped);
+      for (const group of groups) fragment.appendChild(buildGroup(group));
     }
     state.list.replaceChildren(fragment);
     bindStatuses();

@@ -10,9 +10,15 @@
  *  4. 运行态归并：uiSession.sessionStatus 的 running/completionUnread → 行内
  *     running/completed（running 优先、列表快照 running 兜底、Map/普通对象都接）；
  *  5. 滚动归因：scrollMovesAnchor 只对「锚点的滚动祖先」返回 true——会话正文
- *     滚动（2026-12 用户裁定场景）必须返回 false，浮层不被抽走。
+ *     滚动（2026-12 用户裁定场景）必须返回 false，浮层不被抽走；
+ *  6. 目录分组（v1.11.4）：directoryNameOf 的路径边界；groupRecentSessions 的
+ *     归属优先级（工作区 sessionIds > cwd 精确匹配 > cwd 末级名 > 未分组）、
+ *     组顺序（按最近活跃）、组内顺序与 cwd 透传。
  */
-import { pickRecentSessions, lookupStatus, formatRelativeTime, scrollMovesAnchor } from "../../src/features/session-flyout.js";
+import {
+  pickRecentSessions, lookupStatus, formatRelativeTime, scrollMovesAnchor,
+  directoryNameOf, groupRecentSessions,
+} from "../../src/features/session-flyout.js";
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log("FAIL:", msg); };
@@ -59,7 +65,7 @@ eq(pickRecentSessions({ ids: [], byId: {} }, {}), [], "handles an empty snapshot
 eq(pickRecentSessions({ ids: ["missing"], byId: {} }, {}), [], "ignores ids without a byId row");
 const setArchived = pickRecentSessions(snapshot, { archived: new Set(["s-old", "s-archived"]) });
 eq(setArchived.map((r) => r.id), ["s-new", "s-dup", "s-mid"], "accepts a Set for archived ids");
-eq(Object.keys(rows[0]).sort(), ["completed", "current", "id", "running", "title", "updatedAt"], "row shape is minimal (no host snapshot leakage)");
+eq(Object.keys(rows[0]).sort(), ["completed", "current", "cwd", "id", "running", "title", "updatedAt"], "row shape is minimal (no host snapshot leakage; cwd is the grouping key)");
 
 // ---------- 1b. 运行态（uiSession.sessionStatus → running / completed） ----------
 eq(rows.map((r) => r.running), [false, false, false, false], "no statuses: nothing claims to be running");
@@ -116,6 +122,55 @@ eq(scrollMovesAnchor(ancestor, null), true, "missing anchor degrades to close");
 eq(scrollMovesAnchor({}, button), true, "window-like target without contains() degrades to close");
 const throwing = { contains: () => { throw new Error("boom"); } };
 eq(scrollMovesAnchor(throwing, button), true, "throwing contains() degrades to close (never keeps a floating card on a bad host object)");
+
+// ---------- 6. 目录分组 ----------
+const withCwd = pickRecentSessions(
+  {
+    ids: ["a", "b", "c"],
+    byId: {
+      a: { displayTitle: "A", updatedAt: now - 1_000, blank: false, cwd: "/Users/me/proj-alpha" },
+      b: { displayTitle: "B", updatedAt: now - 2_000, blank: false, cwd: "/Users/me/proj-beta/" },
+      c: { displayTitle: "C", updatedAt: now - 3_000, blank: false },
+    },
+  },
+  {},
+);
+eq(withCwd.map((r) => r.cwd), ["/Users/me/proj-alpha", "/Users/me/proj-beta/", null], "cwd is carried through for grouping (null when the host omits it)");
+
+eq(directoryNameOf("/Users/me/proj-alpha"), "proj-alpha", "directoryNameOf: posix path");
+eq(directoryNameOf("/Users/me/proj-alpha/"), "proj-alpha", "directoryNameOf: trailing slash ignored");
+eq(directoryNameOf("C:\\Users\\me\\proj"), "proj", "directoryNameOf: windows separators");
+eq(directoryNameOf("/"), "/", "directoryNameOf: filesystem root keeps the root");
+eq(directoryNameOf(""), "", "directoryNameOf: empty path stays empty");
+eq(directoryNameOf(undefined), "", "directoryNameOf: non-string degrades to empty");
+
+const workspaceSnapshot = {
+  items: [
+    { workspaceId: "w1", path: "/Users/me/proj-alpha", title: "Alpha 项目", sessionIds: ["a", "c-moved"] },
+    { workspaceId: "w2", path: "/Users/me/proj-beta", title: "", sessionIds: [] },
+  ],
+};
+const ungrouped = "未分组";
+const moved = pickRecentSessions(
+  { ids: ["c-moved"], byId: { "c-moved": { displayTitle: "被移动的会话", updatedAt: now, blank: false, cwd: "/elsewhere" } } },
+  {},
+);
+const groups = groupRecentSessions([...withCwd, ...moved], workspaceSnapshot, ungrouped);
+eq(groups.map((g) => g.key), ["ws:w1", "ws:w2", "ungrouped"], "groups ordered by first appearance (most recent directory first)");
+eq(groups.map((g) => g.label), ["Alpha 项目", "proj-beta", ungrouped], "workspace title wins, cwd basename is the fallback, ungrouped label last");
+eq(groups.map((g) => g.rows.length), [2, 1, 1], "each row lands in exactly one group");
+eq(groups[0].rows.map((r) => r.id), ["a", "c-moved"], "workspace sessionIds membership beats a conflicting cwd (rows keep their input order)");
+eq(groups[0].path, "/Users/me/proj-alpha", "group carries the workspace path (full path in the header tooltip)");
+eq(groups[1].rows.map((r) => r.id), ["b"], "cwd matched to a workspace by path (trailing slash tolerated)");
+
+const unmatched = groupRecentSessions(
+  [{ id: "x", cwd: "/Users/me/other/", title: "X" }],
+  { items: workspaceSnapshot.items },
+  ungrouped,
+);
+eq(unmatched.map((g) => [g.key, g.label, g.path]), [["dir:/Users/me/other", "other", "/Users/me/other"]], "unregistered directory groups by its own last segment");
+eq(groupRecentSessions([], workspaceSnapshot, ungrouped), [], "no rows means no groups");
+eq(groupRecentSessions([{ id: "n", cwd: null, title: "N" }], undefined, ungrouped).map((g) => g.label), [ungrouped], "no workspace snapshot and no cwd degrades to the ungrouped label");
 
 console.log(failures === 0 ? "\nALL FLYOUT UNIT CHECKS PASSED" : `\n${failures} FLYOUT UNIT CHECKS FAILED`);
 process.exit(failures === 0 ? 0 : 1);
