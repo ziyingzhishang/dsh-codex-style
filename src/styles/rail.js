@@ -21,7 +21,20 @@
  *
  * 纯函数：无副作用，选择器类名全部来自 dom-contract.js。
  * ========================================================================== */
-import { SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, VARS } from "../dom-contract.js";
+import { SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, OWN, VARS } from "../dom-contract.js";
+
+/**
+ * 图标轨结构门控选择器（纯函数）。
+ *
+ * 门控文本全插件只声明一次：rail 布局与外观入口等兄弟样式共用同一签名，
+ * 上游结构性升级时只需改这一处；签名失配 ⇒ 相关规则整体失效 ⇒ 回退原生布局。
+ * @returns {string} 完整门控选择器（不含后续后代组合）。
+ */
+export function railGate() {
+  return "html:not(" + S.windowsTitlebar + ") " + S.root +
+    ":not(" + S.shortcutModal + ")" +
+    ":has(> " + S.scrollRegion + " > " + S.scrollArea + " > " + S.panelList + ")";
+}
 
 /** @returns {string} 图标轨样式表全文（单门控嵌套结构）。 */
 export function railCss() {
@@ -30,10 +43,7 @@ export function railCss() {
   // `wide = !collapsed || !settled` 实测：过渡期只挂 .fading 不挂 .collapsed）
   // 都**在**门控内（2026-11-27 两级侧栏）——旧 :not(.fading) 恰在收起瞬间
   // 把整套规则踢出门控，是「收起连轨一起消失」的根因之一。
-  const gate =
-    "html:not(" + S.windowsTitlebar + ") " + S.root +
-    ":not(" + S.shortcutModal + ")" +
-    ":has(> " + S.scrollRegion + " > " + S.scrollArea + " > " + S.panelList + ")";
+  const gate = railGate();
   // 连接指示器作用域：契约选择器是通用状态属性（[data-phase]/[role=status]），
   // 必须收窄到账户行直接子级，否则会在别处误命中（见 dom-contract INDICATOR）。
   const conn = A.triggerRow + " > " + I.connectionRoot;
@@ -41,7 +51,8 @@ export function railCss() {
   //  hostGated = 宿主 Tooltip 仅收起态启用（展开态禁用）→ 收起稳态让位宿主；
   //  ownOnly   = 宿主无 Tooltip（连接指示器 / Cordis 徽章）→ 始终自绘。
   const tipHostGated = [S.panelRow, S.moreAnchor];
-  const tipAll = tipHostGated.concat([C.hoverBadge, conn]);
+  // 外观入口（自有按钮，宿主无 Tooltip）与 Cordis 徽章同组：自绘是唯一浮层。
+  const tipAll = tipHostGated.concat([C.hoverBadge, conn, "." + OWN.settingsEntry]);
   const tipAnchorSel = tipAll.map((s) => "& " + s + ":hover").join(", ");
   const tipAfterSel = tipAll.map((s) => "& " + s + ":hover::after").join(", ");
   const tipSuppressSel = tipHostGated

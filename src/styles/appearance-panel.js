@@ -6,6 +6,7 @@
  * 结构契约：选择器只落在自有类名上，绝不改写宿主节点（规避升级脆断）。
  * ========================================================================== */
 import { OWN } from "../dom-contract.js";
+import { railGate } from "./rail.js";
 
 /** @returns {string} 外观设置相关样式表全文。 */
 export function appearancePanelCss() {
@@ -294,21 +295,25 @@ export function appearancePanelCss() {
     "  color: var(--dsw-alias-label-secondary);",
     "  font-size: 13px;",
     "}",
-    /* ===== 左下角入口（sidebar.footer.action，位于账户行正上方） ===== */
+    /* ===== 左下角入口（sidebar.footer.action） =====
+     * 形态与行为对齐 sidebar 其他图标：纯图标、无文字；命中图标轨结构签名时
+     * 收成 40×36 图标芯片（24px 图标，与 Cordis 徽章/主导航入口同规格），
+     * 原生布局回退时是 28×28 小图标按钮（与标题栏 iconButton 同规格）。
+     * 悬停名称浮层由 rail.js 的自绘组统一提供（同 Cordis 徽章，读 aria-label）。 */
     entry + " {",
+    "  flex: none;",
     "  display: inline-flex;",
     "  align-items: center;",
     "  justify-content: center;",
-    "  gap: 6px;",
-    "  height: 32px;",
-    "  padding: 0 10px;",
+    "  width: 28px;",
+    "  height: 28px;",
+    "  padding: 0;",
     "  border: 0;",
-    "  border-radius: var(--dsw-radius-md);",
+    "  border-radius: var(--dsw-radius-sm);",
     "  background: transparent;",
     "  color: var(--dsw-alias-label-secondary);",
     "  font: inherit;",
-    "  font-size: 13px;",
-    "  line-height: 1;",
+    "  line-height: 0;",
     "  cursor: pointer;",
     "}",
     entry + " svg {",
@@ -321,25 +326,23 @@ export function appearancePanelCss() {
     "  color: var(--dsw-alias-label-primary);",
     "}",
     entry + ":focus-visible {",
-    "  outline: 2px solid var(--dsw-alias-state-business-primary);",
-    "  outline-offset: 1px;",
+    "  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));",
+    "  outline-offset: -2px;",
     "}",
-    entry + "[data-cx-wide='true'] {",
-    "  flex: 1 1 auto;",
-    "  justify-content: flex-start;",
-    "  min-width: 0;",
-    "  height: 36px;",
-    "  padding: 0 10px;",
-    "}",
-    entry + "[data-cx-wide='false'] {",
-    "  width: 36px;",
-    "  height: 36px;",
-    "  padding: 0;",
-    "}",
-    entry + " .cx-appearance-entry-label {",
-    "  overflow: hidden;",
-    "  text-overflow: ellipsis;",
-    "  white-space: nowrap;",
+    /* 结构门控内（图标轨布局生效）：与 footArea 其它图标芯片同规格。 */
+    "@supports selector(:has(*)) {",
+    "  @media (min-width: 768px) {",
+    "    " + railGate() + " " + entry + " {",
+    "      width: 40px;",
+    "      height: 36px;",
+    "      margin: 0 auto;",
+    "      border-radius: 10px;",
+    "    }",
+    "    " + railGate() + " " + entry + " svg {",
+    "      width: 24px;",
+    "      height: 24px;",
+    "    }",
+    "  }",
     "}",
     /* ===== 自定义标志（sidebar.brand.mark 占用者） ===== */
     brand + " {",

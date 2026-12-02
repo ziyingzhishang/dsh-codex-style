@@ -7,6 +7,7 @@ import {
   OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
 } from "../src/dom-contract.js";
 import { FLYOUT } from "../src/styles/session-flyout.js";
+import { railGate } from "../src/styles/rail.js";
 /** Self-contained smoke test: node packages/codex-style/test/smoke.mjs (no deps).
  *
  * 2026-11-26 会诊后改造（arch-3/arch-4）：
@@ -259,6 +260,26 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (st && st.attrs["data-plugin"] === pkg.name) ok("stylesheet tagged data-plugin with package id");
     else fail("stylesheet missing or untagged");
   }
+  // 外观入口形态契约（2026-12-02 用户反馈）：纯图标、无文字；命中 rail 结构
+  // 签名时与其它图标芯片同规格（40×36 / 24px 图标），门控失配回退 28×28。
+  {
+    const appearanceCss = (appearanceSheets[0] || {}).textContent || "";
+    const entryClass = String(OWN.settingsEntry);
+    if (appearanceCss.includes("." + entryClass + " {") && !appearanceCss.includes("cx-appearance-entry-label")) {
+      ok("appearance entry CSS is icon-only (no text label rules)");
+    } else fail("appearance entry CSS still carries label rules or is missing the button rule");
+    if (appearanceCss.includes(railGate() + " ." + entryClass)) ok("appearance entry chip styling is structure-gated by the rail signature (fail-closed fallback)");
+    else fail("appearance entry chip styling is not gated by the rail signature");
+    const gateSelector = railGate() + " ." + entryClass;
+    const gateRule = appearanceCss.includes(gateSelector + " {\n      width: 40px;\n      height: 36px;");
+    const iconRule = appearanceCss.includes(gateSelector + " svg {\n      width: 24px;\n      height: 24px;");
+    if (gateRule && iconRule) ok("appearance entry chip is 40×36 with a 24px icon inside the rail layout");
+    else fail("appearance entry chip metrics missing (40×36 / 24px icon)");
+    if (appearanceCss.includes("." + entryClass + " {") && appearanceCss.includes("width: 28px") && appearanceCss.includes("height: 28px")) {
+      ok("appearance entry falls back to a 28×28 icon button outside the rail layout");
+    } else fail("appearance entry native-layout fallback size missing");
+  }
+
   const allRemoved = createdStyles.every((s) => s.removed === true);
   if (allRemoved) ok("effect teardown removes all stylesheets");
   else fail("stylesheet not removed at teardown");

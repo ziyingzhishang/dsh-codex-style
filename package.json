@@ -1,6 +1,6 @@
 {
   "name": "@local/codex-style",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "private": true,
   "description": "Codex-style look for the DeepSeek Harness Web UI: warm theme layer (cream canvas, white cards, warm hairline borders, ink labels, coral accent in light and dark), a Codex-style icon rail, and an appearance settings page for a custom sidebar logo plus interface/code fonts and sizes",
   "type": "module",

@@ -381,27 +381,29 @@ export function createAppearanceUi(React, options) {
 
   /**
    * 左下角入口（sidebar.footer.action；位于账户行上方）。
+   *
+   * 与 sidebar 其它图标一致：**纯图标按钮**（无文字），名称只走 aria-label
+   * 与悬停浮层（rail.js 自绘组，同 Cordis 徽章）。宿主 `wide` 不参与形态
+   * 决策——图标轨布局下 footArea 永远是 56px 图标列，展开态也不放文字，
+   * 避免 40×36 芯片里塞标签挤压其它图标。
    * @param {{wide?: boolean, openSettings?: () => void}} props 宿主列状态与打开动作。
    * @returns {any} 按钮节点。
    */
-  function SettingsEntry({ wide, openSettings }) {
+  function SettingsEntry({ openSettings }) {
     useLocaleRevision();
     const label = t("entry");
     return h("button", {
       type: "button",
       className: OWN.settingsEntry,
-      "data-cx-wide": wide ? "true" : "false",
       "aria-label": label,
       "aria-haspopup": "dialog",
-      title: label,
       onClick: (event) => {
         event.preventDefault();
         event.stopPropagation();
         if (typeof openSettings === "function") openSettings();
       },
     },
-      h(SlidersIcon, { size: 16 }),
-      wide ? h("span", { className: "cx-appearance-entry-label" }, label) : null
+      h(SlidersIcon, { size: 24 })
     );
   }
 

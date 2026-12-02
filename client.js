@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.11.1 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.11.2 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"4d2822a932b6eb847d1a279913e5c1e19a1c4475bbd3aa36b5112ee4a521ac96","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"56623564a1c7d3f085c953c3e91daaaeb6dd6c3af3854a19a2396df0762e51ba","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"d221130f62cdaae7cafa3e703737f9fe2b10fe61e68d4a769a65e2fb0d85484b","src/styles/appearance-panel.js":"fe2e4d1f3b3ad639105a50d2d70d5c9a867c121ce174eb0152b2369e2dafe1a8","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"5fa02a524c094caf4a88082512e0cf21ae900bf95cb59f749b13c1a020e96173","src/styles/session-flyout.js":"a9af63f5da0d6212531707716b615cc07810ac9c99eaacd5b317c8a19273efe9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"4d2822a932b6eb847d1a279913e5c1e19a1c4475bbd3aa36b5112ee4a521ac96","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"56623564a1c7d3f085c953c3e91daaaeb6dd6c3af3854a19a2396df0762e51ba","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"7d850e9da93292da37b921c317de3b611af8d93913ce667575d4fedb63ed81be","src/styles/session-flyout.js":"a9af63f5da0d6212531707716b615cc07810ac9c99eaacd5b317c8a19273efe9","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -328,11 +328,15 @@ window.__ModuleLoader__.load({
     __name(insertStylesheet, "insertStylesheet");
 
     // src/styles/rail.js
+    function railGate() {
+      return "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
+    }
+    __name(railGate, "railGate");
     function railCss() {
-      const gate = "html:not(" + SIDEBAR.windowsTitlebar + ") " + SIDEBAR.root + ":not(" + SIDEBAR.shortcutModal + "):has(> " + SIDEBAR.scrollRegion + " > " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + ")";
+      const gate = railGate();
       const conn = ACCOUNT.triggerRow + " > " + INDICATOR.connectionRoot;
       const tipHostGated = [SIDEBAR.panelRow, SIDEBAR.moreAnchor];
-      const tipAll = tipHostGated.concat([CORDIS.hoverBadge, conn]);
+      const tipAll = tipHostGated.concat([CORDIS.hoverBadge, conn, "." + OWN.settingsEntry]);
       const tipAnchorSel = tipAll.map((s) => "& " + s + ":hover").join(", ");
       const tipAfterSel = tipAll.map((s) => "& " + s + ":hover::after").join(", ");
       const tipSuppressSel = tipHostGated.map((s) => "&" + SIDEBAR.collapsed + ":not(" + SIDEBAR.fading + ") " + s + ":hover::after").join(", ");
@@ -1893,21 +1897,25 @@ window.__ModuleLoader__.load({
         "  color: var(--dsw-alias-label-secondary);",
         "  font-size: 13px;",
         "}",
-        /* ===== 左下角入口（sidebar.footer.action，位于账户行正上方） ===== */
+        /* ===== 左下角入口（sidebar.footer.action） =====
+         * 形态与行为对齐 sidebar 其他图标：纯图标、无文字；命中图标轨结构签名时
+         * 收成 40×36 图标芯片（24px 图标，与 Cordis 徽章/主导航入口同规格），
+         * 原生布局回退时是 28×28 小图标按钮（与标题栏 iconButton 同规格）。
+         * 悬停名称浮层由 rail.js 的自绘组统一提供（同 Cordis 徽章，读 aria-label）。 */
         entry + " {",
+        "  flex: none;",
         "  display: inline-flex;",
         "  align-items: center;",
         "  justify-content: center;",
-        "  gap: 6px;",
-        "  height: 32px;",
-        "  padding: 0 10px;",
+        "  width: 28px;",
+        "  height: 28px;",
+        "  padding: 0;",
         "  border: 0;",
-        "  border-radius: var(--dsw-radius-md);",
+        "  border-radius: var(--dsw-radius-sm);",
         "  background: transparent;",
         "  color: var(--dsw-alias-label-secondary);",
         "  font: inherit;",
-        "  font-size: 13px;",
-        "  line-height: 1;",
+        "  line-height: 0;",
         "  cursor: pointer;",
         "}",
         entry + " svg {",
@@ -1920,25 +1928,23 @@ window.__ModuleLoader__.load({
         "  color: var(--dsw-alias-label-primary);",
         "}",
         entry + ":focus-visible {",
-        "  outline: 2px solid var(--dsw-alias-state-business-primary);",
-        "  outline-offset: 1px;",
+        "  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));",
+        "  outline-offset: -2px;",
         "}",
-        entry + "[data-cx-wide='true'] {",
-        "  flex: 1 1 auto;",
-        "  justify-content: flex-start;",
-        "  min-width: 0;",
-        "  height: 36px;",
-        "  padding: 0 10px;",
-        "}",
-        entry + "[data-cx-wide='false'] {",
-        "  width: 36px;",
-        "  height: 36px;",
-        "  padding: 0;",
-        "}",
-        entry + " .cx-appearance-entry-label {",
-        "  overflow: hidden;",
-        "  text-overflow: ellipsis;",
-        "  white-space: nowrap;",
+        /* 结构门控内（图标轨布局生效）：与 footArea 其它图标芯片同规格。 */
+        "@supports selector(:has(*)) {",
+        "  @media (min-width: 768px) {",
+        "    " + railGate() + " " + entry + " {",
+        "      width: 40px;",
+        "      height: 36px;",
+        "      margin: 0 auto;",
+        "      border-radius: 10px;",
+        "    }",
+        "    " + railGate() + " " + entry + " svg {",
+        "      width: 24px;",
+        "      height: 24px;",
+        "    }",
+        "  }",
         "}",
         /* ===== 自定义标志（sidebar.brand.mark 占用者） ===== */
         brand + " {",
@@ -2722,7 +2728,7 @@ window.__ModuleLoader__.load({
         });
       }
       __name(BrandMark, "BrandMark");
-      function SettingsEntry({ wide, openSettings }) {
+      function SettingsEntry({ openSettings }) {
         useLocaleRevision();
         const label = t("entry");
         return h(
@@ -2730,18 +2736,15 @@ window.__ModuleLoader__.load({
           {
             type: "button",
             className: OWN.settingsEntry,
-            "data-cx-wide": wide ? "true" : "false",
             "aria-label": label,
             "aria-haspopup": "dialog",
-            title: label,
             onClick: /* @__PURE__ */ __name((event) => {
               event.preventDefault();
               event.stopPropagation();
               if (typeof openSettings === "function") openSettings();
             }, "onClick")
           },
-          h(SlidersIcon, { size: 16 }),
-          wide ? h("span", { className: "cx-appearance-entry-label" }, label) : null
+          h(SlidersIcon, { size: 24 })
         );
       }
       __name(SettingsEntry, "SettingsEntry");
