@@ -184,6 +184,8 @@ export const VARS = {
   contentFontDelta: "--dsh-content-font-delta",
   /** 会话正文字号（px，宿主写在 body 内联样式上；delta 由它派生）。 */
   contentFontSize: "--dsh-content-font-size",
+  /** 代码字号（px，宿主写在 body 内联样式上；markdown 代码 delta 由它派生）。 */
+  codeFontSize: "--dsh-code-font-size",
   frameTopClearance: "--dsh-frame-top-clearance",
 };
 
@@ -219,6 +221,12 @@ export const OWN = {
   flyout: "cx-session-flyout",
   /** 浮层打开期间挂在 body 上：撤掉宿主 Tooltip，保证同一位置只有一层浮层。 */
   flyoutOpen: "cx-flyout-open",
+  /** 外观设置面板根（settings.section 与 plugins.bundle.config 共用同一视图）。 */
+  settings: "cx-settings",
+  /** 左下角（账户所在地上方）的外观设置入口按钮。 */
+  settingsEntry: "cx-appearance-entry",
+  /** 侧栏左上角自定义 logo 的 img（注册到 sidebar.brand.mark）。 */
+  brandImage: "cx-brand-image",
 };
 
 /**
@@ -230,4 +238,6 @@ export const STORAGE_KEYS = {
   composerHeight: "cx-composer-height",
   /** 多卡片槽位键前缀：`<prefix><slot>`（CR-5，2026-11-27）。 */
   composerHeightSlot: "cx-composer-height-slot-",
+  /** 外观设置（logo / 字体 / 字号；损坏或缺失即回默认，不阻断插件）。 */
+  appearance: "cx-appearance-settings",
 };

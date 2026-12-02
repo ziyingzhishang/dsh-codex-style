@@ -25,6 +25,7 @@ import { sessionFlyoutCss } from "./styles/session-flyout.js";
 import { installComposerResize } from "./features/composer-resize.js";
 import { installPanelSwitchGuard } from "./features/panel-switch.js";
 import { installSessionFlyout } from "./features/session-flyout.js";
+import { installAppearance } from "./settings/register.js";
 
 /**
  * 资源注册表（单处维护：effect 标签由本表自动拼接，新增资源只改这里）。
@@ -69,6 +70,12 @@ const INSTALLABLES = [
         releaseCss();
       };
     },
+  },
+  {
+    // 外观设置（logo / 字体 / 字号）：store + 覆盖样式层 + Slot 注册。
+    // 宿主服务缺失时逐项跳过（fail-open），样式表仍挂载。
+    label: "appearance settings",
+    install: (ctx) => installAppearance(ctx),
   },
   {
     label: "warm theme tokens",

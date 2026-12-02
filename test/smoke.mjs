@@ -81,7 +81,20 @@ globalThis.window = { __ModuleLoader__: { load(spec) { captured = spec; } } };
 await import(`${PKG_DIR}/client.js`);
 if (!captured) { fail("client.js did not call window.__ModuleLoader__.load"); process.exit(1); }
 if (captured.id === pkg.name) ok(`module id == package name (${captured.id})`); else fail(`module id ${captured.id} != ${pkg.name}`);
-const exportsObj = captured.factory(() => { throw new Error("require should not be needed"); });
+// 平台模块表（staticModules）里的 React 由 loader 注入；这里用最小桩验证
+// factory(require) 形态与顶层 require 解析，组件本身在 node 里不渲染。
+const reactStub = {
+  createElement: (type, props, ...children) => ({ type, props, children }),
+  useState: (initial) => [typeof initial === "function" ? initial() : initial, () => {}],
+  useRef: (initial) => ({ current: initial }),
+  useCallback: (fn) => fn,
+  useEffect: () => {},
+  useSyncExternalStore: (_subscribe, getSnapshot) => getSnapshot(),
+};
+const exportsObj = captured.factory((spec) => {
+  if (spec === "react") return reactStub;
+  throw new Error("unexpected require: " + spec);
+});
 if (Array.isArray(exportsObj.inject) && exportsObj.inject.includes("theme")) ok("exports.inject includes theme");
 else fail("exports.inject: " + JSON.stringify(exportsObj.inject));
 if (typeof exportsObj.apply === "function") ok("exports.apply is function"); else fail("exports.apply missing");
@@ -234,9 +247,11 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const levelsSheets = byMarker(F.sidebarCol + " " + S.root);
   const panelSheets = byMarker("." + OWN.panelSwitch + " { transition: none");
   const flyoutSheets = byMarker(FLYOUT.root + " {");
-  if (createdStyles.length === 7) ok("seven stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels + panel-switch + session-flyout)");
-  else fail("expected 7 stylesheets, got " + createdStyles.length);
-  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets], ["session-flyout", flyoutSheets]]) {
+  const appearanceSheets = byMarker("cx-settings-card {");
+  const appearanceLayerSheets = byMarker("codex-style appearance layer");
+  if (createdStyles.length === 9) ok("nine stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels + panel-switch + session-flyout + appearance-panel + appearance layer)");
+  else fail("expected 9 stylesheets, got " + createdStyles.length);
+  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets], ["session-flyout", flyoutSheets], ["appearance", appearanceSheets], ["appearance-layer", appearanceLayerSheets]]) {
     if (list.length === 1) ok(`stylesheet '${name}' present exactly once`);
     else fail(`stylesheet '${name}' count = ${list.length} (expected 1)`);
   }
@@ -784,6 +799,116 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const allStylesRemoved = newOnes.every((s) => s.removed === true);
   if (threw && allStylesRemoved) ok("dispose chain isolated: throwing disposer collected, all stylesheets still removed");
   else fail(`dispose isolation broken: threw=${threw}, stylesRemoved=${allStylesRemoved}`);
+}
+
+// 10. 外观设置注册契约（2026-12-02 需求：插件设置页 + 左下入口 + 自定义 logo）
+//  全部走宿主公开 Slot；logo 只在用户设置后占用 brand.mark（清空即释放）。
+{
+  const before = createdStyles.length;
+  const registrations = [];
+  const injectedKeys = [];
+  const invocations = [];
+  const slotsStub = {
+    inject(key, callback) {
+      injectedKeys.push(key);
+      const disposer = callback();
+      return typeof disposer === "function" ? disposer : () => {};
+    },
+    register(options, component) {
+      registrations.push({ options, component });
+      return () => {};
+    },
+  };
+  const makeCtx = () => {
+    let cleanup = null;
+    const ctx = {
+      theme: { overrideTokens() { return () => {}; } },
+      effect(fn) { cleanup = fn(); },
+      get(name) {
+        if (name === "slots") return slotsStub;
+        if (name === "shortcuts") return { invoke: (id, context) => { invocations.push({ id, context }); } };
+        return undefined;
+      },
+    };
+    return { ctx, run: () => cleanup };
+  };
+
+  // (a) 未设置 logo：四个固定注册面存在，brand.mark 不被占用（宿主默认标保留）
+  const first = makeCtx();
+  exportsObj.apply(first.ctx);
+  const ids = registrations.map((entry) => entry.options.name + ":" + (entry.options.id ?? entry.options.key ?? ""));
+  for (const expected of [
+    "settings.section:codex-style",
+    "settings.section.icon:codex-style",
+    "plugins.bundle.config:@local/codex-style",
+    "sidebar.footer.action:codex-appearance",
+  ]) {
+    if (ids.includes(expected)) ok("appearance slot registered: " + expected);
+    else fail("missing appearance slot: " + expected + " (got " + ids.join(", ") + ")");
+  }
+  if (ids.some((id) => id.startsWith("sidebar.brand.mark"))) fail("brand mark occupied without a logo (host default would be shadowed)");
+  else ok("brand mark stays unoccupied until a logo is set");
+
+  const entryRegistration = registrations.find((entry) => entry.options.name === "sidebar.footer.action");
+  const entryProps = entryRegistration && typeof entryRegistration.options.inject === "function" ? entryRegistration.options.inject() : {};
+  if (typeof entryProps.openSettings === "function") {
+    entryProps.openSettings();
+    const invocation = invocations.find((item) => item.id === "settings.open");
+    if (invocation && invocation.context && invocation.context.modal === null) ok("appearance entry opens settings through the public settings.open command (modal: null)");
+    else fail("appearance entry did not invoke settings.open with an empty modal context");
+  } else fail("appearance entry inject face missing openSettings");
+
+  const sectionRegistration = registrations.find((entry) => entry.options.name === "settings.section");
+  const sectionLabel = sectionRegistration && typeof sectionRegistration.options.label === "function" ? sectionRegistration.options.label() : "";
+  if (sectionLabel === "Codex 风格") ok("settings section label resolves localized nav text");
+  else fail("settings section label missing/unexpected: " + String(sectionLabel));
+
+  const firstCleanup = first.run();
+  if (typeof firstCleanup === "function") firstCleanup();
+
+  // (b) 已保存 logo：占用 brand.mark，且字体覆盖写进 appearance layer
+  const previousStorage = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem(key) {
+      if (key !== STORAGE_KEYS.appearance) return null;
+      return JSON.stringify({ v: 1, value: {
+        logo: { dataUrl: "data:image/png;base64,iVBORw0KGgo=", name: "brand.png" },
+        textFont: "Inter, sans-serif",
+        codeFont: "",
+        textSize: 16,
+        codeSize: null,
+      } });
+    },
+    setItem() {},
+    removeItem() {},
+  };
+  try {
+    const second = makeCtx();
+    exportsObj.apply(second.ctx);
+    const brandRegistrations = registrations.filter((entry) => entry.options.name === "sidebar.brand.mark");
+    const brandPriority = brandRegistrations[0] ? brandRegistrations[0].options.priority : undefined;
+    if (brandRegistrations.length === 1 && typeof brandRegistrations[0].component === "function"
+      && typeof brandPriority === "number" && brandPriority < 0) {
+      ok("brand mark occupies the single slot exactly once at a shadowing priority (" + brandPriority + "; official brand is 0)");
+    } else {
+      fail("brand mark registration count = " + brandRegistrations.length + ", priority = " + String(brandPriority) + " (expected 1 at priority < 0)");
+    }
+    const layerSheet = createdStyles.slice(before).filter((sheet) => (sheet.textContent || "").includes("codex-style appearance layer")).pop();
+    const layerText = layerSheet ? layerSheet.textContent : "";
+    if (layerText.includes("--dsh-font-family-text: Inter, sans-serif !important;")
+      && layerText.includes("--dsh-content-font-size: 16px !important;")
+      && !layerText.includes("--dsh-code-font-size")) {
+      ok("appearance layer writes only the overridden font/size declarations");
+    } else fail("appearance layer declarations unexpected: " + layerText.slice(0, 200));
+    const secondCleanup = second.run();
+    if (typeof secondCleanup === "function") {
+      secondCleanup();
+      if (createdStyles.slice(before).every((sheet) => sheet.removed === true)) ok("appearance resources removed at teardown");
+      else fail("appearance teardown left a stylesheet behind");
+    } else fail("appearance install returned no cleanup function");
+  } finally {
+    globalThis.localStorage = previousStorage;
+  }
 }
 
 // 9. icon.svg basic sanity

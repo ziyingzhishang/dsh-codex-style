@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Codex Style",
-    "description": "Gives the Harness Web UI a Codex-like look: a warm palette (cream canvas, white cards, warm hairline borders, ink text, coral accent) in light and dark modes, plus a Codex-style icon rail — entry icons in a 56px left rail with hover labels and a roomier content column."
+    "description": "Codex-style look for the Harness Web UI: warm cream canvas, white cards, warm hairline borders, ink labels and coral accents in light and dark, plus a Codex-style icon rail. An Appearance settings page lets you upload a sidebar logo and adjust interface/code fonts and sizes, with a quick entry above the account row."
   }
 }

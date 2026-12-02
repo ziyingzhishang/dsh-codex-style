@@ -1,0 +1,187 @@
+/* ==========================================================================
+ * 外观设置的装配层：store + 字体层 + Slot 注册。
+ *
+ * 注册面（全部走宿主公开 Slot 契约，绝不读写宿主 DOM）：
+ *  - settings.section      「Codex 风格」设置页（Left nav 一张卡片）
+ *  - settings.section.icon 该页导航图标
+ *  - plugins.bundle.config 插件详情页（插件设置页）里的同款配置面板
+ *  - sidebar.brand.mark    自定义 logo（仅在用户设置后占用，清除即释放，
+ *                          宿主默认鲸鱼标自动回来）
+ *  - sidebar.footer.action 账户行正上方的外观入口（点开宿主设置面板）
+ *
+ * 生命周期：本函数在 entry.js 的 ctx.effect 里执行，返回的 cleanup 负责
+ * 逆序释放全部资源；任一服务缺失（宿主版本差异）对应注册安静跳过，
+ * 字体/logo 的既有能力不受影响（fail-open）。
+ * ========================================================================== */
+import React from "react";
+import { SOURCE } from "../dom-contract.js";
+import { appearancePanelCss } from "../styles/appearance-panel.js";
+import { insertStylesheet } from "../stylesheet.js";
+import { createAppearanceStore, safeStorage } from "./model.js";
+import { installAppearanceLayer } from "./apply.js";
+import { makeTranslate } from "./copy.js";
+import { createAppearanceUi } from "./ui.js";
+
+/** 设置页在导航中的位置（宿主内置：account -10 / general 0 / models 10 / plugins 15 / agent-presets 20）。 */
+const SECTION_ORDER = 25;
+/** 插件详情页里配置面板的稳定 id（keyed slot key 必须是包名）。 */
+const BUNDLE_KEY = SOURCE;
+/** 入口在侧栏 foot 动作行里的顺序（cordis 面板为 0）。 */
+const ENTRY_ORDER = 40;
+
+/**
+ * 惰性解析宿主客户端服务（缺失返回 undefined，绝不抛错）。
+ * @param {any} ctx 插件上下文。
+ * @param {string} name 服务名。
+ * @returns {any} 服务实例或 undefined。
+ */
+function serviceOf(ctx, name) {
+  try {
+    if (typeof ctx.get === "function") return ctx.get(name, false);
+    return ctx[name];
+  } catch (_error) {
+    return undefined;
+  }
+}
+
+/**
+ * 打开宿主设置面板首页（公开输入路径：触发 settings.open 命令）。
+ * 命令不在（极旧宿主 / 尚未注册）时回退到「插件」面板并打开本包详情页。
+ * @param {any} ctx 插件上下文。
+ * @returns {void}
+ */
+function openSettingsHome(ctx) {
+  const shortcuts = serviceOf(ctx, "shortcuts");
+  try {
+    if (shortcuts !== undefined && shortcuts !== null && typeof shortcuts.invoke === "function") {
+      /* resolve 只读 { modal }：null 表示当前无模态，命令放行后自己 open()。 */
+      shortcuts.invoke("settings.open", { modal: null });
+      return;
+    }
+  } catch (_error) {
+    /* 命令不可用时走回退路径 */
+  }
+  try {
+    const navigation = serviceOf(ctx, "pluginNavigation");
+    const layout = serviceOf(ctx, "layout");
+    if (navigation !== undefined && navigation !== null && typeof navigation.openBundle === "function") {
+      navigation.openBundle(BUNDLE_KEY);
+      return;
+    }
+    if (layout !== undefined && layout !== null && typeof layout.selectPanel === "function") {
+      layout.selectPanel("plugins");
+    }
+  } catch (_error) {
+    /* 回退也失败：入口保持可见，不影响其余功能 */
+  }
+}
+
+/**
+ * 安装外观设置（store + 样式层 + Slot 注册）。
+ * @param {any} ctx 插件客户端上下文。
+ * @returns {() => void} 一次性销毁函数。
+ */
+export function installAppearance(ctx) {
+  const store = createAppearanceStore({ storage: safeStorage() });
+  const locale = serviceOf(ctx, "locale");
+  const t = makeTranslate(locale);
+  const slots = serviceOf(ctx, "slots");
+  /** @type {Array<() => void>} */
+  const disposers = [];
+
+  const layer = installAppearanceLayer(store.getSnapshot().values);
+  disposers.push(() => layer.dispose());
+  disposers.push(store.subscribe(() => layer.set(store.getSnapshot().values)));
+  disposers.push(insertStylesheet(appearancePanelCss()));
+
+  const ui = createAppearanceUi(React, { store, t, locale });
+
+  if (slots !== undefined && slots !== null && typeof slots.inject === "function" && typeof slots.register === "function") {
+    /** @param {string} key slot 名 @param {() => (() => void)|void} callback 声明回调 */
+    const inject = (key, callback) => {
+      try {
+        const disposer = slots.inject(key, () => callback());
+        if (typeof disposer === "function") disposers.push(disposer);
+      } catch (error) {
+        console.error("[codex-style] appearance slot injection failed:", key, error);
+      }
+    };
+
+    /** @param {Record<string, unknown>} options 注册选项 @param {any} component 组件 */
+    const register = (options, component) => {
+      const disposer = slots.register(/** @type {any} */ (options), component);
+      if (typeof disposer === "function") disposers.push(disposer);
+    };
+
+    /* 1) 设置面板里独立一页（入口 C 的落点）。 */
+    inject("settings.section", () => register({
+      name: "settings.section",
+      id: "codex-style",
+      order: SECTION_ORDER,
+      label: () => t("nav"),
+      inject: () => ({ store, t, locale }),
+    }, ui.AppearanceSection));
+
+    /* 2) 该页的导航图标（id 与 section 对齐）。 */
+    inject("settings.section.icon", () => register({
+      name: "settings.section.icon",
+      id: "codex-style",
+      order: SECTION_ORDER,
+    }, ui.SectionIcon));
+
+    /* 3) 插件设置页（Plugins 面板 → 本包详情）里的配置面板；key 必须是包名。 */
+    inject("plugins.bundle.config", () => register({
+      name: "plugins.bundle.config",
+      key: BUNDLE_KEY,
+      inject: () => ({ store, t, locale }),
+    }, ui.AppearanceSection));
+
+    /* 4) 侧栏左上角自定义标志：只在用户设置后占用，清除即释放（宿主默认标回来）。 */
+    inject("sidebar.brand.mark", () => {
+      /** @type {(() => void)|undefined} */
+      let unregister;
+      const sync = () => {
+        const hasLogo = store.getSnapshot().values.logo !== null;
+        if (hasLogo && unregister === undefined) {
+          /* 单值 Slot 同优先级会直接抛错（官方品牌包 @priority 0 占位），
+           * 且「lowest renders」：用 -1 精确盖住官方标志，解除即自动回来。 */
+          unregister = slots.register({ name: "sidebar.brand.mark", priority: -1 }, ui.BrandMark);
+        } else if (!hasLogo && unregister !== undefined) {
+          unregister();
+          unregister = undefined;
+        }
+      };
+      const off = store.subscribe(sync);
+      sync();
+      return () => {
+        off();
+        if (unregister !== undefined) {
+          unregister();
+          unregister = undefined;
+        }
+      };
+    });
+
+    /* 5) 账户行正上方的外观入口。 */
+    inject("sidebar.footer.action", () => register({
+      name: "sidebar.footer.action",
+      id: "codex-appearance",
+      order: ENTRY_ORDER,
+      inject: () => ({ openSettings: () => openSettingsHome(ctx) }),
+    }, ui.SettingsEntry));
+  }
+
+  return function () {
+    const errors = [];
+    for (let index = disposers.length - 1; index >= 0; index--) {
+      try {
+        disposers[index]();
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+    if (errors.length > 0) {
+      throw new Error("codex-style: appearance dispose 链有 " + errors.length + " 个 disposer 抛错", { cause: errors });
+    }
+  };
+}
