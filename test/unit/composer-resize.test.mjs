@@ -7,7 +7,8 @@
  * 运行：node packages/codex-style/test/unit/composer-resize.test.mjs（无依赖）
  */
 import { installComposerResize } from "../../src/features/composer-resize.js";
-import { COMPOSER, OWN, STORAGE_KEYS, VARS } from "../../src/dom-contract.js";
+import { COMPOSER, OWN, STORAGE_KEYS, VARS, OWN_VARS } from "../../src/dom-contract.js";
+import { HANDLE } from "../../src/styles/composer.js";
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log("FAIL:", msg); };
@@ -26,7 +27,7 @@ class FakeClassList {
 }
 
 class FakeElement {
-  constructor({ card = null, matchCard = false, top = 100, height = 200 } = {}) {
+  constructor({ card = null, matchCard = false, top = 100, height = 200, left = 0, width = 800 } = {}) {
     this.classList = new FakeClassList();
     this.listeners = new Map();
     this.isConnected = true;
@@ -35,14 +36,20 @@ class FakeElement {
     this._card = card;
     this._matchCard = matchCard;
     this._top = top;
+    this._left = left;
+    this._width = width;
     const self = this;
     this.style = {
       _h: "",
+      _props: new Map(),
       get height() { return this._h; },
       set height(v) { this._h = v; },
+      setProperty(k, v) { this._props.set(k, String(v)); },
+      removeProperty(k) { this._props.delete(k); },
+      getPropertyValue(k) { return this._props.get(k) ?? ""; },
     };
   }
-  getBoundingClientRect() { return { top: this._top }; }
+  getBoundingClientRect() { return { top: this._top, left: this._left, width: this._width }; }
   addEventListener(type, fn) {
     if (!this.listeners.has(type)) this.listeners.set(type, []);
     this.listeners.get(type).push(fn);
@@ -273,6 +280,51 @@ setupEnv();
   dispose2();
   storage.clear();
   fontVars.clear();
+}
+
+// ---------- 用例 8：抓手跟随指针（位置变量写入/钳制/清理） ----------
+setupEnv();
+{
+  const { card, scrollEl } = makeComposer(100); // left 0, width 800
+  scrollEls = [scrollEl];
+  const dispose = installComposerResize();
+  const pos = () => card.style.getPropertyValue(OWN_VARS.handlePos);
+  card.dispatch("pointermove", evt({ clientX: 400 }));
+  if (pos() === "368px") ok("hover on strip writes --cx-handle-pos (pointer 400 centered in 64px pill → 368px)");
+  else fail("follow write wrong: " + JSON.stringify(pos()));
+  if (card.classList.contains(OWN.hot)) ok("hover also flags the card hot (handle becomes visible)");
+  else fail("hot class missing on strip hover");
+  // 正文里移动（不在上沿热区）：不得碰位置变量，也不得置热
+  const before = pos();
+  card.dispatch("pointermove", evt({ clientX: 700, clientY: 300 }));
+  if (pos() === before && !card.classList.contains(OWN.hot)) ok("body pointermove leaves position var and hot state untouched (no style churn while typing area is hovered)");
+  else fail(`body move churned state: pos=${JSON.stringify(pos())} hot=${card.classList.contains(OWN.hot)}`);
+  // 左缘/右缘钳制：药丸不得进圆角弧线区
+  card.dispatch("pointermove", evt({ clientX: 10 }));
+  const leftClamped = pos();
+  card.dispatch("pointermove", evt({ clientX: 900 }));
+  const rightClamped = pos();
+  if (leftClamped === String(HANDLE.inset) + "px" && rightClamped === String(800 - HANDLE.width - HANDLE.inset) + "px") {
+    ok(`canvas-edge clamp: pill stays inside rounded corners (${leftClamped} … ${rightClamped})`);
+  } else fail(`clamp wrong: left=${leftClamped} right=${rightClamped}`);
+  // 拖拽中继续跟随（拖上沿同时左右移动）
+  card.dispatch("pointerdown", evt({ clientX: 300 }));
+  card.dispatch("pointermove", evt({ clientX: 500, clientY: 40 }));
+  if (pos() === "468px" && card.classList.contains(OWN.dragging)) ok("drag keeps following horizontally (position advances with pointer)");
+  else fail(`drag follow wrong: pos=${JSON.stringify(pos())}`);
+  await tick();
+  card.dispatch("pointerup", evt({ clientX: 500, clientY: 40 }));
+  // 离开即清：回落 CSS 缺省 center
+  card.dispatch("pointerleave", evt({ clientX: 500 }));
+  if (pos() === "") ok("pointerleave clears --cx-handle-pos (CSS falls back to center)");
+  else fail("position var not cleared on leave: " + JSON.stringify(pos()));
+  // 卸载还原：即便仍在悬停，dispose 也删变量
+  card.dispatch("pointermove", evt({ clientX: 200 }));
+  const during = pos();
+  dispose();
+  if (during !== "" && pos() === "") ok("dispose clears --cx-handle-pos (full rollback even while hovered)");
+  else fail(`dispose did not clear position var: before=${JSON.stringify(during)} after=${JSON.stringify(pos())}`);
+  storage.clear();
 }
 
 console.log(failures === 0 ? "\nUNIT TESTS PASSED" : `\n${failures} UNIT CHECKS FAILED`);

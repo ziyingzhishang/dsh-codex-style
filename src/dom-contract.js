@@ -210,6 +210,13 @@ export const OWN_VARS = {
   flyoutDot: "--cx-flyout-dot",
   /** 浮层内容内边距（结构性像素值，只在此声明一次；列表用它把滑块推到右框）。 */
   flyoutInset: "--cx-flyout-inset",
+  /** 输入框上沿抓手的描件色（composer.js 消费：渐细条的实色端；拖动换品牌色）。 */
+  handleColor: "--cx-handle-color",
+  /**
+   * 抓手的水平位置（composer.js 的 background-position 消费，行为 JS 写入）。
+   * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。
+   */
+  handlePos: "--cx-handle-pos",
 };
 
 /** 本插件自有的类名/属性（绝不与上游冲突，全部带 cx- 前缀）。 */

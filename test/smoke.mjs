@@ -7,6 +7,7 @@ import {
   OWN, STORAGE_KEYS, OWN_VARS, VARS, SOURCE,
 } from "../src/dom-contract.js";
 import { FLYOUT } from "../src/styles/session-flyout.js";
+import { HANDLE } from "../src/styles/composer.js";
 import { railGate } from "../src/styles/rail.js";
 /** Self-contained smoke test: node packages/codex-style/test/smoke.mjs (no deps).
  *
@@ -494,11 +495,25 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
 
   // ---- composer CSS ----
   const compCss = (composerSheets[0] || {}).textContent || "";
-  for (const marker of ["ns-resize", "background-clip: content-box", "border-radius: 4px", "calc(50% - 16px)", OWN.hot, OWN.dragging, "min(40vh, 480px)", P.scroll.slice(1), P.input.slice(1), P.card + ":has(", "3 * (24px"]) {
+  for (const marker of ["ns-resize", "background-image: linear-gradient(90deg", "background-size: " + HANDLE.width + "px 4px", "background-position: var(--cx-handle-pos, center) 4px", "transparent 0", "20%", "80%", "transparent 100%", "--cx-handle-color", "color-mix(in srgb, var(--dsw-alias-label-tertiary) 40%, transparent)", OWN.hot, OWN.dragging, "min(40vh, 480px)", P.scroll.slice(1), P.input.slice(1), P.card + ":has(", "3 * (24px"]) {
     if (!compCss.includes(marker)) fail("composer CSS missing marker: " + marker);
   }
+  // 渐变把手回归锁（2026-12-03）：旧 padding + background-clip 布点会实渲直角，
+  // 且拖动品牌色曾走 background-color——两者都不得回归。
+  if (!compCss.includes("background-clip: content-box")) ok("composer grabber: no padding/background-clip layout (taper gradient replaces it, no hard-edge regression)");
+  else fail("composer grabber regressed to padding + background-clip layout (hard-edge pill)");
+  if (!compCss.includes("dragging\"::before { background-color")) ok("composer grabber drag highlight switches --cx-handle-color only (geometry untouched)");
+  else fail("grabber drag highlight writes background-color again (paints whole strip)");
   if (compCss.includes("resize: vertical")) fail("native corner grip must be removed (top-edge drag replaces it)");
-  ok("composer CSS: 3-line default, 32x4 pill grabber (M3 2dp content radius) hidden until hover, min(40vh,480px) cap");
+  ok("composer CSS: 3-line default, " + HANDLE.width + "x4 tapered grabber (" + HANDLE.taper + " ramps) hidden until hover, min(40vh,480px) cap");
+  // 同源契约（2026-12-03）：CSS 几何必须由 HANDLE 常量生成，行为 JS 用同一
+  // 常量做跟随钳制——两处各自硬编码宽度就会漂移（旧的 56/64 之争）。
+  const resizeSrc = readFileSync(`${PKG_DIR}/src/features/composer-resize.js`, "utf8");
+  if (resizeSrc.includes('from "../styles/composer.js"') && resizeSrc.includes("HANDLE.inset") && resizeSrc.includes("OWN_VARS.handlePos")) {
+    ok("grabber follows the pointer: feature consumes HANDLE geometry + writes --cx-handle-pos");
+  } else fail("grabber follow-pointer wiring missing (HANDLE import / inset clamp / handlePos write)");
+  if (resizeSrc.includes("removeProperty(OWN_VARS.handlePos)")) ok("grabber position var cleared on leave/dispose (falls back to centered)");
+  else fail("handle position var never cleared (stale offset after pointerleave)");
   // CR-2 回归锁：拖拽锁光标不得回到 html + * 全树失效形态
   if (!compCss.includes("html." + OWN.dragging)) ok("drag cursor lock scoped to card subtree (no html-level whole-tree invalidation)");
   else fail("html-level dragging rule regressed (CR-2: whole-document invalidation)");

@@ -2,6 +2,9 @@
  * 输入框上边沿拖拽（B 档，极小 JS）。
  * 底部停靠对话框惯例：整条上边沿是拖动热区，**上拖增高、下拖降低**；
  * 把手隐藏式——悬停上沿浮现（.cx-composer-hot），离开即隐，拖动中常显。
+ * 把手**跟随指针**水平滑动（2026-12-03）：本文件算药丸左缘（钳制在卡片
+ * 圆角安全区内）写进 --cx-handle-pos，CSS 的 background-position 直接消费；
+ * 指针离开或卡片解绑时删掉该变量，回落 CSS 缺省的 center。
  * 拖动结束记住高度（localStorage，**每张卡片一个键**——多分屏互不覆盖），
  * 下次进入会话恢复；双击上边沿复位。
  * 只写自有的 inline height / class / storage key，卸载时还原现场（非破坏）；
@@ -19,11 +22,15 @@
  *     无稳定容器），但回调先按 addedNodes 形态过滤，仅当新增子树确含
  *     [data-composer-card] 时才做一次扫描——零全树扫描（每个新增元素节点
  *     一次有界子树查询，无匹配即弃，2026-11-26 会诊 CR-4 修正措辞）。
+ *  4. 抓手位置写入**只发生在热区命中或拖拽中**（悬停上沿/拖动），且值不变
+ *     不写：正文里移动鼠标（绝大多数指针事件）不碰自定义属性，不引发卡片
+ *     子树的样式失效。
  *
  * 结构：每个 composer 卡片一个独立 binding（多分屏各自可拖）；
  * 发现（scan）/ 绑定（bind）/ 拖拽状态机三层职责分离，无共享可变态。
  * ========================================================================== */
-import { COMPOSER, OWN, STORAGE_KEYS, VARS } from "../dom-contract.js";
+import { COMPOSER, OWN, STORAGE_KEYS, VARS, OWN_VARS } from "../dom-contract.js";
+import { HANDLE } from "../styles/composer.js";
 
 /**
  * 下限几何（与 styles/composer.js 的 CSS 同源，2026-11-27 CR-5 修正）：
@@ -115,12 +122,16 @@ function createHeightStore(key) {
 }
 
 /**
- * 卡片上沿命中探针：缓存顶边坐标，杜绝逐事件强制布局。
+ * 卡片上沿命中探针：缓存顶边（及左缘/宽度，供抓手跟随复用）坐标，
+ * 杜绝逐事件强制布局。
  * 失效源：自身尺寸（ResizeObserver）、窗口 resize、任意滚动（capture）、
- * 拖拽起手强制新读、250ms 兜底过期。
+ * 拖拽起手强制新读、250ms 兜底过期。三者在同一次 getBoundingClientRect
+ * 里一起取，读一次够两处用（命中判定 + 药丸钳制）。
  */
 function createTopEdgeProbe(card, strip) {
   let top = 0;
+  let left = 0;
+  let width = 0;
   let valid = false;
   let checkedAt = 0;
   const invalidate = () => {
@@ -140,15 +151,36 @@ function createTopEdgeProbe(card, strip) {
     cleanups.push(() => window.removeEventListener("scroll", invalidate, { capture: true }));
   }
   const read = () => {
-    top = card.getBoundingClientRect().top;
+    const rect = card.getBoundingClientRect();
+    top = rect.top;
+    left = rect.left;
+    width = rect.width;
     valid = true;
     checkedAt = Date.now();
+  };
+  const ensure = (force) => {
+    if (force || !valid || Date.now() - checkedAt > REVALIDATE_MS) read();
   };
   return {
     /** 命中判定；force=true 强制重读（拖拽起手必须用新坐标）。 */
     hit(e, force = false) {
-      if (force || !valid || Date.now() - checkedAt > REVALIDATE_MS) read();
+      ensure(force);
       return e.clientY >= top - strip && e.clientY <= top + strip;
+    },
+    /**
+     * 药丸左缘 px（指针水平居中，钳制在卡片圆角安全区内）。
+     * @returns {number | null} null = 无法定位（宽度未知/卡片比药丸还窄），
+     *   调用方应删掉位置变量、回落 CSS 的 center。
+     */
+    anchorX(e, force = false) {
+      ensure(force);
+      if (!Number.isFinite(e.clientX)) return null;
+      if (!Number.isFinite(width) || width <= 0) return null;
+      const min = HANDLE.inset;
+      const max = width - HANDLE.width - HANDLE.inset;
+      if (max < min) return null;
+      const raw = e.clientX - left - HANDLE.width / 2;
+      return Math.round(Math.min(Math.max(raw, min), max));
     },
     dispose() {
       for (const fn of cleanups) fn();
@@ -175,6 +207,8 @@ function bindComposer(card, scrollEl, slot) {
     frame: 0,
     /** 起手时快照的动态下限：拖拽期间字号变化不影响本次拖动的手感。 */
     min: minHeight(),
+    /** 最近一次写入的抓手左缘（px；null = 未写/已删）。仅在值变化时碰样式。 */
+    pos: null,
   };
 
   const saved = store.read();
@@ -192,13 +226,24 @@ function bindComposer(card, scrollEl, slot) {
     scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY), state.min) + "px";
   };
 
+  // 抓手位置写入（值 = 药丸左缘 px；null 删除变量回落 center）。
+  // 只在热区命中/拖拽中调用，且值不变不写——正文移动鼠标零样式失效。
+  const setHandlePos = (x) => {
+    if (state.pos === x) return;
+    state.pos = x;
+    const style = /** @type {HTMLElement} */ (card).style;
+    if (style === undefined || typeof style.setProperty !== "function") return;
+    if (x === null) style.removeProperty(OWN_VARS.handlePos);
+    else style.setProperty(OWN_VARS.handlePos, x + "px");
+  };
+
   const onMove = (e) => {
-    if (state.dragging) {
-      state.pendingY = e.clientY;
-      if (!state.frame) state.frame = /** @type {number} */ (nextFrame(applyDragFrame));
-      return;
-    }
-    setHot(probe.hit(e));
+    const active = state.dragging || probe.hit(e);
+    setHot(active);
+    if (active) setHandlePos(probe.anchorX(e));
+    if (!state.dragging) return;
+    state.pendingY = e.clientY;
+    if (!state.frame) state.frame = /** @type {number} */ (nextFrame(applyDragFrame));
   };
 
   const onDown = (e) => {
@@ -209,6 +254,7 @@ function bindComposer(card, scrollEl, slot) {
     state.startH = scrollEl.clientHeight;
     state.min = minHeight();
     setHot(true);
+    setHandlePos(probe.anchorX(e, true));
     // 拖拽态类挂在卡片上（CSS 门控内 .dragging 子树锁光标/选区；2026-11-26
     // 会诊 CR-2：不再挂 documentElement——html.cls + * 后代选择器会触发
     // 整文档样式失效，恰落拖拽首帧）。
@@ -242,7 +288,9 @@ function bindComposer(card, scrollEl, slot) {
   };
 
   const onLeave = () => {
-    if (!state.dragging) setHot(false);
+    if (state.dragging) return;
+    setHot(false);
+    setHandlePos(null);
   };
 
   // passive 约定：只有 pointerdown 调 preventDefault（起拖拦原生手势），
@@ -265,6 +313,7 @@ function bindComposer(card, scrollEl, slot) {
       card.removeEventListener("pointerleave", onLeave);
       card.removeEventListener("dblclick", onDbl);
       card.classList.remove(OWN.hot, OWN.dragging);
+      setHandlePos(null);
       scrollEl.style.height = "";
       probe.dispose();
     },

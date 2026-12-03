@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.11.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.11.6 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"4d2822a932b6eb847d1a279913e5c1e19a1c4475bbd3aa36b5112ee4a521ac96","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"42a2a5245b868737f0b04707cfe969c0a5f6d654576edabb97fb06c696ba641a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"5be43f0fc4f83ca1238588e19d4145eb6af601925e4c7b0ca127665a72bd3d6c","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"76cf1be7aab060706ac6c8b97a2f6a85286f8b2969b8584e8be160ee58710fd7","src/styles/session-flyout.js":"786a8a8cc79c7f11a65cf07e3c7c2c50d61c1c118980a89fdef10ce1c67eb4ef","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"a3a852ece8510ccf4b8818cca126b83371a3895f39b753159010975292f2e90f","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"f801f300f4519dab53d7ff4723fdb65994a6ad26ba3fab20d45c528b28752d1e","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"75e2e361200ae87ef5e61dc7fdb3e7a582334ccc480376cbacfb50abcae61ee8","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"76cf1be7aab060706ac6c8b97a2f6a85286f8b2969b8584e8be160ee58710fd7","src/styles/session-flyout.js":"786a8a8cc79c7f11a65cf07e3c7c2c50d61c1c118980a89fdef10ce1c67eb4ef","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -150,6 +150,31 @@ window.__ModuleLoader__.load({
       /** 代码字号（px，宿主写在 body 内联样式上；markdown 代码 delta 由它派生）。 */
       codeFontSize: "--dsh-code-font-size",
       frameTopClearance: "--dsh-frame-top-clearance"
+    };
+    var OWN_VARS = {
+      icon: "--cx-icon",
+      iconDense: "--cx-icon-dense",
+      fontText: "--cx-font-text",
+      fontCode: "--cx-font-code",
+      anchorPanelHover: "--cx-panel-hover",
+      railDelta: "--cx-rail-delta",
+      /** 最近会话浮层（styles/session-flyout.js 消费；值随主题载入 theme-tokens.js）。 */
+      flyoutSurface: "--cx-flyout-surface",
+      flyoutBorder: "--cx-flyout-border",
+      flyoutRowHover: "--cx-flyout-row-hover",
+      flyoutText: "--cx-flyout-text",
+      flyoutTextDim: "--cx-flyout-text-dim",
+      flyoutAccent: "--cx-flyout-accent",
+      flyoutDot: "--cx-flyout-dot",
+      /** 浮层内容内边距（结构性像素值，只在此声明一次；列表用它把滑块推到右框）。 */
+      flyoutInset: "--cx-flyout-inset",
+      /** 输入框上沿抓手的描件色（composer.js 消费：渐细条的实色端；拖动换品牌色）。 */
+      handleColor: "--cx-handle-color",
+      /**
+       * 抓手的水平位置（composer.js 的 background-position 消费，行为 JS 写入）。
+       * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。
+       */
+      handlePos: "--cx-handle-pos"
     };
     var OWN = {
       hot: "cx-composer-hot",
@@ -595,6 +620,7 @@ window.__ModuleLoader__.load({
     __name(fontCss, "fontCss");
 
     // src/styles/composer.js
+    var HANDLE = { width: 64, taper: "20%", inset: 12 };
     function composerCss() {
       const gate = COMPOSER.card + ":has(" + COMPOSER.scroll + " " + COMPOSER.input + ")";
       const minH = "calc(3 * (24px + var(--dsh-content-font-delta, 0px)) + 12px)";
@@ -606,16 +632,25 @@ window.__ModuleLoader__.load({
         gate + " {",
         "  & " + COMPOSER.scroll + " { min-height: " + minH + "; max-height: min(40vh, 480px); }",
         "  & " + COMPOSER.input + " { min-height: " + minH + "; }",
-        // 隐藏式把手（M3 drag handle 规格：32×4px 圆角药丸、水平居中）：
-        // 12px 上沿热区全宽命中（含卡片外 6px，WCAG 2.5.8 向 24px 目标靠拢），
-        // 可见部分仅为中央 32×4px 药丸——远离两侧圆角弧线、永不悬空；悬停浮现、
-        // 拖动高亮为品牌色。（padding + background-clip: content-box 布点，全整数
-        // 像素，高低分屏同锐利。圆角 4px 经 padding 内缩后内容框圆角 = 4−2 = 2px，
-        // 恰为 M3 drag handle 的 2dp 规格——2026-11-26 会诊修正：旧值 2px 内缩后
-        // 内容圆角为 0，药丸实渲直角。）
-        "  &::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 12px; box-sizing: border-box; padding: 4px calc(50% - 16px); background: color-mix(in srgb, var(--dsw-alias-label-tertiary) 40%, transparent); background-clip: content-box; border-radius: 4px; opacity: 0; transition: opacity 120ms ease; pointer-events: auto; cursor: ns-resize; }",
+        // 隐藏式把手（M3 drag handle 家族的 4px 细条，2026-12-03 会诊改版）：
+        // 12px 上沿热区全宽命中不变（含卡片外 6px，WCAG 2.5.8 向 24px 目标靠拢），
+        // 可见部分改为 **跟随指针** 的 64×4px 渐细条（几何常量见文件头 HANDLE）——
+        //  ① 长度 64px：M3 规范药丸为 32×4，用户两轮反馈「改长一些」后定版 2×；
+        //     离卡片两侧圆角弧线 ≥ 数十 px，不会悬空出轮廓；整数尺寸，DSF1/2 同锐利。
+        //  ② 两端渐细 20%（≈13px 线性渐变）替代 border-radius：圆角药丸需要
+        //     三图层拼接（左右半圆帽 + 中段矩形），而渐变单层即可；且旧版
+        //     padding + background-clip: content-box 的内缩取整会把圆角吃成直角
+        //     （2026-11-26 会诊实渲复现），渐变不存在这条退化路径。
+        //  ③ 位置走 --cx-handle-pos（行为 JS 每个指针位置写一次，值 = 药丸左缘 px）：
+        //     background-position 的 X 分量直接吃这个变量，缺省回落 center——
+        //     无指针事件（键盘/触屏首帧/静态截帧）时仍居中，不会跑到卡片外。
+        //  ④ 颜色走 --cx-handle-color 自定义属性：悬停/拖动切换只需换一个变量，
+        //     不与 background-image 的几何规则纠缠（拖动品牌色不改变形状）。
+        // 渐变两端用 transparent 到实色：Chromium 的渐变插值按预乘 alpha，
+        // 不会出现向黑色的灰边。
+        "  &::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 12px; box-sizing: border-box; background-image: linear-gradient(90deg, transparent 0, var(" + OWN_VARS.handleColor + ") " + HANDLE.taper + ", var(" + OWN_VARS.handleColor + ") " + (100 - parseFloat(HANDLE.taper)) + "%, transparent 100%); background-size: " + HANDLE.width + "px 4px; background-repeat: no-repeat; background-position: var(" + OWN_VARS.handlePos + ", center) 4px; " + OWN_VARS.handleColor + ": color-mix(in srgb, var(--dsw-alias-label-tertiary) 40%, transparent); opacity: 0; transition: opacity 120ms ease; pointer-events: auto; cursor: ns-resize; }",
         "  &." + OWN.hot + "::before, &." + OWN.dragging + "::before { opacity: 1; }",
-        "  &." + OWN.dragging + "::before { background-color: var(--dsw-alias-state-business-primary); }",
+        "  &." + OWN.dragging + "::before { " + OWN_VARS.handleColor + ": var(--dsw-alias-state-business-primary); }",
         // 拖动期间锁光标与选区：范围收窄到卡片子树（2026-11-26 会诊 CR-2——旧版
         // html.cls + * 后代选择器对全文档样式失效，1200 行 transcript 下恰落拖拽
         // 首帧）。类改由 JS 挂在卡片上，失效范围 = 卡片 ~30 个元素；拖出卡片范围
@@ -906,6 +941,8 @@ window.__ModuleLoader__.load({
     __name(createHeightStore, "createHeightStore");
     function createTopEdgeProbe(card, strip) {
       let top = 0;
+      let left = 0;
+      let width = 0;
       let valid = false;
       let checkedAt = 0;
       const invalidate = /* @__PURE__ */ __name(() => {
@@ -924,15 +961,36 @@ window.__ModuleLoader__.load({
         cleanups.push(() => window.removeEventListener("scroll", invalidate, { capture: true }));
       }
       const read = /* @__PURE__ */ __name(() => {
-        top = card.getBoundingClientRect().top;
+        const rect = card.getBoundingClientRect();
+        top = rect.top;
+        left = rect.left;
+        width = rect.width;
         valid = true;
         checkedAt = Date.now();
       }, "read");
+      const ensure = /* @__PURE__ */ __name((force) => {
+        if (force || !valid || Date.now() - checkedAt > REVALIDATE_MS) read();
+      }, "ensure");
       return {
         /** 命中判定；force=true 强制重读（拖拽起手必须用新坐标）。 */
         hit(e, force = false) {
-          if (force || !valid || Date.now() - checkedAt > REVALIDATE_MS) read();
+          ensure(force);
           return e.clientY >= top - strip && e.clientY <= top + strip;
+        },
+        /**
+         * 药丸左缘 px（指针水平居中，钳制在卡片圆角安全区内）。
+         * @returns {number | null} null = 无法定位（宽度未知/卡片比药丸还窄），
+         *   调用方应删掉位置变量、回落 CSS 的 center。
+         */
+        anchorX(e, force = false) {
+          ensure(force);
+          if (!Number.isFinite(e.clientX)) return null;
+          if (!Number.isFinite(width) || width <= 0) return null;
+          const min = HANDLE.inset;
+          const max = width - HANDLE.width - HANDLE.inset;
+          if (max < min) return null;
+          const raw = e.clientX - left - HANDLE.width / 2;
+          return Math.round(Math.min(Math.max(raw, min), max));
         },
         dispose() {
           for (const fn of cleanups) fn();
@@ -951,7 +1009,9 @@ window.__ModuleLoader__.load({
         pendingY: 0,
         frame: 0,
         /** 起手时快照的动态下限：拖拽期间字号变化不影响本次拖动的手感。 */
-        min: minHeight()
+        min: minHeight(),
+        /** 最近一次写入的抓手左缘（px；null = 未写/已删）。仅在值变化时碰样式。 */
+        pos: null
       };
       const saved = store.read();
       if (saved > 0) scrollEl.style.height = clampHeight(saved, minHeight()) + "px";
@@ -964,14 +1024,25 @@ window.__ModuleLoader__.load({
         state.frame = 0;
         scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY), state.min) + "px";
       }, "applyDragFrame");
+      const setHandlePos = /* @__PURE__ */ __name((x) => {
+        if (state.pos === x) return;
+        state.pos = x;
+        const style = (
+          /** @type {HTMLElement} */
+          card.style
+        );
+        if (style === void 0 || typeof style.setProperty !== "function") return;
+        if (x === null) style.removeProperty(OWN_VARS.handlePos);
+        else style.setProperty(OWN_VARS.handlePos, x + "px");
+      }, "setHandlePos");
       const onMove = /* @__PURE__ */ __name((e) => {
-        if (state.dragging) {
-          state.pendingY = e.clientY;
-          if (!state.frame) state.frame = /** @type {number} */
-          nextFrame(applyDragFrame);
-          return;
-        }
-        setHot(probe.hit(e));
+        const active = state.dragging || probe.hit(e);
+        setHot(active);
+        if (active) setHandlePos(probe.anchorX(e));
+        if (!state.dragging) return;
+        state.pendingY = e.clientY;
+        if (!state.frame) state.frame = /** @type {number} */
+        nextFrame(applyDragFrame);
       }, "onMove");
       const onDown = /* @__PURE__ */ __name((e) => {
         if (e.button !== 0 || !probe.hit(e, true)) return;
@@ -981,6 +1052,7 @@ window.__ModuleLoader__.load({
         state.startH = scrollEl.clientHeight;
         state.min = minHeight();
         setHot(true);
+        setHandlePos(probe.anchorX(e, true));
         card.classList.add(OWN.dragging);
         try {
           card.setPointerCapture(e.pointerId);
@@ -1010,7 +1082,9 @@ window.__ModuleLoader__.load({
         store.clear();
       }, "onDbl");
       const onLeave = /* @__PURE__ */ __name(() => {
-        if (!state.dragging) setHot(false);
+        if (state.dragging) return;
+        setHot(false);
+        setHandlePos(null);
       }, "onLeave");
       card.addEventListener("pointermove", onMove, { passive: true });
       card.addEventListener("pointerdown", onDown);
@@ -1029,6 +1103,7 @@ window.__ModuleLoader__.load({
           card.removeEventListener("pointerleave", onLeave);
           card.removeEventListener("dblclick", onDbl);
           card.classList.remove(OWN.hot, OWN.dragging);
+          setHandlePos(null);
           scrollEl.style.height = "";
           probe.dispose();
         }
