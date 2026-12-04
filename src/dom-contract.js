@@ -217,6 +217,9 @@ export const OWN_VARS = {
    * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。
    */
   handlePos: "--cx-handle-pos",
+  /** 设置页实时预览的内边距/行距（偏好层按密度改写）。 */
+  previewPad: "--cx-preview-pad",
+  previewGap: "--cx-preview-gap",
 };
 
 /** 本插件自有的类名/属性（绝不与上游冲突，全部带 cx- 前缀）。 */

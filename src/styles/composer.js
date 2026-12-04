@@ -60,6 +60,13 @@ export function composerCss() {
     "  &::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 12px; box-sizing: border-box; background-image: linear-gradient(90deg, transparent 0, var(" + OWN_VARS.handleColor + ") " + HANDLE.taper + ", var(" + OWN_VARS.handleColor + ") " + (100 - parseFloat(HANDLE.taper)) + "%, transparent 100%); background-size: " + HANDLE.width + "px 4px; background-repeat: no-repeat; background-position: var(" + OWN_VARS.handlePos + ", center) 4px; " + OWN_VARS.handleColor + ": color-mix(in srgb, var(--dsw-alias-label-tertiary) 40%, transparent); opacity: 0; transition: opacity 120ms ease; pointer-events: auto; cursor: ns-resize; }",
     "  &." + OWN.hot + "::before, &." + OWN.dragging + "::before { opacity: 1; }",
     "  &." + OWN.dragging + "::before { " + OWN_VARS.handleColor + ": var(--dsw-alias-state-business-primary); }",
+    // 偏好开关：关闭抓手只隐藏可见药丸（从上沿拖拽调高仍可用）。
+    '  body[data-cx-grabber="off"] &::before { display: none; }',
+    // 偏好开关：动效减弱时抓手淡入直接瞬时（偏好层已全局压时，这里保证
+    // 即使偏好层因宿主升级失效，抓手本身也不再有 120ms 淡入）。
+    "@media (prefers-reduced-motion: reduce) {",
+    "  &::before { transition: none; }",
+    "}",
     // 拖动期间锁光标与选区：范围收窄到卡片子树（2026-11-26 会诊 CR-2——旧版
     // html.cls + * 后代选择器对全文档样式失效，1200 行 transcript 下恰落拖拽
     // 首帧）。类改由 JS 挂在卡片上，失效范围 = 卡片 ~30 个元素；拖出卡片范围

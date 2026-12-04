@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Codex Style",
-    "description": "Codex-style look for the Harness Web UI: warm cream canvas, white cards, warm hairline borders, ink labels and coral accents in light and dark, plus a Codex-style icon rail. An Appearance settings page lets you upload a sidebar logo and adjust interface/code fonts and sizes, with a quick entry above the account row."
+    "description": "Rewrites the Harness Web UI in a Codex style: curated palettes (paper/graphite/slate/sage/indigo/native, derived in OKLCH, light+dark, contrast-tested) with accent colors, fonts and sizes, transcript width, density, corner style, reduced motion, composer grabber toggle and a custom sidebar mark; ships a sectioned appearance page (live preview, import/export) plus a footer shortcut."
   }
 }

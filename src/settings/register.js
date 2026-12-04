@@ -18,7 +18,8 @@ import { SOURCE } from "../dom-contract.js";
 import { appearancePanelCss } from "../styles/appearance-panel.js";
 import { insertStylesheet } from "../stylesheet.js";
 import { createAppearanceStore, safeStorage } from "./model.js";
-import { installAppearanceLayer } from "./apply.js";
+import { installAppearanceLayer, installUiAttributes } from "./apply.js";
+import { installThemeTokens } from "./theme.js";
 import { makeTranslate } from "./copy.js";
 import { createAppearanceUi } from "./ui.js";
 
@@ -133,9 +134,19 @@ export function installAppearance(ctx) {
   /** @type {Array<() => void>} */
   const disposers = [];
 
+  /* 配色 token 层：走宿主 theme 服务的 overrideTokens（浅/深由宿主按模式落值）。 */
+  disposers.push(installThemeTokens(ctx, store));
+
+  /* CSS 覆盖层：字体/字号/列宽/圆角。 */
   const layer = installAppearanceLayer(store.getSnapshot().values);
   disposers.push(() => layer.dispose());
   disposers.push(store.subscribe(() => layer.set(store.getSnapshot().values)));
+
+  /* UI 偏好属性：密度 / 动效 / 抓手 / 浮层状态点。 */
+  const chrome = installUiAttributes(store.getSnapshot().values);
+  disposers.push(() => chrome.dispose());
+  disposers.push(store.subscribe(() => chrome.set(store.getSnapshot().values)));
+
   disposers.push(insertStylesheet(appearancePanelCss()));
 
   const ui = createAppearanceUi(React, { store, t, locale });

@@ -70,8 +70,8 @@ check("normalizeAppearance drops unknown fields and keeps valid ones", (() => {
 // ---------- 覆盖层 CSS ----------
 const emptyCss = appearanceLayerCss(APPEARANCE_DEFAULTS);
 check("empty settings produce a no-op layer", emptyCss.includes("codex-style appearance layer")
-  && emptyCss.includes("body {") && !emptyCss.includes("--dsh-font-family-text")
-  && !emptyCss.includes("--dsh-content-font-size"));
+  && !emptyCss.includes("body {") && !emptyCss.includes("--dsh-font-family-text")
+  && !emptyCss.includes("--dsh-content-font-size") && !emptyCss.includes("--dsh-chat-user-width"));
 const fullCss = appearanceLayerCss(normalizeAppearance({
   textFont: "Inter, sans-serif", codeFont: "'SF Mono', monospace", textSize: 16, codeSize: 13,
 }));
@@ -92,7 +92,7 @@ let notified = 0;
 const unsubscribe = store.subscribe(() => { notified++; });
 store.update({ textFont: "Inter", textSize: 16 });
 check("update publishes and persists one versioned JSON record", notified === 1
-  && JSON.parse(storage.dump()["cx-appearance-settings"]).v === 1
+  && JSON.parse(storage.dump()["cx-appearance-settings"]).v === 2
   && JSON.parse(storage.dump()["cx-appearance-settings"]).value.textFont === "Inter");
 store.update({ textFont: "Inter", textSize: 16 });
 check("identical update does not notify twice", notified === 1);

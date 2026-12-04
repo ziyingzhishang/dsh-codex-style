@@ -122,6 +122,20 @@ function createHeightStore(key) {
 }
 
 /**
+ * 抓手偏好是否关闭（body 属性由 settings/apply.js 写入；读不到按「开」处理）。
+ * @returns {boolean} 关闭 true。
+ */
+function grabberOff() {
+  try {
+    return typeof document !== "undefined" && document.body !== null
+      ? document.body.getAttribute("data-cx-grabber") === "off"
+      : false;
+  } catch (_error) {
+    return false;
+  }
+}
+
+/**
  * 卡片上沿命中探针：缓存顶边（及左缘/宽度，供抓手跟随复用）坐标，
  * 杜绝逐事件强制布局。
  * 失效源：自身尺寸（ResizeObserver）、窗口 resize、任意滚动（capture）、
@@ -229,6 +243,7 @@ function bindComposer(card, scrollEl, slot) {
   // 抓手位置写入（值 = 药丸左缘 px；null 删除变量回落 center）。
   // 只在热区命中/拖拽中调用，且值不变不写——正文移动鼠标零样式失效。
   const setHandlePos = (x) => {
+    if (grabberOff()) return;
     if (state.pos === x) return;
     state.pos = x;
     const style = /** @type {HTMLElement} */ (card).style;

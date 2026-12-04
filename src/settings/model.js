@@ -13,7 +13,7 @@ import { STORAGE_KEYS } from "../dom-contract.js";
 
 /**
  * 归一后的外观设置值。
- * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null}} AppearanceValues
+ * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null, palette: string, accent: string, density: string, width: string, radius: string, motion: string, contrast: string, flyoutDots: boolean, grabber: boolean}} AppearanceValues
  */
 
 /**
@@ -24,20 +24,55 @@ import { STORAGE_KEYS } from "../dom-contract.js";
  *   update: (patch: Record<string, unknown>) => void,
  *   setLogo: (logo: {dataUrl: string, name: string}) => void,
  *   clearLogo: () => void,
+ *   replace: (values: unknown) => void,
  *   reset: () => void,
  * }} AppearanceStore
  */
 
-/** 设置结构版本（未来迁移用；当前仅 v1）。 */
-export const APPEARANCE_VERSION = 1;
+/** 设置结构版本（v2：配色/密度/宽度/圆角/动效/对比度/浮层点/抓手）。 */
+export const APPEARANCE_VERSION = 2;
 
-/** 默认值：全部「跟随宿主」。 @type {AppearanceValues} */
+/** 默认值：全部「跟随宿主 / 既有外观」。 @type {AppearanceValues} */
 export const APPEARANCE_DEFAULTS = Object.freeze({
   logo: null,
   textFont: "",
   codeFont: "",
   textSize: null,
   codeSize: null,
+  palette: "paper",
+  accent: "coral",
+  density: "comfortable",
+  width: "auto",
+  radius: "standard",
+  motion: "full",
+  contrast: "standard",
+  flyoutDots: true,
+  grabber: true,
+});
+
+/* ---- 可选枚举（未知值一律回落默认，导入损坏数据不炸） ---- */
+export const PALETTE_IDS = Object.freeze(["paper", "graphite", "slate", "sage", "indigo", "native"]);
+export const ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber"]);
+export const DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
+export const WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);
+export const RADIUS_IDS = Object.freeze(["standard", "sharp", "soft"]);
+export const MOTION_IDS = Object.freeze(["full", "reduced"]);
+export const CONTRAST_IDS = Object.freeze(["standard", "enhanced"]);
+
+/**
+ * 阅读宽度档位 → 写入 --dsh-chat-user-width 的像素值（null = 不写，跟随宿主）。
+ * 760/920 取自宿主 clamp(680, …, 920) 的可用区间中部与上限。
+ */
+export const WIDTH_SPECS = Object.freeze({ auto: null, narrow: 760, wide: 920 });
+
+/**
+ * 圆角档位 → --dsw-radius-* 覆盖值（null = 不写，跟随宿主 token）。
+ * 宿主刻度：xs4 / sm8 / md12 / lg16 / xl20 / panel28。
+ */
+export const RADIUS_SCALES = Object.freeze({
+  standard: null,
+  sharp: Object.freeze({ xs: 2, sm: 4, md: 6, lg: 8, xl: 10, panel: 12 }),
+  soft: Object.freeze({ xs: 6, sm: 10, md: 14, lg: 20, xl: 24, panel: 32 }),
 });
 
 /** 字号可选范围（与宿主外观设置同源：正文 10–22 / 代码 10–16）。 */
@@ -129,6 +164,15 @@ export function normalizeAppearance(raw) {
     codeFont: normalizeFont(source.codeFont),
     textSize: normalizeSize(source.textSize, "text"),
     codeSize: normalizeSize(source.codeSize, "code"),
+    palette: normalizeEnum(source.palette, PALETTE_IDS, "palette"),
+    accent: normalizeEnum(source.accent, ACCENT_IDS, "accent"),
+    density: normalizeEnum(source.density, DENSITY_IDS, "density"),
+    width: normalizeEnum(source.width, WIDTH_IDS, "width"),
+    radius: normalizeEnum(source.radius, RADIUS_IDS, "radius"),
+    motion: normalizeEnum(source.motion, MOTION_IDS, "motion"),
+    contrast: normalizeEnum(source.contrast, CONTRAST_IDS, "contrast"),
+    flyoutDots: normalizeBoolean(source.flyoutDots, true),
+    grabber: normalizeBoolean(source.grabber, true),
   });
 }
 
@@ -139,12 +183,18 @@ export function normalizeAppearance(raw) {
  * @returns {boolean} 是否等价。
  */
 export function sameAppearance(left, right) {
-  return left.textFont === right.textFont
-    && left.codeFont === right.codeFont
-    && left.textSize === right.textSize
-    && left.codeSize === right.codeSize
-    && left.logo?.dataUrl === right.logo?.dataUrl
-    && left.logo?.name === right.logo?.name;
+  if (left === right) return true;
+  if (left === null || right === null || typeof left !== "object" || typeof right !== "object") return false;
+  /* 逐字段比较：新增偏好（配色/密度/宽度/圆角/动效/对比度/开关）必须参与，
+   * 否则「只改配色」会被判等而静默丢更新（2026-12-04 实渲发现）。 */
+  return Object.keys(APPEARANCE_DEFAULTS).every((field) => {
+    const a = left[field];
+    const b = right[field];
+    if (a !== null && b !== null && typeof a === "object" && typeof b === "object") {
+      return JSON.stringify(a) === JSON.stringify(b);
+    }
+    return a === b;
+  });
 }
 
 /**
@@ -154,13 +204,19 @@ export function sameAppearance(left, right) {
  * @returns {string} 完整样式表文本。
  */
 export function appearanceLayerCss(values) {
-  const lines = ["/* @local/codex-style appearance layer */", "body {"];
-  if (values.textFont) lines.push(`  --dsh-font-family-text: ${values.textFont} !important;`);
-  if (values.codeFont) lines.push(`  --dsh-font-family-code: ${values.codeFont} !important;`);
-  if (values.textSize !== null) lines.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
-  if (values.codeSize !== null) lines.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
-  lines.push("}");
-  return lines.join("\n");
+  const body = [];
+  if (values.textFont) body.push(`  --dsh-font-family-text: ${values.textFont} !important;`);
+  if (values.codeFont) body.push(`  --dsh-font-family-code: ${values.codeFont} !important;`);
+  if (values.textSize !== null) body.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
+  if (values.codeSize !== null) body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
+  const widthPx = WIDTH_SPECS[values.width];
+  if (typeof widthPx === "number") body.push(`  --dsh-chat-user-width: ${widthPx}px !important;`);
+  const radius = RADIUS_SCALES[values.radius];
+  if (radius) {
+    for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
+  }
+  if (body.length === 0) return "/* @local/codex-style appearance layer (empty) */";
+  return ["/* @local/codex-style appearance layer */", "body {", ...body, "}"].join("\n");
 }
 
 /**
@@ -260,6 +316,12 @@ export function createAppearanceStore(options = {}) {
       persist();
       publish();
     },
+    /** 整份替换（导入用）：先归一，再一次性落盘。 */
+    replace(next) {
+      values = normalizeAppearance(next);
+      persist();
+      publish();
+    },
     reset() {
       values = APPEARANCE_DEFAULTS;
       persist();
@@ -282,4 +344,53 @@ export function safeStorage() {
   } catch (_error) {
     return undefined;
   }
+}
+
+/** 枚举归一：命中白名单否则回落默认。 */
+function normalizeEnum(value, ids, field) {
+  return typeof value === "string" && ids.includes(value) ? value : APPEARANCE_DEFAULTS[field];
+}
+
+/** 布尔归一：只认 true/false，其余回落默认。 */
+function normalizeBoolean(value, fallback) {
+  return typeof value === "boolean" ? value : fallback;
+}
+
+/* ==========================================================================
+ * 导入 / 导出
+ *
+ * 导出是完整设置快照（含 logo data URL），带版本号；导入只做归一，不信任
+ * 任何字段——损坏 JSON、未知字段、伪造枚举全部回落默认。
+ * ========================================================================== */
+
+/**
+ * 序列化外观设置为可下载的 JSON 文本。
+ * @param {AppearanceValues} values 当前设置。
+ * @returns {string} JSON 文本。
+ */
+export function serializeAppearance(values) {
+  return JSON.stringify(
+    { v: APPEARANCE_VERSION, kind: "codex-style/appearance", value: normalizeAppearance(values) },
+    null,
+    2
+  );
+}
+
+/**
+ * 解析导入文本。
+ * @param {string} text 用户选择的文件内容。
+ * @returns {{ok: true, values: AppearanceValues} | {ok: false, error: "parse" | "shape"}} 结果。
+ */
+export function parseAppearanceImport(text) {
+  if (typeof text !== "string" || text.length > 4_000_000) return { ok: false, error: "shape" };
+  let raw;
+  try {
+    raw = JSON.parse(text);
+  } catch (_error) {
+    return { ok: false, error: "parse" };
+  }
+  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) return { ok: false, error: "shape" };
+  const body = "value" in raw && raw.value !== null && typeof raw.value === "object" ? raw.value : raw;
+  if (body === null || typeof body !== "object" || Array.isArray(body)) return { ok: false, error: "shape" };
+  return { ok: true, values: normalizeAppearance(body) };
 }

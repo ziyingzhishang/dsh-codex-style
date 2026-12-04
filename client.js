@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.11.6 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.12.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"a3a852ece8510ccf4b8818cca126b83371a3895f39b753159010975292f2e90f","src/entry.js":"f9078a98bdf3f2cc30f93f38379533d2004e860db5f8644e5cc39052f8cf7f41","src/features/composer-resize.js":"f801f300f4519dab53d7ff4723fdb65994a6ad26ba3fab20d45c528b28752d1e","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"3f1378c1bb1f9c99edb8d681e3c36c89a1b8db02dcf13a39129ec2d61a4d413f","src/settings/copy.js":"14c8f89051614cd1f1e98a6062674d7cce6a5d5079366cb27944e6ed8f872e67","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"7a39336987255ef442c3afd720630123821c85995b3fb40acfa75cfad60d93e2","src/settings/register.js":"94b538316a08de5ff8ba4ddd8ae500728591f84c356e86aa055d8c29a23f4fd5","src/settings/ui.js":"8af35a03d1e8a886f876a7dba35f15b6e8307b28bb0d206c53fb1acffff98009","src/styles/appearance-panel.js":"30deb4acbb7da9b158ad7b7a61bfe1d6767a6de4b7dc93496445eca9242ba5c7","src/styles/composer.js":"75e2e361200ae87ef5e61dc7fdb3e7a582334ccc480376cbacfb50abcae61ee8","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/rail.js":"76cf1be7aab060706ac6c8b97a2f6a85286f8b2969b8584e8be160ee58710fd7","src/styles/session-flyout.js":"786a8a8cc79c7f11a65cf07e3c7c2c50d61c1c118980a89fdef10ce1c67eb4ef","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"3dc7efd3b3bea731994442e004695336bfd72c3f3643c3953daa0fe7d32a0b92","src/entry.js":"2b2171536f20a32c0eabdda63b94ef858d0e4d7fc57649c561edadcd70e4c907","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"eb73a4dd6755c1cb887b9c995214d26b382e72d5a6dc8ba1837d80df4a6bb374","src/settings/copy.js":"f6498ac564f677bde41367a656b7b532186d948d564e7b7c5018085419ae80b2","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"0ad5c0857ee33f361a76a93a14c8c15b4ee4faf8f7d290f043dfd7b998c9f8dc","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/theme.js":"de098bdd16627242a5bb00725be6b4c6b577ed816922e25d0f6088026a7db291","src/settings/ui.js":"7bc2c1945ee1c90b2e210a637a5cd28e299d61b2f1392abc53da537c2a888773","src/styles/appearance-panel.js":"e991c1ea9fa701b432dbc5d5d52013389c3a99f9a8a1d58280c8b2e3784d7b03","src/styles/composer.js":"e5249765f7c501cb006f5c099e90042f5c0033e845105770bf6eb49a90abef55","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"76cf1be7aab060706ac6c8b97a2f6a85286f8b2969b8584e8be160ee58710fd7","src/styles/session-flyout.js":"50fe84f931ad771f1f2a03de4bb7e1019806c98eff20ddba11da7e371c78d613","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"f61ac7e84134e633ea9c98fa8bd659c57deb16b574f14f7f78b17b62ed447e44","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -174,7 +174,10 @@ window.__ModuleLoader__.load({
        * 抓手的水平位置（composer.js 的 background-position 消费，行为 JS 写入）。
        * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。
        */
-      handlePos: "--cx-handle-pos"
+      handlePos: "--cx-handle-pos",
+      /** 设置页实时预览的内边距/行距（偏好层按密度改写）。 */
+      previewPad: "--cx-preview-pad",
+      previewGap: "--cx-preview-gap"
     };
     var OWN = {
       hot: "cx-composer-hot",
@@ -197,145 +200,6 @@ window.__ModuleLoader__.load({
       composerHeightSlot: "cx-composer-height-slot-",
       /** 外观设置（logo / 字体 / 字号；损坏或缺失即回默认，不阻断插件）。 */
       appearance: "cx-appearance-settings"
-    };
-
-    // src/theme-tokens.js
-    var TOKENS = {
-      /* ---- 表面 ---- */
-      "--dsw-alias-bg-base": { light: "#F4F2EC", dark: "#1A1815" },
-      "--dsw-alias-bg-layer-1": { light: "#FFFFFF", dark: "#22201C" },
-      "--dsw-alias-bg-layer-2": { light: "#FAF8F3", dark: "#2A2722" },
-      "--dsw-alias-bg-layer-3": { light: "#F1EEE6", dark: "#332F29" },
-      "--dsw-alias-bg-overlay": { light: "#FFFFFF", dark: "#2E2B25" },
-      "--dsw-alias-bg-module-platform": { light: "#EDEAE1", dark: "#2F2B25" },
-      "--dsw-alias-bg-multi-select": { light: "#EDEAE1", dark: "#2F2B25" },
-      "--dsw-alias-bg-skeleton": { light: "#0000000a", dark: "#ffffff14" },
-      /* ---- 边框 ---- */
-      "--dsw-alias-border-l1": { light: "#E7E1D4", dark: "#FFFFFF14" },
-      "--dsw-alias-border-l2": { light: "#D8D1C0", dark: "#FFFFFF24" },
-      "--dsw-alias-border-l3": { light: "#C9C1AE", dark: "#FFFFFF33" },
-      "--dsw-alias-border-l4": { light: "#B5AC96", dark: "#FFFFFF4D" },
-      /* ---- 品牌与按钮（浅色墨黑药丸按钮 / 深色暖白药丸按钮） ---- */
-      "--dsw-alias-brand-primary": { light: "#191712", dark: "#F5F1E8" },
-      "--dsw-alias-brand-primary-invert": { light: "#FBFAF7", dark: "#1A1815" },
-      "--dsw-alias-brand-text": { light: "#191712", dark: "#F5F1E8" },
-      "--dsw-alias-button-contrast-fill": { light: "#2B2822", dark: "#F5F1E8" },
-      "--dsw-alias-button-elevated-fill": { light: "#FFFFFF", dark: "#2A2722" },
-      "--dsw-alias-button-floating-fill": { light: "#FFFFFF", dark: "#2A2722" },
-      "--dsw-alias-button-floating-hover": { light: "#F0EDE4", dark: "#332F29" },
-      "--dsw-alias-button-primary-hover": { light: "#33302A", dark: "#FFFBF2" },
-      "--dsw-alias-button-primary-dimmed": { light: "#F0EDE4", dark: "#332F29" },
-      "--dsw-alias-button-info-fill": { light: "#C7452B", dark: "#EA5D3E" },
-      /* 浅色侧 hover 比 fill **更深**（#D24A2E 是更浅的红，既有"悬停变亮"的反直觉感，
-       * 也让白字落到 4.23:1 低于 AA）。改为 #BB3E25：白字 5.48:1、本插件
-       * label-primary-inverted 5.25:1，且与 fill 的明度落差给出明确的悬停反馈。
-       * 深色侧 hover 保持"变亮"（暗底上的惯常方向），白字 3.06:1 —— 信息按钮在
-       * 上游是**图标按钮**（InputBar 发送箭头，white glyph），故 3:1 非文本底线成立，
-       * 契约按此分层（见 smoke 4b）。 */
-      "--dsw-alias-button-info-hover": { light: "#BB3E25", dark: "#F06A4D" },
-      /* ---- 交互态 ---- */
-      "--dsw-alias-interactive-bg-hover": { light: "#1917120A", dark: "#FFFFFF14" },
-      "--dsw-alias-interactive-bg-hover-solid": { light: "#EDE9DF", dark: "#332F29" },
-      "--dsw-alias-interactive-bg-hover-accent": { light: "#E8583A1F", dark: "#E8583A33" },
-      "--dsw-alias-interactive-bg-hover-danger": { light: "#E5534B0F", dark: "#E5534B26" },
-      "--dsw-alias-interactive-bg-active": { light: "#19171214", dark: "#FFFFFF24" },
-      /* ---- 文字 ---- */
-      "--dsw-alias-label-primary": { light: "#191712", dark: "#F5F1E8" },
-      "--dsw-alias-label-primary-inverted": { light: "#FBFAF7", dark: "#24211C" },
-      "--dsw-alias-label-primary-foreground": { light: "#FBFAF7", dark: "#1A1815" },
-      /* 对比度契约（smoke 强制）：label 层各级在 bg-base/sidebar/white 三面上
-       * 均 ≥ WCAG AA 4.5:1（2026-11-26 重算；sidebar 面为最苛刻约束）。 */
-      "--dsw-alias-label-secondary": { light: "#554F40", dark: "#B8B0A0" },
-      "--dsw-alias-label-tertiary": { light: "#665F52", dark: "#A69E8C" },
-      "--dsw-alias-label-caption": { light: "#6D6553", dark: "#9A9284" },
-      "--dsw-alias-label-dimmed": { light: "#D8D2C4", dark: "#4A453C" },
-      "--dsw-alias-label-deep-diving": { light: "#B3421F", dark: "#F08A66" },
-      "--dsw-alias-link": { light: "#B23A20", dark: "#F0765A" },
-      /* ---- 状态色 ---- */
-      "--dsw-alias-state-business-primary": { light: "#E8583A", dark: "#F0765A" },
-      "--dsw-alias-state-business-tertiary": { light: "#FBE8E2", dark: "#4A2A20" },
-      "--dsw-alias-state-error-primary": { light: "#B9322E", dark: "#F07068" },
-      "--dsw-alias-state-error-secondary": { light: "#E06A64", dark: "#E5534B" },
-      "--dsw-alias-state-success-primary": { light: "#236B3A", dark: "#5CB875" },
-      "--dsw-alias-state-success-secondary": { light: "#5CB875", dark: "#4E9E62" },
-      "--dsw-alias-state-success-tertiary": { light: "#E6F2E7", dark: "#22301F" },
-      "--dsw-alias-state-warn-primary": { light: "#E0912E", dark: "#E8A33D" },
-      "--dsw-alias-state-warn-secondary": { light: "#EBAA4D", dark: "#D18F2E" },
-      "--dsw-alias-state-warn-tertiary": { light: "#F9EEDC", dark: "#3A2E17" },
-      "--dsw-alias-state-warn-label": { light: "#8A5714", dark: "#E8A33D" },
-      "--dsw-alias-state-idle-primary": { light: "#D8D2C4", dark: "#4A453C" },
-      /* ---- Markdown / 代码 ---- */
-      "--dsw-alias-markdown-code-block": { light: "#F3F0E8", dark: "#232019" },
-      "--dsw-alias-markdown-code-block-banner": { light: "#ECE8DD", dark: "#2A261E" },
-      "--dsw-alias-markdown-inline-code": { light: "#EDE9DE", dark: "#2C2820" },
-      "--dsw-alias-markdown-citation": { light: "#EDE9DE", dark: "#2C2820" },
-      "--dsw-alias-markdown-tag": { light: "#EAE5D8", dark: "#2C2820" },
-      "--dsw-alias-markdown-placeholder": { light: "#E3DED0", dark: "#2C2820" },
-      "--dsw-alias-markdown-code-segment-selected": { light: "#FFFFFF", dark: "#332F29" },
-      "--dsw-alias-markdown-code-segment-unselected": { light: "#E9E4D6", dark: "#26231C" },
-      /* ---- 侧栏 / 组件专属 ---- */
-      "--dsw-specific-sidebar-fill": { light: "#EBE7DC", dark: "#151310" },
-      "--dsw-specific-sidebar-nav-item-hover": { light: "#E1DCCD", dark: "#22201C" },
-      "--dsw-specific-sidebar-nav-item-active": { light: "#DCD5C2", dark: "#2A2722" },
-      "--dsw-specific-sidebar-nav-item-active-accent": { light: "#F2DDD3", dark: "#4A2A20" },
-      "--dsw-specific-bubble": { light: "#EDE9DE", dark: "#26231C" },
-      "--dsw-specific-bubble-highlight": { light: "#E2DCC9", dark: "#332F29" },
-      "--dsw-specific-input-major": { light: "#FFFFFF", dark: "#22201C" },
-      "--dsw-specific-login-input": { light: "#F4F2EC", dark: "#1A1815" },
-      "--dsw-specific-selector": { light: "#EDE9DE", dark: "#2F2B25" },
-      "--dsw-specific-tip": { light: "#EDE9DE", dark: "#2F2B25" },
-      /* ---- macOS vibrancy 侧栏（design-platform.css:492-510 覆盖）----
-       * 宿主默认 wash/tint 为蓝/紫冷色晕（rgb(122 155 240)/rgb(143 137 184)），
-       * 与暖 Codex 主题直接色相冲突（"sidebar 颜色奇怪"根因之一）。此处按宿主
-       * 既定 alpha 强度（tint 40%/50%、glass 55%/30%/15%/20%）换成暖色或全透明：
-       * 侧栏与窗体回归同一表面，无渐变晕。禁用即回滚（overrideTokens disposer）。 */
-      "--dsw-specific-sidebar-tint": { light: "#EBE7DC66", dark: "#15131080" },
-      "--dsw-specific-sidebar-wash-top": { light: "#00000000", dark: "#00000000" },
-      "--dsw-specific-sidebar-wash-top-clear": { light: "#00000000", dark: "#00000000" },
-      "--dsw-specific-sidebar-wash-bottom": { light: "#00000000", dark: "#00000000" },
-      "--dsw-specific-sidebar-wash-bottom-clear": { light: "#00000000", dark: "#00000000" },
-      "--dsw-specific-sidebar-glass-fill": { light: "#FCFAF58C", dark: "#FFFFFF26" },
-      "--dsw-specific-sidebar-glass-hover": { light: "#FCFAF54D", dark: "#FFFFFF33" },
-      /* ---- 菜单 / 浮层 ----
-       * --dsw-specific-menu（F6，2026-11-27）：宿主在非 darwin 下把它指向
-       * --dsw-menu-surface-fill（已由本插件暖化），但 **darwin 会硬编码冷白**
-       * `html[data-platform='darwin'] body { --dsw-specific-menu: rgba(248,249,250,.94) }`
-       * ——暖主题里 macOS 菜单/右键菜单因此仍是冷白。这里按宿主既定透明度约定
-       * （0.94）覆盖为暖色；body 内联样式优先级高于宿主该规则，禁用即回滚。 */
-      "--dsw-specific-menu": { light: "#FCFAF5F0", dark: "#2A2722F0" },
-      "--dsw-menu-surface-fill": { light: "#FFFFFFF2", dark: "#2A2722F2" },
-      "--dsw-alias-menu-group-header-fill": { light: "#F6F3EBF7", dark: "#22201CF7" },
-      "--dsw-alias-toast-bg": { light: "#2B2822", dark: "#F5F1E8" },
-      "--dsw-alias-toast-label": { light: "#FBFAF7", dark: "#1A1815" },
-      "--dsw-alias-tooltip-bg": { light: "#2B2822", dark: "#F5F1E8" },
-      // 【v1.10.8 修正】宿主 --dsw-alias-tooltip-label 在两种主题下都是冷白
-      // （design-platform.css:304/458 = neutral-bluish-00），靠深色 tooltip 底
-      // 才读得出来；本插件把 dark 的 tooltip 底暖化成了 #F5F1E8（近白）却没接管
-      // label ⇒ 深色主题下宿主 Tooltip 白字白底、完全不可见（用户 2026-11-30
-      // 反馈"悬浮 tips 文字与背景融为一体"）。浅色底 #2B2822 保持白字可读。
-      "--dsw-alias-tooltip-label": { light: "#FBFAF7", dark: "#1A1815" },
-      "--dsw-alias-tooltip-key-bg": { light: "#464136", dark: "#FFF6E8" },
-      "--dsw-alias-switch-thumb": { light: "#FFFFFF", dark: "#B8B0A0" },
-      /* ---- 最近会话浮层（rail 图标悬停快速切换；自有 --cx-* 随主题双档发布）----
-       * 与 menu 同料：暖白/暖墨纸面 + 发丝描边 + 大圆角，靠 alpha 面 + 投影漂浮。
-       * 行悬停用暖灰、当前会话用珊瑚点标记（不改文字色，保持标题对比 ≥ AA）。 */
-      "--cx-flyout-surface": { light: "#FFFDF8FA", dark: "#2A2620FA" },
-      "--cx-flyout-border": { light: "#E7E1D4", dark: "#FFFFFF24" },
-      "--cx-flyout-row-hover": { light: "#F1EDE4", dark: "#FFFFFF12" },
-      "--cx-flyout-text": { light: "#24211C", dark: "#F2EDE2" },
-      "--cx-flyout-text-dim": { light: "#6F6A5E", dark: "#A39C8F" },
-      "--cx-flyout-accent": { light: "#C34E33", dark: "#F08A6B" },
-      "--cx-flyout-dot": { light: "#C34E33", dark: "#F08A6B" },
-      /* ---- 滚动条 ---- */
-      "--dsw-alias-scrollbar-bg-l1": { light: "#D8D2C4", dark: "#4A453C" },
-      "--dsw-alias-scrollbar-bg-l2": { light: "#D8D2C4", dark: "#4A453C" },
-      "--dsw-alias-scrollbar-hover-l1": { light: "#BFB7A6", dark: "#5C564A" },
-      "--dsw-alias-scrollbar-hover-l2": { light: "#BFB7A6", dark: "#5C564A" },
-      /* ---- 回合触发条 / 设置卡片 ---- */
-      "--dsw-alias-turn-trigger-bg": { light: "#F3F0E8", dark: "#232019" },
-      "--dsw-alias-turn-trigger-bg-hover": { light: "#EDE9DF", dark: "#2C2820" },
-      "--dsw-alias-settings-card-fill": { light: "#FFFFFF", dark: "#2A2722" },
-      "--dsw-alias-settings-card-stroke": { light: "#E7E1D4", dark: "#FFFFFF24" }
     };
 
     // src/stylesheet.js
@@ -651,6 +515,13 @@ window.__ModuleLoader__.load({
         "  &::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 12px; box-sizing: border-box; background-image: linear-gradient(90deg, transparent 0, var(" + OWN_VARS.handleColor + ") " + HANDLE.taper + ", var(" + OWN_VARS.handleColor + ") " + (100 - parseFloat(HANDLE.taper)) + "%, transparent 100%); background-size: " + HANDLE.width + "px 4px; background-repeat: no-repeat; background-position: var(" + OWN_VARS.handlePos + ", center) 4px; " + OWN_VARS.handleColor + ": color-mix(in srgb, var(--dsw-alias-label-tertiary) 40%, transparent); opacity: 0; transition: opacity 120ms ease; pointer-events: auto; cursor: ns-resize; }",
         "  &." + OWN.hot + "::before, &." + OWN.dragging + "::before { opacity: 1; }",
         "  &." + OWN.dragging + "::before { " + OWN_VARS.handleColor + ": var(--dsw-alias-state-business-primary); }",
+        // 偏好开关：关闭抓手只隐藏可见药丸（从上沿拖拽调高仍可用）。
+        '  body[data-cx-grabber="off"] &::before { display: none; }',
+        // 偏好开关：动效减弱时抓手淡入直接瞬时（偏好层已全局压时，这里保证
+        // 即使偏好层因宿主升级失效，抓手本身也不再有 120ms 淡入）。
+        "@media (prefers-reduced-motion: reduce) {",
+        "  &::before { transition: none; }",
+        "}",
         // 拖动期间锁光标与选区：范围收窄到卡片子树（2026-11-26 会诊 CR-2——旧版
         // html.cls + * 后代选择器对全文档样式失效，1200 行 transcript 下恰落拖拽
         // 首帧）。类改由 JS 挂在卡片上，失效范围 = 卡片 ~30 个元素；拖出卡片范围
@@ -869,10 +740,45 @@ window.__ModuleLoader__.load({
         "@media (prefers-reduced-motion: reduce) {",
         "  " + F.root + " { animation: none !important; }",
         "  " + F.statusDot + " { animation: none !important; }",
-        "}"
+        "}",
+        // ---- 偏好：状态指示点开关（默认开；关闭时整槽隐藏，标题槽宽不变） ----
+        'body[data-cx-flyout-dots="off"] ' + F.status + " { display: none; }",
+        // ---- 偏好：紧凑密度（行高 32→28、上下内边距 3→2、组间距收紧） ----
+        'body[data-cx-density="compact"] ' + F.row + " { min-height: 28px; padding: 2px 10px; }",
+        'body[data-cx-density="compact"] ' + F.head + " { padding: 4px 10px 3px; }",
+        'body[data-cx-density="compact"] ' + F.groupHead + " { padding: 3px 10px 1px; }",
+        'body[data-cx-density="compact"] ' + F.group + " + " + F.group + " { margin-top: 1px; }"
       ].join("\n");
     }
     __name(sessionFlyoutCss, "sessionFlyoutCss");
+
+    // src/styles/preferences.js
+    var MANUAL = 'body[data-cx-motion="reduced"]';
+    function flatten(prefix) {
+      return [
+        prefix + " *,",
+        prefix + " *::before,",
+        prefix + " *::after {",
+        "  animation-duration: 0.001ms !important;",
+        "  animation-delay: 0ms !important;",
+        "  animation-iteration-count: 1 !important;",
+        "  transition-duration: 0.001ms !important;",
+        "  transition-delay: 0ms !important;",
+        "  scroll-behavior: auto !important;",
+        "}"
+      ].join("\n");
+    }
+    __name(flatten, "flatten");
+    function preferencesCss() {
+      return [
+        "/* codex-style preferences: reduced motion */",
+        flatten(MANUAL),
+        "@media (prefers-reduced-motion: reduce) {",
+        flatten("body"),
+        "}"
+      ].join("\n");
+    }
+    __name(preferencesCss, "preferencesCss");
 
     // src/features/composer-resize.js
     var MIN_ROWS = 3;
@@ -939,6 +845,14 @@ window.__ModuleLoader__.load({
       };
     }
     __name(createHeightStore, "createHeightStore");
+    function grabberOff() {
+      try {
+        return typeof document !== "undefined" && document.body !== null ? document.body.getAttribute("data-cx-grabber") === "off" : false;
+      } catch (_error) {
+        return false;
+      }
+    }
+    __name(grabberOff, "grabberOff");
     function createTopEdgeProbe(card, strip) {
       let top = 0;
       let left = 0;
@@ -1025,6 +939,7 @@ window.__ModuleLoader__.load({
         scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY), state.min) + "px";
       }, "applyDragFrame");
       const setHandlePos = /* @__PURE__ */ __name((x) => {
+        if (grabberOff()) return;
         if (state.pos === x) return;
         state.pos = x;
         const style = (
@@ -1822,36 +1737,100 @@ window.__ModuleLoader__.load({
       const entry = "." + OWN.settingsEntry;
       const brand = "." + OWN.brandImage;
       return [
-        "/* ===== \u5916\u89C2\u8BBE\u7F6E\uFF08settings.section / plugins.bundle.config \u5171\u7528\uFF09 ===== */",
+        "/* ===== @local/codex-style \xB7 \u5916\u89C2\u8BBE\u7F6E\u9762\u677F ===== */",
         root + " {",
-        "  display: flex;",
-        "  flex-direction: column;",
-        "  gap: 16px;",
-        "  padding: 8px 0 24px;",
-        "  font-size: 13px;",
-        "  line-height: 22px;",
+        "  display: block;",
         "  color: var(--dsw-alias-label-primary);",
+        "  font-family: var(--dsh-font-family-text, var(--dsw-font-family));",
+        "  container-type: inline-size;",
+        "}",
+        root + " * { box-sizing: border-box; }",
+        root + " :is(button, input, select):focus-visible {",
+        "  outline: 2px solid var(--dsw-alias-state-business-primary);",
+        "  outline-offset: 2px;",
+        "}",
+        root + " .cx-settings-head {",
+        "  margin: 0 0 16px;",
         "}",
         root + " .cx-settings-head h2 {",
         "  margin: 0;",
-        "  font-size: 15px;",
-        "  font-weight: 600;",
+        "  font-size: 17px;",
         "  line-height: 24px;",
+        "  font-weight: 600;",
+        "  letter-spacing: -0.01em;",
         "}",
         root + " .cx-settings-intro {",
-        "  margin: 2px 0 0;",
+        "  margin: 6px 0 0;",
         "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 12px;",
+        "  font-size: 12.5px;",
         "  line-height: 19px;",
         "}",
-        root + " .cx-settings-card {",
+        /* ---- 两列骨架 ---- */
+        root + " .cx-settings-layout {",
+        "  display: grid;",
+        "  grid-template-columns: 156px minmax(0, 1fr);",
+        "  gap: 20px;",
+        "  align-items: start;",
+        "}",
+        root + " .cx-settings-nav {",
+        "  position: sticky;",
+        "  top: 4px;",
         "  display: flex;",
         "  flex-direction: column;",
-        "  gap: 12px;",
-        "  padding: 14px 16px;",
-        "  border: 0.5px solid var(--dsw-alias-settings-card-stroke);",
-        "  border-radius: var(--dsw-radius-xl);",
+        "  gap: 2px;",
+        "  padding: 4px;",
+        "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "  border-radius: var(--dsw-radius-md);",
         "  background: var(--dsw-alias-settings-card-fill);",
+        "}",
+        root + " .cx-settings-nav-item {",
+        "  position: relative;",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 8px;",
+        "  width: 100%;",
+        "  height: 32px;",
+        "  padding: 0 9px;",
+        "  border: 0;",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font: inherit;",
+        "  font-size: 13px;",
+        "  text-align: left;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-nav-item svg { flex: none; opacity: 0.75; }",
+        root + " .cx-settings-nav-item:hover {",
+        "  background: var(--dsw-alias-interactive-bg-hover);",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-nav-item.is-on {",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font-weight: 600;",
+        "}",
+        root + " .cx-settings-nav-item.is-on svg { opacity: 1; color: var(--dsw-alias-label-deep-diving); }",
+        root + " .cx-settings-nav-dot {",
+        "  position: absolute;",
+        "  right: 8px;",
+        "  width: 5px;",
+        "  height: 5px;",
+        "  border-radius: 50%;",
+        "  background: var(--dsw-alias-state-business-primary);",
+        "}",
+        root + " .cx-settings-main {",
+        "  min-width: 0;",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 14px;",
+        "}",
+        /* ---- 卡片 ---- */
+        root + " .cx-settings-card {",
+        "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "  border-radius: var(--dsw-radius-md);",
+        "  background: var(--dsw-alias-settings-card-fill);",
+        "  padding: 16px 18px 18px;",
         "}",
         root + " .cx-settings-card-head {",
         "  display: flex;",
@@ -1861,12 +1840,436 @@ window.__ModuleLoader__.load({
         "}",
         root + " .cx-settings-card-title {",
         "  margin: 0;",
-        "  font-size: 13px;",
+        "  font-size: 14.5px;",
+        "  line-height: 21px;",
         "  font-weight: 600;",
-        "  line-height: 22px;",
         "}",
         root + " .cx-settings-card-desc {",
-        "  margin: 2px 0 0;",
+        "  margin: 4px 0 0;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 12px;",
+        "  line-height: 18px;",
+        "}",
+        root + " .cx-settings-card-tools {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 8px;",
+        "  flex: none;",
+        "}",
+        root + " .cx-settings-badge {",
+        "  padding: 2px 8px;",
+        "  border-radius: 999px;",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "  color: var(--dsw-alias-label-deep-diving);",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
+        "  white-space: nowrap;",
+        "}",
+        /* ---- 字段行 ---- */
+        root + " .cx-settings-field {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 8px;",
+        "  margin-top: 16px;",
+        "}",
+        root + " .cx-settings-field-inline {",
+        "  flex-direction: row;",
+        "  align-items: center;",
+        "  justify-content: space-between;",
+        "  gap: 16px;",
+        "}",
+        root + " .cx-settings-field-copy {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 2px;",
+        "  min-width: 0;",
+        "}",
+        root + " .cx-settings-field-head {",
+        "  display: flex;",
+        "  align-items: baseline;",
+        "  justify-content: space-between;",
+        "  gap: 12px;",
+        "}",
+        root + " .cx-settings-label {",
+        "  font-size: 13px;",
+        "  line-height: 20px;",
+        "  font-weight: 600;",
+        "}",
+        root + " .cx-settings-hint {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11.5px;",
+        "  line-height: 17px;",
+        "  font-weight: 400;",
+        "  text-align: right;",
+        "}",
+        root + " .cx-settings-field:not(.cx-settings-field-inline) .cx-settings-hint {",
+        "  text-align: left;",
+        "}",
+        /* ---- 输入 / 按钮 ---- */
+        root + " .cx-settings-input {",
+        "  width: 100%;",
+        "  height: 34px;",
+        "  padding: 0 10px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font: inherit;",
+        "  font-size: 12.5px;",
+        "  font-family: var(--ds-font-family-code, var(--dsw-font-family));",
+        "}",
+        root + " .cx-settings-input:hover { border-color: var(--dsw-alias-border-l4); }",
+        root + " .cx-settings-input:focus { border-color: var(--dsw-alias-state-business-primary); }",
+        root + " .cx-settings-btn {",
+        "  height: 30px;",
+        "  padding: 0 12px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font: inherit;",
+        "  font-size: 12.5px;",
+        "  white-space: nowrap;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-btn:hover {",
+        "  background: var(--dsw-alias-interactive-bg-hover);",
+        "  border-color: var(--dsw-alias-border-l4);",
+        "}",
+        root + " .cx-settings-btn:disabled {",
+        "  opacity: 0.45;",
+        "  cursor: default;",
+        "}",
+        root + " .cx-settings-btn-ghost {",
+        "  border-color: transparent;",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  padding: 0 6px;",
+        "}",
+        root + " .cx-settings-btn-ghost:hover:not(:disabled) {",
+        "  background: var(--dsw-alias-interactive-bg-hover);",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-actions {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 8px;",
+        "  flex-wrap: wrap;",
+        "}",
+        root + " .cx-settings-status {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 12px;",
+        "}",
+        root + " .cx-settings-note {",
+        "  margin: 10px 0 0;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 12px;",
+        "  line-height: 18px;",
+        "}",
+        root + " .cx-settings-note.is-error { color: var(--dsw-alias-state-warn-primary); }",
+        /* ---- 字号滑杆 ---- */
+        root + " .cx-settings-range {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 12px;",
+        "}",
+        root + " .cx-settings-range input[type=range] {",
+        "  flex: 1 1 auto;",
+        "  min-width: 0;",
+        "  accent-color: var(--dsw-alias-state-business-primary);",
+        "}",
+        root + " .cx-settings-value {",
+        "  flex: none;",
+        "  min-width: 86px;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11.5px;",
+        "  text-align: right;",
+        "  font-variant-numeric: tabular-nums;",
+        "}",
+        /* ---- 分段控件 ---- */
+        root + " .cx-settings-seg {",
+        "  display: inline-flex;",
+        "  align-self: flex-start;",
+        "  gap: 2px;",
+        "  padding: 2px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "}",
+        root + " .cx-settings-seg.is-wide { align-self: stretch; }",
+        root + " .cx-settings-seg-item {",
+        "  flex: 1 1 auto;",
+        "  height: 26px;",
+        "  padding: 0 10px;",
+        "  border: 0;",
+        "  border-radius: var(--dsw-radius-xs);",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font: inherit;",
+        "  font-size: 12px;",
+        "  white-space: nowrap;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-seg-item:hover { color: var(--dsw-alias-label-primary); }",
+        root + " .cx-settings-seg-item:disabled { opacity: 0.45; cursor: default; }",
+        root + " .cx-settings-seg-item.is-on {",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font-weight: 600;",
+        "  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 0.5px var(--dsw-alias-border-l1);",
+        "}",
+        /* ---- 开关 ---- */
+        root + " .cx-settings-switch {",
+        "  position: relative;",
+        "  flex: none;",
+        "  width: 40px;",
+        "  height: 24px;",
+        "  padding: 0;",
+        "  border: 0;",
+        "  border-radius: 999px;",
+        "  background: var(--dsw-alias-border-l3);",
+        "  cursor: pointer;",
+        "  transition: background 140ms ease;",
+        "}",
+        root + " .cx-settings-switch.is-on { background: var(--dsw-alias-state-business-primary); }",
+        root + " .cx-settings-switch-knob {",
+        "  position: absolute;",
+        "  top: 3px;",
+        "  left: 3px;",
+        "  width: 18px;",
+        "  height: 18px;",
+        "  border-radius: 50%;",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  box-shadow: 0 1px 2px rgba(0,0,0,.2);",
+        "  transition: transform 140ms ease;",
+        "}",
+        root + " .cx-settings-switch.is-on .cx-settings-switch-knob { transform: translateX(16px); }",
+        /* ---- 色板 ---- */
+        root + " .cx-settings-palettes {",
+        "  display: grid;",
+        "  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));",
+        "  gap: 8px;",
+        "}",
+        root + " .cx-settings-palette {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 6px;",
+        "  padding: 8px;",
+        "  border: 1px solid var(--dsw-alias-border-l1);",
+        "  border-radius: var(--dsw-radius-md);",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  font: inherit;",
+        "  text-align: left;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-palette:hover { border-color: var(--dsw-alias-border-l4); }",
+        root + " .cx-settings-palette.is-on {",
+        "  border-color: var(--dsw-alias-state-business-primary);",
+        "  box-shadow: 0 0 0 1px var(--dsw-alias-state-business-primary) inset;",
+        "}",
+        root + " .cx-settings-palette-face {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  height: 40px;",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  overflow: hidden;",
+        "  box-shadow: 0 0 0 1px var(--dsw-alias-border-l1) inset;",
+        "}",
+        root + " .cx-settings-palette-half {",
+        "  position: relative;",
+        "  flex: 1 1 0;",
+        "}",
+        /* 每张色板同时带浅/深两套面，只显示当前主题那一套（随宿主深浅自动切换）。 */
+        root + " .cx-settings-palette-half.is-dark { display: none; }",
+        "body[data-ds-dark-theme] " + root + " .cx-settings-palette-half.is-light { display: none; }",
+        "body[data-ds-dark-theme] " + root + " .cx-settings-palette-half.is-dark { display: block; }",
+        root + " .cx-settings-palette-sheet {",
+        "  position: absolute;",
+        "  left: 6px;",
+        "  top: 3px;",
+        "  bottom: 3px;",
+        "  width: 60%;",
+        "  border-radius: 2px;",
+        "  box-shadow: 0 0 0 1px rgba(0,0,0,.07);",
+        "}",
+        root + " .cx-settings-palette-half:nth-child(2) .cx-settings-palette-sheet {",
+        "  box-shadow: 0 0 0 1px rgba(255,255,255,.10);",
+        "}",
+        root + " .cx-settings-palette-line {",
+        "  position: absolute;",
+        "  left: 5px;",
+        "  top: 4px;",
+        "  width: 20px;",
+        "  height: 1.5px;",
+        "  border-radius: 1px;",
+        "}",
+        root + " .cx-settings-palette-line.is-dim {",
+        "  top: 7.5px;",
+        "  width: 12px;",
+        "  opacity: 0.55;",
+        "}",
+        root + " .cx-settings-palette-dot {",
+        "  position: absolute;",
+        "  right: 8px;",
+        "  top: 50%;",
+        "  width: 7px;",
+        "  height: 7px;",
+        "  margin-top: -3.5px;",
+        "  border-radius: 50%;",
+        "}",
+        root + " .cx-settings-palette-label {",
+        "  font-size: 12.5px;",
+        "  line-height: 17px;",
+        "  font-weight: 600;",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-palette-hint {",
+        "  font-size: 11px;",
+        "  line-height: 15px;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "}",
+        /* ---- 强调色 ---- */
+        root + " .cx-settings-accents {",
+        "  display: flex;",
+        "  flex-wrap: wrap;",
+        "  gap: 8px;",
+        "}",
+        root + " .cx-settings-accent {",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  gap: 7px;",
+        "  height: 30px;",
+        "  padding: 0 11px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 999px;",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font: inherit;",
+        "  font-size: 12px;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-accent:hover:not(:disabled) { border-color: var(--dsw-alias-border-l4); }",
+        root + " .cx-settings-accent:disabled { opacity: 0.45; cursor: default; }",
+        root + " .cx-settings-accent.is-on {",
+        "  border-color: var(--dsw-alias-state-business-primary);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "}",
+        root + " .cx-settings-accent-dot {",
+        "  width: 11px;",
+        "  height: 11px;",
+        "  border-radius: 50%;",
+        "}",
+        /* ---- 预览卡 ---- */
+        root + " .cx-settings-preview-window {",
+        "  display: grid;",
+        "  grid-template-columns: 42px minmax(0, 1fr);",
+        "  margin-top: 12px;",
+        "  border: 1px solid var(--dsw-alias-border-l1);",
+        "  border-radius: var(--dsw-radius-md);",
+        "  overflow: hidden;",
+        "  background: var(--dsw-alias-bg-base);",
+        "}",
+        root + " .cx-settings-preview-rail {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  align-items: center;",
+        "  gap: 9px;",
+        "  padding: 10px 0;",
+        "  background: var(--dsw-specific-sidebar-fill);",
+        "  border-right: 1px solid var(--dsw-alias-border-l1);",
+        "}",
+        root + " .cx-settings-preview-logo {",
+        "  width: 20px;",
+        "  height: 20px;",
+        "  border-radius: 6px;",
+        "  background: var(--dsw-alias-state-business-primary);",
+        "  object-fit: contain;",
+        "}",
+        root + " .cx-settings-preview-chip {",
+        "  width: 20px;",
+        "  height: 20px;",
+        "  border-radius: 6px;",
+        "  background: var(--dsw-alias-bg-layer-3);",
+        "}",
+        root + " .cx-settings-preview-chip.is-accent { background: var(--dsw-alias-state-business-tertiary); }",
+        root + " .cx-settings-preview-main {",
+        "  " + OWN_VARS.previewPad + ": 12px;",
+        "  " + OWN_VARS.previewGap + ": 8px;",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: var(" + OWN_VARS.previewGap + ");",
+        "  padding: var(" + OWN_VARS.previewPad + ");",
+        "  min-width: 0;",
+        "}",
+        root + " .cx-settings-preview-title {",
+        "  font-size: 12px;",
+        "  line-height: 17px;",
+        "  font-weight: 600;",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-preview-msg {",
+        "  max-width: 82%;",
+        "  padding: 6px 9px;",
+        "  border-radius: 9px;",
+        "  font-size: 12px;",
+        "  line-height: 18px;",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-preview-msg.is-user {",
+        "  align-self: flex-end;",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "}",
+        root + " .cx-settings-preview-msg.is-assistant {",
+        "  align-self: flex-start;",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "}",
+        root + " .cx-settings-preview-code {",
+        "  padding: 7px 9px;",
+        "  border-radius: 8px;",
+        "  background: var(--dsw-alias-bg-layer-3);",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font-family: var(--dsh-font-family-code, var(--ds-font-family-code, var(--dsw-font-family)));",
+        "  font-size: 11px;",
+        "  line-height: 17px;",
+        "  white-space: nowrap;",
+        "  overflow: hidden;",
+        "  text-overflow: ellipsis;",
+        "}",
+        root + " .cx-settings-preview-composer {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  justify-content: space-between;",
+        "  gap: 8px;",
+        "  margin-top: 2px;",
+        "  padding: 6px 8px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 10px;",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "}",
+        root + " .cx-settings-preview-placeholder {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 12px;",
+        "}",
+        root + " .cx-settings-preview-send {",
+        "  flex: none;",
+        "  width: 20px;",
+        "  height: 20px;",
+        "  border-radius: 6px;",
+        "  background: var(--dsw-alias-state-business-primary);",
+        "}",
+        /* ---- 标志块 ---- */
+        root + " .cx-settings-block { margin-top: 16px; }",
+        root + " .cx-settings-card > .cx-settings-block:first-of-type { margin-top: 14px; }",
+        root + " .cx-settings-block-head { margin: 0 0 10px; }",
+        root + " .cx-settings-block-title {",
+        "  margin: 0;",
+        "  font-size: 13px;",
+        "  line-height: 20px;",
+        "  font-weight: 600;",
+        "}",
+        root + " .cx-settings-block-desc {",
+        "  margin: 3px 0 0;",
         "  color: var(--dsw-alias-label-tertiary);",
         "  font-size: 12px;",
         "  line-height: 18px;",
@@ -1875,48 +2278,44 @@ window.__ModuleLoader__.load({
         "  display: flex;",
         "  align-items: stretch;",
         "  gap: 12px;",
-        "  min-width: 0;",
         "}",
         root + " .cx-settings-logo-preview {",
         "  flex: none;",
         "  display: flex;",
         "  align-items: center;",
         "  justify-content: center;",
-        "  width: 52px;",
-        "  height: 52px;",
-        "  border: 0.5px solid var(--dsw-alias-border-l2);",
-        "  border-radius: var(--dsw-radius-md);",
-        "  background: var(--dsw-alias-bg-base);",
+        "  width: 56px;",
+        "  height: 56px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 12px;",
+        "  background: var(--dsw-alias-bg-layer-2);",
         "  overflow: hidden;",
         "}",
         root + " .cx-settings-logo-preview img {",
-        "  display: block;",
-        "  max-width: 44px;",
-        "  max-height: 44px;",
+        "  width: 100%;",
+        "  height: 100%;",
         "  object-fit: contain;",
         "}",
         root + " .cx-settings-logo-empty {",
-        "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 11px;",
+        "  color: var(--dsw-alias-label-caption);",
+        "  font-size: 16px;",
         "}",
         root + " .cx-settings-drop {",
         "  flex: 1 1 auto;",
-        "  min-width: 0;",
         "  display: flex;",
         "  flex-direction: column;",
         "  align-items: flex-start;",
         "  justify-content: center;",
         "  gap: 2px;",
-        "  min-height: 52px;",
+        "  min-width: 0;",
         "  padding: 8px 12px;",
         "  border: 1px dashed var(--dsw-alias-border-l3);",
         "  border-radius: var(--dsw-radius-md);",
         "  background: transparent;",
-        "  color: inherit;",
+        "  color: var(--dsw-alias-label-primary);",
         "  font: inherit;",
         "  text-align: left;",
         "  cursor: pointer;",
-        "  box-sizing: border-box;",
         "}",
         root + " .cx-settings-drop:hover {",
         "  background: var(--dsw-alias-interactive-bg-hover);",
@@ -1926,14 +2325,8 @@ window.__ModuleLoader__.load({
         "  background: var(--dsw-alias-interactive-bg-hover-accent);",
         "  border-color: var(--dsw-alias-state-business-primary);",
         "}",
-        root + " .cx-settings-drop[data-busy='true'] {",
-        "  cursor: progress;",
-        "  opacity: 0.7;",
-        "}",
-        root + " .cx-settings-drop-title {",
-        "  font-size: 13px;",
-        "  line-height: 20px;",
-        "}",
+        root + " .cx-settings-drop[data-busy='true'] { cursor: progress; opacity: 0.7; }",
+        root + " .cx-settings-drop-title { font-size: 13px; line-height: 20px; }",
         root + " .cx-settings-drop-hint {",
         "  color: var(--dsw-alias-label-tertiary);",
         "  font-size: 12px;",
@@ -1944,153 +2337,17 @@ window.__ModuleLoader__.load({
         "  align-items: center;",
         "  justify-content: space-between;",
         "  gap: 12px;",
+        "  flex-wrap: wrap;",
+        "  margin-top: 12px;",
         "}",
-        root + " .cx-settings-status {",
-        "  min-width: 0;",
-        "  overflow: hidden;",
-        "  text-overflow: ellipsis;",
-        "  white-space: nowrap;",
-        "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 12px;",
-        "}",
-        root + " .cx-settings-actions {",
-        "  display: flex;",
-        "  align-items: center;",
-        "  gap: 8px;",
-        "  flex: none;",
-        "}",
-        root + " .cx-settings-btn {",
-        "  display: inline-flex;",
-        "  align-items: center;",
-        "  justify-content: center;",
-        "  gap: 6px;",
-        "  height: 28px;",
-        "  padding: 0 10px;",
-        "  border: 0.5px solid var(--dsw-alias-border-l2);",
-        "  border-radius: var(--dsw-radius-sm);",
-        "  background: var(--dsw-alias-bg-layer-1);",
-        "  color: var(--dsw-alias-label-primary);",
-        "  font: inherit;",
-        "  font-size: 12px;",
-        "  line-height: 1;",
-        "  cursor: pointer;",
-        "  white-space: nowrap;",
-        "}",
-        root + " .cx-settings-btn:hover:not([disabled]) {",
-        "  background: var(--dsw-alias-interactive-bg-hover);",
-        "}",
-        root + " .cx-settings-btn[disabled] {",
-        "  opacity: 0.5;",
-        "  cursor: default;",
-        "}",
-        root + " .cx-settings-btn-ghost {",
-        "  border-color: transparent;",
-        "  background: transparent;",
-        "  color: var(--dsw-alias-label-secondary);",
-        "}",
-        root + " .cx-settings-btn-ghost:hover:not([disabled]) {",
-        "  color: var(--dsw-alias-label-primary);",
-        "  background: var(--dsw-alias-interactive-bg-hover);",
-        "}",
-        root + " .cx-settings-field {",
-        "  display: flex;",
-        "  flex-direction: column;",
-        "  gap: 5px;",
-        "}",
-        root + " .cx-settings-field-head {",
-        "  display: flex;",
-        "  align-items: center;",
-        "  justify-content: space-between;",
-        "  gap: 8px;",
-        "}",
-        root + " .cx-settings-label {",
-        "  color: var(--dsw-alias-label-secondary);",
-        "  font-size: 12px;",
-        "  line-height: 18px;",
-        "}",
-        root + " .cx-settings-input {",
-        "  width: 100%;",
-        "  height: 30px;",
-        "  padding: 0 10px;",
-        "  border: 0.5px solid var(--dsw-alias-border-l2);",
-        "  border-radius: var(--dsw-radius-sm);",
-        "  background: var(--dsw-alias-bg-base);",
-        "  color: var(--dsw-alias-label-primary);",
-        "  font: inherit;",
-        "  font-size: 13px;",
-        "  box-sizing: border-box;",
-        "}",
-        root + " .cx-settings-input::placeholder {",
-        "  color: var(--dsw-alias-label-tertiary);",
-        "}",
-        root + " .cx-settings-input:focus-visible {",
-        "  outline: 2px solid var(--dsw-alias-state-business-primary);",
-        "  outline-offset: 0;",
-        "  border-color: transparent;",
-        "}",
-        root + " .cx-settings-range {",
-        "  display: flex;",
-        "  align-items: center;",
-        "  gap: 10px;",
-        "}",
-        root + " .cx-settings-range input[type='range'] {",
-        "  flex: 1 1 auto;",
-        "  min-width: 0;",
-        "  margin: 0;",
-        "  accent-color: var(--dsw-alias-brand-primary);",
-        "  cursor: pointer;",
-        "}",
-        root + " .cx-settings-value {",
-        "  flex: none;",
-        "  min-width: 84px;",
-        "  text-align: right;",
-        "  color: var(--dsw-alias-label-secondary);",
-        "  font-size: 12px;",
-        "  font-variant-numeric: tabular-nums;",
-        "}",
-        root + " .cx-settings-preview {",
-        "  display: flex;",
-        "  flex-direction: column;",
-        "  gap: 4px;",
-        "  padding: 10px 12px;",
-        "  border: 0.5px solid var(--dsw-alias-border-l1);",
-        "  border-radius: var(--dsw-radius-md);",
-        "  background: var(--dsw-alias-bg-base);",
-        "}",
-        root + " .cx-settings-preview-title {",
-        "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 11px;",
-        "  line-height: 16px;",
-        "}",
-        root + " .cx-settings-preview-text {",
-        "  font-family: var(--dsh-font-family-text, var(--dsw-font-family));",
-        "  font-size: var(--dsh-content-font-size, 14px);",
-        "  line-height: 1.55;",
-        "  overflow: hidden;",
-        "  text-overflow: ellipsis;",
-        "  white-space: nowrap;",
-        "}",
-        root + " .cx-settings-preview-code {",
-        "  font-family: var(--ds-font-family-code);",
-        "  font-size: var(--dsh-code-font-size, 11px);",
-        "  line-height: 1.6;",
-        "  color: var(--dsw-alias-label-secondary);",
-        "  overflow: hidden;",
-        "  text-overflow: ellipsis;",
-        "  white-space: nowrap;",
-        "}",
-        root + " .cx-settings-note {",
-        "  margin: 0;",
-        "  color: var(--dsw-alias-state-warn-primary);",
-        "  font-size: 12px;",
-        "  line-height: 18px;",
-        "}",
+        /* ---- 页脚 / 摘要 ---- */
         root + " .cx-settings-footer {",
         "  display: flex;",
         "  align-items: center;",
         "  justify-content: space-between;",
         "  gap: 12px;",
         "  flex-wrap: wrap;",
+        "  padding: 2px 2px 0;",
         "}",
         root + " .cx-settings-footer-note {",
         "  margin: 0;",
@@ -2098,10 +2355,25 @@ window.__ModuleLoader__.load({
         "  font-size: 12px;",
         "  line-height: 18px;",
         "}",
-        /* 摘要视图（插件详情页的 folded 视图） */
         root + "-summary {",
         "  color: var(--dsw-alias-label-secondary);",
         "  font-size: 13px;",
+        "}",
+        /* ---- 紧凑密度（偏好开关） ---- */
+        'body[data-cx-density="compact"] ' + root + " .cx-settings-card { padding: 12px 14px 14px; }",
+        'body[data-cx-density="compact"] ' + root + " .cx-settings-field { gap: 6px; margin-top: 12px; }",
+        'body[data-cx-density="compact"] ' + root + " .cx-settings-main { gap: 10px; }",
+        'body[data-cx-density="compact"] ' + root + " .cx-settings-preview-main { " + OWN_VARS.previewPad + ": 9px; " + OWN_VARS.previewGap + ": 5px; }",
+        /* ---- 窄容器：索引横排、单列内容 ---- */
+        "@container (max-width: 720px) {",
+        "  " + root + " .cx-settings-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }",
+        "  " + root + " .cx-settings-nav {",
+        "    position: static;",
+        "    flex-direction: row;",
+        "    overflow-x: auto;",
+        "    padding: 3px;",
+        "  }",
+        "  " + root + " .cx-settings-nav-item { width: auto; flex: none; padding: 0 10px; }",
         "}",
         /* ===== 左下角入口（sidebar.footer.action） =====
          * 形态与行为对齐 sidebar 其他图标：纯图标、无文字；命中图标轨结构签名时
@@ -2164,13 +2436,35 @@ window.__ModuleLoader__.load({
     __name(appearancePanelCss, "appearancePanelCss");
 
     // src/settings/model.js
-    var APPEARANCE_VERSION = 1;
+    var APPEARANCE_VERSION = 2;
     var APPEARANCE_DEFAULTS = Object.freeze({
       logo: null,
       textFont: "",
       codeFont: "",
       textSize: null,
-      codeSize: null
+      codeSize: null,
+      palette: "paper",
+      accent: "coral",
+      density: "comfortable",
+      width: "auto",
+      radius: "standard",
+      motion: "full",
+      contrast: "standard",
+      flyoutDots: true,
+      grabber: true
+    });
+    var PALETTE_IDS = Object.freeze(["paper", "graphite", "slate", "sage", "indigo", "native"]);
+    var ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber"]);
+    var DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
+    var WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);
+    var RADIUS_IDS = Object.freeze(["standard", "sharp", "soft"]);
+    var MOTION_IDS = Object.freeze(["full", "reduced"]);
+    var CONTRAST_IDS = Object.freeze(["standard", "enhanced"]);
+    var WIDTH_SPECS = Object.freeze({ auto: null, narrow: 760, wide: 920 });
+    var RADIUS_SCALES = Object.freeze({
+      standard: null,
+      sharp: Object.freeze({ xs: 2, sm: 4, md: 6, lg: 8, xl: 10, panel: 12 }),
+      soft: Object.freeze({ xs: 6, sm: 10, md: 14, lg: 20, xl: 24, panel: 32 })
     });
     var SIZE_SPECS = Object.freeze({
       text: Object.freeze({ min: 10, max: 22, fallback: 14 }),
@@ -2235,22 +2529,46 @@ window.__ModuleLoader__.load({
         textFont: normalizeFont(source.textFont),
         codeFont: normalizeFont(source.codeFont),
         textSize: normalizeSize(source.textSize, "text"),
-        codeSize: normalizeSize(source.codeSize, "code")
+        codeSize: normalizeSize(source.codeSize, "code"),
+        palette: normalizeEnum(source.palette, PALETTE_IDS, "palette"),
+        accent: normalizeEnum(source.accent, ACCENT_IDS, "accent"),
+        density: normalizeEnum(source.density, DENSITY_IDS, "density"),
+        width: normalizeEnum(source.width, WIDTH_IDS, "width"),
+        radius: normalizeEnum(source.radius, RADIUS_IDS, "radius"),
+        motion: normalizeEnum(source.motion, MOTION_IDS, "motion"),
+        contrast: normalizeEnum(source.contrast, CONTRAST_IDS, "contrast"),
+        flyoutDots: normalizeBoolean(source.flyoutDots, true),
+        grabber: normalizeBoolean(source.grabber, true)
       });
     }
     __name(normalizeAppearance, "normalizeAppearance");
     function sameAppearance(left, right) {
-      return left.textFont === right.textFont && left.codeFont === right.codeFont && left.textSize === right.textSize && left.codeSize === right.codeSize && left.logo?.dataUrl === right.logo?.dataUrl && left.logo?.name === right.logo?.name;
+      if (left === right) return true;
+      if (left === null || right === null || typeof left !== "object" || typeof right !== "object") return false;
+      return Object.keys(APPEARANCE_DEFAULTS).every((field) => {
+        const a = left[field];
+        const b = right[field];
+        if (a !== null && b !== null && typeof a === "object" && typeof b === "object") {
+          return JSON.stringify(a) === JSON.stringify(b);
+        }
+        return a === b;
+      });
     }
     __name(sameAppearance, "sameAppearance");
     function appearanceLayerCss(values) {
-      const lines = ["/* @local/codex-style appearance layer */", "body {"];
-      if (values.textFont) lines.push(`  --dsh-font-family-text: ${values.textFont} !important;`);
-      if (values.codeFont) lines.push(`  --dsh-font-family-code: ${values.codeFont} !important;`);
-      if (values.textSize !== null) lines.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
-      if (values.codeSize !== null) lines.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
-      lines.push("}");
-      return lines.join("\n");
+      const body = [];
+      if (values.textFont) body.push(`  --dsh-font-family-text: ${values.textFont} !important;`);
+      if (values.codeFont) body.push(`  --dsh-font-family-code: ${values.codeFont} !important;`);
+      if (values.textSize !== null) body.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
+      if (values.codeSize !== null) body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
+      const widthPx = WIDTH_SPECS[values.width];
+      if (typeof widthPx === "number") body.push(`  --dsh-chat-user-width: ${widthPx}px !important;`);
+      const radius = RADIUS_SCALES[values.radius];
+      if (radius) {
+        for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
+      }
+      if (body.length === 0) return "/* @local/codex-style appearance layer (empty) */";
+      return ["/* @local/codex-style appearance layer */", "body {", ...body, "}"].join("\n");
     }
     __name(appearanceLayerCss, "appearanceLayerCss");
     function readRaw(storage) {
@@ -2329,6 +2647,12 @@ window.__ModuleLoader__.load({
           persist();
           publish();
         },
+        /** 整份替换（导入用）：先归一，再一次性落盘。 */
+        replace(next) {
+          values = normalizeAppearance(next);
+          persist();
+          publish();
+        },
         reset() {
           values = APPEARANCE_DEFAULTS;
           persist();
@@ -2347,6 +2671,36 @@ window.__ModuleLoader__.load({
       }
     }
     __name(safeStorage, "safeStorage");
+    function normalizeEnum(value, ids, field) {
+      return typeof value === "string" && ids.includes(value) ? value : APPEARANCE_DEFAULTS[field];
+    }
+    __name(normalizeEnum, "normalizeEnum");
+    function normalizeBoolean(value, fallback) {
+      return typeof value === "boolean" ? value : fallback;
+    }
+    __name(normalizeBoolean, "normalizeBoolean");
+    function serializeAppearance(values) {
+      return JSON.stringify(
+        { v: APPEARANCE_VERSION, kind: "codex-style/appearance", value: normalizeAppearance(values) },
+        null,
+        2
+      );
+    }
+    __name(serializeAppearance, "serializeAppearance");
+    function parseAppearanceImport(text) {
+      if (typeof text !== "string" || text.length > 4e6) return { ok: false, error: "shape" };
+      let raw;
+      try {
+        raw = JSON.parse(text);
+      } catch (_error) {
+        return { ok: false, error: "parse" };
+      }
+      if (raw === null || typeof raw !== "object" || Array.isArray(raw)) return { ok: false, error: "shape" };
+      const body = "value" in raw && raw.value !== null && typeof raw.value === "object" ? raw.value : raw;
+      if (body === null || typeof body !== "object" || Array.isArray(body)) return { ok: false, error: "shape" };
+      return { ok: true, values: normalizeAppearance(body) };
+    }
+    __name(parseAppearanceImport, "parseAppearanceImport");
 
     // src/settings/apply.js
     function installAppearanceLayer(values) {
@@ -2376,6 +2730,518 @@ window.__ModuleLoader__.load({
       };
     }
     __name(installAppearanceLayer, "installAppearanceLayer");
+    var UI_ATTRS = Object.freeze({
+      density: "data-cx-density",
+      motion: "data-cx-motion",
+      grabber: "data-cx-grabber",
+      flyoutDots: "data-cx-flyout-dots"
+    });
+    function toAttrs(values) {
+      return {
+        density: values.density === "compact" ? "compact" : null,
+        motion: values.motion === "reduced" ? "reduced" : null,
+        grabber: values.grabber === false ? "off" : null,
+        flyoutDots: values.flyoutDots === false ? "off" : null
+      };
+    }
+    __name(toAttrs, "toAttrs");
+    function installUiAttributes(values) {
+      const touched = /* @__PURE__ */ new Set();
+      const apply = /* @__PURE__ */ __name((next) => {
+        if (typeof document === "undefined" || document.body === null) return;
+        const attrs = toAttrs(next);
+        for (const [field, name] of Object.entries(UI_ATTRS)) {
+          const value = attrs[field];
+          try {
+            if (value === null) {
+              if (touched.has(name)) {
+                document.body.removeAttribute(name);
+                touched.delete(name);
+              }
+            } else {
+              document.body.setAttribute(name, value);
+              touched.add(name);
+            }
+          } catch (_error) {
+          }
+        }
+      }, "apply");
+      apply(values);
+      return {
+        set: apply,
+        dispose() {
+          if (typeof document === "undefined" || document.body === null) return;
+          for (const name of touched) {
+            try {
+              document.body.removeAttribute(name);
+            } catch (_error) {
+            }
+          }
+          touched.clear();
+        }
+      };
+    }
+    __name(installUiAttributes, "installUiAttributes");
+
+    // src/theme-tokens.js
+    var TOKENS = {
+      /* ---- 表面 ---- */
+      "--dsw-alias-bg-base": { light: "#F4F2EC", dark: "#1A1815" },
+      "--dsw-alias-bg-layer-1": { light: "#FFFFFF", dark: "#22201C" },
+      "--dsw-alias-bg-layer-2": { light: "#FAF8F3", dark: "#2A2722" },
+      "--dsw-alias-bg-layer-3": { light: "#F1EEE6", dark: "#332F29" },
+      "--dsw-alias-bg-overlay": { light: "#FFFFFF", dark: "#2E2B25" },
+      "--dsw-alias-bg-module-platform": { light: "#EDEAE1", dark: "#2F2B25" },
+      "--dsw-alias-bg-multi-select": { light: "#EDEAE1", dark: "#2F2B25" },
+      "--dsw-alias-bg-skeleton": { light: "#0000000a", dark: "#ffffff14" },
+      /* ---- 边框 ---- */
+      "--dsw-alias-border-l1": { light: "#E7E1D4", dark: "#FFFFFF14" },
+      "--dsw-alias-border-l2": { light: "#D8D1C0", dark: "#FFFFFF24" },
+      "--dsw-alias-border-l3": { light: "#C9C1AE", dark: "#FFFFFF33" },
+      "--dsw-alias-border-l4": { light: "#B5AC96", dark: "#FFFFFF4D" },
+      /* ---- 品牌与按钮（浅色墨黑药丸按钮 / 深色暖白药丸按钮） ---- */
+      "--dsw-alias-brand-primary": { light: "#191712", dark: "#F5F1E8" },
+      "--dsw-alias-brand-primary-invert": { light: "#FBFAF7", dark: "#1A1815" },
+      "--dsw-alias-brand-text": { light: "#191712", dark: "#F5F1E8" },
+      "--dsw-alias-button-contrast-fill": { light: "#2B2822", dark: "#F5F1E8" },
+      "--dsw-alias-button-elevated-fill": { light: "#FFFFFF", dark: "#2A2722" },
+      "--dsw-alias-button-floating-fill": { light: "#FFFFFF", dark: "#2A2722" },
+      "--dsw-alias-button-floating-hover": { light: "#F0EDE4", dark: "#332F29" },
+      "--dsw-alias-button-primary-hover": { light: "#33302A", dark: "#FFFBF2" },
+      "--dsw-alias-button-primary-dimmed": { light: "#F0EDE4", dark: "#332F29" },
+      "--dsw-alias-button-info-fill": { light: "#C7452B", dark: "#EA5D3E" },
+      /* 浅色侧 hover 比 fill **更深**（#D24A2E 是更浅的红，既有"悬停变亮"的反直觉感，
+       * 也让白字落到 4.23:1 低于 AA）。改为 #BB3E25：白字 5.48:1、本插件
+       * label-primary-inverted 5.25:1，且与 fill 的明度落差给出明确的悬停反馈。
+       * 深色侧 hover 保持"变亮"（暗底上的惯常方向），白字 3.06:1 —— 信息按钮在
+       * 上游是**图标按钮**（InputBar 发送箭头，white glyph），故 3:1 非文本底线成立，
+       * 契约按此分层（见 smoke 4b）。 */
+      "--dsw-alias-button-info-hover": { light: "#BB3E25", dark: "#F06A4D" },
+      /* ---- 交互态 ---- */
+      "--dsw-alias-interactive-bg-hover": { light: "#1917120A", dark: "#FFFFFF14" },
+      "--dsw-alias-interactive-bg-hover-solid": { light: "#EDE9DF", dark: "#332F29" },
+      "--dsw-alias-interactive-bg-hover-accent": { light: "#E8583A1F", dark: "#E8583A33" },
+      "--dsw-alias-interactive-bg-hover-danger": { light: "#E5534B0F", dark: "#E5534B26" },
+      "--dsw-alias-interactive-bg-active": { light: "#19171214", dark: "#FFFFFF24" },
+      /* ---- 文字 ---- */
+      "--dsw-alias-label-primary": { light: "#191712", dark: "#F5F1E8" },
+      "--dsw-alias-label-primary-inverted": { light: "#FBFAF7", dark: "#24211C" },
+      "--dsw-alias-label-primary-foreground": { light: "#FBFAF7", dark: "#1A1815" },
+      /* 对比度契约（smoke 强制）：label 层各级在 bg-base/sidebar/white 三面上
+       * 均 ≥ WCAG AA 4.5:1（2026-11-26 重算；sidebar 面为最苛刻约束）。 */
+      "--dsw-alias-label-secondary": { light: "#554F40", dark: "#B8B0A0" },
+      "--dsw-alias-label-tertiary": { light: "#665F52", dark: "#A69E8C" },
+      "--dsw-alias-label-caption": { light: "#6D6553", dark: "#9A9284" },
+      "--dsw-alias-label-dimmed": { light: "#D8D2C4", dark: "#4A453C" },
+      "--dsw-alias-label-deep-diving": { light: "#B3421F", dark: "#F08A66" },
+      "--dsw-alias-link": { light: "#B23A20", dark: "#F0765A" },
+      /* ---- 状态色 ---- */
+      "--dsw-alias-state-business-primary": { light: "#E8583A", dark: "#F0765A" },
+      "--dsw-alias-state-business-tertiary": { light: "#FBE8E2", dark: "#4A2A20" },
+      "--dsw-alias-state-error-primary": { light: "#B9322E", dark: "#F07068" },
+      "--dsw-alias-state-error-secondary": { light: "#E06A64", dark: "#E5534B" },
+      "--dsw-alias-state-success-primary": { light: "#236B3A", dark: "#5CB875" },
+      "--dsw-alias-state-success-secondary": { light: "#5CB875", dark: "#4E9E62" },
+      "--dsw-alias-state-success-tertiary": { light: "#E6F2E7", dark: "#22301F" },
+      "--dsw-alias-state-warn-primary": { light: "#E0912E", dark: "#E8A33D" },
+      "--dsw-alias-state-warn-secondary": { light: "#EBAA4D", dark: "#D18F2E" },
+      "--dsw-alias-state-warn-tertiary": { light: "#F9EEDC", dark: "#3A2E17" },
+      "--dsw-alias-state-warn-label": { light: "#8A5714", dark: "#E8A33D" },
+      "--dsw-alias-state-idle-primary": { light: "#D8D2C4", dark: "#4A453C" },
+      /* ---- Markdown / 代码 ---- */
+      "--dsw-alias-markdown-code-block": { light: "#F3F0E8", dark: "#232019" },
+      "--dsw-alias-markdown-code-block-banner": { light: "#ECE8DD", dark: "#2A261E" },
+      "--dsw-alias-markdown-inline-code": { light: "#EDE9DE", dark: "#2C2820" },
+      "--dsw-alias-markdown-citation": { light: "#EDE9DE", dark: "#2C2820" },
+      "--dsw-alias-markdown-tag": { light: "#EAE5D8", dark: "#2C2820" },
+      "--dsw-alias-markdown-placeholder": { light: "#E3DED0", dark: "#2C2820" },
+      "--dsw-alias-markdown-code-segment-selected": { light: "#FFFFFF", dark: "#332F29" },
+      "--dsw-alias-markdown-code-segment-unselected": { light: "#E9E4D6", dark: "#26231C" },
+      /* ---- 侧栏 / 组件专属 ---- */
+      "--dsw-specific-sidebar-fill": { light: "#EBE7DC", dark: "#151310" },
+      "--dsw-specific-sidebar-nav-item-hover": { light: "#E1DCCD", dark: "#22201C" },
+      "--dsw-specific-sidebar-nav-item-active": { light: "#DCD5C2", dark: "#2A2722" },
+      "--dsw-specific-sidebar-nav-item-active-accent": { light: "#F2DDD3", dark: "#4A2A20" },
+      "--dsw-specific-bubble": { light: "#EDE9DE", dark: "#26231C" },
+      "--dsw-specific-bubble-highlight": { light: "#E2DCC9", dark: "#332F29" },
+      "--dsw-specific-input-major": { light: "#FFFFFF", dark: "#22201C" },
+      "--dsw-specific-login-input": { light: "#F4F2EC", dark: "#1A1815" },
+      "--dsw-specific-selector": { light: "#EDE9DE", dark: "#2F2B25" },
+      "--dsw-specific-tip": { light: "#EDE9DE", dark: "#2F2B25" },
+      /* ---- macOS vibrancy 侧栏（design-platform.css:492-510 覆盖）----
+       * 宿主默认 wash/tint 为蓝/紫冷色晕（rgb(122 155 240)/rgb(143 137 184)），
+       * 与暖 Codex 主题直接色相冲突（"sidebar 颜色奇怪"根因之一）。此处按宿主
+       * 既定 alpha 强度（tint 40%/50%、glass 55%/30%/15%/20%）换成暖色或全透明：
+       * 侧栏与窗体回归同一表面，无渐变晕。禁用即回滚（overrideTokens disposer）。 */
+      "--dsw-specific-sidebar-tint": { light: "#EBE7DC66", dark: "#15131080" },
+      "--dsw-specific-sidebar-wash-top": { light: "#00000000", dark: "#00000000" },
+      "--dsw-specific-sidebar-wash-top-clear": { light: "#00000000", dark: "#00000000" },
+      "--dsw-specific-sidebar-wash-bottom": { light: "#00000000", dark: "#00000000" },
+      "--dsw-specific-sidebar-wash-bottom-clear": { light: "#00000000", dark: "#00000000" },
+      "--dsw-specific-sidebar-glass-fill": { light: "#FCFAF58C", dark: "#FFFFFF26" },
+      "--dsw-specific-sidebar-glass-hover": { light: "#FCFAF54D", dark: "#FFFFFF33" },
+      /* ---- 菜单 / 浮层 ----
+       * --dsw-specific-menu（F6，2026-11-27）：宿主在非 darwin 下把它指向
+       * --dsw-menu-surface-fill（已由本插件暖化），但 **darwin 会硬编码冷白**
+       * `html[data-platform='darwin'] body { --dsw-specific-menu: rgba(248,249,250,.94) }`
+       * ——暖主题里 macOS 菜单/右键菜单因此仍是冷白。这里按宿主既定透明度约定
+       * （0.94）覆盖为暖色；body 内联样式优先级高于宿主该规则，禁用即回滚。 */
+      "--dsw-specific-menu": { light: "#FCFAF5F0", dark: "#2A2722F0" },
+      "--dsw-menu-surface-fill": { light: "#FFFFFFF2", dark: "#2A2722F2" },
+      "--dsw-alias-menu-group-header-fill": { light: "#F6F3EBF7", dark: "#22201CF7" },
+      "--dsw-alias-toast-bg": { light: "#2B2822", dark: "#F5F1E8" },
+      "--dsw-alias-toast-label": { light: "#FBFAF7", dark: "#1A1815" },
+      "--dsw-alias-tooltip-bg": { light: "#2B2822", dark: "#F5F1E8" },
+      // 【v1.10.8 修正】宿主 --dsw-alias-tooltip-label 在两种主题下都是冷白
+      // （design-platform.css:304/458 = neutral-bluish-00），靠深色 tooltip 底
+      // 才读得出来；本插件把 dark 的 tooltip 底暖化成了 #F5F1E8（近白）却没接管
+      // label ⇒ 深色主题下宿主 Tooltip 白字白底、完全不可见（用户 2026-11-30
+      // 反馈"悬浮 tips 文字与背景融为一体"）。浅色底 #2B2822 保持白字可读。
+      "--dsw-alias-tooltip-label": { light: "#FBFAF7", dark: "#1A1815" },
+      "--dsw-alias-tooltip-key-bg": { light: "#464136", dark: "#FFF6E8" },
+      "--dsw-alias-switch-thumb": { light: "#FFFFFF", dark: "#B8B0A0" },
+      /* ---- 最近会话浮层（rail 图标悬停快速切换；自有 --cx-* 随主题双档发布）----
+       * 与 menu 同料：暖白/暖墨纸面 + 发丝描边 + 大圆角，靠 alpha 面 + 投影漂浮。
+       * 行悬停用暖灰、当前会话用珊瑚点标记（不改文字色，保持标题对比 ≥ AA）。 */
+      "--cx-flyout-surface": { light: "#FFFDF8FA", dark: "#2A2620FA" },
+      "--cx-flyout-border": { light: "#E7E1D4", dark: "#FFFFFF24" },
+      "--cx-flyout-row-hover": { light: "#F1EDE4", dark: "#FFFFFF12" },
+      "--cx-flyout-text": { light: "#24211C", dark: "#F2EDE2" },
+      "--cx-flyout-text-dim": { light: "#6F6A5E", dark: "#A39C8F" },
+      "--cx-flyout-accent": { light: "#C34E33", dark: "#F08A6B" },
+      "--cx-flyout-dot": { light: "#C34E33", dark: "#F08A6B" },
+      /* ---- 滚动条 ---- */
+      "--dsw-alias-scrollbar-bg-l1": { light: "#D8D2C4", dark: "#4A453C" },
+      "--dsw-alias-scrollbar-bg-l2": { light: "#D8D2C4", dark: "#4A453C" },
+      "--dsw-alias-scrollbar-hover-l1": { light: "#BFB7A6", dark: "#5C564A" },
+      "--dsw-alias-scrollbar-hover-l2": { light: "#BFB7A6", dark: "#5C564A" },
+      /* ---- 回合触发条 / 设置卡片 ---- */
+      "--dsw-alias-turn-trigger-bg": { light: "#F3F0E8", dark: "#232019" },
+      "--dsw-alias-turn-trigger-bg-hover": { light: "#EDE9DF", dark: "#2C2820" },
+      "--dsw-alias-settings-card-fill": { light: "#FFFFFF", dark: "#2A2722" },
+      "--dsw-alias-settings-card-stroke": { light: "#E7E1D4", dark: "#FFFFFF24" }
+    };
+
+    // src/theme/color.js
+    function clamp01(x) {
+      return x < 0 ? 0 : x > 1 ? 1 : x;
+    }
+    __name(clamp01, "clamp01");
+    function parseHex(hex) {
+      if (typeof hex !== "string") return null;
+      const s = hex.trim();
+      if (s[0] !== "#") return null;
+      const body = s.slice(1);
+      if (body.length === 3) {
+        const r = parseInt(body[0] + body[0], 16);
+        const g = parseInt(body[1] + body[1], 16);
+        const b = parseInt(body[2] + body[2], 16);
+        if ([r, g, b].some((n) => Number.isNaN(n))) return null;
+        return { r: r / 255, g: g / 255, b: b / 255, a: 1 };
+      }
+      if (body.length === 6 || body.length === 8) {
+        const r = parseInt(body.slice(0, 2), 16);
+        const g = parseInt(body.slice(2, 4), 16);
+        const b = parseInt(body.slice(4, 6), 16);
+        if ([r, g, b].some((n) => Number.isNaN(n))) return null;
+        const a = body.length === 8 ? parseInt(body.slice(6, 8), 16) / 255 : 1;
+        return { r: r / 255, g: g / 255, b: b / 255, a };
+      }
+      return null;
+    }
+    __name(parseHex, "parseHex");
+    function hex2(x) {
+      const n = Math.round(clamp01(x) * 255);
+      return n.toString(16).padStart(2, "0").toUpperCase();
+    }
+    __name(hex2, "hex2");
+    function formatHex(rgb) {
+      const a = rgb.a === void 0 ? 1 : rgb.a;
+      const base = "#" + hex2(rgb.r) + hex2(rgb.g) + hex2(rgb.b);
+      if (a >= 0.999) return base;
+      return base + hex2(a);
+    }
+    __name(formatHex, "formatHex");
+    function srgbToLinear(c) {
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    __name(srgbToLinear, "srgbToLinear");
+    function linearToSrgb(c) {
+      return c <= 31308e-7 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+    }
+    __name(linearToSrgb, "linearToSrgb");
+    function rgbToOklab(rgb) {
+      const r = srgbToLinear(clamp01(rgb.r));
+      const g = srgbToLinear(clamp01(rgb.g));
+      const b = srgbToLinear(clamp01(rgb.b));
+      const l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b;
+      const m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b;
+      const s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b;
+      const l_ = Math.cbrt(l);
+      const m_ = Math.cbrt(m);
+      const s_ = Math.cbrt(s);
+      return {
+        L: 0.2104542553 * l_ + 0.793617785 * m_ - 0.0040720468 * s_,
+        a: 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_,
+        b: 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_
+      };
+    }
+    __name(rgbToOklab, "rgbToOklab");
+    function oklabToRgb(lab) {
+      const l_ = lab.L + 0.3963377774 * lab.a + 0.2158037573 * lab.b;
+      const m_ = lab.L - 0.1055613458 * lab.a - 0.0638541728 * lab.b;
+      const s_ = lab.L - 0.0894841775 * lab.a - 1.291485548 * lab.b;
+      const l = l_ * l_ * l_;
+      const m = m_ * m_ * m_;
+      const s = s_ * s_ * s_;
+      return {
+        r: linearToSrgb(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+        g: linearToSrgb(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+        b: linearToSrgb(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)
+      };
+    }
+    __name(oklabToRgb, "oklabToRgb");
+    function oklabToOklch(lab) {
+      const C = Math.sqrt(lab.a * lab.a + lab.b * lab.b);
+      let h = Math.atan2(lab.b, lab.a) * 180 / Math.PI;
+      if (h < 0) h += 360;
+      return { L: lab.L, C, h };
+    }
+    __name(oklabToOklch, "oklabToOklch");
+    function oklchToOklab(lch) {
+      const rad = lch.h * Math.PI / 180;
+      return { L: lch.L, a: lch.C * Math.cos(rad), b: lch.C * Math.sin(rad) };
+    }
+    __name(oklchToOklab, "oklchToOklab");
+    function inGamut(lab) {
+      const rgb = oklabToRgb(lab);
+      const eps = 0.5 / 255;
+      return [rgb.r, rgb.g, rgb.b].every((c) => c >= -eps && c <= 1 + eps);
+    }
+    __name(inGamut, "inGamut");
+    function clampOklch(lch) {
+      const L = clamp01(lch.L);
+      let C = Math.max(0, lch.C);
+      if (inGamut(oklchToOklab({ L, C, h: lch.h }))) return { L, C, h: lch.h };
+      let lo = 0;
+      let hi = C;
+      for (let i = 0; i < 18; i++) {
+        const mid = (lo + hi) / 2;
+        if (inGamut(oklchToOklab({ L, C: mid, h: lch.h }))) lo = mid;
+        else hi = mid;
+      }
+      C = lo;
+      return { L, C, h: lch.h };
+    }
+    __name(clampOklch, "clampOklch");
+    function toOklch(hex) {
+      const rgb = parseHex(hex);
+      if (rgb === null) return null;
+      const lch = oklabToOklch(rgbToOklab(rgb));
+      return { L: lch.L, C: lch.C, h: lch.h, a: rgb.a };
+    }
+    __name(toOklch, "toOklch");
+    function fromOklch(lch, alpha) {
+      const safe = clampOklch(lch);
+      const rgb = oklabToRgb(oklchToOklab(safe));
+      return formatHex({
+        r: clamp01(rgb.r),
+        g: clamp01(rgb.g),
+        b: clamp01(rgb.b),
+        a: alpha === void 0 ? 1 : clamp01(alpha)
+      });
+    }
+    __name(fromOklch, "fromOklch");
+
+    // src/theme/palette.js
+    var BASE_HUE = 90;
+    var PALETTES = {
+      paper: { hue: BASE_HUE, chroma: 1, label: { zh: "\u7EB8\u5F20", en: "Paper" }, hint: { zh: "\u6696\u7C73\u7EB8\u611F\uFF08\u9ED8\u8BA4\uFF09", en: "Warm paper (default)" } },
+      graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "\u77F3\u58A8", en: "Graphite" }, hint: { zh: "\u4E2D\u6027\u65E0\u5F69\uFF0C\u4E13\u6CE8", en: "Neutral, distraction-free" } },
+      slate: { hue: 250, chroma: 1.6, label: { zh: "\u9752\u7070", en: "Slate" }, hint: { zh: "\u51B7\u8C03\u84DD\u7070", en: "Cool blue-grey" } },
+      sage: { hue: 150, chroma: 1.2, label: { zh: "\u82D4\u7EFF", en: "Sage" }, hint: { zh: "\u4F4E\u9971\u548C\u7EFF", en: "Muted green" } },
+      indigo: { hue: 274, chroma: 1.3, label: { zh: "\u975B\u84DD", en: "Indigo" }, hint: { zh: "\u51B7\u84DD\u7D2B", en: "Cool indigo" } },
+      native: { hue: null, chroma: null, label: { zh: "\u539F\u751F", en: "Native" }, hint: { zh: "\u5173\u95ED\u914D\u8272\u5C42\uFF0C\u56DE\u5BBF\u4E3B\u5916\u89C2", en: "Disable palette, use host look" } }
+    };
+    var ACCENTS = {
+      coral: { h: 33.5, chroma: 1, dL: 0, label: { zh: "\u73CA\u745A", en: "Coral" } },
+      indigo: { h: 268, chroma: 1, dL: -0.02, label: { zh: "\u975B\u84DD", en: "Indigo" } },
+      teal: { h: 196, chroma: 0.92, dL: -0.03, label: { zh: "\u9752\u7EFF", en: "Teal" } },
+      amber: { h: 62, chroma: 1, dL: -0.02, label: { zh: "\u7425\u73C0", en: "Amber" } }
+    };
+    var ACCENT_TOKENS = /* @__PURE__ */ new Set([
+      "--dsw-alias-state-business-primary",
+      "--dsw-alias-state-business-tertiary",
+      "--dsw-alias-interactive-bg-hover-accent",
+      "--dsw-alias-button-info-fill",
+      "--dsw-alias-button-info-hover",
+      "--dsw-alias-label-deep-diving",
+      "--dsw-alias-link",
+      "--dsw-specific-sidebar-nav-item-active-accent",
+      "--cx-flyout-accent",
+      "--cx-flyout-dot"
+    ]);
+    var NATIVE_ACCENT = { h: 258, chroma: 0.9, dL: -0.02 };
+    var SEMANTIC_TOKENS = /* @__PURE__ */ new Set([
+      "--dsw-alias-state-error-primary",
+      "--dsw-alias-state-error-secondary",
+      "--dsw-alias-state-success-primary",
+      "--dsw-alias-state-success-secondary",
+      "--dsw-alias-state-success-tertiary",
+      "--dsw-alias-state-warn-primary",
+      "--dsw-alias-state-warn-secondary",
+      "--dsw-alias-state-warn-tertiary",
+      "--dsw-alias-state-warn-label",
+      "--dsw-alias-interactive-bg-hover-danger"
+    ]);
+    var CONTRAST_TEXT_TOKENS = /* @__PURE__ */ new Set([
+      "--dsw-alias-label-primary",
+      "--dsw-alias-label-secondary",
+      "--dsw-alias-label-tertiary",
+      "--dsw-alias-label-caption",
+      "--dsw-alias-brand-primary",
+      "--dsw-alias-brand-text",
+      "--dsw-alias-link",
+      "--dsw-alias-label-deep-diving"
+    ]);
+    var CONTRAST_BORDER_TOKENS = /* @__PURE__ */ new Set([
+      "--dsw-alias-border-l1",
+      "--dsw-alias-border-l2",
+      "--dsw-alias-border-l3",
+      "--dsw-alias-border-l4",
+      "--dsw-alias-settings-card-stroke"
+    ]);
+    var DEFAULT_APPEARANCE_THEME = Object.freeze({ palette: "paper", accent: "coral", contrast: "standard" });
+    function isDefaultTheme(theme) {
+      return theme !== null && typeof theme === "object" && theme.palette === "paper" && theme.accent === "coral" && theme.contrast === "standard";
+    }
+    __name(isDefaultTheme, "isDefaultTheme");
+    function buildNativeLayer() {
+      const out = {};
+      const theme = { palette: "graphite", accent: "native", contrast: "standard" };
+      for (const [name, pair] of Object.entries(TOKENS)) {
+        if (!name.startsWith("--cx-")) continue;
+        out[name] = {
+          light: transformToken(name, pair.light, "light", theme, 0.96),
+          dark: transformToken(name, pair.dark, "dark", theme, 0.21)
+        };
+      }
+      return out;
+    }
+    __name(buildNativeLayer, "buildNativeLayer");
+    function awayFrom(L, bgL) {
+      const sign = L > bgL ? 1 : -1;
+      return (delta) => L + sign * delta;
+    }
+    __name(awayFrom, "awayFrom");
+    function transformToken(name, hex, mode, theme, bgL) {
+      const lch = toOklch(hex);
+      if (lch === null) return hex;
+      if (SEMANTIC_TOKENS.has(name)) return hex;
+      const palette = PALETTES[theme.palette] || PALETTES.paper;
+      const accent = theme.accent === "native" ? NATIVE_ACCENT : ACCENTS[theme.accent] || ACCENTS.coral;
+      let L = lch.L;
+      let C = lch.C;
+      let h = lch.h;
+      if (ACCENT_TOKENS.has(name)) {
+        if (theme.accent !== "coral" && lch.C > 4e-3) {
+          h = accent.h;
+          C = lch.C * accent.chroma;
+          L = L + (accent.dL || 0);
+        }
+      } else if (palette.hue !== null) {
+        if (theme.palette !== "paper") {
+          h = lch.h - BASE_HUE + palette.hue;
+          C = lch.C * palette.chroma;
+        }
+      }
+      if (theme.contrast === "enhanced") {
+        if (CONTRAST_TEXT_TOKENS.has(name)) L = awayFrom(L, bgL)(0.05);
+        else if (CONTRAST_BORDER_TOKENS.has(name)) L = awayFrom(L, bgL)(0.035);
+      }
+      return fromOklch({ L, C, h }, lch.a);
+    }
+    __name(transformToken, "transformToken");
+    function buildTokenLayer(theme) {
+      const settings = {
+        palette: theme && typeof theme.palette === "string" ? theme.palette : DEFAULT_APPEARANCE_THEME.palette,
+        accent: theme && typeof theme.accent === "string" ? theme.accent : DEFAULT_APPEARANCE_THEME.accent,
+        contrast: theme && typeof theme.contrast === "string" ? theme.contrast : DEFAULT_APPEARANCE_THEME.contrast
+      };
+      if (settings.palette === "native") return buildNativeLayer();
+      if (isDefaultTheme(settings)) return TOKENS;
+      const bgLight = toOklch(TOKENS["--dsw-alias-bg-base"].light);
+      const bgDark = toOklch(TOKENS["--dsw-alias-bg-base"].dark);
+      const out = {};
+      for (const [name, pair] of Object.entries(TOKENS)) {
+        out[name] = {
+          light: transformToken(name, pair.light, "light", settings, bgLight === null ? 0.96 : bgLight.L),
+          dark: transformToken(name, pair.dark, "dark", settings, bgDark === null ? 0.21 : bgDark.L)
+        };
+      }
+      return out;
+    }
+    __name(buildTokenLayer, "buildTokenLayer");
+
+    // src/settings/theme.js
+    function installThemeTokens(ctx, store) {
+      const theme = ctx !== null && typeof ctx === "object" ? ctx.theme : void 0;
+      if (!theme || typeof theme.overrideTokens !== "function") return () => {
+      };
+      let disposeLayer = null;
+      let lastKey = null;
+      let strict = true;
+      const apply = /* @__PURE__ */ __name(() => {
+        const values = store.getSnapshot().values;
+        const key = values.palette + "|" + values.accent + "|" + values.contrast;
+        if (key === lastKey) return;
+        lastKey = key;
+        const layer = buildTokenLayer({
+          palette: values.palette,
+          accent: values.accent,
+          contrast: values.contrast
+        });
+        const count = Object.keys(layer).length;
+        let next = null;
+        if (count > 0) {
+          if (strict) {
+            const released = theme.overrideTokens(SOURCE, layer);
+            next = typeof released === "function" ? released : null;
+          } else {
+            try {
+              const released = theme.overrideTokens(SOURCE, layer);
+              next = typeof released === "function" ? released : null;
+            } catch (_error) {
+              lastKey = null;
+              return;
+            }
+          }
+        }
+        if (disposeLayer) {
+          try {
+            disposeLayer();
+          } catch (_error) {
+          }
+        }
+        disposeLayer = next;
+      }, "apply");
+      apply();
+      strict = false;
+      const unsubscribe = typeof store.subscribe === "function" ? store.subscribe(apply) : () => {
+      };
+      return () => {
+        try {
+          unsubscribe();
+        } catch (_error) {
+        }
+        if (disposeLayer) {
+          const layer = disposeLayer;
+          disposeLayer = null;
+          layer();
+        }
+      };
+    }
+    __name(installThemeTokens, "installThemeTokens");
 
     // src/settings/copy.js
     var COPY = {
@@ -2383,7 +3249,7 @@ window.__ModuleLoader__.load({
         nav: "Codex \u98CE\u683C",
         entry: "\u5916\u89C2\u8BBE\u7F6E",
         title: "Codex \u98CE\u683C\u5916\u89C2",
-        intro: "\u81EA\u5B9A\u4E49\u4FA7\u680F\u6807\u5FD7\u4E0E\u754C\u9762\u5B57\u4F53\u3002\u6539\u52A8\u5373\u65F6\u751F\u6548\uFF0C\u53EA\u4FDD\u5B58\u5728\u8FD9\u53F0\u8BBE\u5907\u4E0A\u3002",
+        intro: "\u914D\u8272\u3001\u6392\u7248\u4E0E\u754C\u9762\u504F\u597D\u96C6\u4E2D\u5728\u8FD9\u91CC\uFF1B\u6539\u52A8\u5373\u65F6\u751F\u6548\uFF0C\u53EA\u4FDD\u5B58\u5728\u8FD9\u53F0\u8BBE\u5907\u4E0A\u3002",
         logoTitle: "\u6807\u5FD7",
         logoDesc: "\u66FF\u6362\u5DE6\u680F\u5DE6\u4E0A\u89D2\u7684\u9ED8\u8BA4\u6807\u5FD7\uFF1B\u5EFA\u8BAE\u65B9\u5F62\u3001\u900F\u660E\u80CC\u666F\u7684 PNG \u6216 SVG\uFF0C\u4F1A\u81EA\u52A8\u7F29\u653E\u5230 256px\u3002",
         logoChoose: "\u9009\u62E9\u56FE\u7247",
@@ -2414,13 +3280,74 @@ window.__ModuleLoader__.load({
         footerReset: "\u5168\u90E8\u6062\u590D\u9ED8\u8BA4",
         footerNote: "\u53EA\u5F71\u54CD\u672C\u673A\u754C\u9762\uFF1B\u63D2\u4EF6\u88AB\u7981\u7528\u6216\u6E05\u9664\u540E\u7ACB\u5373\u6062\u590D\u5BBF\u4E3B\u5916\u89C2\u3002",
         storageError: "\u8BBE\u7F6E\u65E0\u6CD5\u5199\u5165\u672C\u673A\u5B58\u50A8\uFF08\u53EF\u80FD\u662F\u9690\u79C1\u6A21\u5F0F\u6216\u7A7A\u95F4\u4E0D\u8DB3\uFF09\uFF0C\u672C\u6B21\u6539\u52A8\u4EC5\u5728\u5F53\u524D\u9875\u9762\u751F\u6548\u3002",
-        summary: "\u5916\u89C2\uFF1A\u81EA\u5B9A\u4E49\u4FA7\u680F\u6807\u5FD7\u4E0E\u754C\u9762\u5B57\u4F53"
+        navColor: "\u914D\u8272",
+        navType: "\u6392\u7248",
+        navInterface: "\u754C\u9762",
+        navData: "\u6570\u636E",
+        sectionColorTitle: "\u914D\u8272",
+        sectionColorDesc: "\u6362\u6389\u9ED8\u8BA4\u7684\u6696\u7C73\u7EB8\u611F\uFF1A\u8C03\u8272\u677F\u53EA\u6539\u8868\u9762\u4E0E\u4E2D\u6027\u6587\u5B57\uFF0C\u8BED\u4E49\u8272\uFF08\u9519\u8BEF/\u6210\u529F/\u8B66\u544A\uFF09\u4E0D\u52A8\u3002",
+        sectionTypeTitle: "\u6392\u7248",
+        sectionTypeDesc: "\u5B57\u4F53\u3001\u5B57\u53F7\u3001\u6B63\u6587\u5217\u5BBD\u4E0E\u4FE1\u606F\u5BC6\u5EA6\u3002",
+        sectionInterfaceTitle: "\u754C\u9762",
+        sectionInterfaceDesc: "\u4FA7\u680F\u6807\u5FD7\u4E0E\u51E0\u4E2A\u7ED3\u6784\u5F00\u5173\uFF1B\u6539\u52A8\u5373\u65F6\u751F\u6548\u3002",
+        sectionDataTitle: "\u6570\u636E",
+        sectionDataDesc: "\u5907\u4EFD\u6216\u8FC1\u79FB\u672C\u673A\u7684\u5168\u90E8\u5916\u89C2\u8BBE\u7F6E\u3002",
+        previewTitleLive: "\u5B9E\u65F6\u9884\u89C8",
+        previewSubtitle: "\u4E0B\u9762\u7684\u6837\u5F20\u4F1A\u968F\u8BBE\u7F6E\u7ACB\u5373\u53D8\u5316",
+        previewSidebar: "\u65B0\u4F1A\u8BDD",
+        previewUser: "\u628A\u8FD9\u4E2A\u9875\u9762\u6362\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7D27\u51D1\u4E00\u70B9",
+        previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u5E94\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u84DD\u5F3A\u8C03\u3001\u7D27\u51D1\u5BC6\u5EA6\u3002",
+        modifiedCount: "\u5DF2\u6539 {count} \u9879",
+        sectionReset: "\u672C\u533A\u6062\u590D\u9ED8\u8BA4",
+        paletteLabel: "\u9875\u9762\u8272\u5F69",
+        paletteDesc: "\u4EE5\u540C\u4E00\u5957 token \u4E3A\u57FA\u51C6\u5728 OKLCH \u7A7A\u95F4\u6D3E\u751F\uFF0C\u6D45\u6DF1\u53CC\u6A21\u5F0F\u81EA\u52A8\u540C\u6B65\uFF1B\u5BF9\u6BD4\u5EA6\u5728\u6D4B\u8BD5\u91CC\u9010\u5957\u65AD\u8A00\u3002",
+        paletteNative: "\u539F\u751F",
+        accentLabel: "\u5F3A\u8C03\u8272",
+        accentDesc: "\u53EA\u9A71\u52A8\u9009\u4E2D\u6001\u3001\u94FE\u63A5\u3001\u53D1\u9001\u6309\u94AE\u4E0E\u72B6\u6001\u70B9\uFF0C\u4E0D\u52A8\u8868\u9762\u8272\u3002",
+        contrastLabel: "\u5BF9\u6BD4\u5EA6",
+        contrastStandard: "\u6807\u51C6\uFF08AA\uFF09",
+        contrastEnhanced: "\u589E\u5F3A",
+        contrastHint: "\u589E\u5F3A\u6863\u628A\u6B63\u6587\u4E0E\u63CF\u8FB9\u7684\u660E\u5EA6\u518D\u63A8\u5F00\u7EA6 5%\uFF0C\u9002\u5408\u5F3A\u5149\u6216\u4F4E\u89C6\u529B\u573A\u666F\u3002",
+        nativeLimitedHint: "\u539F\u751F\u6A21\u5F0F\u5173\u95ED\u672C\u63D2\u4EF6\u914D\u8272\u5C42\uFF1A\u5F3A\u8C03\u8272\u4E0E\u5BF9\u6BD4\u5EA6\u589E\u5F3A\u4E0D\u518D\u751F\u6548\uFF0C\u5916\u89C2\u5B8C\u5168\u8DDF\u968F\u5BBF\u4E3B\u3002",
+        densityLabel: "\u4FE1\u606F\u5BC6\u5EA6",
+        densityComfortable: "\u8212\u5C55",
+        densityCompact: "\u7D27\u51D1",
+        densityHint: "\u5F71\u54CD\u63D2\u4EF6\u81EA\u7ED8\u8868\u9762\uFF08\u6700\u8FD1\u4F1A\u8BDD\u6D6E\u5C42\u3001\u8BBE\u7F6E\u9875\u3001\u8F93\u5165\u6846\u6808\u95F4\u8DDD\uFF09\uFF1B\u5BBF\u4E3B\u6B63\u6587\u6392\u7248\u4FDD\u6301\u4E0D\u53D8\u3002",
+        widthLabel: "\u6B63\u6587\u5BBD\u5EA6",
+        widthAuto: "\u9002\u5E94\u7A97\u53E3",
+        widthNarrow: "\u7A84\uFF08760px\uFF09",
+        widthWide: "\u5BBD\uFF08920px\uFF09",
+        widthHint: "\u56FA\u5B9A\u6863\u4F1A\u9501\u4F4F\u6B63\u6587\u5217\u5BBD\uFF0C\u5BBF\u4E3B\u7684\u5BBD\u5EA6\u62D6\u52A8\u624B\u67C4\u5728\u8BE5\u6863\u4E0B\u4E0D\u518D\u751F\u6548\u3002",
+        radiusLabel: "\u5706\u89D2",
+        radiusStandard: "\u6807\u51C6",
+        radiusSharp: "\u786C\u6717",
+        radiusSoft: "\u67D4\u548C",
+        radiusHint: "\u6309\u5BBF\u4E3B --dsw-radius-* \u516D\u6863\u523B\u5EA6\u6574\u4F53\u7F29\u653E\uFF084/8/12/16/20/28\uFF09\u3002",
+        motionLabel: "\u52A8\u6548",
+        motionFull: "\u6807\u51C6",
+        motionReduced: "\u51CF\u5F31",
+        motionHint: "\u51CF\u5F31\u6863\u628A\u8FC7\u6E21\u538B\u5230\u63A5\u8FD1\u77AC\u65F6\uFF1B\u7CFB\u7EDF\u5F00\u542F\u300C\u51CF\u5C11\u52A8\u6001\u6548\u679C\u300D\u65F6\u540C\u6837\u81EA\u52A8\u751F\u6548\u3002",
+        flyoutDotsLabel: "\u4F1A\u8BDD\u6D6E\u5C42\u72B6\u6001\u70B9",
+        flyoutDotsHint: "\u8FD0\u884C\u4E2D\u663E\u793A\u8109\u51B2\u70B9\uFF0C\u7ED3\u675F\u4F46\u672A\u6253\u5F00\u663E\u793A\u7EFF\u70B9\u3002",
+        grabberLabel: "\u8F93\u5165\u6846\u6293\u624B",
+        grabberHint: "\u60AC\u505C\u8F93\u5165\u6846\u4E0A\u6CBF\u65F6\u7684 64px \u6E10\u7EC6\u6293\u624B\uFF1B\u5173\u95ED\u540E\u4ECD\u53EF\u62D6\u62FD\u8C03\u9AD8\u3002",
+        dataExport: "\u5BFC\u51FA\u914D\u7F6E",
+        dataImport: "\u5BFC\u5165\u914D\u7F6E",
+        dataImportHint: "\u5BFC\u51FA\u4E3A JSON \u6587\u4EF6\uFF08\u542B\u81EA\u5B9A\u4E49\u6807\u5FD7\uFF09\uFF0C\u53EF\u5728\u53E6\u4E00\u53F0\u8BBE\u5907\u5BFC\u5165\u3002",
+        importOk: "\u914D\u7F6E\u5DF2\u5BFC\u5165",
+        importErrorParse: "\u6587\u4EF6\u4E0D\u662F\u5408\u6CD5\u7684 JSON",
+        importErrorShape: "\u6587\u4EF6\u7ED3\u6784\u4E0D\u7B26\u5408\u5916\u89C2\u914D\u7F6E",
+        exportDone: "\u5DF2\u5BFC\u51FA",
+        optionOn: "\u5F00",
+        optionOff: "\u5173",
+        widthLockedNote: "\u56FA\u5B9A\u5BBD\u5EA6\u6863\u4E0B\uFF0C\u5BBF\u4E3B\u7684\u5BBD\u5EA6\u62D6\u52A8\u624B\u67C4\u4E0D\u518D\u751F\u6548\u3002",
+        summary: "\u5916\u89C2\uFF1A\u914D\u8272\u3001\u6392\u7248\u4E0E\u754C\u9762\u504F\u597D"
       },
       en: {
         nav: "Codex style",
         entry: "Appearance",
         title: "Codex style appearance",
-        intro: "Customize the sidebar mark and interface fonts. Changes apply immediately and stay on this device.",
+        intro: "Color, typography and interface preferences in one place. Changes apply immediately and stay on this device.",
         logoTitle: "Sidebar mark",
         logoDesc: "Replaces the default mark at the top-left of the sidebar. A square, transparent PNG or SVG works best; it is scaled to 256px.",
         logoChoose: "Choose image",
@@ -2451,7 +3378,68 @@ window.__ModuleLoader__.load({
         footerReset: "Reset all",
         footerNote: "This only affects the local interface; disabling or removing the plugin restores the host look.",
         storageError: "Settings could not be written to local storage (private mode or quota). Changes last for this page only.",
-        summary: "Appearance: custom sidebar mark and interface fonts"
+        navColor: "Color",
+        navType: "Type",
+        navInterface: "Interface",
+        navData: "Data",
+        sectionColorTitle: "Color",
+        sectionColorDesc: "Replace the default warm paper: palettes only shift surfaces and neutral text \u2014 semantic colors (error/success/warning) stay intact.",
+        sectionTypeTitle: "Typography",
+        sectionTypeDesc: "Fonts, sizes, transcript width, and information density.",
+        sectionInterfaceTitle: "Interface",
+        sectionInterfaceDesc: "Sidebar mark and a few structural switches; changes apply immediately.",
+        sectionDataTitle: "Data",
+        sectionDataDesc: "Back up or migrate all appearance settings on this device.",
+        previewTitleLive: "Live preview",
+        previewSubtitle: "The sample below follows every change immediately",
+        previewSidebar: "New session",
+        previewAssistant: "Applied: slate surfaces, indigo accent, compact density.",
+        previewUser: "Switch this page to slate and tighten the density",
+        modifiedCount: "{count} changed",
+        sectionReset: "Reset section",
+        paletteLabel: "Page color",
+        paletteDesc: "Derived in OKLCH from one verified token set, light and dark stay in sync; contrast is asserted per palette in tests.",
+        paletteNative: "Native",
+        accentLabel: "Accent",
+        accentDesc: "Drives selected states, links, send button and status dots only.",
+        contrastLabel: "Contrast",
+        contrastStandard: "Standard (AA)",
+        contrastEnhanced: "Enhanced",
+        contrastHint: "Enhanced pushes text and hairline lightness about 5% further apart \u2014 useful in bright light or low vision.",
+        nativeLimitedHint: "Native mode turns the plugin palette layer off: accent and contrast boost are ignored and the look follows the host exactly.",
+        densityLabel: "Density",
+        densityComfortable: "Comfortable",
+        densityCompact: "Compact",
+        densityHint: "Affects plugin-drawn surfaces (recent-session flyout, settings page, composer stack gap); host transcript typography is untouched.",
+        widthLabel: "Transcript width",
+        widthAuto: "Fit window",
+        widthNarrow: "Narrow (760px)",
+        widthWide: "Wide (920px)",
+        widthHint: "Fixed widths pin the transcript column; the host width handles do not apply in those modes.",
+        radiusLabel: "Corners",
+        radiusStandard: "Standard",
+        radiusSharp: "Sharp",
+        radiusSoft: "Soft",
+        radiusHint: "Scales the six host --dsw-radius-* steps (4/8/12/16/20/28).",
+        motionLabel: "Motion",
+        motionFull: "Standard",
+        motionReduced: "Reduced",
+        motionHint: "Reduced collapses transitions to near-instant; the OS \u201Creduce motion\u201D preference applies automatically too.",
+        flyoutDotsLabel: "Flyout status dots",
+        flyoutDotsHint: "Pulsing dot while running, green dot for finished-but-unopened sessions.",
+        grabberLabel: "Composer grabber",
+        grabberHint: "The 64px tapered handle shown when hovering the composer's top edge; dragging still works when hidden.",
+        dataExport: "Export settings",
+        dataImport: "Import settings",
+        dataImportHint: "Exports a JSON file (including a custom mark) that can be imported on another device.",
+        importOk: "Settings imported",
+        importErrorParse: "The file is not valid JSON",
+        importErrorShape: "The file is not an appearance settings file",
+        exportDone: "Exported",
+        optionOn: "On",
+        optionOff: "Off",
+        widthLockedNote: "Fixed width modes ignore the host width drag handles.",
+        summary: "Appearance: color, typography and interface preferences"
       }
     };
     function copyKey(active) {
@@ -2581,6 +3569,24 @@ window.__ModuleLoader__.load({
       [LOGO_ERRORS.read]: "logoErrorRead",
       [LOGO_ERRORS.large]: "logoErrorLarge"
     };
+    var SECTIONS = [
+      { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", fields: ["palette", "accent", "contrast"] },
+      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "density"] },
+      { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", fields: ["logo", "radius", "motion", "flyoutDots", "grabber"] },
+      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", fields: [] }
+    ];
+    var NATIVE_SWATCH = {
+      light: { bg: "#F4F4F3", card: "#FFFFFF", ink: "#1B1B1B", dim: "#6B6B6B", accent: "#4D6BFE" },
+      dark: { bg: "#17181A", card: "#232426", ink: "#F2F2F2", dim: "#A0A0A0", accent: "#6E8BFF" }
+    };
+    var NAV_ICONS = {
+      color: [
+        "M8 2.2c-2.6 3.2-4 5.2-4 7a4 4 0 0 0 8 0c0-1.8-1.4-3.8-4-7z"
+      ],
+      type: ["M3 4h10", "M8 4v9", "M6 13h4"],
+      ui: ["M2.5 4.5h11v7h-11z", "M2.5 7.5h11", "M5.5 4.5v7"],
+      data: ["M8 3v7", "M5 7.5L8 10.5l3-3", "M3 12.5h10"]
+    };
     function createAppearanceUi(React2, options) {
       const { store, t, locale } = options;
       const h = React2.createElement;
@@ -2640,7 +3646,21 @@ window.__ModuleLoader__.load({
         );
       }
       __name(SlidersIcon, "SlidersIcon");
-      function FontRow({ field, labelKey, presetKey, listId }) {
+      function NavIcon({ id, size = 16 }) {
+        return h("svg", {
+          viewBox: "0 0 16 16",
+          width: size,
+          height: size,
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.4,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          "aria-hidden": true
+        }, ...(NAV_ICONS[id] || []).map((d, index) => h("path", { key: index, d })));
+      }
+      __name(NavIcon, "NavIcon");
+      function FontRow({ field, labelKey, listId }) {
         const snapshot = useAppearanceSnapshot();
         const stored = snapshot.values[field];
         const [draft, setDraft] = React2.useState(null);
@@ -2722,6 +3742,224 @@ window.__ModuleLoader__.load({
         );
       }
       __name(SizeRow, "SizeRow");
+      function Segmented({ label, hint, value, options: options2, onChange, wide, disabled }) {
+        return h(
+          "div",
+          { className: "cx-settings-field" },
+          h(
+            "div",
+            { className: "cx-settings-field-head" },
+            h("span", { className: "cx-settings-label" }, label),
+            hint ? h("span", { className: "cx-settings-hint" }, hint) : null
+          ),
+          h(
+            "div",
+            { className: "cx-settings-seg" + (wide ? " is-wide" : ""), role: "radiogroup", "aria-label": label },
+            options2.map((option) => h("button", {
+              key: option.value,
+              type: "button",
+              role: "radio",
+              "aria-checked": value === option.value ? "true" : "false",
+              "aria-disabled": disabled ? "true" : void 0,
+              disabled: disabled === true,
+              className: "cx-settings-seg-item" + (value === option.value ? " is-on" : ""),
+              onClick: /* @__PURE__ */ __name(() => onChange(option.value), "onClick")
+            }, option.label))
+          )
+        );
+      }
+      __name(Segmented, "Segmented");
+      function Switch({ label, hint, checked, onChange }) {
+        return h(
+          "div",
+          { className: "cx-settings-field cx-settings-field-inline" },
+          h(
+            "div",
+            { className: "cx-settings-field-copy" },
+            h("span", { className: "cx-settings-label" }, label),
+            hint ? h("span", { className: "cx-settings-hint" }, hint) : null
+          ),
+          h("button", {
+            type: "button",
+            role: "switch",
+            "aria-checked": checked ? "true" : "false",
+            "aria-label": label,
+            className: "cx-settings-switch" + (checked ? " is-on" : ""),
+            onClick: /* @__PURE__ */ __name(() => onChange(!checked), "onClick")
+          }, h("span", { className: "cx-settings-switch-knob", "aria-hidden": true }))
+        );
+      }
+      __name(Switch, "Switch");
+      function PalettePicker() {
+        const snapshot = useAppearanceSnapshot();
+        const values = snapshot.values;
+        const accent = ACCENTS[values.accent] || ACCENTS.coral;
+        const cards = PALETTE_IDS.map((id) => {
+          const palette = PALETTES[id];
+          let swatch;
+          if (id === "native") {
+            swatch = NATIVE_SWATCH;
+          } else {
+            const layer = buildTokenLayer({ palette: id, accent: values.accent, contrast: values.contrast });
+            const pick = /* @__PURE__ */ __name((name, mode) => {
+              const pair = layer[name];
+              return pair ? pair[mode] : "transparent";
+            }, "pick");
+            swatch = {
+              light: {
+                bg: pick("--dsw-alias-bg-base", "light"),
+                card: pick("--dsw-alias-bg-layer-1", "light"),
+                ink: pick("--dsw-alias-label-primary", "light"),
+                dim: pick("--dsw-alias-label-tertiary", "light"),
+                accent: pick("--dsw-alias-state-business-primary", "light")
+              },
+              dark: {
+                bg: pick("--dsw-alias-bg-base", "dark"),
+                card: pick("--dsw-alias-bg-layer-1", "dark"),
+                ink: pick("--dsw-alias-label-primary", "dark"),
+                dim: pick("--dsw-alias-label-tertiary", "dark"),
+                accent: pick("--dsw-alias-state-business-primary", "dark")
+              }
+            };
+          }
+          return h(
+            "button",
+            {
+              key: id,
+              type: "button",
+              role: "radio",
+              "aria-checked": values.palette === id ? "true" : "false",
+              "aria-label": palette.label[localeKey()] || palette.label.zh,
+              className: "cx-settings-palette" + (values.palette === id ? " is-on" : ""),
+              onClick: /* @__PURE__ */ __name(() => store.update({ palette: id }), "onClick")
+            },
+            h(
+              "span",
+              { className: "cx-settings-palette-face" },
+              ["light", "dark"].map((mode) => h(
+                "span",
+                {
+                  key: mode,
+                  className: "cx-settings-palette-half is-" + mode,
+                  style: { background: swatch[mode].bg }
+                },
+                h(
+                  "span",
+                  { className: "cx-settings-palette-sheet", style: { background: swatch[mode].card } },
+                  h("i", { className: "cx-settings-palette-line", style: { background: swatch[mode].ink } }),
+                  h("i", { className: "cx-settings-palette-line is-dim", style: { background: swatch[mode].dim } })
+                ),
+                h("span", { className: "cx-settings-palette-dot", style: { background: swatch[mode].accent } })
+              ))
+            ),
+            h("span", { className: "cx-settings-palette-label" }, palette.label[localeKey()] || palette.label.zh),
+            h("span", { className: "cx-settings-palette-hint" }, palette.hint[localeKey()] || palette.hint.zh)
+          );
+        });
+        return h(
+          "div",
+          { className: "cx-settings-field" },
+          h(
+            "div",
+            { className: "cx-settings-field-head" },
+            h("span", { className: "cx-settings-label" }, t("paletteLabel")),
+            h("span", { className: "cx-settings-hint" }, t("paletteDesc"))
+          ),
+          h("div", { className: "cx-settings-palettes", role: "radiogroup", "aria-label": t("paletteLabel") }, ...cards)
+        );
+      }
+      __name(PalettePicker, "PalettePicker");
+      function localeKey() {
+        try {
+          const snapshot = typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : null;
+          const active = typeof snapshot?.active === "string" ? snapshot.active : "";
+          return /^en\b/i.test(active) ? "en" : "zh";
+        } catch (_error) {
+          return "zh";
+        }
+      }
+      __name(localeKey, "localeKey");
+      function AccentPicker() {
+        const snapshot = useAppearanceSnapshot();
+        const values = snapshot.values;
+        const disabled = values.palette === "native";
+        const chips = ACCENT_IDS.map((id) => {
+          const accent = ACCENTS[id];
+          const layer = buildTokenLayer({ palette: values.palette === "native" ? "paper" : values.palette, accent: id, contrast: values.contrast });
+          const dot = layer["--dsw-alias-state-business-primary"]?.light || "#E8583A";
+          return h(
+            "button",
+            {
+              key: id,
+              type: "button",
+              role: "radio",
+              "aria-checked": values.accent === id ? "true" : "false",
+              disabled,
+              className: "cx-settings-accent" + (values.accent === id && !disabled ? " is-on" : ""),
+              onClick: /* @__PURE__ */ __name(() => store.update({ accent: id }), "onClick")
+            },
+            h("span", { className: "cx-settings-accent-dot", style: { background: dot }, "aria-hidden": true }),
+            h("span", null, accent.label[localeKey()] || accent.label.zh)
+          );
+        });
+        return h(
+          "div",
+          { className: "cx-settings-field" },
+          h(
+            "div",
+            { className: "cx-settings-field-head" },
+            h("span", { className: "cx-settings-label" }, t("accentLabel")),
+            h("span", { className: "cx-settings-hint" }, t("accentDesc"))
+          ),
+          h("div", { className: "cx-settings-accents", role: "radiogroup", "aria-label": t("accentLabel") }, ...chips)
+        );
+      }
+      __name(AccentPicker, "AccentPicker");
+      function PreviewCard() {
+        const snapshot = useAppearanceSnapshot();
+        const logo = snapshot.values.logo;
+        return h(
+          "section",
+          { className: "cx-settings-card cx-settings-preview-card" },
+          h(
+            "div",
+            { className: "cx-settings-card-head" },
+            h(
+              "div",
+              null,
+              h("h3", { className: "cx-settings-card-title" }, t("previewTitleLive")),
+              h("p", { className: "cx-settings-card-desc" }, t("previewSubtitle"))
+            )
+          ),
+          h(
+            "div",
+            { className: "cx-settings-preview-window", "aria-hidden": true },
+            h(
+              "div",
+              { className: "cx-settings-preview-rail" },
+              logo === null ? h("span", { className: "cx-settings-preview-logo" }) : h("img", { className: "cx-settings-preview-logo", src: logo.dataUrl, alt: "" }),
+              h("span", { className: "cx-settings-preview-chip is-accent" }),
+              h("span", { className: "cx-settings-preview-chip" }),
+              h("span", { className: "cx-settings-preview-chip" })
+            ),
+            h(
+              "div",
+              { className: "cx-settings-preview-main" },
+              h("div", { className: "cx-settings-preview-title" }, t("previewSidebar")),
+              h("div", { className: "cx-settings-preview-msg is-user" }, t("previewUser")),
+              h("div", { className: "cx-settings-preview-msg is-assistant" }, t("previewAssistant")),
+              h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
+              h(
+                "div",
+                { className: "cx-settings-preview-composer" },
+                h("span", { className: "cx-settings-preview-placeholder" }, t("fontPlaceholder")),
+                h("span", { className: "cx-settings-preview-send" })
+              )
+            )
+          )
+        );
+      }
+      __name(PreviewCard, "PreviewCard");
       function LogoCard() {
         const snapshot = useAppearanceSnapshot();
         const logo = snapshot.values.logo;
@@ -2750,17 +3988,13 @@ window.__ModuleLoader__.load({
           inputRef.current?.click();
         }, "openPicker");
         return h(
-          "section",
-          { className: "cx-settings-card" },
+          "div",
+          { className: "cx-settings-block" },
           h(
             "div",
-            { className: "cx-settings-card-head" },
-            h(
-              "div",
-              null,
-              h("h3", { className: "cx-settings-card-title" }, t("logoTitle")),
-              h("p", { className: "cx-settings-card-desc" }, t("logoDesc"))
-            )
+            { className: "cx-settings-block-head" },
+            h("h4", { className: "cx-settings-block-title" }, t("logoTitle")),
+            h("p", { className: "cx-settings-block-desc" }, t("logoDesc"))
           ),
           h(
             "div",
@@ -2841,71 +4075,290 @@ window.__ModuleLoader__.load({
         );
       }
       __name(LogoCard, "LogoCard");
-      function FontCard() {
-        const snapshot = useAppearanceSnapshot();
-        const listIds = { text: "cx-font-text-list", code: "cx-font-code-list" };
+      function DataTools() {
+        const inputRef = React2.useRef(null);
+        const [status, setStatus] = React2.useState("");
+        const [statusKind, setStatusKind] = React2.useState("ok");
+        const download = /* @__PURE__ */ __name(() => {
+          try {
+            const text = serializeAppearance(store.getSnapshot().values);
+            const blob = new Blob([text], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement("a");
+            anchor.href = url;
+            anchor.download = "codex-style-appearance.json";
+            anchor.rel = "noopener";
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 0);
+            setStatusKind("ok");
+            setStatus(t("exportDone"));
+          } catch (_error) {
+            setStatusKind("error");
+            setStatus(t("importErrorShape"));
+          }
+        }, "download");
+        const importFile = /* @__PURE__ */ __name(async (file) => {
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const parsed = parseAppearanceImport(text);
+            if (parsed.ok === false) {
+              setStatusKind("error");
+              setStatus(t(parsed.error === "parse" ? "importErrorParse" : "importErrorShape"));
+              return;
+            }
+            store.replace(parsed.values);
+            setStatusKind("ok");
+            setStatus(t("importOk"));
+          } catch (_error) {
+            setStatusKind("error");
+            setStatus(t("importErrorShape"));
+          }
+        }, "importFile");
+        return h(
+          "div",
+          { className: "cx-settings-block" },
+          h(
+            "div",
+            { className: "cx-settings-block-head" },
+            h("h4", { className: "cx-settings-block-title" }, t("navData")),
+            h("p", { className: "cx-settings-block-desc" }, t("dataImportHint"))
+          ),
+          h(
+            "div",
+            { className: "cx-settings-actions" },
+            h("button", { type: "button", className: "cx-settings-btn", onClick: download }, t("dataExport")),
+            h("button", { type: "button", className: "cx-settings-btn", onClick: /* @__PURE__ */ __name(() => inputRef.current?.click(), "onClick") }, t("dataImport"))
+          ),
+          status ? h("p", { className: "cx-settings-note" + (statusKind === "error" ? " is-error" : ""), role: "status" }, status) : null,
+          h("input", {
+            ref: inputRef,
+            type: "file",
+            accept: "application/json,.json",
+            style: { display: "none" },
+            tabIndex: -1,
+            "aria-hidden": true,
+            onChange: /* @__PURE__ */ __name((event) => {
+              const input = event.currentTarget;
+              const file = input.files?.[0];
+              input.value = "";
+              void importFile(file);
+            }, "onChange")
+          })
+        );
+      }
+      __name(DataTools, "DataTools");
+      function SectionCard({ section, dirty, children }) {
+        const title = t(section.titleKey);
+        const body = children === void 0 ? [] : Array.isArray(children) ? children : [children];
         return h(
           "section",
-          { className: "cx-settings-card" },
+          { className: "cx-settings-card", id: "cx-settings-" + section.id, "data-section": section.id },
           h(
             "div",
             { className: "cx-settings-card-head" },
             h(
               "div",
               null,
-              h("h3", { className: "cx-settings-card-title" }, t("fontTitle")),
-              h("p", { className: "cx-settings-card-desc" }, t("fontDesc"))
+              h("h3", { className: "cx-settings-card-title" }, title),
+              h("p", { className: "cx-settings-card-desc" }, t(section.descKey))
+            ),
+            h(
+              "div",
+              { className: "cx-settings-card-tools" },
+              dirty > 0 ? h("span", { className: "cx-settings-badge" }, t("modifiedCount", { count: dirty })) : null,
+              dirty > 0 ? h("button", {
+                type: "button",
+                className: "cx-settings-btn cx-settings-btn-ghost",
+                onClick: /* @__PURE__ */ __name(() => {
+                  const patch = {};
+                  for (const field of section.fields) patch[field] = APPEARANCE_DEFAULTS[field];
+                  store.update(patch);
+                }, "onClick")
+              }, t("sectionReset")) : null
             )
           ),
+          ...body
+        );
+      }
+      __name(SectionCard, "SectionCard");
+      function AppearancePage() {
+        const snapshot = useAppearanceSnapshot();
+        useLocaleRevision();
+        const values = snapshot.values;
+        const rootRef = React2.useRef(null);
+        const [active, setActive] = React2.useState("color");
+        React2.useEffect(() => {
+          if (typeof IntersectionObserver !== "function") return void 0;
+          const root = rootRef.current;
+          if (!root || typeof root.querySelectorAll !== "function") return void 0;
+          const nodes = root.querySelectorAll("[data-section]");
+          if (nodes.length === 0) return void 0;
+          const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              const node = (
+                /** @type {HTMLElement} */
+                entry.target
+              );
+              const section = node?.dataset?.section;
+              if (entry.isIntersecting && typeof section === "string" && section) setActive(section);
+            }
+          }, { root: null, rootMargin: "-80px 0px -70% 0px", threshold: 0 });
+          for (const node of nodes) observer.observe(node);
+          return () => observer.disconnect();
+        }, []);
+        const dirtyOf = /* @__PURE__ */ __name((section) => section.fields.reduce((count, field) => {
+          const current = values[field];
+          const base = APPEARANCE_DEFAULTS[field];
+          if (Array.isArray(current) || Array.isArray(base) || current && typeof current === "object") {
+            return count + (JSON.stringify(current) === JSON.stringify(base) ? 0 : 1);
+          }
+          return count + (current === base ? 0 : 1);
+        }, 0), "dirtyOf");
+        const dirtyTotal = SECTIONS.reduce((count, section) => count + dirtyOf(section), 0);
+        const jump = /* @__PURE__ */ __name((id) => {
+          setActive(id);
+          const target = rootRef.current?.querySelector?.("[data-section='" + id + "']");
+          if (target && typeof target.scrollIntoView === "function") {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, "jump");
+        const nativeMode = values.palette === "native";
+        const colorSection = h(
+          SectionCard,
+          { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]) },
+          h(PalettePicker),
+          nativeMode ? h("p", { className: "cx-settings-note" }, t("nativeLimitedHint")) : null,
+          h(AccentPicker),
+          h(Segmented, {
+            label: t("contrastLabel"),
+            hint: t("contrastHint"),
+            disabled: nativeMode,
+            value: values.contrast,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ contrast: next }), "onChange"),
+            options: CONTRAST_IDS.map((id) => ({ value: id, label: t(id === "standard" ? "contrastStandard" : "contrastEnhanced") }))
+          })
+        );
+        const typeSection = h(
+          SectionCard,
+          { key: "type", section: SECTIONS[1], dirty: dirtyOf(SECTIONS[1]) },
           h(
             "datalist",
-            { id: listIds.text },
+            { id: "cx-font-text-list" },
             FONT_PRESETS.text.map((preset) => h("option", { key: preset.value, value: preset.value }, preset.label))
           ),
           h(
             "datalist",
-            { id: listIds.code },
+            { id: "cx-font-code-list" },
             FONT_PRESETS.code.map((preset) => h("option", { key: preset.value, value: preset.value }, preset.label))
           ),
-          h(FontRow, { field: "textFont", labelKey: "textFontLabel", presetKey: "text", listId: listIds.text }),
-          h(FontRow, { field: "codeFont", labelKey: "codeFontLabel", presetKey: "code", listId: listIds.code }),
+          h(FontRow, { field: "textFont", labelKey: "textFontLabel", listId: "cx-font-text-list" }),
+          h(FontRow, { field: "codeFont", labelKey: "codeFontLabel", listId: "cx-font-code-list" }),
           h(SizeRow, { role: "text", field: "textSize", labelKey: "sizeTextLabel" }),
           h(SizeRow, { role: "code", field: "codeSize", labelKey: "sizeCodeLabel" }),
-          h(
-            "div",
-            { className: "cx-settings-preview", "aria-hidden": true },
-            h("span", { className: "cx-settings-preview-title" }, t("previewTitle")),
-            h("span", { className: "cx-settings-preview-text" }, t("previewText")),
-            h("span", { className: "cx-settings-preview-code" }, t("previewCode"))
-          ),
-          snapshot.storageError ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError")) : null
+          h(Segmented, {
+            label: t("widthLabel"),
+            hint: t("widthHint"),
+            value: values.width,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ width: next }), "onChange"),
+            options: WIDTH_IDS.map((id) => ({ value: id, label: t(id === "auto" ? "widthAuto" : id === "narrow" ? "widthNarrow" : "widthWide") }))
+          }),
+          h(Segmented, {
+            label: t("densityLabel"),
+            hint: t("densityHint"),
+            value: values.density,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ density: next }), "onChange"),
+            options: DENSITY_IDS.map((id) => ({ value: id, label: t(id === "comfortable" ? "densityComfortable" : "densityCompact") }))
+          })
         );
-      }
-      __name(FontCard, "FontCard");
-      function AppearancePage() {
-        const snapshot = useAppearanceSnapshot();
-        useLocaleRevision();
+        const uiSection = h(
+          SectionCard,
+          { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]) },
+          h(LogoCard),
+          h(Segmented, {
+            label: t("radiusLabel"),
+            hint: t("radiusHint"),
+            value: values.radius,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ radius: next }), "onChange"),
+            options: RADIUS_IDS.map((id) => ({ value: id, label: t(id === "standard" ? "radiusStandard" : id === "sharp" ? "radiusSharp" : "radiusSoft") }))
+          }),
+          h(Segmented, {
+            label: t("motionLabel"),
+            hint: t("motionHint"),
+            value: values.motion,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ motion: next }), "onChange"),
+            options: MOTION_IDS.map((id) => ({ value: id, label: t(id === "full" ? "motionFull" : "motionReduced") }))
+          }),
+          h(Switch, {
+            label: t("flyoutDotsLabel"),
+            hint: t("flyoutDotsHint"),
+            checked: values.flyoutDots,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ flyoutDots: next }), "onChange")
+          }),
+          h(Switch, {
+            label: t("grabberLabel"),
+            hint: t("grabberHint"),
+            checked: values.grabber,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ grabber: next }), "onChange")
+          })
+        );
+        const dataSection = h(
+          SectionCard,
+          { key: "data", section: SECTIONS[3], dirty: dirtyOf(SECTIONS[3]) },
+          h(DataTools)
+        );
         return h(
           "div",
-          { className: OWN.settings, "data-codex-settings": "" },
+          { className: OWN.settings, "data-codex-settings": "", ref: rootRef },
           h(
             "header",
             { className: "cx-settings-head" },
             h("h2", null, t("title")),
             h("p", { className: "cx-settings-intro" }, t("intro"))
           ),
-          h(LogoCard),
-          h(FontCard),
           h(
-            "footer",
-            { className: "cx-settings-footer" },
-            h("p", { className: "cx-settings-footer-note" }, t("footerNote")),
-            h("button", {
-              type: "button",
-              className: "cx-settings-btn",
-              disabled: snapshot.values.logo === null && snapshot.values.textFont === "" && snapshot.values.codeFont === "" && snapshot.values.textSize === null && snapshot.values.codeSize === null,
-              onClick: /* @__PURE__ */ __name(() => store.reset(), "onClick")
-            }, t("footerReset"))
+            "div",
+            { className: "cx-settings-layout" },
+            h(
+              "nav",
+              { className: "cx-settings-nav", "aria-label": t("title") },
+              SECTIONS.map((section) => h(
+                "button",
+                {
+                  key: section.id,
+                  type: "button",
+                  className: "cx-settings-nav-item" + (active === section.id ? " is-on" : ""),
+                  "aria-current": active === section.id ? "true" : "false",
+                  onClick: /* @__PURE__ */ __name(() => jump(section.id), "onClick")
+                },
+                h(NavIcon, { id: section.id }),
+                h("span", null, t(section.navKey)),
+                dirtyOf(section) > 0 ? h("span", { className: "cx-settings-nav-dot", "aria-hidden": true }) : null
+              ))
+            ),
+            h(
+              "div",
+              { className: "cx-settings-main" },
+              h(PreviewCard),
+              colorSection,
+              typeSection,
+              uiSection,
+              dataSection,
+              snapshot.storageError ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError")) : null,
+              h(
+                "footer",
+                { className: "cx-settings-footer" },
+                h("p", { className: "cx-settings-footer-note" }, t("footerNote")),
+                h("button", {
+                  type: "button",
+                  className: "cx-settings-btn",
+                  disabled: dirtyTotal === 0,
+                  onClick: /* @__PURE__ */ __name(() => store.reset(), "onClick")
+                }, t("footerReset"))
+              )
+            )
           )
         );
       }
@@ -3028,9 +4481,13 @@ window.__ModuleLoader__.load({
       const t = makeTranslate(locale);
       const slots = serviceOf(ctx, "slots");
       const disposers = [];
+      disposers.push(installThemeTokens(ctx, store));
       const layer = installAppearanceLayer(store.getSnapshot().values);
       disposers.push(() => layer.dispose());
       disposers.push(store.subscribe(() => layer.set(store.getSnapshot().values)));
+      const chrome = installUiAttributes(store.getSnapshot().values);
+      disposers.push(() => chrome.dispose());
+      disposers.push(store.subscribe(() => chrome.set(store.getSnapshot().values)));
       disposers.push(insertStylesheet(appearancePanelCss()));
       const ui = createAppearanceUi(import_react.default, { store, t, locale });
       if (slots !== void 0 && slots !== null && typeof slots.inject === "function" && typeof slots.register === "function") {
@@ -3114,6 +4571,8 @@ window.__ModuleLoader__.load({
     // src/entry.js
     var INSTALLABLES = [
       { label: "font stack fix", install: /* @__PURE__ */ __name(() => insertStylesheet(fontCss()), "install") },
+      // 偏好层：动效减弱（手动 + prefers-reduced-motion），只压时长不改几何。
+      { label: "preferences", install: /* @__PURE__ */ __name(() => insertStylesheet(preferencesCss()), "install") },
       { label: "Codex icon rail", install: /* @__PURE__ */ __name(() => insertStylesheet(railCss()), "install") },
       {
         label: "composer resize",
@@ -3157,10 +4616,6 @@ window.__ModuleLoader__.load({
         // 宿主服务缺失时逐项跳过（fail-open），样式表仍挂载。
         label: "appearance settings",
         install: /* @__PURE__ */ __name((ctx) => installAppearance(ctx), "install")
-      },
-      {
-        label: "warm theme tokens",
-        install: /* @__PURE__ */ __name((ctx) => ctx.theme && typeof ctx.theme.overrideTokens === "function" ? ctx.theme.overrideTokens(SOURCE, TOKENS) : void 0, "install")
       }
     ];
     var EFFECT_LABEL = "codex-style: " + INSTALLABLES.map((x) => x.label).join(" + ");

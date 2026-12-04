@@ -9,6 +9,15 @@ import {
 import { FLYOUT } from "../src/styles/session-flyout.js";
 import { HANDLE } from "../src/styles/composer.js";
 import { railGate } from "../src/styles/rail.js";
+import {
+  ACCENTS,
+  CONTRAST_CONTRACT,
+  PALETTES,
+  buildTokenLayer,
+  isDefaultTheme,
+} from "../src/theme/palette.js";
+import { contrastRatio } from "../src/theme/color.js";
+import { TOKENS } from "../src/theme-tokens.js";
 /** Self-contained smoke test: node packages/codex-style/test/smoke.mjs (no deps).
  *
  * 2026-11-26 会诊后改造（arch-3/arch-4）：
@@ -211,6 +220,57 @@ else {
   else fail("cold host menu color leaked into the warm palette");
 }
 
+// 4b-3. 调色板派生契约（2026-12-04 配色改版）：
+//  ① 每套 palette × accent × contrast × 明暗都满足 CONTRAST_CONTRACT；
+//  ② 默认组合走 identity，逐字节等于原 TOKENS（既有外观零回归）；
+//  ③ native 模式只下发插件自有 --cx-* token（不覆盖宿主 alias）。
+{
+  const modes = ["light", "dark"];
+  let paletteFail = 0;
+  let pairs = 0;
+  const palettes = Object.keys(PALETTES).filter((id) => id !== "native");
+  for (const palette of palettes) {
+    for (const accent of Object.keys(ACCENTS)) {
+      for (const contrastMode of ["standard", "enhanced"]) {
+        const layer = buildTokenLayer({ palette, accent, contrast: contrastMode });
+        for (const [fg, bg, min, role] of CONTRAST_CONTRACT) {
+          for (const mode of modes) {
+            const need = role === "text" && contrastMode === "enhanced" ? min + 0.5 : min;
+            const ratio = contrastRatio(layer[fg][mode], layer[bg][mode]);
+            pairs++;
+            if (ratio < need - 1e-9) {
+              paletteFail++;
+              console.log(`  palette ${palette}/${accent}/${contrastMode} ${mode}: ${fg} on ${bg} = ${ratio.toFixed(2)} (< ${need})`);
+            }
+          }
+        }
+      }
+    }
+  }
+  if (paletteFail === 0) ok(`palette contrast contract: ${pairs} pairs across ${palettes.length} palettes × ${Object.keys(ACCENTS).length} accents × 2 contrast modes × 2 themes stay above their floors`);
+  else fail(`${paletteFail} palette contrast pairs below contract`);
+
+  const identity = buildTokenLayer({ palette: "paper", accent: "coral", contrast: "standard" });
+  const identical = Object.keys(TOKENS).every((name) => identity[name] && identity[name].light === TOKENS[name].light && identity[name].dark === TOKENS[name].dark);
+  if (identical && Object.keys(identity).length === Object.keys(TOKENS).length) ok("default theme is byte-identical to the verified token set (zero visual regression)");
+  else fail("default theme drifted from TOKENS (identity fast path broken)");
+
+  const native = buildTokenLayer({ palette: "native" });
+  const nativeKeys = Object.keys(native);
+  if (nativeKeys.length > 0 && nativeKeys.every((name) => name.startsWith("--cx-")) && nativeKeys.length === 7) {
+    ok("native mode ships plugin-only --cx-* tokens (7) and leaves every host alias untouched");
+  } else fail("native layer must contain exactly the 7 plugin --cx-* tokens, got: " + nativeKeys.join(", "));
+
+  /* 语义色不得随调色板变化（错误红/成功绿/警告黄是跨主题稳定的含义）。 */
+  const semanticNames = ["--dsw-alias-state-error-primary", "--dsw-alias-state-success-primary", "--dsw-alias-state-warn-secondary"];
+  const shifted = semanticNames.filter((name) => {
+    const layer = buildTokenLayer({ palette: "slate", accent: "indigo", contrast: "standard" });
+    return layer[name].light !== TOKENS[name].light || layer[name].dark !== TOKENS[name].dark;
+  });
+  if (shifted.length === 0) ok("semantic colors (error/success/warning) stay fixed across palettes");
+  else fail("semantic tokens were recolored by the palette transform: " + shifted.join(", "));
+}
+
 // 4c. OWN_VARS 登记契约（**双向**）：
 //  正向 src 内出现的全部 --cx-* 字面量必须在 OWN_VARS 登记（防命名漂移）；
 //  反向 OWN_VARS 每条都必须在 src 里真的被使用（防死条目——v1.10.6 移除
@@ -251,9 +311,10 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const flyoutSheets = byMarker(FLYOUT.root + " {");
   const appearanceSheets = byMarker("cx-settings-card {");
   const appearanceLayerSheets = byMarker("codex-style appearance layer");
-  if (createdStyles.length === 9) ok("nine stylesheets registered (font-fix + rail + composer + conversation-card + sidebar-levels + panel-switch + session-flyout + appearance-panel + appearance layer)");
-  else fail("expected 9 stylesheets, got " + createdStyles.length);
-  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets], ["session-flyout", flyoutSheets], ["appearance", appearanceSheets], ["appearance-layer", appearanceLayerSheets]]) {
+  const preferencesSheets = byMarker("codex-style preferences: reduced motion");
+  if (createdStyles.length === 10) ok("ten stylesheets registered (font-fix + preferences + rail + composer + conversation-card + sidebar-levels + panel-switch + session-flyout + appearance-panel + appearance layer)");
+  else fail("expected 10 stylesheets, got " + createdStyles.length);
+  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets], ["session-flyout", flyoutSheets], ["appearance", appearanceSheets], ["appearance-layer", appearanceLayerSheets], ["preferences", preferencesSheets]]) {
     if (list.length === 1) ok(`stylesheet '${name}' present exactly once`);
     else fail(`stylesheet '${name}' count = ${list.length} (expected 1)`);
   }

@@ -12,8 +12,6 @@
  *  - 销毁链异常隔离：逐个 disposer 单独 try/catch，全部释放后统一抛出
  *    收集的异常（一个 disposer 抛错不得中断其余释放）。
  * ========================================================================== */
-import { SOURCE } from "./dom-contract.js";
-import { TOKENS } from "./theme-tokens.js";
 import { insertStylesheet } from "./stylesheet.js";
 import { railCss } from "./styles/rail.js";
 import { fontCss } from "./styles/fonts.js";
@@ -22,6 +20,7 @@ import { cardCss } from "./styles/conversation-card.js";
 import { sidebarLevelsCss } from "./styles/sidebar-levels.js";
 import { panelSwitchCss } from "./styles/panel-switch.js";
 import { sessionFlyoutCss } from "./styles/session-flyout.js";
+import { preferencesCss } from "./styles/preferences.js";
 import { installComposerResize } from "./features/composer-resize.js";
 import { installPanelSwitchGuard } from "./features/panel-switch.js";
 import { installSessionFlyout } from "./features/session-flyout.js";
@@ -33,6 +32,8 @@ import { installAppearance } from "./settings/register.js";
  */
 const INSTALLABLES = [
   { label: "font stack fix", install: () => insertStylesheet(fontCss()) },
+  // 偏好层：动效减弱（手动 + prefers-reduced-motion），只压时长不改几何。
+  { label: "preferences", install: () => insertStylesheet(preferencesCss()) },
   { label: "Codex icon rail", install: () => insertStylesheet(railCss()) },
   {
     label: "composer resize",
@@ -76,13 +77,6 @@ const INSTALLABLES = [
     // 宿主服务缺失时逐项跳过（fail-open），样式表仍挂载。
     label: "appearance settings",
     install: (ctx) => installAppearance(ctx),
-  },
-  {
-    label: "warm theme tokens",
-    install: (ctx) =>
-      ctx.theme && typeof ctx.theme.overrideTokens === "function"
-        ? ctx.theme.overrideTokens(SOURCE, TOKENS)
-        : undefined,
   },
 ];
 

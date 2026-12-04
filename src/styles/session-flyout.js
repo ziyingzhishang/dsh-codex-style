@@ -148,5 +148,12 @@ export function sessionFlyoutCss() {
     "  " + F.root + " { animation: none !important; }",
     "  " + F.statusDot + " { animation: none !important; }",
     "}",
+    // ---- 偏好：状态指示点开关（默认开；关闭时整槽隐藏，标题槽宽不变） ----
+    'body[data-cx-flyout-dots="off"] ' + F.status + " { display: none; }",
+    // ---- 偏好：紧凑密度（行高 32→28、上下内边距 3→2、组间距收紧） ----
+    'body[data-cx-density="compact"] ' + F.row + " { min-height: 28px; padding: 2px 10px; }",
+    'body[data-cx-density="compact"] ' + F.head + " { padding: 4px 10px 3px; }",
+    'body[data-cx-density="compact"] ' + F.groupHead + " { padding: 3px 10px 1px; }",
+    'body[data-cx-density="compact"] ' + F.group + " + " + F.group + " { margin-top: 1px; }",
   ].join("\n");
 }
