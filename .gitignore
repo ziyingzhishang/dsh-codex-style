@@ -1,1 +1,22 @@
+# 依赖
 node_modules/
+
+# 构建产物（client.js 是产物但随仓库提交，便于直接 link 使用；此处仅忽略临时构建目录）
+dist/
+build/
+
+# 系统文件
+.DS_Store
+
+# 日志
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 环境变量
+.env
+.env.*
+
+# 临时目录
+.tmp/
+.temp/
