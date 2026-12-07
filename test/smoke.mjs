@@ -50,7 +50,9 @@ for (const f of ["package.json", "locale/en.json", "locale/zh.json"]) {
   try { JSON.parse(readFileSync(`${PKG_DIR}/${f}`, "utf8")); ok(`JSON ${f}`); } catch (e) { fail(`JSON ${f}: ${e.message}`); }
 }
 const patchText = readFileSync(`${PKG_DIR}/cordis.patch.yml`, "utf8");
-if (/- insert:\s*\n\s*- id: codex-style\s*\n\s*name: ['"]?@local\/codex-style['"]?/.test(patchText)) ok("cordis.patch.yml row id/name");
+// 行 name 必须与 package.json 的 name 一致（安装后组合包按它解析模块），此处由包名派生断言。
+const pkgNamePattern = pkg.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+if (new RegExp(`- insert:\\s*\\n\\s*- id: codex-style\\s*\\n\\s*name: ['"]?${pkgNamePattern}['"]?`).test(patchText)) ok("cordis.patch.yml row id/name");
 else fail("cordis.patch.yml shape: " + patchText);
 
 // 2. manifest checks
@@ -1011,7 +1013,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   for (const expected of [
     "settings.section:codex-style",
     "settings.section.icon:codex-style",
-    "plugins.bundle.config:@local/codex-style",
+    "plugins.bundle.config:@ziyingzhishang/dsh-codex-style",
     "sidebar.footer.action:codex-appearance",
   ]) {
     if (ids.includes(expected)) ok("appearance slot registered: " + expected);
@@ -1051,7 +1053,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     const fallbackProps = fallbackEntry && typeof fallbackEntry.options.inject === "function" ? fallbackEntry.options.inject() : {};
     if (typeof fallbackProps.openSettings === "function") {
       fallbackProps.openSettings();
-      if (fallbacks.length === 1 && fallbacks[0] === "@local/codex-style") ok("missing settings command falls back to the plugin page with the bundle key");
+      if (fallbacks.length === 1 && fallbacks[0] === "@ziyingzhishang/dsh-codex-style") ok("missing settings command falls back to the plugin page with the bundle key");
       else fail("fallback did not open the plugin page: " + JSON.stringify(fallbacks));
     } else fail("fallback entry missing openSettings");
     const fallbackCleanup = fallbackCtx.run();

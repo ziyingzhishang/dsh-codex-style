@@ -26,7 +26,7 @@ export function cardCss() {
   // 唯一门控：结构签名失配 ⇒ 整块规则失效 ⇒ 回退原生贴边布局
   const gate = F.frame + ":has(> " + F.centerCol + " > " + F.mainPanel + ")";
   return [
-    "/* ===== @local/codex-style \u00b7 \u4f1a\u8bdd\u533a\u5185\u5bb9\u5361\uff08\u96f6\u5916\u8fb9\u8ddd\u8d34\u8fb9\uff0c\u5355\u95e8\u63a7\uff0c\u5931\u914d\u56de\u9000\uff09 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 \u4f1a\u8bdd\u533a\u5185\u5bb9\u5361\uff08\u96f6\u5916\u8fb9\u8ddd\u8d34\u8fb9\uff0c\u5355\u95e8\u63a7\uff0c\u5931\u914d\u56de\u9000\uff09 ===== */",
     "@supports selector(:has(*)) and selector(&) {",
     gate + " {",
     // centerCol = 地表衬垫：只在圆角弧口露出地表材质（无外边距/内边距）

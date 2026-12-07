@@ -64,7 +64,7 @@
 </head>
 <body>
 <div class="wrap">
-  <span class="pill">@local/codex-style · 性能取证</span>
+  <span class="pill">@ziyingzhishang/dsh-codex-style · 性能取证</span>
   <h1>交互卡顿取证：强制布局微基准</h1>
   <p class="muted">把「开启插件交互卡顿」的两个根因假设变成可复现的数字。
      两组 A/B 基准复现的是<b>机制级差异</b>（每帧强制布局次数）；绝对值随机器浮动，倍率关系稳定。</p>
@@ -126,7 +126,7 @@
         ② 鼠标在输入框区域画圈移动 5 秒 → ③ 拖拽输入框上沿调高 3 次 →
         ④ 流式输出进行中再画圈移动 5 秒。</li>
       <li><b>录制</b>：DevTools → Performance → Record；跑完手势停止。保存 trace。</li>
-      <li><b>对照</b>：Plugins 面板禁用 <code>@local/codex-style</code> → ⌘R → 同手势再录一遍。</li>
+      <li><b>对照</b>：Plugins 面板禁用 <code>@ziyingzhishang/dsh-codex-style</code> → ⌘R → 同手势再录一遍。</li>
       <li><b>看四个指标</b>：Main 脚本占比、Layout 次数与耗时、
         “Forced reflow” 警告条数、FPS 曲线掉帧谷。</li>
     </ol>

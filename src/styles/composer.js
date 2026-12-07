@@ -34,7 +34,7 @@ export function composerCss() {
   const gate = COMPOSER.card + ":has(" + COMPOSER.scroll + " " + COMPOSER.input + ")";
   const minH = "calc(3 * (24px + var(--dsh-content-font-delta, 0px)) + 12px)";
   return [
-    "/* ===== @local/codex-style \u00b7 \u8f93\u5165\u6846 3 \u884c\u9ed8\u8ba4 + \u4e0a\u6cbf\u62d6\u62fd + 40vh \u5c01\u9876\uff08\u5355\u95e8\u63a7\u5d4c\u5957\uff09 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 \u8f93\u5165\u6846 3 \u884c\u9ed8\u8ba4 + \u4e0a\u6cbf\u62d6\u62fd + 40vh \u5c01\u9876\uff08\u5355\u95e8\u63a7\u5d4c\u5957\uff09 ===== */",
     // 探测组合（arch-6）：:has() 与 CSS 嵌套（selector(&)）都可用才生效——
     // 只探 :has() 会让 Safari 15.4-17.1 等「有 :has 无嵌套」引擎半生效错乱。
     "@supports selector(:has(*)) and selector(&) {",

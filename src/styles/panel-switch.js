@@ -29,7 +29,7 @@ import { APPFRAME as F, OWN } from "../dom-contract.js";
 export function panelSwitchCss() {
   const gate = F.frame + ":has(> " + F.centerCol + " > " + F.mainPanel + ")";
   return [
-    "/* ===== @local/codex-style \u00b7 \u9762\u677f\u5207\u6362\u77ac\u79fb\uff08\u5355\u95e8\u63a7\uff0c\u5931\u914d\u56de\u9000\u5bbf\u4e3b\u7f13\u52a8\uff09 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 \u9762\u677f\u5207\u6362\u77ac\u79fb\uff08\u5355\u95e8\u63a7\uff0c\u5931\u914d\u56de\u9000\u5bbf\u4e3b\u7f13\u52a8\uff09 ===== */",
     "@supports selector(:has(*)) and selector(&) {",
     gate + " {",
     // 只在 features/panel-switch.js 打标期间生效；!important 因为要盖过

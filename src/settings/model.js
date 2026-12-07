@@ -215,8 +215,8 @@ export function appearanceLayerCss(values) {
   if (radius) {
     for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
   }
-  if (body.length === 0) return "/* @local/codex-style appearance layer (empty) */";
-  return ["/* @local/codex-style appearance layer */", "body {", ...body, "}"].join("\n");
+  if (body.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
+  return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", "body {", ...body, "}"].join("\n");
 }
 
 /**

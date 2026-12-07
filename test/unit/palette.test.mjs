@@ -192,7 +192,7 @@ check("contrast is symmetric", Math.abs(contrastRatio("#191712", "#F4F2EC") - co
   const store = createAppearanceStore({ storage: memory() });
   const dispose = installThemeTokens({ theme }, store);
   check("initial install applies exactly one token layer", calls.length === 1 && Object.keys(calls[0].layer).length === Object.keys(TOKENS).length);
-  check("layer is registered under the plugin source id", calls[0].source === "@local/codex-style", calls[0].source);
+  check("layer is registered under the plugin source id", calls[0].source === "@ziyingzhishang/dsh-codex-style", calls[0].source);
 
   store.update({ palette: "slate" });
   check("palette change re-registers the layer (hot swap)", calls.length === 2 && calls[1].layer["--dsw-alias-bg-base"].light !== TOKENS["--dsw-alias-bg-base"].light);

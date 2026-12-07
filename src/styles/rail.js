@@ -59,7 +59,7 @@ export function railCss() {
     .map((s) => "&" + S.collapsed + ":not(" + S.fading + ") " + s + ":hover::after")
     .join(", ");
   return [
-    "/* ===== @local/codex-style \u00b7 Codex \u5f0f\u56fe\u6807\u8f68\uff08\u5355\u95e8\u63a7\u7ed3\u6784\u7b7e\u540d\u81ea\u68c0\uff0c\u5931\u914d\u81ea\u52a8\u6574\u4f53\u56de\u9000\uff09 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 Codex \u5f0f\u56fe\u6807\u8f68\uff08\u5355\u95e8\u63a7\u7ed3\u6784\u7b7e\u540d\u81ea\u68c0\uff0c\u5931\u914d\u81ea\u52a8\u6574\u4f53\u56de\u9000\uff09 ===== */",
     // 轨内容纵向接力关键帧（单行形式：嵌套展开器按整行跳过 @keyframes）
     "@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 42px)); } }",
     "@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 42px)); } }",

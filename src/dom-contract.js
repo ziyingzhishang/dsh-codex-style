@@ -12,7 +12,7 @@
  * ========================================================================== */
 
 /** 插件身份（主题覆盖层 origin 与 data-plugin 标记）。 */
-export const SOURCE = "@local/codex-style";
+export const SOURCE = "@ziyingzhishang/dsh-codex-style";
 
 /**
  * 侧栏（dsh-client-ui-sidebar）类名哈希前缀。

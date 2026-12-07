@@ -1,7 +1,6 @@
 {
-  "name": "@local/codex-style",
-  "version": "1.13.0",
-  "private": true,
+  "name": "@ziyingzhishang/dsh-codex-style",
+  "version": "1.14.0",
   "description": "Codex-style look for the DeepSeek Harness Web UI: warm theme layer (cream canvas, white cards, warm hairline borders, ink labels, coral accent in light and dark), a Codex-style icon rail, and a tabbed appearance settings page for a custom sidebar logo plus interface/code fonts and sizes",
   "type": "module",
   "license": "MIT",
@@ -38,7 +37,9 @@
     "check": "node scripts/build.mjs --check",
     "typecheck": "tsc -p jsconfig.json",
     "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node test/unit/session-flyout.test.mjs && node test/unit/appearance-settings.test.mjs && node test/unit/settings-tabs.test.mjs && node test/unit/palette.test.mjs && node scripts/check-nesting-equivalence.mjs",
-    "audit:host": "node scripts/audit-host-contract.mjs"
+    "audit:host": "node scripts/audit-host-contract.mjs",
+    "prepublishOnly": "npm run build && npm run test",
+    "pack:check": "npm run build && npm pack --dry-run"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
@@ -56,5 +57,8 @@
         "@deepseek-ai/dsh-client-ui-theme"
       ]
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

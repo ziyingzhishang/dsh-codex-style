@@ -16,7 +16,7 @@
 /** @returns {string} 字体栈样式表全文。 */
 export function fontCss() {
   return [
-    "/* ===== @local/codex-style \u00b7 \u5b57\u4f53\u6808\uff08\u897f\u6587/\u4e2d\u6587\u914d\u5bf9 \u00b7 \u8bbe\u7f6e\u4f18\u5148\uff09 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 \u5b57\u4f53\u6808\uff08\u897f\u6587/\u4e2d\u6587\u914d\u5bf9 \u00b7 \u8bbe\u7f6e\u4f18\u5148\uff09 ===== */",
     "body {",
     "  /* \u9ed8\u8ba4\u914d\u5bf9\u6808\uff1a\u897f\u6587\u5728\u524d\uff08SF Pro / Segoe UI\uff09\uff0c\u4e2d\u6587\u5728\u540e\uff08\u82f9\u65b9 / \u96c5\u9ed1\uff09 */",
     "  --cx-font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;",

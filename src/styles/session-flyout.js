@@ -79,7 +79,7 @@ export const FLYOUT = {
 export function sessionFlyoutCss() {
   const F = FLYOUT;
   return [
-    "/* ===== @local/codex-style \u00b7 \u6700\u8fd1\u4f1a\u8bdd\u6d6e\u5c42\uff08rail \u56fe\u6807\u60ac\u505c\u5feb\u901f\u5207\u6362\uff09 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 \u6700\u8fd1\u4f1a\u8bdd\u6d6e\u5c42\uff08rail \u56fe\u6807\u60ac\u505c\u5feb\u901f\u5207\u6362\uff09 ===== */",
     // 浮层打开期间让位宿主 Tooltip：宿主「新会话」按钮自带 500ms Tooltip，
     // 与本浮层同一位置（轨右），不撤就会双层叠字（2026-11-27 双浮层修正在
     // 轨内浮层的同名约定，此处沿用到 body 级浮层）。

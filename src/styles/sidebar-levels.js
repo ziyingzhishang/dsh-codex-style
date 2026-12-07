@@ -37,7 +37,7 @@ export function sidebarLevelsCss() {
   const gate = F.frame + ":not(" + FA.sidebarDrawer + "):has(> " + F.sidebarCol + " " + S.root + ")";
   const plat = "html:not(" + S.windowsTitlebar + ") &";
   return [
-    "/* ===== @local/codex-style \u00b7 \u4e24\u7ea7\u4fa7\u680f\uff08\u56fe\u6807\u8f68\u5e38\u9a7b\uff0c\u53ea\u6536\u5de5\u4f5c\u533a\uff0c\u5355\u95e8\u63a7\uff09 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 \u4e24\u7ea7\u4fa7\u680f\uff08\u56fe\u6807\u8f68\u5e38\u9a7b\uff0c\u53ea\u6536\u5de5\u4f5c\u533a\uff0c\u5355\u95e8\u63a7\uff09 ===== */",
     "@supports selector(:has(*)) and selector(&) {",
     gate + " {",
     // 轨道最小 56px（2026-11-29 图标闪烁根因修复，全态声明）：

@@ -17,7 +17,7 @@ export function appearancePanelCss() {
   const entry = "." + OWN.settingsEntry;
   const brand = "." + OWN.brandImage;
   return [
-    "/* ===== @local/codex-style · 外观设置面板 ===== */",
+    "/* ===== @ziyingzhishang/dsh-codex-style · 外观设置面板 ===== */",
     root + " {",
     "  display: block;",
     "  color: var(--dsw-alias-label-primary);",

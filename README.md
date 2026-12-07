@@ -1,6 +1,59 @@
 # dsh-codex-style
 
-给 **DeepSeek Harness**（DSH）Web 界面换上 Codex 风格外观的插件：暖色主题层 + 图标轨道（icon rail）+ 分页式外观设置页。
+[![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
+[![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
+
+给 **DeepSeek Harness**（DSH）Web / 桌面界面换上 Codex 风格外观的插件：暖色主题层 + 左侧图标轨道（icon rail）+ 分页式外观设置页。
+
+> 注意：npm 上另有一个**不同作者**的包 `dsh-codex-style`（与本插件无关）。请认准 `@ziyingzhishang/` 前缀。
+
+## 安装
+
+在 DSH 中安装（推荐，桌面版 / Web 版通用）：
+
+1. 打开 DSH，进入左侧「**插件**」页；
+2. 点「**添加插件**」，在输入框里填包名 `@ziyingzhishang/dsh-codex-style`，点「**安装**」；
+3. 安装完成后点「**立即启用**」（或到「组合包」页把本插件的开关打开）；
+4. 若提示需要重启，刷新网页（⌘R）或重启 DSH 桌面应用。
+
+命令行安装（等价，适合自动化）：
+
+```bash
+dsh plugin --profile desktop add @ziyingzhishang/dsh-codex-style@latest
+```
+
+> 「添加插件」对话框里填的就是 `dsh plugin add` 后面那一段包名；带 `@latest` 表示装最新正式版。
+
+安装后：**设置 → 外观**（或侧栏底部的外观按钮）打开设置页，分「配色 / 排版 / 界面 / 数据」四页。
+
+## 更新
+
+之后本插件每次发版，**只需要在 DSH 里点一下「更新」**：
+
+1. 打开「插件」页 → 点开 `@ziyingzhishang/dsh-codex-style` 组合包；
+2. 底部「**版本**」区块会显示当前版本与可更新版本，点「**更新到 x.y.z**」；
+3. 若提示需要重启，刷新网页或重启应用即生效。
+
+命令行更新（等价）：
+
+```bash
+dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
+```
+
+> 「版本」区块只对**从 npm 注册表安装**的版本出现（推荐路径）。若你是用本地路径 / Git / 压缩包安装的开发版，请改用上面的安装命令重装一次。
+
+## 卸载
+
+- GUI：插件页 → 组合包详情 →「移除」；
+- 命令行：`dsh plugin --profile desktop remove @ziyingzhishang/dsh-codex-style`。
+
+卸载后可随时按「安装」一节重新装回，外观设置（配色 / 字体 / 密度等）保存在本机，不会因卸载丢失。
+
+## 兼容性
+
+- 面向 **DSH 0.2.x** Web 客户端（桌面版与 Web 版均可用），当前在 0.2.2 系列上验证；
+- 布局规则整体挂在宿主 DOM 的**结构签名**下：DSH 升级导致结构失配时，布局类规则整体失效并**自动回退到原生布局**，主题层与图标轨道互不影响，不会把界面弄坏；
+- 目前只在 macOS 真机验证过，Windows / Linux 未验证；如遇布局异常，先禁用插件回退原生外观即可。
 
 ## 特性
 
@@ -25,29 +78,25 @@
 - 自定义侧栏 Logo、界面字体 / 等宽字体 / 字号
 - 数据区支持外观配置导出 / 导入 JSON，每个分区可单独恢复默认
 
-## 安装
+## 开发
 
-本插件以「本地包」方式挂进 DSH 的 profile：
+```bash
+npm install
+npm run build       # esbuild 打包 src/ → client.js
+npm run check       # 只校验产物是否与源码同步（CI 用）
+npm run typecheck   # tsc -p jsconfig.json（checkJs，无 emit）
+npm test            # typecheck + smoke + 单测 + 嵌套等价性校验
+npm run audit:host  # 体检上游 DOM 契约（宿主要素/变量是否仍存在）
+```
+
+本地调试时可用 profile 的 link 安装方式（开发用，不是发布路径）：
 
 ```bash
 cd ~/.dsh/profiles/<你的 profile>     # 例如 desktop
 pnpm add link:/绝对路径/dsh-codex-style
 ```
 
-然后把 `@local/codex-style` 加进该 profile 的插件启用列表，重启 DSH 生效。
-
-> 插件声明在 `package.json` 的 `dsh` 字段里：`bundle.patch` 指向 `cordis.patch.yml`（宿主侧空实现），`client` 段声明它是 Web 客户端插件并依赖 `@deepseek-ai/dsh-client-ui-theme`。
-
-## 开发
-
-```bash
-pnpm install
-pnpm build          # esbuild 打包 src/ → client.js
-pnpm check          # 只校验产物是否与源码同步（CI 用）
-pnpm typecheck      # tsc -p jsconfig.json（checkJs，无 emit）
-pnpm test           # typecheck + smoke + 单测 + 嵌套等价性校验
-pnpm audit:host     # 体检上游 DOM 契约（宿主要素/变量是否仍存在）
-```
+然后把 `@ziyingzhishang/dsh-codex-style` 加进该 profile 的插件启用列表，重启 DSH 生效。**正式发版前请移除 link 安装，改用注册表版本，否则「版本」区块不会出现。**
 
 ### 目录结构
 
@@ -71,13 +120,24 @@ test/
                          appearance-settings / settings-tabs / palette）
   nesting-baseline.json  嵌套基线
 bench/                   卡顿基准（HTML + 结果记录）
+docs/                    发布清单（releasing.md）与验证取证件
 ```
+
+### 发版
+
+见 [docs/releasing.md](docs/releasing.md)。摘要：`npm version patch|minor|major` → `npm publish`（`prepublishOnly` 会自动跑构建与全量测试）→ 打 tag → 用户在 DSH 插件页点「更新」。
 
 ## 维护须知
 
-DSH 升级会重构侧栏 DOM：类名哈希按文件路径稳定，但嵌套结构可能变化。因此**布局规则整体挂在 `:has()` 结构签名下** —— 结构一旦失配，全部规则失效、完整回退到宿主原生布局，避免「半生效」的错乱。改动布局时请同步更新 `test/nesting-baseline.json` 并跑 `pnpm test`。
+DSH 升级会重构侧栏 DOM：类名哈希按文件路径稳定，但嵌套结构可能变化。因此**布局规则整体挂在 `:has()` 结构签名下** —— 结构一旦失配，全部规则失效、完整回退到宿主原生布局，避免「半生效」的错乱。改动布局时请同步更新 `test/nesting-baseline.json` 并跑 `npm test`。
 
 文件 / 文档预览的 `--dsw-font` / `--dsw-font-mono` 在宿主侧可能未定义，`src/styles/fonts.js` 会补齐定义；官方修复后该块可整块删除。
+
+## 版本与发布
+
+- 包名 `@ziyingzhishang/dsh-codex-style`，从 **1.14.0** 起以 npm 正式包发布；
+- 发布为稳定版（不带 `-rc` 等预发布后缀），DSH 的「更新」只提供非预发布的最新版本；
+- `cordis.patch.yml` 中的插件行 `name` 必须等于 `package.json` 的 `name`（安装后组合包按它解析模块），`npm test` 会校验两者一致。
 
 ## 许可
 

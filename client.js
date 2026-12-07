@@ -1,10 +1,10 @@
 /* ==========================================================================
- * @local/codex-style@1.13.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.14.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"3798a84c7e098f3b063955bfb96b9985802669f0c0409bac0f47879838226996","src/entry.js":"2b2171536f20a32c0eabdda63b94ef858d0e4d7fc57649c561edadcd70e4c907","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"eb73a4dd6755c1cb887b9c995214d26b382e72d5a6dc8ba1837d80df4a6bb374","src/settings/copy.js":"f6498ac564f677bde41367a656b7b532186d948d564e7b7c5018085419ae80b2","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"0ad5c0857ee33f361a76a93a14c8c15b4ee4faf8f7d290f043dfd7b998c9f8dc","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"de098bdd16627242a5bb00725be6b4c6b577ed816922e25d0f6088026a7db291","src/settings/ui.js":"e2cd4a764bae3fefcb6dfac3eb790190229c6db32bc298cb39c58483aab5ee31","src/styles/appearance-panel.js":"67d2ad566a80621b7f2b0a67d445d7c21fbf8768d59d16b6c2a97bbfbe4b8d01","src/styles/composer.js":"e5249765f7c501cb006f5c099e90042f5c0033e845105770bf6eb49a90abef55","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"745d377a6f8a5307a0a32ff1db129954a84b69ef6fc22220bfd1ce9da020d4df","src/styles/session-flyout.js":"50fe84f931ad771f1f2a03de4bb7e1019806c98eff20ddba11da7e371c78d613","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"f61ac7e84134e633ea9c98fa8bd659c57deb16b574f14f7f78b17b62ed447e44","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"b4a71228d8484a4c54247c705c8a6f86ec48be76002b0a54cb36056d3e530c1c","src/entry.js":"2b2171536f20a32c0eabdda63b94ef858d0e4d7fc57649c561edadcd70e4c907","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"eb73a4dd6755c1cb887b9c995214d26b382e72d5a6dc8ba1837d80df4a6bb374","src/settings/copy.js":"f6498ac564f677bde41367a656b7b532186d948d564e7b7c5018085419ae80b2","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"c7d940a27aab4ad5327b3bbec1b857cc4242b51957b63838c91e32694ff9d22a","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"de098bdd16627242a5bb00725be6b4c6b577ed816922e25d0f6088026a7db291","src/settings/ui.js":"e2cd4a764bae3fefcb6dfac3eb790190229c6db32bc298cb39c58483aab5ee31","src/styles/appearance-panel.js":"c5c2606c4a4679377b8f0e5b3ec616d28dd17c59a3e10947c7d393e6ec2ff0e9","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"208625721013efeb39fe52266db17ed0487402edf70bdb28a6566f56801585b3","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"a7525e2c1ca19e73385cc3e49df69ab678aaae0cf6435c9ca41103aecc77ad04","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"f61ac7e84134e633ea9c98fa8bd659c57deb16b574f14f7f78b17b62ed447e44","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
-  id: "@local/codex-style",
+  id: "@ziyingzhishang/dsh-codex-style",
   factory(require) {
     var module = { exports: {} };
     var exports = module.exports;
@@ -46,7 +46,7 @@ window.__ModuleLoader__.load({
     module.exports = __toCommonJS(entry_exports);
 
     // src/dom-contract.js
-    var SOURCE = "@local/codex-style";
+    var SOURCE = "@ziyingzhishang/dsh-codex-style";
     var SIDEBAR = {
       root: ".kB3qhq_root",
       collapsed: ".kB3qhq_collapsed",
@@ -231,7 +231,7 @@ window.__ModuleLoader__.load({
       const tipAfterSel = tipAll.map((s) => "& " + s + ":hover::after").join(", ");
       const tipSuppressSel = tipHostGated.map((s) => "&" + SIDEBAR.collapsed + ":not(" + SIDEBAR.fading + ") " + s + ":hover::after").join(", ");
       return [
-        "/* ===== @local/codex-style \xB7 Codex \u5F0F\u56FE\u6807\u8F68\uFF08\u5355\u95E8\u63A7\u7ED3\u6784\u7B7E\u540D\u81EA\u68C0\uFF0C\u5931\u914D\u81EA\u52A8\u6574\u4F53\u56DE\u9000\uFF09 ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 Codex \u5F0F\u56FE\u6807\u8F68\uFF08\u5355\u95E8\u63A7\u7ED3\u6784\u7B7E\u540D\u81EA\u68C0\uFF0C\u5931\u914D\u81EA\u52A8\u6574\u4F53\u56DE\u9000\uFF09 ===== */",
         // 轨内容纵向接力关键帧（单行形式：嵌套展开器按整行跳过 @keyframes）
         "@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 42px)); } }",
         "@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 42px)); } }",
@@ -481,7 +481,7 @@ window.__ModuleLoader__.load({
     // src/styles/fonts.js
     function fontCss() {
       return [
-        "/* ===== @local/codex-style \xB7 \u5B57\u4F53\u6808\uFF08\u897F\u6587/\u4E2D\u6587\u914D\u5BF9 \xB7 \u8BBE\u7F6E\u4F18\u5148\uFF09 ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u5B57\u4F53\u6808\uFF08\u897F\u6587/\u4E2D\u6587\u914D\u5BF9 \xB7 \u8BBE\u7F6E\u4F18\u5148\uFF09 ===== */",
         "body {",
         "  /* \u9ED8\u8BA4\u914D\u5BF9\u6808\uFF1A\u897F\u6587\u5728\u524D\uFF08SF Pro / Segoe UI\uFF09\uFF0C\u4E2D\u6587\u5728\u540E\uFF08\u82F9\u65B9 / \u96C5\u9ED1\uFF09 */",
         "  --cx-font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;",
@@ -503,7 +503,7 @@ window.__ModuleLoader__.load({
       const gate = COMPOSER.card + ":has(" + COMPOSER.scroll + " " + COMPOSER.input + ")";
       const minH = "calc(3 * (24px + var(--dsh-content-font-delta, 0px)) + 12px)";
       return [
-        "/* ===== @local/codex-style \xB7 \u8F93\u5165\u6846 3 \u884C\u9ED8\u8BA4 + \u4E0A\u6CBF\u62D6\u62FD + 40vh \u5C01\u9876\uFF08\u5355\u95E8\u63A7\u5D4C\u5957\uFF09 ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u8F93\u5165\u6846 3 \u884C\u9ED8\u8BA4 + \u4E0A\u6CBF\u62D6\u62FD + 40vh \u5C01\u9876\uFF08\u5355\u95E8\u63A7\u5D4C\u5957\uFF09 ===== */",
         // 探测组合（arch-6）：:has() 与 CSS 嵌套（selector(&)）都可用才生效——
         // 只探 :has() 会让 Safari 15.4-17.1 等「有 :has 无嵌套」引擎半生效错乱。
         "@supports selector(:has(*)) and selector(&) {",
@@ -552,7 +552,7 @@ window.__ModuleLoader__.load({
     function cardCss() {
       const gate = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
       return [
-        "/* ===== @local/codex-style \xB7 \u4F1A\u8BDD\u533A\u5185\u5BB9\u5361\uFF08\u96F6\u5916\u8FB9\u8DDD\u8D34\u8FB9\uFF0C\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\uFF09 ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u4F1A\u8BDD\u533A\u5185\u5BB9\u5361\uFF08\u96F6\u5916\u8FB9\u8DDD\u8D34\u8FB9\uFF0C\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\uFF09 ===== */",
         "@supports selector(:has(*)) and selector(&) {",
         gate + " {",
         // centerCol = 地表衬垫：只在圆角弧口露出地表材质（无外边距/内边距）
@@ -580,7 +580,7 @@ window.__ModuleLoader__.load({
       const gate = APPFRAME.frame + ":not(" + FRAME_ATTRS.sidebarDrawer + "):has(> " + APPFRAME.sidebarCol + " " + SIDEBAR.root + ")";
       const plat = "html:not(" + SIDEBAR.windowsTitlebar + ") &";
       return [
-        "/* ===== @local/codex-style \xB7 \u4E24\u7EA7\u4FA7\u680F\uFF08\u56FE\u6807\u8F68\u5E38\u9A7B\uFF0C\u53EA\u6536\u5DE5\u4F5C\u533A\uFF0C\u5355\u95E8\u63A7\uFF09 ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u4E24\u7EA7\u4FA7\u680F\uFF08\u56FE\u6807\u8F68\u5E38\u9A7B\uFF0C\u53EA\u6536\u5DE5\u4F5C\u533A\uFF0C\u5355\u95E8\u63A7\uFF09 ===== */",
         "@supports selector(:has(*)) and selector(&) {",
         gate + " {",
         // 轨道最小 56px（2026-11-29 图标闪烁根因修复，全态声明）：
@@ -631,7 +631,7 @@ window.__ModuleLoader__.load({
     function panelSwitchCss() {
       const gate = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
       return [
-        "/* ===== @local/codex-style \xB7 \u9762\u677F\u5207\u6362\u77AC\u79FB\uFF08\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\u5BBF\u4E3B\u7F13\u52A8\uFF09 ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u9762\u677F\u5207\u6362\u77AC\u79FB\uFF08\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\u5BBF\u4E3B\u7F13\u52A8\uFF09 ===== */",
         "@supports selector(:has(*)) and selector(&) {",
         gate + " {",
         // 只在 features/panel-switch.js 打标期间生效；!important 因为要盖过
@@ -686,7 +686,7 @@ window.__ModuleLoader__.load({
     function sessionFlyoutCss() {
       const F = FLYOUT;
       return [
-        "/* ===== @local/codex-style \xB7 \u6700\u8FD1\u4F1A\u8BDD\u6D6E\u5C42\uFF08rail \u56FE\u6807\u60AC\u505C\u5FEB\u901F\u5207\u6362\uFF09 ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u6700\u8FD1\u4F1A\u8BDD\u6D6E\u5C42\uFF08rail \u56FE\u6807\u60AC\u505C\u5FEB\u901F\u5207\u6362\uFF09 ===== */",
         // 浮层打开期间让位宿主 Tooltip：宿主「新会话」按钮自带 500ms Tooltip，
         // 与本浮层同一位置（轨右），不撤就会双层叠字（2026-11-27 双浮层修正在
         // 轨内浮层的同名约定，此处沿用到 body 级浮层）。
@@ -1751,7 +1751,7 @@ window.__ModuleLoader__.load({
       const entry = "." + OWN.settingsEntry;
       const brand = "." + OWN.brandImage;
       return [
-        "/* ===== @local/codex-style \xB7 \u5916\u89C2\u8BBE\u7F6E\u9762\u677F ===== */",
+        "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u5916\u89C2\u8BBE\u7F6E\u9762\u677F ===== */",
         root + " {",
         "  display: block;",
         "  color: var(--dsw-alias-label-primary);",
@@ -2584,8 +2584,8 @@ window.__ModuleLoader__.load({
       if (radius) {
         for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
       }
-      if (body.length === 0) return "/* @local/codex-style appearance layer (empty) */";
-      return ["/* @local/codex-style appearance layer */", "body {", ...body, "}"].join("\n");
+      if (body.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
+      return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", "body {", ...body, "}"].join("\n");
     }
     __name(appearanceLayerCss, "appearanceLayerCss");
     function readRaw(storage) {
