@@ -6,8 +6,9 @@
  * 所有交互立即写 store → apply.js / theme.js 热更新 → 界面即时变化。
  *
  * 布局（2026-12-04 改版）：
- *  - 左侧粘性分区索引（配色 / 排版 / 界面 / 数据），窄容器退化为单列；
- *  - 顶部实时预览卡：迷你界面，配色/密度/强调色/字体改动立刻可见；
+ *  - 顶部粘性 tab 栏（配色 / 排版 / 界面 / 数据），一次只显示当前分区面板；
+ *    选完一页标签栏仍在原地，不必先向上滑才能切下一格；
+ *  - 外观三页顶部带实时预览卡：配色/密度/强调色/字体改动立刻可见；
  *  - 每个分区卡片头部带「已改 N 项」徽标与本区恢复默认；
  *  - 数据区提供导出 / 导入 JSON。
  *
@@ -29,6 +30,7 @@ import {
   parseAppearanceImport,
   serializeAppearance,
 } from "./model.js";
+import { nextTabIndex } from "./tabs.js";
 import { readLogoFile, LOGO_ERRORS } from "./files.js";
 import { ACCENTS, PALETTES, buildTokenLayer } from "../theme/palette.js";
 
@@ -40,12 +42,12 @@ const LOGO_ERROR_COPY = {
   [LOGO_ERRORS.large]: "logoErrorLarge",
 };
 
-/** 分区定义（id 同时用于锚点滚动与脏计数）。 */
+/** 分区定义（id 同时用于 tab 面板与脏计数；preview = 该页顶部带迷你预览）。 */
 const SECTIONS = [
-  { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", fields: ["palette", "accent", "contrast"] },
-  { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "density"] },
-  { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", fields: ["logo", "radius", "motion", "flyoutDots", "grabber"] },
-  { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", fields: [] },
+  { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", preview: true, fields: ["palette", "accent", "contrast"] },
+  { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: true, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "density"] },
+  { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", preview: true, fields: ["logo", "radius", "motion", "flyoutDots", "grabber"] },
+  { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: false, fields: [] },
 ];
 
 /** 原生模式（关闭配色层）的色板展示色：跟宿主中性面 + 宿主蓝。 */
@@ -54,7 +56,7 @@ const NATIVE_SWATCH = {
   dark: { bg: "#17181A", card: "#232426", ink: "#F2F2F2", dim: "#A0A0A0", accent: "#6E8BFF" },
 };
 
-/** 分区索引图标（16px 线性图标，与宿主设置页同语言）。 */
+/** 分区标签图标（16px 线性图标，与宿主设置页同语言）。 */
 const NAV_ICONS = {
   color: [
     "M8 2.2c-2.6 3.2-4 5.2-4 7a4 4 0 0 0 8 0c0-1.8-1.4-3.8-4-7z",
@@ -140,7 +142,7 @@ export function createAppearanceUi(React, options) {
     );
   }
 
-  /** 分区索引图标。 */
+  /** 分区标签图标。 */
   function NavIcon({ id, size = 16 }) {
     return h("svg", {
       viewBox: "0 0 16 16",
@@ -667,26 +669,45 @@ export function createAppearanceUi(React, options) {
     const snapshot = useAppearanceSnapshot();
     useLocaleRevision();
     const values = snapshot.values;
-    const rootRef = React.useRef(null);
-    const [active, setActive] = React.useState("color");
+    const tabsRef = React.useRef(null);
+    const panelRef = React.useRef(null);
+    const switched = React.useRef(false);
+    const [active, setActive] = React.useState(SECTIONS[0].id);
 
-    // 分区索引高亮：容器可滚动时用 IntersectionObserver 跟随；不可用则只做点击跳转。
+    // 切页后把新面板顶到视口顶部（配合 CSS 的 scroll-margin-top 让开 sticky 标签栏）：
+    // 既保证标签栏始终在手边，也不会停在上一版面翻到一半的位置。
     React.useEffect(() => {
-      if (typeof IntersectionObserver !== "function") return undefined;
-      const root = rootRef.current;
-      if (!root || typeof root.querySelectorAll !== "function") return undefined;
-      const nodes = root.querySelectorAll("[data-section]");
-      if (nodes.length === 0) return undefined;
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          const node = /** @type {HTMLElement} */ (entry.target);
-          const section = node?.dataset?.section;
-          if (entry.isIntersecting && typeof section === "string" && section) setActive(section);
-        }
-      }, { root: null, rootMargin: "-80px 0px -70% 0px", threshold: 0 });
-      for (const node of nodes) observer.observe(node);
-      return () => observer.disconnect();
-    }, []);
+      if (!switched.current) {
+        switched.current = true;
+        return;
+      }
+      const panel = panelRef.current;
+      if (panel && typeof panel.scrollIntoView === "function") panel.scrollIntoView({ block: "start" });
+    }, [active]);
+
+    /** 标签 / 面板的 DOM id（ARIA tabs 双向往来）。 */
+    const tabId = (id) => "cx-settings-tab-" + id;
+    const panelId = (id) => "cx-settings-panel-" + id;
+
+    /**
+     * 切换分区：只换面板内容，不再靠滚动定位。
+     * @param {string} id 分区 id。
+     */
+    const activate = (id) => setActive(id);
+
+    /**
+     * 标签键盘导航（ARIA tabs：方向键换页并跟随焦点，Home/End 到两端）。
+     * @param {any} event keydown 事件。
+     */
+    const onTabKeyDown = (event) => {
+      const index = SECTIONS.findIndex((section) => section.id === active);
+      const next = nextTabIndex(SECTIONS.length, index, event.key);
+      if (next < 0 || next === index) return;
+      event.preventDefault();
+      activate(SECTIONS[next].id);
+      const node = tabsRef.current?.querySelector?.("[data-tab='" + SECTIONS[next].id + "']");
+      if (node && typeof node.focus === "function") node.focus();
+    };
 
     /**
      * 脏计数：只比「用户覆盖」字段。
@@ -703,18 +724,6 @@ export function createAppearanceUi(React, options) {
     }, 0);
 
     const dirtyTotal = SECTIONS.reduce((count, section) => count + dirtyOf(section), 0);
-
-    /**
-     * 跳转到分区（保持键盘可达：按钮，非裸 link）。
-     * @param {string} id 分区 id。
-     */
-    const jump = (id) => {
-      setActive(id);
-      const target = rootRef.current?.querySelector?.("[data-section='" + id + "']");
-      if (target && typeof target.scrollIntoView === "function") {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    };
 
     const nativeMode = values.palette === "native";
     const colorSection = h(SectionCard, { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]) },
@@ -790,44 +799,60 @@ export function createAppearanceUi(React, options) {
       h(DataTools)
     );
 
-    return h("div", { className: OWN.settings, "data-codex-settings": "", ref: rootRef },
+    const panels = { color: colorSection, type: typeSection, ui: uiSection, data: dataSection };
+    const current = SECTIONS.find((section) => section.id === active) ?? SECTIONS[0];
+
+    return h("div", { className: OWN.settings, "data-codex-settings": "" },
       h("header", { className: "cx-settings-head" },
         h("h2", null, t("title")),
         h("p", { className: "cx-settings-intro" }, t("intro"))
       ),
-      h("div", { className: "cx-settings-layout" },
-        h("nav", { className: "cx-settings-nav", "aria-label": t("title") },
-          SECTIONS.map((section) => h("button", {
+      h("div", { className: "cx-settings-tabs", role: "tablist", "aria-label": t("title"), ref: tabsRef },
+        SECTIONS.map((section) => {
+          const on = section.id === active;
+          const dirty = dirtyOf(section);
+          return h("button", {
             key: section.id,
             type: "button",
-            className: "cx-settings-nav-item" + (active === section.id ? " is-on" : ""),
-            "aria-current": active === section.id ? "true" : "false",
-            onClick: () => jump(section.id),
+            role: "tab",
+            id: tabId(section.id),
+            "data-tab": section.id,
+            className: "cx-settings-tab" + (on ? " is-on" : "") + (dirty > 0 ? " has-dirty" : ""),
+            "aria-selected": on ? "true" : "false",
+            "aria-controls": panelId(section.id),
+            tabIndex: on ? 0 : -1,
+            onClick: () => activate(section.id),
+            onKeyDown: onTabKeyDown,
           },
             h(NavIcon, { id: section.id }),
             h("span", null, t(section.navKey)),
-            dirtyOf(section) > 0 ? h("span", { className: "cx-settings-nav-dot", "aria-hidden": true }) : null
-          ))
-        ),
-        h("div", { className: "cx-settings-main" },
-          h(PreviewCard),
-          colorSection,
-          typeSection,
-          uiSection,
-          dataSection,
-          snapshot.storageError
-            ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError"))
-            : null,
-          h("footer", { className: "cx-settings-footer" },
-            h("p", { className: "cx-settings-footer-note" }, t("footerNote")),
-            h("button", {
-              type: "button",
-              className: "cx-settings-btn",
-              disabled: dirtyTotal === 0,
-              onClick: () => store.reset(),
-            }, t("footerReset"))
-          )
-        )
+            dirty > 0 ? h("span", { className: "cx-settings-tab-dot", "aria-hidden": true }) : null
+          );
+        })
+      ),
+      h("div", {
+        key: current.id,
+        className: "cx-settings-panel",
+        ref: panelRef,
+        role: "tabpanel",
+        id: panelId(current.id),
+        "aria-labelledby": tabId(current.id),
+        tabIndex: -1,
+      },
+        current.preview ? h(PreviewCard) : null,
+        panels[current.id]
+      ),
+      snapshot.storageError
+        ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError"))
+        : null,
+      h("footer", { className: "cx-settings-footer" },
+        h("p", { className: "cx-settings-footer-note" }, t("footerNote")),
+        h("button", {
+          type: "button",
+          className: "cx-settings-btn",
+          disabled: dirtyTotal === 0,
+          onClick: () => store.reset(),
+        }, t("footerReset"))
       )
     );
   }

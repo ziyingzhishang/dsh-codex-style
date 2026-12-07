@@ -1,0 +1,170 @@
+<!doctype html><html data-platform="darwin"><head><meta charset="utf-8">
+<style>
+:root{
+  --dsw-radius-md:12px;
+  --dsw-alias-interactive-bg-hover:#2631480f;
+  --dsw-alias-label-primary:#1d2129;
+  --dsw-alias-label-caption:#86909c;
+  --dsw-specific-sidebar-fill:#f7f8fa;
+  --dsw-static-neutral-bluish-00:#ffffff;
+  --dsh-sidebar-inline-padding:8px; --dsh-sidebar-row-padding:12px;
+  --dsh-sidebar-label-gap:6px; --dsh-sidebar-paint-inset:3px;
+  --ds-ease-in-out:cubic-bezier(.4,0,.2,1);
+}
+html,body{margin:0;font:14px -apple-system,"PingFang SC",sans-serif;color:#1d2129;background:#fff}
+/* ---- host: sidebar rail ---- */
+.kB3qhq_root{height:100%;padding:6px var(--dsh-sidebar-inline-padding);box-sizing:border-box;background:var(--dsw-specific-sidebar-fill);color:var(--dsw-alias-label-primary);flex-direction:column;font-size:14px;display:flex}
+.kB3qhq_root.kB3qhq_collapsed{padding:18px 10px 6px}
+.kB3qhq_scrollRegion{flex-direction:column;flex:1;min-height:0;margin-top:4px;display:flex;position:relative}
+.kB3qhq_collapsed .kB3qhq_scrollRegion{margin-top:0}
+.kB3qhq_scrollArea{grid-template-columns:4px minmax(0,1fr) calc(var(--dsh-sidebar-inline-padding) - 2px);min-height:0;margin-left:-4px;margin-right:calc(2px - var(--dsh-sidebar-inline-padding));flex:1;grid-template-rows:8px max-content 2px max-content;align-content:start;display:grid;overflow:hidden auto}
+.kB3qhq_collapsed .kB3qhq_scrollArea{flex-direction:column;margin:0;padding:0;display:flex;overflow:visible}
+.kB3qhq_panelList{flex-direction:column;flex:none;grid-area:2/2;gap:2px;margin-bottom:8px;display:flex}
+.kB3qhq_collapsed .kB3qhq_panelList{gap:12px;margin-bottom:12px}
+.kB3qhq_panelEntry{border-inline:var(--dsh-sidebar-paint-inset) solid transparent;border-radius:var(--dsw-radius-md);background-clip:padding-box;display:flex;position:relative}
+.kB3qhq_panelEntryActive,.kB3qhq_panelEntry:has(:focus-visible){background-color:var(--dsw-alias-interactive-bg-hover)}
+.kB3qhq_panelEntry:hover{background-color:var(--dsw-alias-interactive-bg-hover)}
+.kB3qhq_collapsed .kB3qhq_panelEntry{border-inline:0}
+.kB3qhq_panelRow{align-items:center;gap:var(--dsh-sidebar-label-gap);min-height:32px;padding:5px calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset));box-sizing:border-box;border:none;border-inline:var(--dsh-sidebar-paint-inset) solid transparent;border-radius:var(--dsw-radius-md);color:var(--dsw-alias-label-primary);font:inherit;text-align:left;cursor:pointer;background:padding-box padding-box;margin:0;line-height:22px;display:flex}
+.kB3qhq_collapsed .kB3qhq_panelRow{width:36px;height:36px;color:var(--dsw-alias-label-primary);background-clip:border-box;border-inline:0;justify-content:center;margin:0;padding:0}
+.kB3qhq_panelGlyph{flex:none;justify-content:center;align-items:center;display:inline-flex}
+/* ---- host: workspace session rows ---- */
+.JoiKIa_projectRow,.JoiKIa_sessionRow{align-items:center;gap:var(--dsh-sidebar-label-gap);border-radius:var(--dsw-radius-md);border-inline:var(--dsh-sidebar-paint-inset) solid transparent;box-sizing:border-box;padding:0 8px;cursor:pointer;color:var(--dsw-alias-label-primary);background-clip:padding-box;padding-inline-start:calc(var(--dsh-sidebar-row-padding) - var(--dsh-sidebar-paint-inset));display:flex}
+.JoiKIa_sessionRow{gap:0;height:32px}
+.JoiKIa_sessionRow.JoiKIa_selected{background-color:var(--dsw-alias-interactive-bg-hover)}
+.JoiKIa_sessionRow:hover{background-color:var(--dsw-alias-interactive-bg-hover)}
+
+body{padding:22px 26px;background:#fff}
+.hd{font:600 13px/1.5 -apple-system,"PingFang SC",sans-serif;color:#4e5969;margin:0 0 10px}
+.grid{display:flex;gap:40px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.tag{font:600 11px/1 -apple-system,"PingFang SC",sans-serif;padding:4px 9px;border-radius:999px}
+.bad{background:#ffe9e6;color:#b42318} .good{background:#e7f6ec;color:#0f7b3f} .ref{background:#e8f0fe;color:#1a56db}
+.lbl{font:11px/1.4 ui-monospace,Menlo,monospace;color:#86909c}
+.before #chipOld,.before .kB3qhq_panelRow{border-radius:10px}
+table{border-collapse:collapse;font:11px/1.6 ui-monospace,Menlo,monospace;color:#1d2129}
+th,td{border-bottom:1px solid #e5e6eb;padding:3px 12px 3px 0;text-align:left;white-space:nowrap}
+th{color:#86909c;font-weight:500}
+.zoom{overflow:hidden;width:190px;height:175px;position:relative;border:1px solid #e5e6eb;border-radius:6px;background:#fff}
+.zoom>div{position:absolute;transform:scale(4.2);transform-origin:0 0;left:4px;top:4px}
+</style>
+<style>/* ==== 插件生成 CSS（railCss() 原样输出）==== *//* ===== @local/codex-style · Codex 式图标轨（单门控结构签名自检，失配自动整体回退） ===== */
+@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 42px)); } }
+@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 42px)); } }
+@keyframes cx-rail-chip-in { from { opacity: 0; } }
+@keyframes cx-rail-chip-out { from { opacity: 0; transform: translateY(var(--cx-rail-delta, 42px)); } }
+@supports selector(:has(*)) and selector(&) {
+@media (min-width: 768px) {
+html:not([data-windows-titlebar]) .kB3qhq_root:not([data-shortcut-modal]):has(> .kB3qhq_scrollRegion > .kB3qhq_scrollArea > .kB3qhq_panelList) {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;
+  & > * { grid-column: 2; }
+  & > .kB3qhq_topStrip { grid-column: 1 / -1; grid-row: 1; }
+  & > .kB3qhq_topStrip > .kB3qhq_toggle { position: absolute; top: 11px; right: 12px; width: 28px; height: 28px; transition: top var(--ds-transition-duration-slow) var(--ds-ease-in-out), right var(--ds-transition-duration-slow) var(--ds-ease-in-out), width var(--ds-transition-duration-slow) var(--ds-ease-in-out), height var(--ds-transition-duration-slow) var(--ds-ease-in-out), transform var(--ds-transition-duration-slow) var(--ds-ease-in-out); }
+  & > .kB3qhq_logoRow { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; margin: 0; padding: 8px 0 4px; overflow: visible; }
+  & .kB3qhq_brandName { display: none; }
+  & .kB3qhq_brand { padding: 0; margin: 0; }
+  & > .kB3qhq_newSessionRow { grid-column: 2; grid-row: 2; }
+  & > .kB3qhq_scrollRegion { grid-column: 1 / -1; grid-row: 3; min-height: 0; margin-top: 0; }
+  & .kB3qhq_scrollFade { display: none; }
+  & .kB3qhq_scrollArea { grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: visible; margin: 0; align-content: stretch; }
+  & .kB3qhq_scrollArea::before, & .kB3qhq_scrollArea::after { display: none; }
+  & .kB3qhq_scrollArea > .kB3qhq_panelList { grid-area: 1 / 1 / 2 / 2; min-height: 0; align-items: center; gap: 4px; margin: 0; padding: 8px 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+  & .kB3qhq_scrollArea > .kB3qhq_panelList::-webkit-scrollbar { width: 0; }
+  & .kB3qhq_scrollArea > .kB3qhq_regionArea { grid-area: 1 / 2 / 2 / 3; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-left: 8px; }
+  &:is(.kB3qhq_collapsed, .kB3qhq_fading) { width: 56px !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }
+  &:is(.kB3qhq_collapsed, .kB3qhq_fading) > .kB3qhq_logoRow, &:is(.kB3qhq_collapsed, .kB3qhq_fading) > .kB3qhq_scrollRegion, &:is(.kB3qhq_collapsed, .kB3qhq_fading) > .kB3qhq_footArea { opacity: 1; transition: none; }
+  &:is(.kB3qhq_collapsed, .kB3qhq_fading) .kB3qhq_regionArea { opacity: 0; transition: opacity 150ms var(--ds-ease-in-out); }
+  &.kB3qhq_collapsed { display: flex; flex-direction: column; padding: 6px 0; }
+  &.kB3qhq_collapsed > * { width: 56px; }
+  &:has(> .kB3qhq_topStrip).kB3qhq_collapsed > .kB3qhq_topStrip { margin: 0; height: calc(var(--dsh-frame-top-clearance, 48px) + 40px); padding: 0; }
+  &:has(> .kB3qhq_topStrip):is(.kB3qhq_collapsed, .kB3qhq_fading) > .kB3qhq_topStrip > .kB3qhq_toggle { top: calc(6px + var(--dsh-frame-top-clearance, 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }
+  &:has(> .kB3qhq_topStrip).kB3qhq_collapsed > .kB3qhq_topStrip .kB3qhq_panelIcon { display: none; }
+  &:has(> .kB3qhq_topStrip).kB3qhq_collapsed > .kB3qhq_topStrip .kB3qhq_railMark { display: inline-flex; }
+  &:has(> .kB3qhq_topStrip).kB3qhq_collapsed > .kB3qhq_logoRow { display: none; }
+  &.kB3qhq_collapsed > .kB3qhq_newSessionRow { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }
+  &.kB3qhq_collapsed .kB3qhq_newSession { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }
+  &.kB3qhq_collapsed .kB3qhq_newSession svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }
+  &.kB3qhq_collapsed .kB3qhq_newSessionLabel, &.kB3qhq_collapsed .kB3qhq_newSessionShortcut { display: none; }
+  &.kB3qhq_collapsed .kB3qhq_scrollArea { grid-template-columns: 56px 0; }
+  &.kB3qhq_collapsed .kB3qhq_regionArea { display: none; }
+  &.kB3qhq_railIn .kB3qhq_panelList, &.kB3qhq_railIn .kB3qhq_regionArea, &.kB3qhq_railIn .kB3qhq_footArea, &.kB3qhq_railIn .kB3qhq_iconButton, &.kB3qhq_railIn .kB3qhq_newSession { animation: none; }
+  &.fading .kB3qhq_panelList { animation: cx-rail-settle 150ms var(--ds-ease-in-out) both; }
+  &.kB3qhq_railIn > .kB3qhq_newSessionRow { animation: cx-rail-chip-in 120ms var(--ds-ease-in-out) both; }
+  &:not(.kB3qhq_collapsed):not(.kB3qhq_fading) .kB3qhq_panelList { animation: cx-rail-rise 150ms var(--ds-ease-in-out) both; }
+  &:not(.kB3qhq_collapsed):not(.kB3qhq_fading) > .kB3qhq_newSessionRow { animation: cx-rail-chip-out 150ms var(--ds-ease-in-out) both; }
+  @media (prefers-reduced-motion: reduce) {
+    &, & > .kB3qhq_scrollRegion, & > .kB3qhq_newSessionRow, & > .kB3qhq_logoRow, & > .kB3qhq_footArea, & .kB3qhq_panelList, & .kB3qhq_regionArea, & > .kB3qhq_topStrip > .kB3qhq_toggle { transition: none !important; animation: none !important; }
+  }
+  & .kB3qhq_panelEntry { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }
+  & .kB3qhq_panelEntryWide > :first-child { flex: none; }
+  & .kB3qhq_panelRow { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); justify-content: center; background: transparent; }
+  & .kB3qhq_panelEntry:is(.kB3qhq_panelEntryActive, :has(.kB3qhq_panelRow[aria-current="page"])) { background-color: var(--dsw-alias-interactive-bg-hover); }
+  & .kB3qhq_panelTitle { display: none; }
+  & .kB3qhq_panelUnpin { top: -4px; right: -4px; width: 24px; height: 24px; }
+  & .kB3qhq_moreAnchor { width: 40px; height: 36px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  & .kB3qhq_panelList:has(> :nth-child(9)) .kB3qhq_panelEntry, & .kB3qhq_panelList:has(> :nth-child(9)) .kB3qhq_moreAnchor { height: 32px; }
+  & > .kB3qhq_logoRow svg, & > .kB3qhq_logoRow img, & .kB3qhq_panelList svg, & .kB3qhq_panelList img, & > .kB3qhq_footArea svg, & > .kB3qhq_footArea img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }
+  & > .kB3qhq_topStrip svg { width: var(--cx-icon-dense); height: var(--cx-icon-dense); flex: none; }
+  & > .kB3qhq_topStrip .kB3qhq_railMark svg, & > .kB3qhq_topStrip .kB3qhq_railMark img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }
+  & .kB3qhq_panelGlyph { width: var(--cx-icon); height: var(--cx-icon); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  & .kB3qhq_panelEntry .kB3qhq_panelUnpin svg { width: calc(var(--cx-icon) / 2); height: calc(var(--cx-icon) / 2); }
+  & .hjANda_avatar { width: var(--cx-icon); height: var(--cx-icon); border-radius: 50%; overflow: hidden; flex: none; }
+  @media (max-resolution: 1.5dppx) {
+    & > .kB3qhq_logoRow img, & .kB3qhq_panelList img, & > .kB3qhq_footArea img { image-rendering: -webkit-optimize-contrast; }
+  }
+  @supports (anchor-name: --cx-panel-hover) {
+    & .kB3qhq_panelRow:hover, & .kB3qhq_moreAnchor:hover, & [data-cordis-badge]:hover, & ._77Pn0W_triggerRow > :is([data-phase], [role='status'][aria-label]):hover, & .cx-appearance-entry:hover { anchor-name: --cx-panel-hover; }
+    & .kB3qhq_panelRow:hover::after, & .kB3qhq_moreAnchor:hover::after, & [data-cordis-badge]:hover::after, & ._77Pn0W_triggerRow > :is([data-phase], [role='status'][aria-label]):hover::after, & .cx-appearance-entry:hover::after { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }
+  }
+  @supports not (anchor-name: --cx-panel-hover) {
+    & .kB3qhq_panelRow:hover::after, & .kB3qhq_moreAnchor:hover::after, & [data-cordis-badge]:hover::after, & ._77Pn0W_triggerRow > :is([data-phase], [role='status'][aria-label]):hover::after, & .cx-appearance-entry:hover::after { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }
+  }
+  &.kB3qhq_collapsed:not(.kB3qhq_fading) .kB3qhq_panelRow:hover::after, &.kB3qhq_collapsed:not(.kB3qhq_fading) .kB3qhq_moreAnchor:hover::after { content: none; }
+  & > .kB3qhq_footArea { grid-column: 1; grid-row: 4; width: 56px; flex-direction: column; align-items: center; gap: 4px; }
+  & > .kB3qhq_footArea > .kB3qhq_footerActions { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }
+  & > .kB3qhq_footArea > .kB3qhq_settingsArea { width: 56px; flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }
+  & .sB3NaG_layer { width: 100%; display: flex; justify-content: center; }
+  & .sB3NaG_footerButtons { flex-direction: column; align-items: center; gap: 4px; }
+  & .sB3NaG_badge { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; }
+  & .sB3NaG_badgeLabel { display: none; }
+  & .sB3NaG_badgeCount { position: absolute; top: 2px; right: 4px; margin: 0; font-size: 11px; line-height: 15px; }
+  & .hjANda_trigger { width: 40px; height: 36px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--dsw-radius-md, 12px); position: relative; }
+  & .hjANda_label { display: none; }
+  & ._77Pn0W_triggerRow { flex-direction: column-reverse; align-items: center; gap: 4px; width: 100%; margin: 0; }
+  & .G-tjAW_indicator { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; grid-template-columns: none; }
+  & .G-tjAW_icon { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }
+  & .G-tjAW_indicator > span + span { display: none; }
+  & ._77Pn0W_triggerRow > :is([data-phase], [role='status'][aria-label]) { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; }
+  & ._77Pn0W_triggerRow > :is([data-phase], [role='status'][aria-label]) > span[aria-hidden='true'] { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }
+  & ._77Pn0W_triggerRow > :is([data-phase], [role='status'][aria-label]) > span:not([aria-hidden]) { display: none; }
+}
+}
+}</style></head>
+<body>
+<p class="hd">左侧图标轨选中芯片（插件） vs 工作区选中会话行（宿主原生）</p>
+<div class="grid">
+  <div class="cell"><span class="tag bad">改前 插件旧值</span><div class="before"><div class="kB3qhq_root kB3qhq_collapsed"><div class="kB3qhq_scrollRegion"><div class="kB3qhq_scrollArea"><div class="kB3qhq_panelList"><div class="kB3qhq_panelEntry kB3qhq_panelEntryActive" id="chipOld"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.5-.6L3 21l1.7-4.4A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></span></button></div><div class="kB3qhq_panelEntry"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span></button></div><div class="kB3qhq_panelEntry"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span></button></div><div class="kB3qhq_panelEntry"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span></button></div></div></div></div></div></div><span class="lbl">40×36 · r=10px</span></div>
+  <div class="cell"><span class="tag good">改后 本轮</span><div class="kB3qhq_root kB3qhq_collapsed"><div class="kB3qhq_scrollRegion"><div class="kB3qhq_scrollArea"><div class="kB3qhq_panelList"><div class="kB3qhq_panelEntry kB3qhq_panelEntryActive" id="chipNew"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.5-.6L3 21l1.7-4.4A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></span></button></div><div class="kB3qhq_panelEntry"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span></button></div><div class="kB3qhq_panelEntry"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span></button></div><div class="kB3qhq_panelEntry"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span></button></div></div></div></div></div><span class="lbl">40×36 · r=var(--dsw-radius-md)</span></div>
+  <div class="cell"><span class="tag ref">参照 宿主原生会话行</span><div class="wsrows"><div class="JoiKIa_sessionRow JoiKIa_selected" id="rowsel"><span style="margin:0 6px 0 6px">统一侧边栏选中样式</span></div><div class="JoiKIa_sessionRow"><span style="margin:0 6px 0 6px">接口联调排期</span></div></div><span class="lbl">32 高 · r=12px · 同一 token 填充</span></div>
+</div>
+<div style="height:26px"></div>
+<p class="hd">同尺度角部放大（4.2×）</p>
+<div class="grid">
+  <div class="cell"><span class="lbl">改前 10px</span><div class="zoom"><div class="before"><div class="kB3qhq_panelEntry kB3qhq_panelEntryActive"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.5-.6L3 21l1.7-4.4A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></span></button></div></div></div></div>
+  <div class="cell"><span class="lbl">改后 12px</span><div class="zoom"><div><div class="kB3qhq_panelEntry kB3qhq_panelEntryActive"><button type="button" class="kB3qhq_panelRow"><span class="kB3qhq_panelGlyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.5-.6L3 21l1.7-4.4A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></span></button></div></div></div></div>
+  <div class="cell"><span class="lbl">会话行 12px</span><div class="zoom"><div><div class="JoiKIa_sessionRow JoiKIa_selected" style="width:44px"><span style="margin:0 6px 0 6px">选中</span></div></div></div></div>
+</div>
+<div style="height:24px"></div>
+<p class="hd">Chrome 实测 computed style（真实引擎求值，非人工推断）</p>
+<table id="t"><tr><th>元素</th><th>border-radius</th><th>background-color</th><th>width × height</th></tr></table>
+<script>
+const show=(label,sel)=>{const e=document.querySelector(sel);if(!e)return `<tr><td>${label}</td><td colspan="3">未命中</td></tr>`;
+const c=getComputedStyle(e);const r=e.getBoundingClientRect();
+return `<tr><td>${label}</td><td>${c.borderTopLeftRadius}</td><td>${c.backgroundColor}</td><td>${Math.round(r.width)} × ${Math.round(r.height)}</td></tr>`};
+document.getElementById('t').insertAdjacentHTML('beforeend',
+ show('改前 选中芯片','.before .kB3qhq_panelEntryActive')+
+ show('改后 选中芯片','#chipNew')+
+ show('会话行 选中','#rowsel')+
+ show('改后 未选中芯片','.grid .cell:nth-child(2) .kB3qhq_panelList > div:nth-child(2)'));
+</script>
+</body></html>

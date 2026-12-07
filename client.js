@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @local/codex-style@1.12.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @local/codex-style@1.13.0 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"3dc7efd3b3bea731994442e004695336bfd72c3f3643c3953daa0fe7d32a0b92","src/entry.js":"2b2171536f20a32c0eabdda63b94ef858d0e4d7fc57649c561edadcd70e4c907","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"eb73a4dd6755c1cb887b9c995214d26b382e72d5a6dc8ba1837d80df4a6bb374","src/settings/copy.js":"f6498ac564f677bde41367a656b7b532186d948d564e7b7c5018085419ae80b2","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"0ad5c0857ee33f361a76a93a14c8c15b4ee4faf8f7d290f043dfd7b998c9f8dc","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/theme.js":"de098bdd16627242a5bb00725be6b4c6b577ed816922e25d0f6088026a7db291","src/settings/ui.js":"7bc2c1945ee1c90b2e210a637a5cd28e299d61b2f1392abc53da537c2a888773","src/styles/appearance-panel.js":"e991c1ea9fa701b432dbc5d5d52013389c3a99f9a8a1d58280c8b2e3784d7b03","src/styles/composer.js":"e5249765f7c501cb006f5c099e90042f5c0033e845105770bf6eb49a90abef55","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"76cf1be7aab060706ac6c8b97a2f6a85286f8b2969b8584e8be160ee58710fd7","src/styles/session-flyout.js":"50fe84f931ad771f1f2a03de4bb7e1019806c98eff20ddba11da7e371c78d613","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"f61ac7e84134e633ea9c98fa8bd659c57deb16b574f14f7f78b17b62ed447e44","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"3798a84c7e098f3b063955bfb96b9985802669f0c0409bac0f47879838226996","src/entry.js":"2b2171536f20a32c0eabdda63b94ef858d0e4d7fc57649c561edadcd70e4c907","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"eb73a4dd6755c1cb887b9c995214d26b382e72d5a6dc8ba1837d80df4a6bb374","src/settings/copy.js":"f6498ac564f677bde41367a656b7b532186d948d564e7b7c5018085419ae80b2","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"0ad5c0857ee33f361a76a93a14c8c15b4ee4faf8f7d290f043dfd7b998c9f8dc","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"de098bdd16627242a5bb00725be6b4c6b577ed816922e25d0f6088026a7db291","src/settings/ui.js":"e2cd4a764bae3fefcb6dfac3eb790190229c6db32bc298cb39c58483aab5ee31","src/styles/appearance-panel.js":"67d2ad566a80621b7f2b0a67d445d7c21fbf8768d59d16b6c2a97bbfbe4b8d01","src/styles/composer.js":"e5249765f7c501cb006f5c099e90042f5c0033e845105770bf6eb49a90abef55","src/styles/conversation-card.js":"70ed32a6268b8b32f389e3d9d1eb9db90d963157a41de69e7cab68db7db97332","src/styles/fonts.js":"6f21a9823b12a6985a4cf1aa1746aa598d10123a50fe05679b2d3ba6e000499f","src/styles/panel-switch.js":"627c13dab37364a04e7b627fb77fbe1a38d8d0e51d23ef045076197f42d69c1f","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"745d377a6f8a5307a0a32ff1db129954a84b69ef6fc22220bfd1ce9da020d4df","src/styles/session-flyout.js":"50fe84f931ad771f1f2a03de4bb7e1019806c98eff20ddba11da7e371c78d613","src/styles/sidebar-levels.js":"817843ac253362b427da5d8d08b1f18eee50d0327a64b6c42415a1b50606c587","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"f61ac7e84134e633ea9c98fa8bd659c57deb16b574f14f7f78b17b62ed447e44","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@local/codex-style",
@@ -74,6 +74,7 @@ window.__ModuleLoader__.load({
       regionArea: ".kB3qhq_regionArea",
       panelEntry: ".kB3qhq_panelEntry",
       panelEntryWide: ".kB3qhq_panelEntryWide",
+      panelEntryActive: ".kB3qhq_panelEntryActive",
       panelRow: ".kB3qhq_panelRow",
       panelTitle: ".kB3qhq_panelTitle",
       panelUnpin: ".kB3qhq_panelUnpin",
@@ -338,7 +339,7 @@ window.__ModuleLoader__.load({
         // 否则顶带塌成 0 会把轨顶后续行顶上来）。全屏（clearance→0）自动退化为 40px。
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " { margin: 0; height: calc(var(" + VARS.frameTopClearance + ", 48px) + 40px); padding: 0; }",
         // 芯片几何（收起稳态 + 收起过渡期共用：settle 换轨时零位移，见上方运动学注释）
-        "  &:has(> " + SIDEBAR.topStrip + "):is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: 10px; }",
+        "  &:has(> " + SIDEBAR.topStrip + "):is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.panelIcon + " { display: none; }",
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.railMark + " { display: inline-flex; }",
         // 鲸鱼像素接力：宽态鲸在 logoRow（y60..84），终态顶带芯片同像素 → 换手不可见
@@ -346,7 +347,7 @@ window.__ModuleLoader__.load({
         // 新会话芯片：行容器入轨（按钮不是 root 直接子项，定位挂行容器），
         // 按钮收 40×36 图标芯片（此前规则挂按钮上是死选择器，芯片溢出到会话区）
         "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.newSessionRow + " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
-        "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: 10px; }",
+        "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionLabel + ", &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionShortcut + " { display: none; }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.scrollArea + " { grid-template-columns: 56px 0; }",
@@ -369,9 +370,22 @@ window.__ModuleLoader__.load({
         // 收起态与内容列统一为 bg-base（见上方收起块）——层级表达交给交互态
         // token 与悬停浮层（2026-11-26 会诊 F2 的"统一地表"契约仍成立）。
         // ---- 入口：panelEntry 即 40\u00d736 图标芯片 ----
-        "  & " + SIDEBAR.panelEntry + " { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }",
+        "  & " + SIDEBAR.panelEntry + " { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }",
         "  & " + SIDEBAR.panelEntryWide + " > :first-child { flex: none; }",
-        "  & " + SIDEBAR.panelRow + " { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: none; border-radius: 10px; justify-content: center; background: transparent; }",
+        "  & " + SIDEBAR.panelRow + " { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); justify-content: center; background: transparent; }",
+        // ---- 选中态：与「工作区 · 被选中会话行」同一套视觉语言（2026-12-05 用户反馈）----
+        // 宿主两处的选中态本来就是同一个 token、同一种画法：
+        //   rail 入口   .panelEntryActive      → background-color: --dsw-alias-interactive-bg-hover
+        //   工作区会话行 .sessionRow.selected   → background-color: --dsw-alias-interactive-bg-hover
+        //                                        + border-radius: --dsw-radius-md（12px）
+        // 分裂是插件自己造的：此前把芯片圆角硬写成 10px，于是同一种"选中"在轨里是
+        // 40×36/10px 的小方片、在列表里是 12px 的胶囊；插件又全局 border: none 抹掉了
+        // 宿主的 padding-box 画法，选中填充因此糊满整块芯片。现在两半对齐：
+        //   ① 圆角走 --dsw-radius-md（本轮 rail 内 8 处芯片一并 token 化，见上方各条）；
+        //   ② 选中填充显式钉回同一 token，不依赖宿主 .panelEntryActive 的类名哈希；
+        //   ③ 结构信号兜底：宿主 panelRow 按钮选中即带 aria-current="page"，类名若在
+        //      升级中改名，选中态仍然成立（签名门控不变，仍是整块 fail-closed）。
+        "  & " + SIDEBAR.panelEntry + ":is(" + SIDEBAR.panelEntryActive + ", :has(" + SIDEBAR.panelRow + '[aria-current="page"])) { background-color: var(--dsw-alias-interactive-bg-hover); }',
         "  & " + SIDEBAR.panelTitle + " { display: none; }",
         // unpin 命中盒 24×24（WCAG 2.5.8 最小指针目标），图标仍 12px
         "  & " + SIDEBAR.panelUnpin + " { top: -4px; right: -4px; width: 24px; height: 24px; }",
@@ -425,11 +439,11 @@ window.__ModuleLoader__.load({
         // Cordis 插件面板按钮（sidebar.footer.action 占位）：仿其折叠导轨形态，收为图标芯片
         "  & " + CORDIS.layer + " { width: 100%; display: flex; justify-content: center; }",
         "  & " + CORDIS.footerButtons + " { flex-direction: column; align-items: center; gap: 4px; }",
-        "  & " + CORDIS.badge + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; }",
+        "  & " + CORDIS.badge + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; }",
         "  & " + CORDIS.badgeLabel + " { display: none; }",
         "  & " + CORDIS.badgeCount + " { position: absolute; top: 2px; right: 4px; margin: 0; font-size: 11px; line-height: 15px; }",
         // 触发器定宽 40px 后在 56px 轨内需自动边距居中（否则块级默认左贴 = 头像偏左）
-        "  & " + ACCOUNT.trigger + " { width: 40px; height: 36px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; position: relative; }",
+        "  & " + ACCOUNT.trigger + " { width: 40px; height: 36px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--dsw-radius-md, 12px); position: relative; }",
         "  & " + ACCOUNT.label + " { display: none; }",
         // ---- 账户行竖排：升级/连接指示器叠在头像上方（不再与头像挤在同一行）----
         // 上游账户行是横向 flex（头像+连接指示器+升级指示器同排），56px 轨内必挤爆；
@@ -441,7 +455,7 @@ window.__ModuleLoader__.load({
         // 会诊记录在案；若后续要合规，需推动上游调整 DOM 序）。
         "  & " + ACCOUNT.triggerRow + " { flex-direction: column-reverse; align-items: center; gap: 4px; width: 100%; margin: 0; }",
         // 升级指示器收为 40×36 图标芯片：默认只显图标、不显文字（悬停 Tooltip 显示详情）
-        "  & " + INDICATOR.updateRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
+        "  & " + INDICATOR.updateRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
         "  & " + INDICATOR.updateIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
         "  & " + INDICATOR.updateLabel + " { display: none; }",
         // 连接指示器同规处理。锚点是通用状态属性，作用域必须收窄到账户行直接
@@ -451,7 +465,7 @@ window.__ModuleLoader__.load({
         // 实机 A/B（真 Chromium + 真宿主 CSS，2026-11-27）：
         //   修前：pill 156×28、x=-50（左溢出轨外）、文案可见、账户行 scrollWidth 106>56；
         //   修后：40×36、x=8（轨内居中）、文案 display:none、scrollWidth 56==56。
-        "  & " + conn + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }",
+        "  & " + conn + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; }",
         "  & " + conn + " > " + INDICATOR.connectionIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
         "  & " + conn + " > " + INDICATOR.connectionLabel + " { display: none; }",
         // 账户触发器悬停浮层交给宿主：宿主 settings trigger 的 Tooltip 常开
@@ -1765,65 +1779,74 @@ window.__ModuleLoader__.load({
         "  font-size: 12.5px;",
         "  line-height: 19px;",
         "}",
-        /* ---- 两列骨架 ---- */
-        root + " .cx-settings-layout {",
-        "  display: grid;",
-        "  grid-template-columns: 156px minmax(0, 1fr);",
-        "  gap: 20px;",
-        "  align-items: start;",
-        "}",
-        root + " .cx-settings-nav {",
+        /* ---- 标签页（tab）骨架 ----
+         * 分区改成 tab 切换：一次只显示一个面板，不再靠纵向滚动定位。
+         * 标签栏 sticky 置顶，选完一页仍在原地，不必先向上滑才能切下一格。 */
+        root + " .cx-settings-tabs {",
         "  position: sticky;",
-        "  top: 4px;",
+        "  top: 0;",
+        "  z-index: 3;",
         "  display: flex;",
-        "  flex-direction: column;",
+        "  align-items: center;",
         "  gap: 2px;",
+        "  margin: 0 0 14px;",
         "  padding: 4px;",
         "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
         "  border-radius: var(--dsw-radius-md);",
         "  background: var(--dsw-alias-settings-card-fill);",
+        "  overflow-x: auto;",
+        "  overscroll-behavior-x: contain;",
+        "  scrollbar-width: none;",
         "}",
-        root + " .cx-settings-nav-item {",
+        root + " .cx-settings-tabs::-webkit-scrollbar { display: none; }",
+        root + " .cx-settings-tab {",
         "  position: relative;",
-        "  display: flex;",
+        "  display: inline-flex;",
+        "  flex: none;",
         "  align-items: center;",
         "  gap: 8px;",
-        "  width: 100%;",
         "  height: 32px;",
-        "  padding: 0 9px;",
+        "  padding: 0 12px;",
         "  border: 0;",
         "  border-radius: var(--dsw-radius-sm);",
         "  background: transparent;",
         "  color: var(--dsw-alias-label-secondary);",
         "  font: inherit;",
         "  font-size: 13px;",
-        "  text-align: left;",
+        "  line-height: 1;",
+        "  white-space: nowrap;",
         "  cursor: pointer;",
         "}",
-        root + " .cx-settings-nav-item svg { flex: none; opacity: 0.75; }",
-        root + " .cx-settings-nav-item:hover {",
+        root + " .cx-settings-tab.has-dirty { padding-right: 19px; }",
+        root + " .cx-settings-tab svg { flex: none; opacity: 0.75; }",
+        root + " .cx-settings-tab:hover {",
         "  background: var(--dsw-alias-interactive-bg-hover);",
         "  color: var(--dsw-alias-label-primary);",
         "}",
-        root + " .cx-settings-nav-item.is-on {",
+        root + ' .cx-settings-tab[aria-selected="true"] {',
         "  background: var(--dsw-alias-state-business-tertiary);",
         "  color: var(--dsw-alias-label-primary);",
         "  font-weight: 600;",
         "}",
-        root + " .cx-settings-nav-item.is-on svg { opacity: 1; color: var(--dsw-alias-label-deep-diving); }",
-        root + " .cx-settings-nav-dot {",
+        root + ' .cx-settings-tab[aria-selected="true"] svg {',
+        "  opacity: 1;",
+        "  color: var(--dsw-alias-label-deep-diving);",
+        "}",
+        root + " .cx-settings-tab-dot {",
         "  position: absolute;",
-        "  right: 8px;",
+        "  right: 7px;",
         "  width: 5px;",
         "  height: 5px;",
         "  border-radius: 50%;",
         "  background: var(--dsw-alias-state-business-primary);",
         "}",
-        root + " .cx-settings-main {",
-        "  min-width: 0;",
+        root + " .cx-settings-panel {",
         "  display: flex;",
         "  flex-direction: column;",
         "  gap: 14px;",
+        "  min-width: 0;",
+        /* 切页时把面板顶到视口顶部：留出 sticky 标签栏（42px）的高度，别让标签栏盖住卡片。 */
+        "  scroll-margin-top: 54px;",
         "}",
         /* ---- 卡片 ---- */
         root + " .cx-settings-card {",
@@ -2362,18 +2385,12 @@ window.__ModuleLoader__.load({
         /* ---- 紧凑密度（偏好开关） ---- */
         'body[data-cx-density="compact"] ' + root + " .cx-settings-card { padding: 12px 14px 14px; }",
         'body[data-cx-density="compact"] ' + root + " .cx-settings-field { gap: 6px; margin-top: 12px; }",
-        'body[data-cx-density="compact"] ' + root + " .cx-settings-main { gap: 10px; }",
+        'body[data-cx-density="compact"] ' + root + " .cx-settings-panel { gap: 10px; }",
         'body[data-cx-density="compact"] ' + root + " .cx-settings-preview-main { " + OWN_VARS.previewPad + ": 9px; " + OWN_VARS.previewGap + ": 5px; }",
-        /* ---- 窄容器：索引横排、单列内容 ---- */
+        /* ---- 窄容器：标签保持横排（可横向滚动），单列内容 ---- */
         "@container (max-width: 720px) {",
-        "  " + root + " .cx-settings-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }",
-        "  " + root + " .cx-settings-nav {",
-        "    position: static;",
-        "    flex-direction: row;",
-        "    overflow-x: auto;",
-        "    padding: 3px;",
-        "  }",
-        "  " + root + " .cx-settings-nav-item { width: auto; flex: none; padding: 0 10px; }",
+        "  " + root + " .cx-settings-tab { padding: 0 10px; gap: 6px; }",
+        "  " + root + " .cx-settings-tab.has-dirty { padding-right: 17px; }",
         "}",
         /* ===== 左下角入口（sidebar.footer.action） =====
          * 形态与行为对齐 sidebar 其他图标：纯图标、无文字；命中图标轨结构签名时
@@ -3470,6 +3487,24 @@ window.__ModuleLoader__.load({
     }
     __name(makeTranslate, "makeTranslate");
 
+    // src/settings/tabs.js
+    var STEP_KEYS = Object.freeze({
+      ArrowRight: 1,
+      ArrowDown: 1,
+      ArrowLeft: -1,
+      ArrowUp: -1
+    });
+    function nextTabIndex(count, index, key) {
+      if (!Number.isInteger(count) || count <= 0) return -1;
+      if (key === "Home") return 0;
+      if (key === "End") return count - 1;
+      const step = STEP_KEYS[key];
+      if (!step) return -1;
+      const base = Number.isInteger(index) && index >= 0 && index < count ? index : 0;
+      return (base + step + count) % count;
+    }
+    __name(nextTabIndex, "nextTabIndex");
+
     // src/settings/files.js
     var LOGO_ERRORS = Object.freeze({
       type: "logo-error-type",
@@ -3570,10 +3605,10 @@ window.__ModuleLoader__.load({
       [LOGO_ERRORS.large]: "logoErrorLarge"
     };
     var SECTIONS = [
-      { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", fields: ["palette", "accent", "contrast"] },
-      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "density"] },
-      { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", fields: ["logo", "radius", "motion", "flyoutDots", "grabber"] },
-      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", fields: [] }
+      { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", preview: true, fields: ["palette", "accent", "contrast"] },
+      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: true, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "density"] },
+      { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", preview: true, fields: ["logo", "radius", "motion", "flyoutDots", "grabber"] },
+      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: false, fields: [] }
     ];
     var NATIVE_SWATCH = {
       light: { bg: "#F4F4F3", card: "#FFFFFF", ink: "#1B1B1B", dim: "#6B6B6B", accent: "#4D6BFE" },
@@ -4188,43 +4223,39 @@ window.__ModuleLoader__.load({
         const snapshot = useAppearanceSnapshot();
         useLocaleRevision();
         const values = snapshot.values;
-        const rootRef = React2.useRef(null);
-        const [active, setActive] = React2.useState("color");
+        const tabsRef = React2.useRef(null);
+        const panelRef = React2.useRef(null);
+        const switched = React2.useRef(false);
+        const [active, setActive] = React2.useState(SECTIONS[0].id);
         React2.useEffect(() => {
-          if (typeof IntersectionObserver !== "function") return void 0;
-          const root = rootRef.current;
-          if (!root || typeof root.querySelectorAll !== "function") return void 0;
-          const nodes = root.querySelectorAll("[data-section]");
-          if (nodes.length === 0) return void 0;
-          const observer = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              const node = (
-                /** @type {HTMLElement} */
-                entry.target
-              );
-              const section = node?.dataset?.section;
-              if (entry.isIntersecting && typeof section === "string" && section) setActive(section);
-            }
-          }, { root: null, rootMargin: "-80px 0px -70% 0px", threshold: 0 });
-          for (const node of nodes) observer.observe(node);
-          return () => observer.disconnect();
-        }, []);
-        const dirtyOf = /* @__PURE__ */ __name((section) => section.fields.reduce((count, field) => {
-          const current = values[field];
-          const base = APPEARANCE_DEFAULTS[field];
-          if (Array.isArray(current) || Array.isArray(base) || current && typeof current === "object") {
-            return count + (JSON.stringify(current) === JSON.stringify(base) ? 0 : 1);
+          if (!switched.current) {
+            switched.current = true;
+            return;
           }
-          return count + (current === base ? 0 : 1);
+          const panel = panelRef.current;
+          if (panel && typeof panel.scrollIntoView === "function") panel.scrollIntoView({ block: "start" });
+        }, [active]);
+        const tabId = /* @__PURE__ */ __name((id) => "cx-settings-tab-" + id, "tabId");
+        const panelId = /* @__PURE__ */ __name((id) => "cx-settings-panel-" + id, "panelId");
+        const activate = /* @__PURE__ */ __name((id) => setActive(id), "activate");
+        const onTabKeyDown = /* @__PURE__ */ __name((event) => {
+          const index = SECTIONS.findIndex((section) => section.id === active);
+          const next = nextTabIndex(SECTIONS.length, index, event.key);
+          if (next < 0 || next === index) return;
+          event.preventDefault();
+          activate(SECTIONS[next].id);
+          const node = tabsRef.current?.querySelector?.("[data-tab='" + SECTIONS[next].id + "']");
+          if (node && typeof node.focus === "function") node.focus();
+        }, "onTabKeyDown");
+        const dirtyOf = /* @__PURE__ */ __name((section) => section.fields.reduce((count, field) => {
+          const current2 = values[field];
+          const base = APPEARANCE_DEFAULTS[field];
+          if (Array.isArray(current2) || Array.isArray(base) || current2 && typeof current2 === "object") {
+            return count + (JSON.stringify(current2) === JSON.stringify(base) ? 0 : 1);
+          }
+          return count + (current2 === base ? 0 : 1);
         }, 0), "dirtyOf");
         const dirtyTotal = SECTIONS.reduce((count, section) => count + dirtyOf(section), 0);
-        const jump = /* @__PURE__ */ __name((id) => {
-          setActive(id);
-          const target = rootRef.current?.querySelector?.("[data-section='" + id + "']");
-          if (target && typeof target.scrollIntoView === "function") {
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }, "jump");
         const nativeMode = values.palette === "native";
         const colorSection = h(
           SectionCard,
@@ -4309,9 +4340,11 @@ window.__ModuleLoader__.load({
           { key: "data", section: SECTIONS[3], dirty: dirtyOf(SECTIONS[3]) },
           h(DataTools)
         );
+        const panels = { color: colorSection, type: typeSection, ui: uiSection, data: dataSection };
+        const current = SECTIONS.find((section) => section.id === active) ?? SECTIONS[0];
         return h(
           "div",
-          { className: OWN.settings, "data-codex-settings": "", ref: rootRef },
+          { className: OWN.settings, "data-codex-settings": "" },
           h(
             "header",
             { className: "cx-settings-head" },
@@ -4320,45 +4353,56 @@ window.__ModuleLoader__.load({
           ),
           h(
             "div",
-            { className: "cx-settings-layout" },
-            h(
-              "nav",
-              { className: "cx-settings-nav", "aria-label": t("title") },
-              SECTIONS.map((section) => h(
+            { className: "cx-settings-tabs", role: "tablist", "aria-label": t("title"), ref: tabsRef },
+            SECTIONS.map((section) => {
+              const on = section.id === active;
+              const dirty = dirtyOf(section);
+              return h(
                 "button",
                 {
                   key: section.id,
                   type: "button",
-                  className: "cx-settings-nav-item" + (active === section.id ? " is-on" : ""),
-                  "aria-current": active === section.id ? "true" : "false",
-                  onClick: /* @__PURE__ */ __name(() => jump(section.id), "onClick")
+                  role: "tab",
+                  id: tabId(section.id),
+                  "data-tab": section.id,
+                  className: "cx-settings-tab" + (on ? " is-on" : "") + (dirty > 0 ? " has-dirty" : ""),
+                  "aria-selected": on ? "true" : "false",
+                  "aria-controls": panelId(section.id),
+                  tabIndex: on ? 0 : -1,
+                  onClick: /* @__PURE__ */ __name(() => activate(section.id), "onClick"),
+                  onKeyDown: onTabKeyDown
                 },
                 h(NavIcon, { id: section.id }),
                 h("span", null, t(section.navKey)),
-                dirtyOf(section) > 0 ? h("span", { className: "cx-settings-nav-dot", "aria-hidden": true }) : null
-              ))
-            ),
-            h(
-              "div",
-              { className: "cx-settings-main" },
-              h(PreviewCard),
-              colorSection,
-              typeSection,
-              uiSection,
-              dataSection,
-              snapshot.storageError ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError")) : null,
-              h(
-                "footer",
-                { className: "cx-settings-footer" },
-                h("p", { className: "cx-settings-footer-note" }, t("footerNote")),
-                h("button", {
-                  type: "button",
-                  className: "cx-settings-btn",
-                  disabled: dirtyTotal === 0,
-                  onClick: /* @__PURE__ */ __name(() => store.reset(), "onClick")
-                }, t("footerReset"))
-              )
-            )
+                dirty > 0 ? h("span", { className: "cx-settings-tab-dot", "aria-hidden": true }) : null
+              );
+            })
+          ),
+          h(
+            "div",
+            {
+              key: current.id,
+              className: "cx-settings-panel",
+              ref: panelRef,
+              role: "tabpanel",
+              id: panelId(current.id),
+              "aria-labelledby": tabId(current.id),
+              tabIndex: -1
+            },
+            current.preview ? h(PreviewCard) : null,
+            panels[current.id]
+          ),
+          snapshot.storageError ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError")) : null,
+          h(
+            "footer",
+            { className: "cx-settings-footer" },
+            h("p", { className: "cx-settings-footer-note" }, t("footerNote")),
+            h("button", {
+              type: "button",
+              className: "cx-settings-btn",
+              disabled: dirtyTotal === 0,
+              onClick: /* @__PURE__ */ __name(() => store.reset(), "onClick")
+            }, t("footerReset"))
           )
         );
       }

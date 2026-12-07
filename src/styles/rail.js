@@ -167,7 +167,7 @@ export function railCss() {
     // 否则顶带塌成 0 会把轨顶后续行顶上来）。全屏（clearance→0）自动退化为 40px。
     "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " { margin: 0; height: calc(var(" + VARS.frameTopClearance + ", 48px) + 40px); padding: 0; }",
     // 芯片几何（收起稳态 + 收起过渡期共用：settle 换轨时零位移，见上方运动学注释）
-    "  &:has(> " + S.topStrip + "):is(" + S.collapsed + ", " + S.fading + ") > " + S.topStrip + " > " + S.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: 10px; }",
+    "  &:has(> " + S.topStrip + "):is(" + S.collapsed + ", " + S.fading + ") > " + S.topStrip + " > " + S.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
     "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.panelIcon + " { display: none; }",
     "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.railMark + " { display: inline-flex; }",
     // 鲸鱼像素接力：宽态鲸在 logoRow（y60..84），终态顶带芯片同像素 → 换手不可见
@@ -175,7 +175,7 @@ export function railCss() {
     // 新会话芯片：行容器入轨（按钮不是 root 直接子项，定位挂行容器），
     // 按钮收 40×36 图标芯片（此前规则挂按钮上是死选择器，芯片溢出到会话区）
     "  &" + S.collapsed + " > " + S.newSessionRow + " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
-    "  &" + S.collapsed + " " + S.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: 10px; }",
+    "  &" + S.collapsed + " " + S.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }",
     "  &" + S.collapsed + " " + S.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
     "  &" + S.collapsed + " " + S.newSessionLabel + ", &" + S.collapsed + " " + S.newSessionShortcut + " { display: none; }",
     "  &" + S.collapsed + " " + S.scrollArea + " { grid-template-columns: 56px 0; }",
@@ -198,9 +198,22 @@ export function railCss() {
     // 收起态与内容列统一为 bg-base（见上方收起块）——层级表达交给交互态
     // token 与悬停浮层（2026-11-26 会诊 F2 的"统一地表"契约仍成立）。
     // ---- 入口：panelEntry 即 40\u00d736 图标芯片 ----
-    "  & " + S.panelEntry + " { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }",
+    "  & " + S.panelEntry + " { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }",
     "  & " + S.panelEntryWide + " > :first-child { flex: none; }",
-    "  & " + S.panelRow + " { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: none; border-radius: 10px; justify-content: center; background: transparent; }",
+    "  & " + S.panelRow + " { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); justify-content: center; background: transparent; }",
+    // ---- 选中态：与「工作区 · 被选中会话行」同一套视觉语言（2026-12-05 用户反馈）----
+    // 宿主两处的选中态本来就是同一个 token、同一种画法：
+    //   rail 入口   .panelEntryActive      → background-color: --dsw-alias-interactive-bg-hover
+    //   工作区会话行 .sessionRow.selected   → background-color: --dsw-alias-interactive-bg-hover
+    //                                        + border-radius: --dsw-radius-md（12px）
+    // 分裂是插件自己造的：此前把芯片圆角硬写成 10px，于是同一种"选中"在轨里是
+    // 40×36/10px 的小方片、在列表里是 12px 的胶囊；插件又全局 border: none 抹掉了
+    // 宿主的 padding-box 画法，选中填充因此糊满整块芯片。现在两半对齐：
+    //   ① 圆角走 --dsw-radius-md（本轮 rail 内 8 处芯片一并 token 化，见上方各条）；
+    //   ② 选中填充显式钉回同一 token，不依赖宿主 .panelEntryActive 的类名哈希；
+    //   ③ 结构信号兜底：宿主 panelRow 按钮选中即带 aria-current="page"，类名若在
+    //      升级中改名，选中态仍然成立（签名门控不变，仍是整块 fail-closed）。
+    "  & " + S.panelEntry + ":is(" + S.panelEntryActive + ", :has(" + S.panelRow + "[aria-current=\"page\"])) { background-color: var(--dsw-alias-interactive-bg-hover); }",
     "  & " + S.panelTitle + " { display: none; }",
     // unpin 命中盒 24×24（WCAG 2.5.8 最小指针目标），图标仍 12px
     "  & " + S.panelUnpin + " { top: -4px; right: -4px; width: 24px; height: 24px; }",
@@ -254,11 +267,11 @@ export function railCss() {
     // Cordis 插件面板按钮（sidebar.footer.action 占位）：仿其折叠导轨形态，收为图标芯片
     "  & " + C.layer + " { width: 100%; display: flex; justify-content: center; }",
     "  & " + C.footerButtons + " { flex-direction: column; align-items: center; gap: 4px; }",
-    "  & " + C.badge + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; }",
+    "  & " + C.badge + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; }",
     "  & " + C.badgeLabel + " { display: none; }",
     "  & " + C.badgeCount + " { position: absolute; top: 2px; right: 4px; margin: 0; font-size: 11px; line-height: 15px; }",
     // 触发器定宽 40px 后在 56px 轨内需自动边距居中（否则块级默认左贴 = 头像偏左）
-    "  & " + A.trigger + " { width: 40px; height: 36px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; position: relative; }",
+    "  & " + A.trigger + " { width: 40px; height: 36px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--dsw-radius-md, 12px); position: relative; }",
     "  & " + A.label + " { display: none; }",
     // ---- 账户行竖排：升级/连接指示器叠在头像上方（不再与头像挤在同一行）----
     // 上游账户行是横向 flex（头像+连接指示器+升级指示器同排），56px 轨内必挤爆；
@@ -270,7 +283,7 @@ export function railCss() {
     // 会诊记录在案；若后续要合规，需推动上游调整 DOM 序）。
     "  & " + A.triggerRow + " { flex-direction: column-reverse; align-items: center; gap: 4px; width: 100%; margin: 0; }",
     // 升级指示器收为 40×36 图标芯片：默认只显图标、不显文字（悬停 Tooltip 显示详情）
-    "  & " + I.updateRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
+    "  & " + I.updateRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
     "  & " + I.updateIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
     "  & " + I.updateLabel + " { display: none; }",
     // 连接指示器同规处理。锚点是通用状态属性，作用域必须收窄到账户行直接
@@ -280,7 +293,7 @@ export function railCss() {
     // 实机 A/B（真 Chromium + 真宿主 CSS，2026-11-27）：
     //   修前：pill 156×28、x=-50（左溢出轨外）、文案可见、账户行 scrollWidth 106>56；
     //   修后：40×36、x=8（轨内居中）、文案 display:none、scrollWidth 56==56。
-    "  & " + conn + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }",
+    "  & " + conn + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; }",
     "  & " + conn + " > " + I.connectionIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
     "  & " + conn + " > " + I.connectionLabel + " { display: none; }",
     // 账户触发器悬停浮层交给宿主：宿主 settings trigger 的 Tooltip 常开

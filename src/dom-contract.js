@@ -46,6 +46,7 @@ export const SIDEBAR = {
   regionArea: ".kB3qhq_regionArea",
   panelEntry: ".kB3qhq_panelEntry",
   panelEntryWide: ".kB3qhq_panelEntryWide",
+  panelEntryActive: ".kB3qhq_panelEntryActive",
   panelRow: ".kB3qhq_panelRow",
   panelTitle: ".kB3qhq_panelTitle",
   panelUnpin: ".kB3qhq_panelUnpin",
