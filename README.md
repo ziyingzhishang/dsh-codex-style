@@ -1,37 +1,57 @@
-# dsh-codex-style
+# dsh-codex-style · 给 DeepSeek Harness 换上 Codex 风格外观
 
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
 [![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-1f6feb)](https://github.com/deepseek-ai)
 
-给 **DeepSeek Harness**（DSH）Web / 桌面界面换上 Codex 风格外观的插件：暖色主题层 + 左侧图标轨道（icon rail）+ 分页式外观设置页。
+一款 **DeepSeek Harness（DSH）界面主题插件**：把默认界面换成像 Codex 那样克制、干净的暖色外观 —— 米纸画布、白卡片、发丝级暖色边框、左侧图标轨道，配一套能当场看见效果的外观设置页。
 
-> 注意：npm 上另有一个**不同作者**的包 `dsh-codex-style`（与本插件无关）。请认准 `@ziyingzhishang/` 前缀。
+装完只改外观，不改行为：**所有对话、工具、快捷键照旧**，随时一键「原生」回退。
+
+![DSH 换上 Codex 风格后的对话界面：米纸背景、白色输入卡、珊瑚色发送按钮](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/screenshot-light.png)
+
+## 为什么值得装
+
+- **看久了不累**：整套颜色按 OKLCH 空间推导，深浅两套各自独立取值，不是简单换个背景色。
+- **改外观不用改配置**：配色 / 排版 / 界面全在 DSH 的设置页里点，带实时预览，选完立刻生效。
+- **不会把界面搞坏**：布局规则挂在宿主 DOM 的结构签名下，DSH 升级失配时**自动整体回退到原生布局**，不会出现「半新半旧」的错位。
+- **可随时后悔**：每个分区能单独恢复默认，「原生」配色一键关掉整个主题层。
+
+## 看看效果
+
+配色页：5 套调色板 + 4 种强调色 + 对比度，右侧实时预览随点击变化。
+
+![Codex 风格外观设置页：配色 tab、实时预览、纸张/石墨/青灰/苔绿/靛蓝/原生六张配色卡](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/settings.png)
+
+一键换调色板（纸张 → 青灰 → 苔绿 → 石墨 → 回纸张），设置页和主界面同时变色：
+
+![切换调色板的动图演示](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/palette-demo.gif)
 
 ## 安装
 
-在 DSH 中安装（推荐，桌面版 / Web 版通用）：
+**在 DSH 里装（推荐，桌面版 / Web 版通用）**
 
 1. 打开 DSH，进入左侧「**插件**」页；
-2. 点「**添加插件**」，在输入框里填包名 `@ziyingzhishang/dsh-codex-style`，点「**安装**」；
-3. 安装完成后点「**立即启用**」（或到「组合包」页把本插件的开关打开）；
+2. 点「**添加插件**」，填包名 `@ziyingzhishang/dsh-codex-style`，点「**安装**」；
+3. 安装完成后点「**立即启用**」（或到「组合包」页把本插件开关打开）；
 4. 若提示需要重启，刷新网页（⌘R）或重启 DSH 桌面应用。
 
-命令行安装（等价，适合自动化）：
+**命令行安装（等价，适合自动化）**
 
 ```bash
 dsh plugin --profile desktop add @ziyingzhishang/dsh-codex-style@latest
 ```
 
-> 「添加插件」对话框里填的就是 `dsh plugin add` 后面那一段包名；带 `@latest` 表示装最新正式版。
+> 「添加插件」里填的就是 `dsh plugin add` 后面那一段包名；`@latest` 表示装最新正式版。
 
-安装后：**设置 → 外观**（或侧栏底部的外观按钮）打开设置页，分「配色 / 排版 / 界面 / 数据」四页。
+安装后打开 **设置 → 外观**（或侧栏底部的外观按钮），分「配色 / 排版 / 界面 / 数据」四页。
 
 ## 更新
 
 之后本插件每次发版，**只需要在 DSH 里点一下「更新」**：
 
-1. 打开「插件」页 → 点开 `@ziyingzhishang/dsh-codex-style` 组合包；
-2. 底部「**版本**」区块会显示当前版本与可更新版本，点「**更新到 x.y.z**」；
+1. 打开「插件」页 → 点开 `@ziyingzhishang/dsh-codex-style`；
+2. 底部「**版本**」区块显示当前版本与可更新版本，点「**更新到 x.y.z**」；
 3. 若提示需要重启，刷新网页或重启应用即生效。
 
 命令行更新（等价）：
@@ -40,43 +60,64 @@ dsh plugin --profile desktop add @ziyingzhishang/dsh-codex-style@latest
 dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 ```
 
-> 「版本」区块只对**从 npm 注册表安装**的版本出现（推荐路径）。若你是用本地路径 / Git / 压缩包安装的开发版，请改用上面的安装命令重装一次。
+> 「版本」区块只对**从 npm 注册表安装**的版本出现（即上面推荐的路径）。用本地路径 / Git / 压缩包装的开发版不会出现，改用安装命令重装一次即可。
 
 ## 卸载
 
 - GUI：插件页 → 组合包详情 →「移除」；
 - 命令行：`dsh plugin --profile desktop remove @ziyingzhishang/dsh-codex-style`。
 
-卸载后可随时按「安装」一节重新装回，外观设置（配色 / 字体 / 密度等）保存在本机，不会因卸载丢失。
-
-## 兼容性
-
-- 面向 **DSH 0.2.x** Web 客户端（桌面版与 Web 版均可用），当前在 0.2.2 系列上验证；
-- 布局规则整体挂在宿主 DOM 的**结构签名**下：DSH 升级导致结构失配时，布局类规则整体失效并**自动回退到原生布局**，主题层与图标轨道互不影响，不会把界面弄坏；
-- 目前只在 macOS 真机验证过，Windows / Linux 未验证；如遇布局异常，先禁用插件回退原生外观即可。
+卸载随时可以按「安装」装回，**外观设置保存在本机，不会因卸载丢失**。
 
 ## 特性
 
 **主题层（暖色，亮暗双套）**
+
 - 米纸画布 / 白卡片 / 暖色发丝边框 / 墨色标签 / 珊瑚强调色，深浅色主题各自独立取值
-- 配色引擎：5 套调色板（纸张 / 石墨 / 青灰 / 苔绿 / 靛蓝）+ 4 种强调色（珊瑚 / 靛蓝 / 青绿 / 琥珀），外加「原生」模式一键关闭配色层回宿主外观
-- 对比度可调（标准 / 柔和 / 高对比）
+- 配色引擎：5 套调色板（纸张 / 石墨 / 青灰 / 苔绿 / 靛蓝）+ 4 种强调色（珊瑚 / 靛蓝 / 青绿 / 琥珀），另有「原生」模式一键关闭配色层回宿主外观
+- 对比度可调（标准 / 增强），只动表面与中性文字，语义色（错误 / 成功 / 警告）不动
 
 **布局**
+
 - Codex 风格左侧图标轨道：折叠 / 展开动画连续，收起态与展开态共用同一底色
 - 两级侧栏：面板区与区域区共享滚动列，滚动正文时最近会话浮层不被抽走
 - 右侧栏协同布局，窗口尺寸变化时保持最小宽度、避免图标闪烁
 
 **交互**
+
 - 图标轨道「新会话」悬停弹出最近会话快速切换浮层（按目录分组、带运行态指示点）
 - 输入框抓手跟随指针拖动，64px 加长、两端渐细
 - 最近会话浮层 / 会话切换 / 面板切换的重绘节流
 
 **外观设置页**
-- 主页粘性 tab 栏（配色 / 排版 / 界面 / 数据），选完一页标签栏仍在原地
+
+- 主页粘性 tab 栏（配色 / 排版 / 界面 / 数据），切页时标签栏原地不动
 - 外观三页顶部带实时迷你预览卡：配色、密度、强调色、字体改动立刻可见
 - 自定义侧栏 Logo、界面字体 / 等宽字体 / 字号
 - 数据区支持外观配置导出 / 导入 JSON，每个分区可单独恢复默认
+
+## 兼容性与回退
+
+- 面向 **DSH 0.2.x** Web 客户端（桌面版与 Web 版均可用），当前在 0.2.2 系列上验证；
+- 布局规则整体挂在宿主 DOM 的**结构签名**下：DSH 升级导致结构失配时，布局类规则整体失效并**自动回退到原生布局**，主题层与图标轨道互不影响；
+- 目前只在 macOS 真机验证过，Windows / Linux 未验证。遇到布局异常，先禁用插件回退原生外观即可。
+
+## 常见问题
+
+**装完没变化？**
+确认插件的开关是打开的，然后刷新网页；桌面版需要完全退出应用再打开（插件在启动时加载，仅刷新页面不够）。
+
+**能不能只要配色、不要侧栏改造？**
+可以。配色与布局是两层独立规则，禁用布局层或把配色切到「原生」都能单独取舍。
+
+**会不会影响我的会话数据？**
+不会。插件只注入样式和外观设置，不读不写会话内容，设置存在本机。
+
+**DSH 升级后界面变回原样了？**
+这是设计内的安全行为：结构签名失配时布局规则整体失效。等插件发版适配后，在 DSH 里点一次「更新」即可。
+
+**和别的主题插件能一起用吗？**
+同一个界面改同一批变量，建议只启用一个主题插件，避免互相覆盖。
 
 ## 开发
 
@@ -89,7 +130,7 @@ npm test            # typecheck + smoke + 单测 + 嵌套等价性校验
 npm run audit:host  # 体检上游 DOM 契约（宿主要素/变量是否仍存在）
 ```
 
-本地调试时可用 profile 的 link 安装方式（开发用，不是发布路径）：
+本地调试可用 profile 的 link 安装方式（开发用，不是发布路径）：
 
 ```bash
 cd ~/.dsh/profiles/<你的 profile>     # 例如 desktop
@@ -120,7 +161,7 @@ test/
                          appearance-settings / settings-tabs / palette）
   nesting-baseline.json  嵌套基线
 bench/                   卡顿基准（HTML + 结果记录）
-docs/                    发布清单（releasing.md）与验证取证件
+docs/                    发布清单（releasing.md）、效果图（assets/）与验证取证件
 ```
 
 ### 发版
@@ -135,9 +176,11 @@ DSH 升级会重构侧栏 DOM：类名哈希按文件路径稳定，但嵌套结
 
 ## 版本与发布
 
-- 包名 `@ziyingzhishang/dsh-codex-style`，从 **1.14.0** 起以 npm 正式包发布；
+- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；
 - 发布为稳定版（不带 `-rc` 等预发布后缀），DSH 的「更新」只提供非预发布的最新版本；
 - `cordis.patch.yml` 中的插件行 `name` 必须等于 `package.json` 的 `name`（安装后组合包按它解析模块），`npm test` 会校验两者一致。
+
+> 注意：npm 上另有一个**不同作者**的包 `dsh-codex-style`（与本插件无关）。请认准 `@ziyingzhishang/` 前缀。
 
 ## 许可
 
