@@ -232,6 +232,25 @@ export const OWN_VARS = {
   previewPad: "--cx-preview-pad",
   previewGap: "--cx-preview-gap",
   /**
+   * 样张（设置页迷你预览）自己的联动变量：settings/model.js 的 previewStyle
+   * 按设置值算出内联变量，ui.js 写到预览窗口上，appearance-panel.js 用
+   * var(..., 原型基线) 消费。
+   * 只有非默认档才写值 —— 默认档一律回落到原型像素基线，保住像素对比 0 差异。
+   */
+  previewTextScale: "--cx-pv-text-scale",
+  previewCodeScale: "--cx-pv-code-scale",
+  previewLineHeight: "--cx-pv-line-height",
+  /** 气泡宽度占比（列宽档）。 */
+  previewMeasure: "--cx-pv-measure",
+  previewRadiusLg: "--cx-pv-radius-lg",
+  previewRadiusMsg: "--cx-pv-radius-msg",
+  previewRadiusMd: "--cx-pv-radius-md",
+  previewRadiusSm: "--cx-pv-radius-sm",
+  /** 侧栏轨宽度（随 rail 档等比缩放 46px 基线）。 */
+  previewRailWidth: "--cx-pv-rail-w",
+  previewTsColor: "--cx-pv-ts-color",
+  previewTsSize: "--cx-pv-ts-size",
+  /**
    * 设置页卡片圆角（v1.15.0 统一原型 settings-v4 定稿 16px）。
    * 宿主 --dsw-radius-md 实测为 12px，直接用它卡片会显扁，故只用自有 token，
    * 不再跟随宿主圆角档，避免宿主升档时设置页卡片被悄悄改形。

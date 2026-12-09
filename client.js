@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @ziyingzhishang/dsh-codex-style@1.15.3 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.15.4 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"184fc505415a5fa9076ca0c9d8f1a0d3c37e72894c2c7befd27b864e5275353e","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"0294495fbf9f77e3b8079356c19909732c639c1ca14be767237d3af483f73295","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"670120123d52db918966bcc60ed6b960baa374f28256953e7d6691b92595f2ab","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"d7be0a1c26bea66d2534de6fc45672ac92a9bb773c6142790ad0f9235dd53dbb","src/styles/appearance-panel.js":"5d270aac01e9aeee5c33af88118db75f73336be1d6b9657a058327ca50651544","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"933149ef721681fc1b4f2f9240944c3b62f5918ee8fb9cbccace23053865b6da","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"a76919b5e521ce059efd92939f5286489c17e4297f514eaca6c9ad1b09ec80fb","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"a4db67350309756228a0e3e6eda1c7d857a875b46df978926f1efab41eca2aec","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"2d32e9daeb1dbf150fd47eb16c08c7cf18893b3da7555b2faac3ad36370170c7","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"71d24959104237504f847e48c1568cc2ca963a789d035435ce4a5e18002835be","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"6af9775245294eb9f40cd06c199deb90795d0ce49cfed5491e256054a41fc67e","src/styles/appearance-panel.js":"d171663decf107c899a26b668ff7ce2f8c37464ed8f3df70aa6dd22fa4daa699","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"933149ef721681fc1b4f2f9240944c3b62f5918ee8fb9cbccace23053865b6da","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"a76919b5e521ce059efd92939f5286489c17e4297f514eaca6c9ad1b09ec80fb","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -189,6 +189,25 @@ window.__ModuleLoader__.load({
       /** 设置页实时预览的内边距/行距（偏好层按密度改写）。 */
       previewPad: "--cx-preview-pad",
       previewGap: "--cx-preview-gap",
+      /**
+       * 样张（设置页迷你预览）自己的联动变量：settings/model.js 的 previewStyle
+       * 按设置值算出内联变量，ui.js 写到预览窗口上，appearance-panel.js 用
+       * var(..., 原型基线) 消费。
+       * 只有非默认档才写值 —— 默认档一律回落到原型像素基线，保住像素对比 0 差异。
+       */
+      previewTextScale: "--cx-pv-text-scale",
+      previewCodeScale: "--cx-pv-code-scale",
+      previewLineHeight: "--cx-pv-line-height",
+      /** 气泡宽度占比（列宽档）。 */
+      previewMeasure: "--cx-pv-measure",
+      previewRadiusLg: "--cx-pv-radius-lg",
+      previewRadiusMsg: "--cx-pv-radius-msg",
+      previewRadiusMd: "--cx-pv-radius-md",
+      previewRadiusSm: "--cx-pv-radius-sm",
+      /** 侧栏轨宽度（随 rail 档等比缩放 46px 基线）。 */
+      previewRailWidth: "--cx-pv-rail-w",
+      previewTsColor: "--cx-pv-ts-color",
+      previewTsSize: "--cx-pv-ts-size",
       /**
        * 设置页卡片圆角（v1.15.0 统一原型 settings-v4 定稿 16px）。
        * 宿主 --dsw-radius-md 实测为 12px，直接用它卡片会显扁，故只用自有 token，
@@ -2921,8 +2940,13 @@ window.__ModuleLoader__.load({
         "  " + root + " .cx-settings-split {",
         "    grid-template-columns: minmax(0, 1fr);",
         "  }",
+        "  " + root + " .cx-settings-split-main {",
+        "    min-height: 0;",
+        "  }",
+        /* 窄窗里预览卡只剩噪音：双栏已收成单列，预览既挤不下也看不出字号/列宽
+           这类像素差异，整卡隐藏（含折叠开关），把宽度全让给设置卡。 */
         "  " + root + " .cx-settings-split-preview {",
-        "    position: static;",
+        "    display: none;",
         "  }",
         "}",
         /* ---- 预览折叠按钮 ---- */
@@ -2969,7 +2993,7 @@ window.__ModuleLoader__.load({
         "  margin: 10px;",
         "  min-height: 238px;",
         "  border: 1px solid var(--dsw-alias-border-l1);",
-        "  border-radius: 11px;",
+        "  border-radius: var(--cx-pv-radius-lg, 11px);",
         "  overflow: hidden;",
         "  background: var(--dsw-alias-bg-base);",
         "}",
@@ -2978,7 +3002,7 @@ window.__ModuleLoader__.load({
         "  flex-direction: column;",
         "  align-items: center;",
         "  gap: 7px;",
-        "  width: 46px;",
+        "  width: var(--cx-pv-rail-w, 46px);",
         "  flex: none;",
         "  padding: 8px 0;",
         "  background: var(--dsw-specific-sidebar-fill);",
@@ -2986,14 +3010,14 @@ window.__ModuleLoader__.load({
         root + " .cx-settings-preview-logo {",
         "  width: 22px;",
         "  height: 22px;",
-        "  border-radius: 7px;",
+        "  border-radius: var(--cx-pv-radius-md, 7px);",
         "  background: var(--dsw-alias-state-business-primary);",
         "  object-fit: contain;",
         "}",
         root + " .cx-settings-preview-chip {",
         "  width: 22px;",
         "  height: 22px;",
-        "  border-radius: 7px;",
+        "  border-radius: var(--cx-pv-radius-md, 7px);",
         "  background: var(--dsw-alias-bg-layer-3);",
         "  opacity: 0.18;",
         "}",
@@ -3011,18 +3035,18 @@ window.__ModuleLoader__.load({
         "  min-width: 0;",
         "}",
         root + " .cx-settings-preview-title {",
-        "  font-size: 9.5px;",
+        "  font-size: calc(9.5px * var(--cx-pv-text-scale, 1));",
         "  line-height: 1.5;",
         "  letter-spacing: 0.3px;",
         "  font-weight: 600;",
         "  color: var(--dsw-alias-label-primary);",
         "}",
         root + " .cx-settings-preview-msg {",
-        "  max-width: 88%;",
+        "  max-width: var(--cx-pv-measure, 88%);",
         "  padding: 7px 9px;",
-        "  border-radius: 9px;",
-        "  font-size: 10.5px;",
-        "  line-height: 1.5;",
+        "  border-radius: var(--cx-pv-radius-msg, 9px);",
+        "  font-size: calc(10.5px * var(--cx-pv-text-scale, 1));",
+        "  line-height: var(--cx-pv-line-height, 1.5);",
         "  color: var(--dsw-alias-label-primary);",
         "}",
         root + " .cx-settings-preview-msg.is-user {",
@@ -3036,12 +3060,12 @@ window.__ModuleLoader__.load({
         root + " .cx-settings-preview-code {",
         "  margin-top: auto;",
         "  padding: 7px 8px;",
-        "  border-radius: 7px;",
+        "  border-radius: var(--cx-pv-radius-md, 7px);",
         "  background: var(--dsw-alias-bg-layer-3);",
         "  color: var(--dsw-alias-label-secondary);",
         "  font-family: var(--dsh-font-family-code, var(--ds-font-family-code, var(--dsw-font-family)));",
-        "  font-size: 9.5px;",
-        "  line-height: 1.5;",
+        "  font-size: calc(9.5px * var(--cx-pv-code-scale, 1));",
+        "  line-height: var(--cx-pv-line-height, 1.5);",
         "  white-space: nowrap;",
         "  overflow: hidden;",
         "  text-overflow: ellipsis;",
@@ -3057,20 +3081,35 @@ window.__ModuleLoader__.load({
            撑到 30px，输入条就和原型差 2px。 */
         "  border: 0;",
         "  box-shadow: 0 0 0 1px var(--dsw-alias-border-l2);",
-        "  border-radius: 8px;",
+        "  border-radius: var(--cx-pv-radius-sm, 8px);",
         "  background: var(--dsw-alias-bg-layer-1);",
         "}",
         /* 时间戳（原型 .pv-ts）：靠右、上移 4px，紧贴最后一条消息 */
         root + " .cx-settings-preview-ts {",
         "  align-self: flex-end;",
         "  margin-top: -4px;",
-        "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 8.5px;",
+        "  color: var(--cx-pv-ts-color, var(--dsw-alias-label-tertiary));",
+        "  font-size: calc(var(--cx-pv-ts-size, 8.5px) * var(--cx-pv-text-scale, 1));",
         "  line-height: 1.5;",
+        "}",
+        /* 过程摘要行（原型无此节点，只在「摘要常显」打开时出现）：一眼看出开关
+           真的作用到消息上，样式贴着代码块走，不新增视觉噪音。 */
+        root + " .cx-settings-preview-digest {",
+        "  align-self: flex-start;",
+        "  max-width: var(--cx-pv-measure, 88%);",
+        "  padding: 5px 8px;",
+        "  border-radius: var(--cx-pv-radius-md, 7px);",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font-size: calc(9px * var(--cx-pv-text-scale, 1));",
+        "  line-height: 1.5;",
+        "  white-space: nowrap;",
+        "  overflow: hidden;",
+        "  text-overflow: ellipsis;",
         "}",
         root + " .cx-settings-preview-placeholder {",
         "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 9.5px;",
+        "  font-size: calc(9.5px * var(--cx-pv-text-scale, 1));",
         "  line-height: 1.5;",
         "}",
         root + " .cx-settings-preview-send {",
@@ -3681,6 +3720,35 @@ window.__ModuleLoader__.load({
       });
     }
     __name(sameAppearance, "sameAppearance");
+    var PREVIEW_MEASURE = Object.freeze({ auto: null, narrow: "76%", wide: "96%" });
+    function previewStyle(values) {
+      const vars = {};
+      const textScale = values.textSize === null ? 1 : values.textSize / SIZE_SPECS.text.fallback;
+      const codeScale = values.codeSize === null ? 1 : values.codeSize / SIZE_SPECS.code.fallback;
+      if (textScale !== 1) vars["--cx-pv-text-scale"] = String(Math.round(textScale * 1e3) / 1e3);
+      if (codeScale !== 1) vars["--cx-pv-code-scale"] = String(Math.round(codeScale * 1e3) / 1e3);
+      const lineHeight = LINE_HEIGHT_SPECS[values.lineHeight];
+      if (typeof lineHeight === "number") vars["--cx-pv-line-height"] = String(lineHeight);
+      const measure = PREVIEW_MEASURE[values.width];
+      if (measure) vars["--cx-pv-measure"] = measure;
+      const radius = RADIUS_SCALES[values.radius];
+      if (radius) {
+        vars["--cx-pv-radius-lg"] = 11 * radius.md / 12 + "px";
+        vars["--cx-pv-radius-msg"] = 9 * radius.md / 12 + "px";
+        vars["--cx-pv-radius-md"] = 7 * radius.md / 12 + "px";
+        vars["--cx-pv-radius-sm"] = 8 * radius.md / 12 + "px";
+      }
+      const railPx = RAIL_SPECS[values.rail];
+      if (values.rail !== "standard" && typeof railPx === "number") {
+        vars["--cx-pv-rail-w"] = Math.round(46 * railPx / RAIL_SPECS.standard * 10) / 10 + "px";
+      }
+      if (values.ts) {
+        vars["--cx-pv-ts-color"] = "var(--dsw-alias-label-secondary)";
+        vars["--cx-pv-ts-size"] = "9.5px";
+      }
+      return vars;
+    }
+    __name(previewStyle, "previewStyle");
     function appearanceLayerCss(values) {
       const body = [];
       if (values.textFont) body.push(`  --dsh-font-family-text: ${values.textFont} !important;`);
@@ -4574,6 +4642,7 @@ window.__ModuleLoader__.load({
         previewUser: "\u628A\u8FD9\u4E2A\u9875\u9762\u6362\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7D27\u51D1\u4E00\u70B9",
         previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u5E94\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u84DD\u5F3A\u8C03\u3001\u7D27\u51D1\u5BC6\u5EA6\u3002",
         previewNow: "\u521A\u521A",
+        previewDigest: "\u601D\u8003 / \u5DE5\u5177\u6458\u8981 \xB7 4 \u6B65",
         modifiedCount: "\u5DF2\u6539 {count} \u9879",
         unchanged: "\u672A\u6539\u52A8",
         followThemeNote: "\u660E\u6697\u8DDF\u968F DSH \u5916\u89C2",
@@ -4758,6 +4827,7 @@ window.__ModuleLoader__.load({
         previewSidebar: "New session",
         previewAssistant: "Applied: slate surfaces, indigo accent, compact density.",
         previewNow: "just now",
+        previewDigest: "Thought / tool summary \xB7 4 steps",
         previewUser: "Switch this page to slate and tighten the density",
         modifiedCount: "{count} changed",
         unchanged: "Unchanged",
@@ -5574,7 +5644,8 @@ window.__ModuleLoader__.load({
       function PreviewCard(props) {
         const given = props === void 0 || props === null ? {} : props;
         const snapshot = useAppearanceSnapshot();
-        const logo = snapshot.values.logo;
+        const values = snapshot.values;
+        const logo = values.logo;
         const open = given.open !== false;
         const toggle = typeof given.onToggle === "function" ? given.onToggle : null;
         return h(
@@ -5601,7 +5672,11 @@ window.__ModuleLoader__.load({
           ),
           open ? h(
             "div",
-            { className: "cx-settings-preview-window", "aria-hidden": true },
+            {
+              className: "cx-settings-preview-window",
+              style: previewStyle(values),
+              "aria-hidden": true
+            },
             h(
               "div",
               { className: "cx-settings-preview-rail" },
@@ -5617,6 +5692,7 @@ window.__ModuleLoader__.load({
               h("div", { className: "cx-settings-preview-msg is-user" }, t("previewUser")),
               h("div", { className: "cx-settings-preview-msg is-assistant" }, t("previewAssistant")),
               h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
+              values.digest ? h("div", { className: "cx-settings-preview-digest" }, t("previewDigest")) : null,
               h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
               h(
                 "div",

@@ -312,6 +312,56 @@ export function sameAppearance(left, right) {
   });
 }
 
+/** 列宽档 → 样张气泡宽度占比（auto 即原型基线 88%）。 */
+export const PREVIEW_MEASURE = Object.freeze({ auto: null, narrow: "76%", wide: "96%" });
+
+/**
+ * 设置 → 样张（设置页实时预览卡）的 CSS 变量映射。
+ *
+ * 为什么需要这一层：样张是手工搭的迷你会话，真机上生效的 `--dsh-content-font-size`、
+ * `--dsw-radius-*`、`body[data-cx-ts]` 这些通道它一个都不消费，几何值全是写死的
+ * px —— 于是排版页改字号、界面页改圆角、数据页开时间戳，样张都不动，看着像
+ * 「改了设置却没生效」。这里按真机的同一套刻度（SIZE_SPECS / RADIUS_SCALES /
+ * RAIL_SPECS / LINE_HEIGHT_SPECS）算出缩放比，交给样式层用 `var(变量, 原值)` 消费。
+ *
+ * 关键约定：**默认档一律不写变量**。样式层的回退值就是原型像素基线，所以
+ * 「没动过设置」时样张与统一原型 settings-v4 逐像素一致（像素回归锁不放宽）。
+ * @param {AppearanceValues} values 外观设置快照。
+ * @returns {Record<string, string>} 可直接作为内联 style 的自定义属性。
+ */
+export function previewStyle(values) {
+  /** @type {Record<string, string>} */
+  const vars = {};
+  const textScale = values.textSize === null ? 1 : values.textSize / SIZE_SPECS.text.fallback;
+  const codeScale = values.codeSize === null ? 1 : values.codeSize / SIZE_SPECS.code.fallback;
+  if (textScale !== 1) vars["--cx-pv-text-scale"] = String(Math.round(textScale * 1000) / 1000);
+  if (codeScale !== 1) vars["--cx-pv-code-scale"] = String(Math.round(codeScale * 1000) / 1000);
+  const lineHeight = LINE_HEIGHT_SPECS[values.lineHeight];
+  if (typeof lineHeight === "number") vars["--cx-pv-line-height"] = String(lineHeight);
+  const measure = PREVIEW_MEASURE[values.width];
+  if (measure) vars["--cx-pv-measure"] = measure;
+  /* 圆角：宿主 md 刻度是 12px，样张的 9/7/8/11 按同一比例缩放 —— 尖锐与柔和
+     在样张上是同一条曲线，而不是另编一套数字。 */
+  const radius = RADIUS_SCALES[values.radius];
+  if (radius) {
+    vars["--cx-pv-radius-lg"] = (11 * radius.md) / 12 + "px";
+    vars["--cx-pv-radius-msg"] = (9 * radius.md) / 12 + "px";
+    vars["--cx-pv-radius-md"] = (7 * radius.md) / 12 + "px";
+    vars["--cx-pv-radius-sm"] = (8 * radius.md) / 12 + "px";
+  }
+  /* 图标轨：46px 是原型基线，按 rail 档相对 standard(56px) 等比缩放。 */
+  const railPx = RAIL_SPECS[values.rail];
+  if (values.rail !== "standard" && typeof railPx === "number") {
+    vars["--cx-pv-rail-w"] = Math.round((46 * railPx) / RAIL_SPECS.standard * 10) / 10 + "px";
+  }
+  /* 时间戳：默认（悬停才显）保持 8.5px 三级灰；常显档提对比、放大半号。 */
+  if (values.ts) {
+    vars["--cx-pv-ts-color"] = "var(--dsw-alias-label-secondary)";
+    vars["--cx-pv-ts-size"] = "9.5px";
+  }
+  return vars;
+}
+
 /**
  * 生成字体/字号覆盖层 CSS（纯函数，便于单测）。
  * 空值/默认值不产出声明，确保「跟随宿主」就是真的不干预。

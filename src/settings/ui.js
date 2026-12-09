@@ -36,6 +36,7 @@ import {
   normalizeHexColor,
   normalizeSize,
   parseAppearanceImport,
+  previewStyle,
   serializeAppearance,
   typographyPresetPatch,
 } from "./model.js";
@@ -692,7 +693,8 @@ export function createAppearanceUi(React, options) {
   function PreviewCard(props) {
     const given = props === undefined || props === null ? {} : props;
     const snapshot = useAppearanceSnapshot();
-    const logo = snapshot.values.logo;
+    const values = snapshot.values;
+    const logo = values.logo;
     const open = given.open !== false;
     const toggle = typeof given.onToggle === "function" ? given.onToggle : null;
     return h("section", {
@@ -717,7 +719,11 @@ export function createAppearanceUi(React, options) {
           }, t("previewSubtitle"))
       ),
       open
-        ? h("div", { className: "cx-settings-preview-window", "aria-hidden": true },
+        ? h("div", {
+          className: "cx-settings-preview-window",
+          style: previewStyle(values),
+          "aria-hidden": true,
+        },
           h("div", { className: "cx-settings-preview-rail" },
             logo === null
               ? h("span", { className: "cx-settings-preview-logo" })
@@ -731,6 +737,9 @@ export function createAppearanceUi(React, options) {
             h("div", { className: "cx-settings-preview-msg is-user" }, t("previewUser")),
             h("div", { className: "cx-settings-preview-msg is-assistant" }, t("previewAssistant")),
             h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
+            values.digest
+              ? h("div", { className: "cx-settings-preview-digest" }, t("previewDigest"))
+              : null,
             h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
             h("div", { className: "cx-settings-preview-composer" },
               h("span", { className: "cx-settings-preview-placeholder" }, t("fontPlaceholder")),
