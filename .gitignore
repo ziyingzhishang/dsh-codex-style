@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # 本地验证截图（几何审计/布局比对，不进包）
 artifacts/
+
+# 打包产物（npm pack 生成，按需重打）
+*.tgz

@@ -1,7 +1,7 @@
 /* ==========================================================================
  * @ziyingzhishang/dsh-codex-style@1.15.2 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"184fc505415a5fa9076ca0c9d8f1a0d3c37e72894c2c7befd27b864e5275353e","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"5aded7872272ba6db56fbc81816947648b3c5beec0b8f09212cf3667aa8b5516","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"670120123d52db918966bcc60ed6b960baa374f28256953e7d6691b92595f2ab","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"c2a32d8efe61ab262a9af3cfecec9a0f10e59ba2dd6587677b3645a82a237aaf","src/styles/appearance-panel.js":"3d95554e78b746f2440bb4c5c54e3c12643743c11ac042477837d717a7a2c65c","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"4acc8515556bbc22869b5d046d340841aadbd05344da9dc5acadaedd07dac0fc","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"d21e755d2f675d2b3d87fa1ccb5aab4558214749c7913a93eb88d395cbf5e13e","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"184fc505415a5fa9076ca0c9d8f1a0d3c37e72894c2c7befd27b864e5275353e","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"0294495fbf9f77e3b8079356c19909732c639c1ca14be767237d3af483f73295","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"670120123d52db918966bcc60ed6b960baa374f28256953e7d6691b92595f2ab","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"d7be0a1c26bea66d2534de6fc45672ac92a9bb773c6142790ad0f9235dd53dbb","src/styles/appearance-panel.js":"5d270aac01e9aeee5c33af88118db75f73336be1d6b9657a058327ca50651544","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"4acc8515556bbc22869b5d046d340841aadbd05344da9dc5acadaedd07dac0fc","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"d21e755d2f675d2b3d87fa1ccb5aab4558214749c7913a93eb88d395cbf5e13e","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -1949,7 +1949,7 @@ window.__ModuleLoader__.load({
         root + " .cx-settings-card-title {",
         "  margin: 0;",
         "  font-size: 13.5px;",
-        "  line-height: 20px;",
+        "  line-height: 1.5;",
         "  font-weight: 600;",
         "}",
         root + " .cx-settings-card-desc {",
@@ -1963,19 +1963,51 @@ window.__ModuleLoader__.load({
         "  align-items: center;",
         "  gap: 8px;",
         "  flex: none;",
+        "  padding-top: 1px;",
         "}",
         root + " .cx-settings-badge {",
-        "  padding: 2px 8px;",
+        "  padding: 0 8px;",
         "  border-radius: 999px;",
         "  background: var(--dsw-alias-state-business-tertiary);",
         "  color: var(--dsw-alias-label-deep-diving);",
         "  font-size: 11px;",
-        "  line-height: 16px;",
+        "  line-height: 1.5;",
         "  white-space: nowrap;",
         "}",
-        /* 预览卡复用 .cx-settings-card 的外框，但内容是自有排版，需要把卡片内边距补回来。 */
+        /* 预览卡复用 .cx-settings-card 的外框；内缩全部下放给页头（11×13）与预览
+           窗口（margin 10），外层不留内边距，页头分隔线才能像原型那样通到卡片两侧。 */
         root + " .cx-settings-preview-card {",
-        "  padding: 16px 18px 18px;",
+        "  padding: 0;",
+        "}",
+        /* 右侧栏（原型 .rail）里的预览窗口与顶部样式一致，只跟卡片同宽 */
+        root + " .cx-settings-preview-card > .cx-settings-card-head {",
+        "  padding: 11px 13px;",
+        "  gap: 7px;",
+        "  border-bottom: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "}",
+        root + " .cx-settings-preview-card .cx-settings-card-title {",
+        "  font-size: 12px;",
+        "}",
+        /* 页头右侧那行小字兼作折叠开关：原型是个 span，这里保持同样排版，
+           只补上可点按的语义（无按钮外观、无额外高度）。 */
+        root + " .cx-settings-preview-card .cx-settings-card-desc {",
+        "  margin: 0 0 0 auto;",
+        "  padding: 0;",
+        "  border: 0;",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 10.5px;",
+        "  line-height: 1.5;",
+        "  white-space: nowrap;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-preview-card .cx-settings-card-desc:hover {",
+        "  color: var(--dsw-alias-label-primary);",
+        "  text-decoration: underline;",
+        "}",
+        root + " .cx-settings-preview-card .cx-settings-card-desc:focus-visible {",
+        "  outline: 2px solid var(--dsw-alias-state-business-primary);",
+        "  outline-offset: 2px;",
         "}",
         /* ---- 字段行（原型 .row）----
         * 左栏「标题 + 说明」上下堆叠、吃满剩余宽度；右侧控件同一行、靠右对齐。
@@ -2048,7 +2080,7 @@ window.__ModuleLoader__.load({
         "  background: var(--dsw-alias-bg-layer-1);",
         "  color: var(--dsw-alias-label-primary);",
         "  font: inherit;",
-        "  font-size: 12.5px;",
+        "  font-size: 12px;",
         "  white-space: nowrap;",
         "  cursor: pointer;",
         "}",
@@ -2061,10 +2093,11 @@ window.__ModuleLoader__.load({
         "  cursor: default;",
         "}",
         root + " .cx-settings-btn-ghost {",
+        "  height: 26px;",
         "  border-color: transparent;",
         "  background: transparent;",
         "  color: var(--dsw-alias-label-tertiary);",
-        "  padding: 0 6px;",
+        "  padding: 0 8px;",
         "}",
         root + " .cx-settings-btn-ghost:hover:not(:disabled) {",
         "  background: var(--dsw-alias-interactive-bg-hover);",
@@ -2353,12 +2386,12 @@ window.__ModuleLoader__.load({
         root + " .cx-settings-chip-label { color: var(--dsw-alias-label-tertiary); }",
         root + " .cx-settings-chip-value { font-variant-numeric: tabular-nums; }",
         root + " .cx-settings-badge {",
-        "  padding: 2px 8px;",
+        "  padding: 0 8px;",
         "  border-radius: 999px;",
         "  background: var(--dsw-alias-state-business-tertiary);",
         "  color: var(--dsw-alias-label-deep-diving);",
         "  font-size: 11px;",
-        "  line-height: 16px;",
+        "  line-height: 1.5;",
         "  white-space: nowrap;",
         "}",
         /* ---- 高级微调卡（独立卡片，默认折叠） ---- */
@@ -2562,8 +2595,10 @@ window.__ModuleLoader__.load({
         root + " .cx-settings-switch {",
         "  position: relative;",
         "  flex: none;",
-        "  width: 40px;",
-        "  height: 24px;",
+        /* 原型 .switch 是 38×22、滑块 18×18、内缩 2px（行程 16px）；尺寸差 2px 会
+           连带把右侧控件列挤宽、左侧说明列挤窄。 */
+        "  width: 38px;",
+        "  height: 22px;",
         "  padding: 0;",
         "  border: 0;",
         "  border-radius: 999px;",
@@ -2574,8 +2609,8 @@ window.__ModuleLoader__.load({
         root + " .cx-settings-switch.is-on { background: var(--dsw-alias-state-business-primary); }",
         root + " .cx-settings-switch-knob {",
         "  position: absolute;",
-        "  top: 3px;",
-        "  left: 3px;",
+        "  top: 2px;",
+        "  left: 2px;",
         "  width: 18px;",
         "  height: 18px;",
         "  border-radius: 50%;",
@@ -2651,7 +2686,9 @@ window.__ModuleLoader__.load({
         "}",
         root + " .cx-settings-palette-label {",
         "  font-size: 11.5px;",
-        "  line-height: 18px;",
+        /* 原型 .nm 里 B 是 11.5×1.5 = 17.25px 行高，EM 是 10×1.5 = 15px；
+           写死 18/16 会让整张色卡高 0.75px、8 张叠起来右栏差 6px。 */
+        "  line-height: 1.5;",
         "  font-weight: 600;",
         "  white-space: nowrap;",
         "  overflow: hidden;",
@@ -2661,7 +2698,7 @@ window.__ModuleLoader__.load({
         "  flex: none;",
         "  color: var(--dsw-alias-label-tertiary);",
         "  font-size: 10px;",
-        "  line-height: 16px;",
+        "  line-height: 1.5;",
         "  white-space: nowrap;",
         "}",
         /* 勾选标记：未选中隐藏（不占位），选中时浮在卡片右上角。 */
@@ -2835,6 +2872,9 @@ window.__ModuleLoader__.load({
         "  flex-direction: column;",
         "  gap: 14px;",
         "  min-width: 0;",
+        /* 原型 .main 统一占高 520px：内容少的页签不塌陷，切页时右栏预览卡
+           与页脚位置不跳动。 */
+        "  min-height: 520px;",
         /* 左栏自带容器上下文：色板列数必须按**左栏实际宽度**判断。
            曾经按面板宽度窥探，面板跨过 720px 转双栏后左栏被 244px 预览挤窄，
            但面板宽度仍 ≥572px，于是错判成 4 列，卡片被压到 78px、说明截断。 */
@@ -2843,6 +2883,10 @@ window.__ModuleLoader__.load({
         "}",
         root + " .cx-settings-split-preview {",
         "  position: sticky;",
+        /* 原型 .rail 是 12px 列间距的纵向堆叠（预览卡 + 说明条目） */
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 12px;",
         /* 58px = 吸顶 tab 栏（43px）+ 上方留白，保证预览卡顶边不钻进 tab 栏下面 */
         "  top: 58px;",
         "  min-width: 0;",
@@ -2856,18 +2900,7 @@ window.__ModuleLoader__.load({
         "  position: static;",
         "  order: -1;",
         "}",
-        /* 右侧栏预览窗口比顶部版更窄，收紧内边距与消息留白 */
-        root + " .cx-settings-split-preview .cx-settings-preview-window {",
-        "  grid-template-columns: 34px minmax(0, 1fr);",
-        "  margin-top: 10px;",
-        "}",
-        root + " .cx-settings-split-preview .cx-settings-preview-main {",
-        "  padding: 10px;",
-        "  gap: 6px;",
-        "}",
-        root + " .cx-settings-split-preview .cx-settings-preview-code {",
-        "  display: none;",
-        "}",
+        /* 右栏与原型 .rail 同宽，预览窗口沿用同一套尺寸，不再单独收紧 */
         /* 窄容器自动回退：面板可用宽不足 720px 时双栏会挤压左栏控件（下拉、色板
          * 需要最小宽度），此时强制单列。
          * 720px 门槛对齐统一原型 settings-v4（原 620px 会让 640~719px 的面板硬撑
@@ -2915,17 +2948,17 @@ window.__ModuleLoader__.load({
         root + " .cx-settings-preview-toggle-caret.is-open { transform: rotate(180deg); }",
         'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle-caret,",
         'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle { transition: none; }",
-        /* 折叠态卡片收成一行摘要：标题 + 展开按钮，不再占纵向空间 */
+        /* 折叠态卡片收成一行摘要：只剩页头（标题 + 可点小字） */
         root + " .cx-settings-preview-card.is-collapsed {",
-        "  padding-bottom: 14px;",
+        "  padding: 0;",
         "}",
         /* ---- 预览卡 ---- */
         root + " .cx-settings-preview-window {",
-        "  display: grid;",
-        "  grid-template-columns: 42px minmax(0, 1fr);",
-        "  margin-top: 12px;",
+        "  display: flex;",
+        "  margin: 10px;",
+        "  min-height: 238px;",
         "  border: 1px solid var(--dsw-alias-border-l1);",
-        "  border-radius: var(--dsw-radius-md);",
+        "  border-radius: 11px;",
         "  overflow: hidden;",
         "  background: var(--dsw-alias-bg-base);",
         "}",
@@ -2933,27 +2966,32 @@ window.__ModuleLoader__.load({
         "  display: flex;",
         "  flex-direction: column;",
         "  align-items: center;",
-        "  gap: 9px;",
-        "  padding: 10px 0;",
+        "  gap: 7px;",
+        "  width: 46px;",
+        "  flex: none;",
+        "  padding: 8px 0;",
         "  background: var(--dsw-specific-sidebar-fill);",
-        "  border-right: 1px solid var(--dsw-alias-border-l1);",
         "}",
         root + " .cx-settings-preview-logo {",
-        "  width: 20px;",
-        "  height: 20px;",
-        "  border-radius: 6px;",
+        "  width: 22px;",
+        "  height: 22px;",
+        "  border-radius: 7px;",
         "  background: var(--dsw-alias-state-business-primary);",
         "  object-fit: contain;",
         "}",
         root + " .cx-settings-preview-chip {",
-        "  width: 20px;",
-        "  height: 20px;",
-        "  border-radius: 6px;",
+        "  width: 22px;",
+        "  height: 22px;",
+        "  border-radius: 7px;",
         "  background: var(--dsw-alias-bg-layer-3);",
+        "  opacity: 0.18;",
         "}",
-        root + " .cx-settings-preview-chip.is-accent { background: var(--dsw-alias-state-business-tertiary); }",
+        root + " .cx-settings-preview-chip.is-accent {",
+        "  background: var(--dsw-alias-state-business-primary);",
+        "  opacity: 1;",
+        "}",
         root + " .cx-settings-preview-main {",
-        "  " + OWN_VARS.previewPad + ": 12px;",
+        "  " + OWN_VARS.previewPad + ": 10px 11px;",
         "  " + OWN_VARS.previewGap + ": 8px;",
         "  display: flex;",
         "  flex-direction: column;",
@@ -2962,17 +3000,18 @@ window.__ModuleLoader__.load({
         "  min-width: 0;",
         "}",
         root + " .cx-settings-preview-title {",
-        "  font-size: 12px;",
-        "  line-height: 17px;",
+        "  font-size: 9.5px;",
+        "  line-height: 1.5;",
+        "  letter-spacing: 0.3px;",
         "  font-weight: 600;",
         "  color: var(--dsw-alias-label-primary);",
         "}",
         root + " .cx-settings-preview-msg {",
-        "  max-width: 82%;",
-        "  padding: 6px 9px;",
+        "  max-width: 88%;",
+        "  padding: 7px 9px;",
         "  border-radius: 9px;",
-        "  font-size: 12px;",
-        "  line-height: 18px;",
+        "  font-size: 10.5px;",
+        "  line-height: 1.5;",
         "  color: var(--dsw-alias-label-primary);",
         "}",
         root + " .cx-settings-preview-msg.is-user {",
@@ -2984,13 +3023,14 @@ window.__ModuleLoader__.load({
         "  background: var(--dsw-alias-bg-layer-2);",
         "}",
         root + " .cx-settings-preview-code {",
-        "  padding: 7px 9px;",
-        "  border-radius: 8px;",
+        "  margin-top: auto;",
+        "  padding: 7px 8px;",
+        "  border-radius: 7px;",
         "  background: var(--dsw-alias-bg-layer-3);",
         "  color: var(--dsw-alias-label-secondary);",
         "  font-family: var(--dsh-font-family-code, var(--ds-font-family-code, var(--dsw-font-family)));",
-        "  font-size: 11px;",
-        "  line-height: 17px;",
+        "  font-size: 9.5px;",
+        "  line-height: 1.5;",
         "  white-space: nowrap;",
         "  overflow: hidden;",
         "  text-overflow: ellipsis;",
@@ -2999,22 +3039,34 @@ window.__ModuleLoader__.load({
         "  display: flex;",
         "  align-items: center;",
         "  justify-content: space-between;",
-        "  gap: 8px;",
+        "  gap: 6px;",
         "  margin-top: 2px;",
-        "  padding: 6px 8px;",
-        "  border: 1px solid var(--dsw-alias-border-l2);",
-        "  border-radius: 10px;",
+        "  padding: 6px 7px;",
+        /* 原型 .pv-input 用 1px 外环（box-shadow）而不是 border：border 会把高度
+           撑到 30px，输入条就和原型差 2px。 */
+        "  border: 0;",
+        "  box-shadow: 0 0 0 1px var(--dsw-alias-border-l2);",
+        "  border-radius: 8px;",
         "  background: var(--dsw-alias-bg-layer-1);",
+        "}",
+        /* 时间戳（原型 .pv-ts）：靠右、上移 4px，紧贴最后一条消息 */
+        root + " .cx-settings-preview-ts {",
+        "  align-self: flex-end;",
+        "  margin-top: -4px;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 8.5px;",
+        "  line-height: 1.5;",
         "}",
         root + " .cx-settings-preview-placeholder {",
         "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 12px;",
+        "  font-size: 9.5px;",
+        "  line-height: 1.5;",
         "}",
         root + " .cx-settings-preview-send {",
         "  flex: none;",
-        "  width: 20px;",
-        "  height: 20px;",
-        "  border-radius: 6px;",
+        "  width: 16px;",
+        "  height: 16px;",
+        "  border-radius: 50%;",
         "  background: var(--dsw-alias-state-business-primary);",
         "}",
         /* ---- 标志块 ---- */
@@ -3187,6 +3239,248 @@ window.__ModuleLoader__.load({
         "  border-radius: 6px;",
         "  object-fit: contain;",
         "  pointer-events: none;",
+        "}",
+        /* ===== 原型 settings-v4 像素对齐（2026-12-10）=====
+         * 这一节集中收口「结构变了但样式没跟上」的局部：徽标高度、排版页预设卡与
+         * 高级微调、数据页 block-head/actions/status、标志行缩略图、页脚底色、
+         * 右栏常驻说明。写在文件末尾，靠同特异性后置覆盖前面的旧规则；
+         * 后续再动这几处优先改这一节，别再散回上面。 */
+        /* 徽标：原型 .badge 高 22px（内联 flex 垂直居中），未改动态是「透明底 + 描边」。 */
+        root + " .cx-settings-badge {",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  height: 22px;",
+        "  padding: 0 8px;",
+        "  font-size: 11px;",
+        "  line-height: 1.5;",
+        "}",
+        /* 原型 .badge.zero 是「透明底 + 1px 真边框」：用 border 而非 inset 阴影，
+           否则宽度会比原型少 2px，页头右端的按钮群跟着左移。 */
+        root + " .cx-settings-badge.is-idle {",
+        "  border: 1px solid var(--dsw-alias-settings-card-stroke, var(--dsw-alias-border-l2));",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "}",
+        /* 卡片正文 flush（排版页 / 数据页）：外层卡片零内边距，内缩交给子区块自己，
+           这样预设卡、区块标题的底纹和分隔线才能从卡片一侧通到另一侧。 */
+        root + " .cx-settings-card-body.is-flush { padding: 0; }",
+        /* ---- 排版页：预设卡（原型 .presets / .preset）---- */
+        root + " .cx-settings-presets {",
+        "  display: grid;",
+        "  grid-template-columns: repeat(2, minmax(0, 1fr));",
+        "  gap: 9px;",
+        "  padding: 12px 14px;",
+        "  border-top: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "}",
+        root + " .cx-settings-preset {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 3px;",
+        "  padding: 11px 12px;",
+        "  text-align: left;",
+        "  color: var(--dsw-alias-label-primary);",
+        "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "  border-radius: 10px;",
+        "  background: var(--dsw-alias-settings-card-fill);",
+        "  font: inherit;",
+        "  cursor: pointer;",
+        "  transition: border-color 0.12s, background 0.12s;",
+        "}",
+        root + " .cx-settings-preset:hover {",
+        "  border-color: var(--dsw-alias-border-l4);",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "}",
+        root + " .cx-settings-preset.is-on {",
+        "  border-color: var(--dsw-alias-state-business-primary);",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "}",
+        root + " .cx-settings-preset-name {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 6px;",
+        "  font-size: 12.5px;",
+        "  font-weight: 600;",
+        "  line-height: 1.5;",
+        "}",
+        root + " .cx-settings-preset-tag {",
+        "  padding: 0 5px;",
+        "  border-radius: 4px;",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "  color: var(--dsw-alias-state-business-primary);",
+        "  font-size: 10px;",
+        "  font-weight: 500;",
+        "  line-height: 15px;",
+        "}",
+        root + " .cx-settings-preset.is-on .cx-settings-preset-tag {",
+        "  background: var(--dsw-alias-settings-card-fill);",
+        "}",
+        root + " .cx-settings-preset-spec,",
+        root + " .cx-settings-preset-desc {",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font-size: 10.5px;",
+        "  line-height: 15px;",
+        "  font-weight: 400;",
+        "}",
+        root + " .cx-settings-preset-desc { margin-top: 1px; }",
+        /* ---- 排版页：高级微调折叠（原型 .adv / .adv-head）----
+           原型 .adv 只是「一条上分隔线」的容器，内边距/边框/圆角/底纹全在零位：
+           展开头自己吃 13px 16px，这样头部的点按热区与预设区同宽。 */
+        root + " .cx-settings-adv {",
+        "  margin-top: 0;",
+        "  padding: 0;",
+        /* 原型里预设区与折叠头之间没有分隔线（.adv-head 自身 44.75px 即是全部
+           高度）；多画 1px 边框会让整张卡片比原型高 1px。 */
+        "  border: 0;",
+        "  border-radius: 0;",
+        "  background: transparent;",
+        "}",
+        root + " .cx-settings-adv-head {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 8px;",
+        "  width: 100%;",
+        "  padding: 13px 16px;",
+        "  border: 0;",
+        "  border-radius: 0;",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font: inherit;",
+        "  text-align: left;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-adv-head:hover { background: var(--dsw-alias-bg-layer-2); }",
+        root + " .cx-settings-adv-caret {",
+        "  flex: none;",
+        "  width: 13px;",
+        "  height: 13px;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  transition: transform 0.18s;",
+        "}",
+        root + " .cx-settings-adv-head.is-open .cx-settings-adv-caret { transform: rotate(90deg); }",
+        root + " .cx-settings-adv-title {",
+        "  font-size: 12.5px;",
+        "  line-height: 1.5;",
+        "  font-weight: 600;",
+        "}",
+        root + " .cx-settings-adv-sub {",
+        "  margin-left: auto;",
+        "  padding-left: 0;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11px;",
+        "  line-height: 1.5;",
+        "  min-width: 0;",
+        "  overflow: hidden;",
+        "  text-overflow: ellipsis;",
+        "  white-space: nowrap;",
+        "}",
+        /* 展开后的行组自己补内缩（原型里是 adv-body > card-body） */
+        root + " .cx-settings-adv-body { padding: 2px 4px 6px; }",
+        root + " .cx-settings-adv-body > .cx-settings-field:first-child { border-top: 0; }",
+        /* ---- 数据页：区块头 / 操作行 / 状态条（原型 .block-head / .actions / .status）---- */
+        root + " .cx-settings-block-head {",
+        "  margin: 0;",
+        "  padding: 13px 16px 4px;",
+        "}",
+        root + " .cx-settings-block-title {",
+        "  margin: 0;",
+        "  font-size: 12px;",
+        "  line-height: 18px;",
+        "  font-weight: 600;",
+        "}",
+        root + " .cx-settings-block-desc {",
+        "  margin: 3px 0 0;",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
+        "}",
+        root + " .cx-settings-actions {",
+        "  display: flex;",
+        "  gap: 8px;",
+        "  padding: 10px 16px 14px;",
+        "  flex-wrap: wrap;",
+        "}",
+        root + " .cx-settings-status {",
+        "  margin: 0 16px 12px;",
+        "  padding: 8px 10px;",
+        "  border-radius: 8px;",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "  color: var(--dsw-alias-state-business-primary);",
+        "  font-size: 11.5px;",
+        "  line-height: 17px;",
+        "}",
+        root + " .cx-settings-status.is-error {",
+        "  background: transparent;",
+        "  box-shadow: inset 0 0 0 1px var(--dsw-alias-state-warn-primary);",
+        "  color: var(--dsw-alias-state-warn-primary);",
+        "}",
+        /* ---- 界面页：标志缩略图（原型 .logo-thumb 是个纯字形，不给边框）---- */
+        root + " .cx-settings-logo-row {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 8px;",
+        "}",
+        /* 纯字形：原型 .logo-thumb 是 13×19.5 的文本节点，无边框无底色。做成
+           28×28 的方块会把右侧控件列挤宽 15px，左侧说明列随之变窄。 */
+        root + " .cx-settings-logo-thumb {",
+        "  flex: none;",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  justify-content: center;",
+        "  padding: 0;",
+        "  border: 0;",
+        "  border-radius: 0;",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font-size: 13px;",
+        "  line-height: 1.5;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-logo-thumb:hover { background: transparent; opacity: 0.72; }",
+        root + ' .cx-settings-logo-thumb[data-dragging="true"] { opacity: 0.5; }',
+        root + ' .cx-settings-logo-thumb[data-busy="true"] { opacity: 0.5; cursor: progress; }',
+        root + " .cx-settings-logo-thumb img {",
+        "  display: block;",
+        /* 有自定义标志时按行高给高度、宽度自适应，避免把控件列撑宽 */
+        "  height: 20px;",
+        "  width: auto;",
+        "  object-fit: cover;",
+        "  border-radius: 4px;",
+        "}",
+        root + " .cx-settings-logo-empty {",
+        "  display: inline-block;",
+        "  font-size: 13px;",
+        "  line-height: 1.5;",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        /* ---- 页脚：原型 card-foot 是下沉底色（--sunken），不是卡片同色 ---- */
+        root + " .cx-settings-card-foot { background: var(--dsw-alias-bg-layer-2); }",
+        root + " .cx-settings-card-foot-note {",
+        "  margin: 0;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
+        "}",
+        /* ---- 右栏常驻说明（原型 .note）---- */
+        root + " .cx-settings-rail-note {",
+        "  display: flex;",
+        "  align-items: flex-start;",
+        "  gap: 7px;",
+        /* 原型 .note 自带上下 10.5px 外边距：右栏高度 376 = 卡 313 + 12 间距 +
+           10.5 + 30 + 10.5，少了这对边距右栏会矮 21px。 */
+        "  margin: 10.5px 0;",
+        "  padding: 0 2px;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 10.5px;",
+        "  line-height: 15px;",
+        "}",
+        root + " .cx-settings-rail-note svg {",
+        "  flex: none;",
+        "  width: 13px;",
+        "  height: 13px;",
+        "  margin-top: 1px;",
+        "}",
+        /* 窄容器：预设卡降为单列（原型 .presets{grid-template-columns:1fr}） */
+        "@container (max-width: 560px) {",
+        "  " + root + " .cx-settings-presets { grid-template-columns: 1fr; }",
         "}"
       ].join("\n");
     }
@@ -4170,12 +4464,12 @@ window.__ModuleLoader__.load({
         entry: "\u5916\u89C2\u8BBE\u7F6E",
         title: "Codex \u98CE\u683C\u5916\u89C2",
         intro: "\u914D\u8272\u3001\u6392\u7248\u4E0E\u754C\u9762\u504F\u597D\u96C6\u4E2D\u5728\u8FD9\u91CC\uFF1B\u6539\u52A8\u5373\u65F6\u751F\u6548\uFF0C\u53EA\u4FDD\u5B58\u5728\u8FD9\u53F0\u8BBE\u5907\u4E0A\u3002",
-        logoTitle: "\u6807\u5FD7",
-        logoDesc: "\u66FF\u6362\u5DE6\u680F\u5DE6\u4E0A\u89D2\u7684\u9ED8\u8BA4\u6807\u5FD7\uFF1B\u5EFA\u8BAE\u65B9\u5F62\u3001\u900F\u660E\u80CC\u666F\u7684 PNG \u6216 SVG\uFF0C\u4F1A\u81EA\u52A8\u7F29\u653E\u5230 256px\u3002",
-        logoChoose: "\u9009\u62E9\u56FE\u7247",
+        logoTitle: "\u4FA7\u680F Logo",
+        logoDesc: "\u66FF\u6362\u5DE6\u4E0A\u89D2\u56FE\u6807\uFF1B\u652F\u6301 PNG / JPG / SVG / WebP\u3002",
+        logoChoose: "\u4E0A\u4F20\u2026",
         logoDrop: "\u62D6\u5165\u56FE\u7247\uFF0C\u6216\u70B9\u51FB\u9009\u62E9",
         logoDropHint: "PNG / JPG / SVG / WebP\uFF0C\u4E0D\u8D85\u8FC7 2MB",
-        logoReset: "\u6062\u590D\u9ED8\u8BA4",
+        logoReset: "\u91CD\u7F6E",
         logoAria: "\u4E0A\u4F20\u4FA7\u680F\u6807\u5FD7",
         logoCurrent: "\u5F53\u524D\uFF1A{name}",
         logoDefault: "\u4F7F\u7528\u9ED8\u8BA4\u6807\u5FD7",
@@ -4187,10 +4481,14 @@ window.__ModuleLoader__.load({
         fontTitle: "\u5B57\u4F53",
         fontDesc: "\u7559\u7A7A\u8868\u793A\u8DDF\u968F\u5BBF\u4E3B\u9ED8\u8BA4\uFF1B\u53EF\u5199\u591A\u4E2A\u5B57\u4F53\u540D\uFF0C\u7528\u9017\u53F7\u5206\u9694\uFF08\u897F\u6587\u5728\u524D\u3001\u4E2D\u6587\u5728\u540E\uFF09\u3002",
         textFontLabel: "\u6B63\u6587\u5B57\u4F53",
+        textFontHint: "\u7559\u7A7A\u8868\u793A\u8DDF\u968F\u5BBF\u4E3B\u9ED8\u8BA4\uFF1B\u53EF\u5199\u591A\u4E2A\u5B57\u4F53\u540D\uFF0C\u7528\u9017\u53F7\u5206\u9694\u3002",
         codeFontLabel: "\u4EE3\u7801\u5B57\u4F53",
+        codeFontHint: "\u7B49\u5BBD\u5B57\u4F53\uFF0C\u53EF\u81EA\u7531\u586B\u5199\u5B57\u4F53\u540D\u3002",
         fontPlaceholder: "\u8DDF\u968F\u5BBF\u4E3B",
         sizeTextLabel: "\u6B63\u6587\u5B57\u53F7",
+        sizeTextHint: "\u76F4\u63A5\u8F93\u5165\u50CF\u7D20\u503C\uFF0C\u56DE\u8F66\u751F\u6548\u3002",
         sizeCodeLabel: "\u4EE3\u7801\u5B57\u53F7",
+        sizeCodeHint: "\u76F4\u63A5\u8F93\u5165\u50CF\u7D20\u503C\u3002",
         sizeDefault: "\u8DDF\u968F\u5BBF\u4E3B\uFF08{px}px\uFF09",
         sizeValue: "{px}px",
         typePresetTitle: "\u9605\u8BFB\u9884\u8BBE",
@@ -4224,6 +4522,7 @@ window.__ModuleLoader__.load({
         typeLiveText: "\u6211\u4EEC\u56DE\u5230\u521A\u624D\u90A3\u4E2A\u95EE\u9898\uFF1A\u4E3A\u4EC0\u4E48\u4E0A\u4E0B\u6587\u7A97\u53E3\u4F1A\u8D8A\u7528\u8D8A\u8D35\uFF1F\u6BCF\u4E00\u8F6E\u90FD\u8981\u91CD\u8BFB\u6574\u6BB5\u5386\u53F2\u3002\n\u4E0A\u4E0B\u6587\u8D8A\u8D35\uFF0C\u8D8A\u8BE5\u628A\u300C\u8BE5\u8BB0\u4F4F\u7684\u300D\u538B\u6210\u7ED3\u6784\u5316\u7684\u4E1C\u897F\u2014\u2014\u6BD4\u5982\u4E00\u4EFD\u53EF\u590D\u7528\u7684\u6700\u5C0F\u5DE5\u4F5C\u96C6\u3002",
         typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
         lineHeightLabel: "\u884C\u8DDD",
+        lineHeightHint: "\u6B63\u6587\u5B57\u7B26\u884C\u9AD8\u3002",
         lineHeightCompact: "\u7D27\u51D1",
         lineHeightStandard: "\u6807\u51C6",
         lineHeightRelaxed: "\u8212\u5C55",
@@ -4241,7 +4540,7 @@ window.__ModuleLoader__.load({
         previewTitle: "\u9884\u89C8",
         previewText: "\u6B63\u6587\u793A\u4F8B \xB7 The quick brown fox jumps over 0123456789",
         previewCode: "const answer = 42 // \u4EE3\u7801\u793A\u4F8B",
-        footerReset: "\u5168\u90E8\u6062\u590D\u9ED8\u8BA4",
+        footerReset: "\u6062\u590D\u5168\u90E8\u9ED8\u8BA4",
         footerNote: "\u53EA\u5F71\u54CD\u672C\u673A\u754C\u9762\uFF1B\u63D2\u4EF6\u88AB\u7981\u7528\u6216\u6E05\u9664\u540E\u7ACB\u5373\u6062\u590D\u5BBF\u4E3B\u5916\u89C2\u3002",
         storageError: "\u8BBE\u7F6E\u65E0\u6CD5\u5199\u5165\u672C\u673A\u5B58\u50A8\uFF08\u53EF\u80FD\u662F\u9690\u79C1\u6A21\u5F0F\u6216\u7A7A\u95F4\u4E0D\u8DB3\uFF09\uFF0C\u672C\u6B21\u6539\u52A8\u4EC5\u5728\u5F53\u524D\u9875\u9762\u751F\u6548\u3002",
         navColor: "\u914D\u8272",
@@ -4250,7 +4549,7 @@ window.__ModuleLoader__.load({
         navData: "\u6570\u636E",
         sectionColorTitle: "\u914D\u8272",
         sectionColorDesc: "\u53EA\u6539\u8868\u9762\u4E0E\u4E2D\u6027\u6587\u5B57\uFF0C\u8BED\u4E49\u8272\uFF08\u9519\u8BEF / \u6210\u529F / \u8B66\u544A\uFF09\u4FDD\u6301\u4E0D\u52A8\uFF1B\u660E\u6697\u7531 DSH \u7EDF\u4E00\u51B3\u5B9A\u3002",
-        sectionTypeTitle: "\u6392\u7248\u98CE\u683C",
+        sectionTypeTitle: "\u6392\u7248",
         sectionTypeDesc: "\u5148\u9009\u4E00\u5957\u9605\u8BFB\u9884\u8BBE\uFF0C\u7EC6\u8282\u6536\u8FDB\u4E0B\u65B9\u300C\u9AD8\u7EA7\u5FAE\u8C03\u300D\u3002",
         sectionInterfaceTitle: "\u754C\u9762",
         sectionInterfaceDesc: "\u4FA7\u680F\u6807\u8BC6\u3001\u5706\u89D2\u3001\u52A8\u6548\u4E0E\u7EC6\u8282\u5F00\u5173\u3002",
@@ -4263,10 +4562,11 @@ window.__ModuleLoader__.load({
         previewSidebar: "\u65B0\u4F1A\u8BDD",
         previewUser: "\u628A\u8FD9\u4E2A\u9875\u9762\u6362\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7D27\u51D1\u4E00\u70B9",
         previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u5E94\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u84DD\u5F3A\u8C03\u3001\u7D27\u51D1\u5BC6\u5EA6\u3002",
+        previewNow: "\u521A\u521A",
         modifiedCount: "\u5DF2\u6539 {count} \u9879",
         unchanged: "\u672A\u6539\u52A8",
         followThemeNote: "\u660E\u6697\u8DDF\u968F DSH \u5916\u89C2",
-        dataBlockTitle: "\u5907\u4EFD\u4E0E\u8FC1\u79FB",
+        dataBlockTitle: "\u5BFC\u5165 / \u5BFC\u51FA",
         resetAllLabel: "\u6062\u590D\u5168\u90E8\u9ED8\u8BA4",
         resetAllHint: "\u628A\u672C\u9875\u6240\u6709\u5916\u89C2\u8BBE\u7F6E\uFF08\u542B\u81EA\u5B9A\u4E49\u6807\u5FD7\uFF09\u4E00\u6B21\u6027\u6E05\u7A7A\uFF0C\u56DE\u5230\u63D2\u4EF6\u521A\u5B89\u88C5\u65F6\u7684\u6837\u5B50\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002",
         resetAllConfirm: "\u518D\u70B9\u4E00\u6B21\u786E\u8BA4",
@@ -4277,10 +4577,10 @@ window.__ModuleLoader__.load({
         digestHint: "\u6298\u53E0\u7684\u300C\u601D\u8003 / \u5DE5\u5177\u300D\u6458\u8981\u6807\u9898\u884C\u9ED8\u8BA4\u5C55\u5F00\u53EF\u89C1\u3002",
         sectionReset: "\u672C\u533A\u6062\u590D\u9ED8\u8BA4",
         paletteLabel: "\u9875\u9762\u8272\u5F69",
-        paletteDesc: "\u4EE5\u540C\u4E00\u5957 token \u4E3A\u57FA\u51C6\u5728 OKLCH \u7A7A\u95F4\u6D3E\u751F\uFF0C\u6D45\u6DF1\u53CC\u6A21\u5F0F\u81EA\u52A8\u540C\u6B65\uFF1B\u5BF9\u6BD4\u5EA6\u5728\u6D4B\u8BD5\u91CC\u9010\u5957\u65AD\u8A00\u3002",
+        paletteDesc: "8 \u6863\u914D\u8272\uFF0C\u6BCF\u6863\u6D45\u6DF1\u5404\u4E00\u7EC4\uFF0C\u6DF1\u8272\u4E0B\u81EA\u52A8\u964D\u5230\u4F4E\u4EAE\u5EA6\u3002",
         paletteNative: "\u539F\u751F",
         accentLabel: "\u5F3A\u8C03\u8272",
-        accentDesc: "\u53EA\u9A71\u52A8\u9009\u4E2D\u6001\u3001\u94FE\u63A5\u3001\u53D1\u9001\u6309\u94AE\u4E0E\u72B6\u6001\u70B9\uFF0C\u4E0D\u52A8\u8868\u9762\u8272\u3002",
+        accentDesc: "\u4F5C\u7528\u4E8E\u6309\u94AE\u3001\u94FE\u63A5\u4E0E\u9009\u4E2D\u6001\u3002",
         accentCustomLabel: "\u81EA\u5B9A\u4E49\u5F3A\u8C03\u8272",
         accentCustomHint: "\u5728\u53F3\u4FA7\u586B\u5165\u5341\u516D\u8FDB\u5236\u8272\u503C\u5373\u81EA\u52A8\u5207\u5230\u300C\u81EA\u5B9A\u4E49\u300D\u3002",
         accentCustomDisabledHint: "\u539F\u751F\u6A21\u5F0F\u4E0B\u4E0D\u8986\u76D6\u5BBF\u4E3B\u5F3A\u8C03\u8272\uFF0C\u6B64\u63A7\u4EF6\u6682\u4E0D\u53EF\u7528\u3002",
@@ -4288,7 +4588,7 @@ window.__ModuleLoader__.load({
         accentCustomPlaceholder: "\u81EA\u52A8",
         accentCustomInvalid: "\u53EA\u63A5\u53D7 #RGB \u6216 #RRGGBB \u5F62\u5F0F\uFF0C\u672A\u5199\u5165\u8BBE\u7F6E\u3002",
         tempLabel: "\u80CC\u666F\u8272\u6E29",
-        tempHint: "\u628A\u4E2D\u6027\u8868\u9762\u6574\u4F53\u5411\u6696\u6216\u5411\u51B7\u5FAE\u8C03\uFF1B\u4E2D\u6027\u6863\u5373\u539F\u751F\u7070\u3002",
+        tempHint: "\u5411\u51B7 / \u6696\u65B9\u5411\u5FAE\u8C03\u4E2D\u6027\u8868\u9762\u3002",
         tempCool: "\u51B7",
         tempWarm: "\u6696",
         tempCoolLevel: "\u504F\u51B7",
@@ -4297,14 +4597,14 @@ window.__ModuleLoader__.load({
         contrastLabel: "\u5BF9\u6BD4\u5EA6",
         contrastStandard: "\u6807\u51C6\uFF08AA\uFF09",
         contrastEnhanced: "\u589E\u5F3A",
-        contrastHint: "\u589E\u5F3A\u6863\u628A\u6B63\u6587\u4E0E\u63CF\u8FB9\u7684\u660E\u5EA6\u518D\u63A8\u5F00\u7EA6 5%\uFF0C\u9002\u5408\u5F3A\u5149\u6216\u4F4E\u89C6\u529B\u573A\u666F\u3002",
+        contrastHint: "\u589E\u5F3A\u6863\u62C9\u5F00\u6587\u5B57\u4E0E\u8FB9\u7EBF\u4EAE\u5EA6\u5DEE\u3002",
         layeredLabel: "\u4FA7\u680F\u5C42\u6B21",
-        layeredHint: "\u4FA7\u680F\u76F8\u5BF9\u4E3B\u533A\u7684\u6DF1\u6D45\u5206\u5C42\uFF1B1 = \u5355\u5C42\u5E73\u9762\uFF0C3 = \u5C42\u6B21\u6700\u5206\u660E\u3002",
+        layeredHint: "\u4FA7\u680F\u80CC\u666F\u76F8\u5BF9\u4E3B\u533A\u7684\u5C42\u6B21\u6DF1\u6D45\u3002",
         layeredLevel1: "\u5355\u5C42",
         layeredLevel2: "\u5FAE\u5C42",
         layeredLevel3: "\u5206\u660E",
-        railLabel: "\u56FE\u6807\u8F68\u5BBD\u5EA6",
-        railHint: "\u5DE6\u4FA7\u56FE\u6807\u680F\u5C55\u5F00\u65F6\u7684\u5BBD\u5EA6\uFF1B\u6807\u51C6\u6863\u4E0E\u5BBF\u4E3B\u539F\u751F\u4E00\u81F4\u3002",
+        railLabel: "\u4FA7\u680F\u5BBD\u5EA6",
+        railHint: "\u56FE\u6807\u8F68\u7684\u5C55\u5F00\u5BBD\u5EA6\u3002",
         railCompact: "\u7D27\u51D1",
         railStandard: "\u6807\u51C6",
         railWide: "\u5BBD\u677E",
@@ -4312,28 +4612,29 @@ window.__ModuleLoader__.load({
         densityLabel: "\u4FE1\u606F\u5BC6\u5EA6",
         densityComfortable: "\u8212\u5C55",
         densityCompact: "\u7D27\u51D1",
-        densityHint: "\u5F71\u54CD\u63D2\u4EF6\u81EA\u7ED8\u8868\u9762\uFF08\u6700\u8FD1\u4F1A\u8BDD\u6D6E\u5C42\u3001\u8BBE\u7F6E\u9875\u3001\u8F93\u5165\u6846\u6808\u95F4\u8DDD\uFF09\uFF1B\u5BBF\u4E3B\u6B63\u6587\u6392\u7248\u4FDD\u6301\u4E0D\u53D8\u3002",
-        widthLabel: "\u6B63\u6587\u5BBD\u5EA6",
+        densityHint: "\u5217\u8868\u884C\u9AD8\u4E0E\u7559\u767D\u677E\u7D27\u3002",
+        widthLabel: "\u5185\u5BB9\u5217\u5BBD",
         widthAuto: "\u9002\u5E94\u7A97\u53E3",
         widthNarrow: "\u7A84\uFF08760px\uFF09",
         widthWide: "\u5BBD\uFF08920px\uFF09",
-        widthHint: "\u56FA\u5B9A\u6863\u4F1A\u9501\u4F4F\u6B63\u6587\u5217\u5BBD\uFF0C\u5BBF\u4E3B\u7684\u5BBD\u5EA6\u62D6\u52A8\u624B\u67C4\u5728\u8BE5\u6863\u4E0B\u4E0D\u518D\u751F\u6548\u3002",
-        radiusLabel: "\u5706\u89D2",
+        widthHint: "\u56FA\u5B9A\u6863\u4F1A\u9501\u4F4F\u6B63\u6587\u5217\u5BBD\u3002",
+        radiusLabel: "\u5706\u89D2\u6863\u4F4D",
         radiusStandard: "\u6807\u51C6",
         radiusSharp: "\u786C\u6717",
         radiusSoft: "\u67D4\u548C",
-        radiusHint: "\u6309\u5BBF\u4E3B --dsw-radius-* \u516D\u6863\u523B\u5EA6\u6574\u4F53\u7F29\u653E\uFF084/8/12/16/20/28\uFF09\u3002",
+        radiusHint: "\u5361\u7247\u4E0E\u63A7\u4EF6\u7684\u5706\u89D2\u98CE\u683C\u3002",
         motionLabel: "\u52A8\u6548",
         motionFull: "\u6807\u51C6",
         motionReduced: "\u51CF\u5F31",
-        motionHint: "\u51CF\u5F31\u6863\u628A\u8FC7\u6E21\u538B\u5230\u63A5\u8FD1\u77AC\u65F6\uFF1B\u7CFB\u7EDF\u5F00\u542F\u300C\u51CF\u5C11\u52A8\u6001\u6548\u679C\u300D\u65F6\u540C\u6837\u81EA\u52A8\u751F\u6548\u3002",
+        motionHint: "\u51CF\u5F31\u6863\u5BF9\u9F50\u7CFB\u7EDF\u300C\u51CF\u5C11\u52A8\u6001\u6548\u679C\u300D\u3002",
         flyoutDotsLabel: "\u4F1A\u8BDD\u6D6E\u5C42\u72B6\u6001\u70B9",
-        flyoutDotsHint: "\u8FD0\u884C\u4E2D\u663E\u793A\u8109\u51B2\u70B9\uFF0C\u7ED3\u675F\u4F46\u672A\u6253\u5F00\u663E\u793A\u7EFF\u70B9\u3002",
+        flyoutDotsHint: "\u8FD0\u884C\u4E2D\u8109\u51B2\u3001\u7ED3\u675F\u672A\u8BFB\u53D8\u7EFF\u70B9\u3002",
         grabberLabel: "\u8F93\u5165\u6846\u6293\u624B",
-        grabberHint: "\u60AC\u505C\u8F93\u5165\u6846\u4E0A\u6CBF\u65F6\u7684 64px \u6E10\u7EC6\u6293\u624B\uFF1B\u5173\u95ED\u540E\u4ECD\u53EF\u62D6\u62FD\u8C03\u9AD8\u3002",
-        dataExport: "\u5BFC\u51FA\u914D\u7F6E",
-        dataImport: "\u5BFC\u5165\u914D\u7F6E",
-        dataImportHint: "\u5BFC\u51FA\u4E3A JSON \u6587\u4EF6\uFF08\u542B\u81EA\u5B9A\u4E49\u6807\u5FD7\uFF09\uFF0C\u53EF\u5728\u53E6\u4E00\u53F0\u8BBE\u5907\u5BFC\u5165\u3002",
+        grabberHint: "\u663E\u793A\u53EF\u62D6\u52A8\u7684\u8F93\u5165\u6846\u4E0A\u6CBF\u6293\u624B\u3002",
+        dataExport: "\u5BFC\u51FA\u4E3A JSON",
+        dataImport: "\u4ECE JSON \u5BFC\u5165",
+        dataImportHint: "\u628A\u5F53\u524D\u5916\u89C2\u5BFC\u51FA\u4E3A JSON\uFF0C\u6216\u4ECE JSON \u6062\u590D\uFF08\u8986\u76D6\u5F53\u524D\u8BBE\u7F6E\uFF09\u3002",
+        dataFootNote: "\u6062\u590D\u5C06\u6E05\u9664\u672C\u673A\u4FDD\u5B58\u7684\u5168\u90E8\u5916\u89C2\u6539\u52A8\u3002",
         importOk: "\u914D\u7F6E\u5DF2\u5BFC\u5165",
         importErrorParse: "\u6587\u4EF6\u4E0D\u662F\u5408\u6CD5\u7684 JSON",
         importErrorShape: "\u6587\u4EF6\u7ED3\u6784\u4E0D\u7B26\u5408\u5916\u89C2\u914D\u7F6E",
@@ -4348,12 +4649,12 @@ window.__ModuleLoader__.load({
         entry: "Appearance",
         title: "Codex style appearance",
         intro: "Color, typography and interface preferences in one place. Changes apply immediately and stay on this device.",
-        logoTitle: "Sidebar mark",
-        logoDesc: "Replaces the default mark at the top-left of the sidebar. A square, transparent PNG or SVG works best; it is scaled to 256px.",
-        logoChoose: "Choose image",
+        logoTitle: "Sidebar logo",
+        logoDesc: "Replaces the top-left mark; supports PNG / JPG / SVG / WebP.",
+        logoChoose: "Upload\u2026",
         logoDrop: "Drop an image, or click to choose",
         logoDropHint: "PNG / JPG / SVG / WebP, up to 2MB",
-        logoReset: "Use default",
+        logoReset: "Reset",
         logoAria: "Upload sidebar mark",
         logoCurrent: "Current: {name}",
         logoDefault: "Using the default mark",
@@ -4365,10 +4666,14 @@ window.__ModuleLoader__.load({
         fontTitle: "Fonts",
         fontDesc: "Leave empty to follow the host default; separate several family names with commas (Western first, Chinese last).",
         textFontLabel: "Text font",
+        textFontHint: "Leave empty to follow the host default; separate family names with commas.",
         codeFontLabel: "Code font",
+        codeFontHint: "Monospace family; any font name works.",
         fontPlaceholder: "Host default",
         sizeTextLabel: "Text size",
+        sizeTextHint: "Enter a pixel value and press Enter.",
         sizeCodeLabel: "Code size",
+        sizeCodeHint: "Enter a pixel value.",
         sizeDefault: "Host default ({px}px)",
         sizeValue: "{px}px",
         typePresetTitle: "Reading presets",
@@ -4402,6 +4707,7 @@ window.__ModuleLoader__.load({
         typeLiveText: "Back to the question: why does the context window get more expensive every turn? Because every turn re-reads the whole history.\nThe pricier it gets, the more you should compress what must be remembered into something structured \u2014 like a reusable minimal working set.",
         typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
         lineHeightLabel: "Line spacing",
+        lineHeightHint: "Line height of body text.",
         lineHeightCompact: "Tight",
         lineHeightStandard: "Standard",
         lineHeightRelaxed: "Airy",
@@ -4419,7 +4725,7 @@ window.__ModuleLoader__.load({
         previewTitle: "Preview",
         previewText: "Body sample \xB7 The quick brown fox jumps over 0123456789",
         previewCode: "const answer = 42 // code sample",
-        footerReset: "Reset all",
+        footerReset: "Reset everything",
         footerNote: "This only affects the local interface; disabling or removing the plugin restores the host look.",
         storageError: "Settings could not be written to local storage (private mode or quota). Changes last for this page only.",
         navColor: "Color",
@@ -4440,6 +4746,7 @@ window.__ModuleLoader__.load({
         previewExpand: "Show preview",
         previewSidebar: "New session",
         previewAssistant: "Applied: slate surfaces, indigo accent, compact density.",
+        previewNow: "just now",
         previewUser: "Switch this page to slate and tighten the density",
         modifiedCount: "{count} changed",
         unchanged: "Unchanged",
@@ -4455,10 +4762,10 @@ window.__ModuleLoader__.load({
         digestHint: "The collapsed \u201Cthinking / tool\u201D summary line stays visible by default.",
         sectionReset: "Reset section",
         paletteLabel: "Page color",
-        paletteDesc: "Derived in OKLCH from one verified token set, light and dark stay in sync; contrast is asserted per palette in tests.",
+        paletteDesc: "Eight palettes, each with light and dark; dark auto-dims.",
         paletteNative: "Native",
         accentLabel: "Accent",
-        accentDesc: "Drives selected states, links, send button and status dots only.",
+        accentDesc: "Drives buttons, links and selected states.",
         accentCustomLabel: "Custom accent",
         accentCustomHint: "Type a hex color on the right to switch to Custom automatically.",
         accentCustomDisabledHint: "Native mode does not override the host accent, so this control is unavailable.",
@@ -4466,7 +4773,7 @@ window.__ModuleLoader__.load({
         accentCustomPlaceholder: "Auto",
         accentCustomInvalid: "Only #RGB or #RRGGBB is accepted; nothing was saved.",
         tempLabel: "Surface temperature",
-        tempHint: "Shifts every neutral surface slightly warmer or cooler; Neutral is the native gray.",
+        tempHint: "Shift neutral surfaces cooler or warmer.",
         tempCool: "Cool",
         tempWarm: "Warm",
         tempCoolLevel: "Cool",
@@ -4475,14 +4782,14 @@ window.__ModuleLoader__.load({
         contrastLabel: "Contrast",
         contrastStandard: "Standard (AA)",
         contrastEnhanced: "Enhanced",
-        contrastHint: "Enhanced pushes text and hairline lightness about 5% further apart \u2014 useful in bright light or low vision.",
+        contrastHint: "Enhanced widens the brightness gap for text and borders.",
         layeredLabel: "Sidebar depth",
-        layeredHint: "How far the sidebar sits below the main area; 1 = flat, 3 = most distinct.",
+        layeredHint: "Depth of the sidebar surface against the main pane.",
         layeredLevel1: "Flat",
         layeredLevel2: "Subtle",
         layeredLevel3: "Distinct",
-        railLabel: "Icon rail width",
-        railHint: "Width of the expanded left icon rail; Standard matches the host original.",
+        railLabel: "Sidebar width",
+        railHint: "Expanded width of the icon rail.",
         railCompact: "Compact",
         railStandard: "Standard",
         railWide: "Wide",
@@ -4490,28 +4797,29 @@ window.__ModuleLoader__.load({
         densityLabel: "Density",
         densityComfortable: "Comfortable",
         densityCompact: "Compact",
-        densityHint: "Affects plugin-drawn surfaces (recent-session flyout, settings page, composer stack gap); host transcript typography is untouched.",
-        widthLabel: "Transcript width",
+        densityHint: "List row spacing and padding.",
+        widthLabel: "Content width",
         widthAuto: "Fit window",
         widthNarrow: "Narrow (760px)",
         widthWide: "Wide (920px)",
-        widthHint: "Fixed widths pin the transcript column; the host width handles do not apply in those modes.",
-        radiusLabel: "Corners",
+        widthHint: "Fixed steps pin the transcript column.",
+        radiusLabel: "Corner radius",
         radiusStandard: "Standard",
         radiusSharp: "Sharp",
         radiusSoft: "Soft",
-        radiusHint: "Scales the six host --dsw-radius-* steps (4/8/12/16/20/28).",
+        radiusHint: "Corner style of cards and controls.",
         motionLabel: "Motion",
         motionFull: "Standard",
         motionReduced: "Reduced",
-        motionHint: "Reduced collapses transitions to near-instant; the OS \u201Creduce motion\u201D preference applies automatically too.",
+        motionHint: "Reduced matches the system \u201Creduce motion\u201D setting.",
         flyoutDotsLabel: "Flyout status dots",
-        flyoutDotsHint: "Pulsing dot while running, green dot for finished-but-unopened sessions.",
+        flyoutDotsHint: "Pulse while running, green dot for finished-unread.",
         grabberLabel: "Composer grabber",
-        grabberHint: "The 64px tapered handle shown when hovering the composer's top edge; dragging still works when hidden.",
-        dataExport: "Export settings",
-        dataImport: "Import settings",
-        dataImportHint: "Exports a JSON file (including a custom mark) that can be imported on another device.",
+        grabberHint: "Shows the draggable handle on the composer's top edge.",
+        dataExport: "Export as JSON",
+        dataImport: "Import from JSON",
+        dataImportHint: "Export the current appearance as JSON, or restore from JSON (overwrites current settings).",
+        dataFootNote: "Resetting clears every appearance change saved on this device.",
         importOk: "Settings imported",
         importErrorParse: "The file is not valid JSON",
         importErrorShape: "The file is not an appearance settings file",
@@ -4669,9 +4977,9 @@ window.__ModuleLoader__.load({
     };
     var SECTIONS = [
       { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", preview: true, fields: ["palette", "accent", "accentCustom", "temp", "layered", "contrast"] },
-      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: false, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "lineHeight", "density"] },
+      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: true, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "lineHeight", "density"] },
       { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", preview: true, fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"] },
-      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: false, fields: ["ts", "digest"] }
+      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: true, fields: ["ts", "digest"] }
     ];
     var TEMP_COPY_KEYS = { cool: "tempCoolLevel", neutral: "tempNeutralLevel", warm: "tempWarmLevel" };
     function tempKey(id) {
@@ -4858,26 +5166,13 @@ window.__ModuleLoader__.load({
         return id === "narrow" ? t("widthSegNarrow") : id === "wide" ? t("widthSegWide") : t("widthSegAuto");
       }
       __name(widthText, "widthText");
-      function PresetBars({ preset }) {
-        const size = preset.textSize ?? SIZE_SPECS.text.fallback;
-        const lh = LINE_HEIGHT_SPECS[preset.lineHeight] ?? 1.55;
-        const barH = Math.max(3, Math.round(size * 0.24));
-        const gap = Math.max(2, Math.round(size * (lh - 1) * 0.75));
-        const widths = [0.94, 1, 0.7, 0.86];
-        return h(
-          "span",
-          { className: "cx-settings-tile-bars", "aria-hidden": true, style: { gap: gap + "px" } },
-          ...widths.map((w, i) => h("i", { key: i, style: { height: barH + "px", width: w * 100 + "%" } }))
-        );
-      }
-      __name(PresetBars, "PresetBars");
       function TypographyPanel() {
         const snapshot = useAppearanceSnapshot();
         const values = snapshot.values;
         const presetId = matchTypographyPreset(values);
         const [advOpen, setAdvOpen] = React2.useState(false);
         const openAdv = /* @__PURE__ */ __name(() => setAdvOpen(true), "openAdv");
-        const tiles = TYPOGRAPHY_PRESETS.map((preset) => {
+        const presetTiles = TYPOGRAPHY_PRESETS.map((preset) => {
           const on = preset.id === presetId;
           const copy = PRESET_COPY[preset.id] ?? PRESET_COPY.standard;
           return h(
@@ -4888,184 +5183,130 @@ window.__ModuleLoader__.load({
               role: "radio",
               "aria-checked": on ? "true" : "false",
               "data-preset": preset.id,
-              className: "cx-settings-tile" + (on ? " is-on" : ""),
+              className: "cx-settings-preset" + (on ? " is-on" : ""),
               onClick: /* @__PURE__ */ __name(() => store.update(typographyPresetPatch(preset.id)), "onClick")
             },
             h(
               "span",
-              { className: "cx-settings-tile-text" },
-              h(
-                "span",
-                { className: "cx-settings-tile-name" },
-                t(copy.label),
-                preset.id === "standard" ? h("span", { className: "cx-settings-tile-tag" }, t("typePresetDefaultTag")) : null
-              ),
-              h("span", { className: "cx-settings-tile-spec" }, t(copy.spec)),
-              h("span", { className: "cx-settings-tile-sub" }, t(copy.sub))
+              { className: "cx-settings-preset-name" },
+              t(copy.label),
+              preset.id === "standard" ? h("span", { className: "cx-settings-preset-tag" }, t("typePresetDefaultTag")) : null
             ),
-            h(PresetBars, { preset })
+            h("span", { className: "cx-settings-preset-spec" }, t(copy.spec)),
+            h("span", { className: "cx-settings-preset-desc" }, t(copy.sub))
           );
         });
-        const sizeText = values.textSize === null ? t("sizeDefault", { px: SIZE_SPECS.text.fallback }) : t("sizeValue", { px: values.textSize });
-        const fontText = values.textFont === "" && values.codeFont === "" ? t("typeStateFontHost") : t("typeStateFontCustom");
-        const chip = /* @__PURE__ */ __name((key, label, value) => h(
-          "button",
-          {
-            key,
-            type: "button",
-            className: "cx-settings-chip",
-            onClick: openAdv,
-            "aria-label": label + "\uFF1A" + value
-          },
-          h("span", { className: "cx-settings-chip-label" }, label),
-          h("span", { className: "cx-settings-chip-value" }, value)
-        ), "chip");
-        const presetCard = h(
-          "div",
-          { className: "cx-settings-type-presets" },
-          h("div", { className: "cx-settings-tiles", role: "radiogroup", "aria-label": t("typePresetTitle") }, ...tiles),
-          h(
-            "div",
-            { className: "cx-settings-state" },
-            h("span", { className: "cx-settings-state-title" }, t("typeStateTitle")),
-            chip("size", t("typeStateSize"), sizeText),
-            chip("line", t("typeStateLineHeight"), lineHeightText(values.lineHeight)),
-            chip("width", t("typeStateWidth"), widthText(values.width)),
-            chip("font", t("typeStateFont"), fontText),
-            presetId === null ? h("span", { className: "cx-settings-badge", title: t("typeCustomHint") }, t("typeCustom")) : null
-          )
-        );
-        const summary = [sizeText, t("typeStateLineHeight") + " " + lineHeightText(values.lineHeight), widthText(values.width)].join(" \xB7 ");
-        const followBox = /* @__PURE__ */ __name((field) => {
-          const value = values[field];
-          const role = field === "textSize" ? "text" : "code";
-          return h(
-            "label",
-            { className: "cx-settings-follow" },
-            h("input", {
-              type: "checkbox",
-              checked: value === null,
-              onChange: /* @__PURE__ */ __name((event) => store.update({ [field]: event.currentTarget.checked ? null : SIZE_SPECS[role].fallback }), "onChange")
-            }),
-            h("span", null, t("sizeFollow"))
-          );
-        }, "followBox");
-        const cell = /* @__PURE__ */ __name((key, label, control, extra) => h(
-          "div",
-          { key, className: "cx-settings-cell" + (key === "density" ? " is-wide" : "") },
-          h(
-            "div",
-            { className: "cx-settings-cell-head" },
-            h("span", { className: "cx-settings-cell-label" }, label),
-            extra ?? null
-          ),
-          control
-        ), "cell");
-        const seg = /* @__PURE__ */ __name((ariaLabel, current, options2, onChange) => h(
-          "div",
-          { className: "cx-settings-seg is-wide", role: "radiogroup", "aria-label": ariaLabel },
-          ...options2.map((option) => h("button", {
-            key: option.value,
-            type: "button",
-            role: "radio",
-            "aria-checked": option.value === current ? "true" : "false",
-            className: "cx-settings-seg-item" + (option.value === current ? " is-on" : ""),
-            onClick: /* @__PURE__ */ __name(() => onChange(option.value), "onClick")
-          }, option.label))
-        ), "seg");
-        const advancedBody = advOpen ? h(
+        const sizeText = values.textSize === null ? String(SIZE_SPECS.text.fallback) + "px" : String(values.textSize) + "px";
+        const fontPreset = FONT_PRESETS.text.find((preset) => preset.value === values.textFont);
+        const fontText = values.textFont === "" || values.textFont === null ? t("sizeFollow") : fontPreset ? localeKey() === "en" ? fontPreset.en : fontPreset.label : values.textFont;
+        const summary = presetId === null ? t("typeCustomHint") : [fontText, sizeText, widthText(values.width), lineHeightText(values.lineHeight)].join(" \xB7 ");
+        const followBox = /* @__PURE__ */ __name((field, role) => h(
+          "label",
+          { className: "cx-settings-follow" },
+          h("input", {
+            type: "checkbox",
+            checked: values[field] === null,
+            onChange: /* @__PURE__ */ __name((event) => store.update({ [field]: event.currentTarget.checked ? null : SIZE_SPECS[role].fallback }), "onChange")
+          }),
+          h("span", null, t("sizeFollow"))
+        ), "followBox");
+        const advBody = advOpen ? h(
           "div",
           { className: "cx-settings-adv-body", id: "cx-settings-type-advanced" },
           h(
-            "div",
-            { className: "cx-settings-grid" },
-            cell("textFont", t("textFontLabel"), h(FontSelect, { field: "textFont", presets: FONT_PRESETS.text })),
-            cell("codeFont", t("codeFontLabel"), h(FontSelect, { field: "codeFont", presets: FONT_PRESETS.code })),
-            cell("textSize", t("sizeTextLabel"), h(SizeControl, { role: "text", field: "textSize" }), followBox("textSize")),
-            cell("codeSize", t("sizeCodeLabel"), h(SizeControl, { role: "code", field: "codeSize" }), followBox("codeSize")),
-            cell(
-              "width",
-              t("widthLabel"),
-              seg(t("widthLabel"), values.width, [
-                { value: "auto", label: t("widthSegAuto") },
-                { value: "narrow", label: t("widthSegNarrow") },
-                { value: "wide", label: t("widthSegWide") }
-              ], (next) => store.update({ width: next }))
-            ),
-            cell(
-              "lineHeight",
-              t("lineHeightLabel"),
-              seg(t("lineHeightLabel"), values.lineHeight, [
-                { value: "compact", label: t("lineHeightCompact") },
-                { value: "standard", label: t("lineHeightStandard") },
-                { value: "relaxed", label: t("lineHeightRelaxed") }
-              ], (next) => store.update({ lineHeight: next }))
-            ),
-            cell(
-              "density",
-              t("densityLabel"),
-              seg(t("densityLabel"), values.density, [
-                { value: "comfortable", label: t("densityComfortable") },
-                { value: "compact", label: t("densityCompact") }
-              ], (next) => store.update({ density: next }))
-            )
-          )
-        ) : null;
-        const advancedCard = h(
-          "div",
-          { className: "cx-settings-card cx-settings-adv" + (advOpen ? " is-open" : "") },
+            SettingsRow,
+            { label: t("textFontLabel"), hint: t("textFontHint") },
+            h(FontSelect, { field: "textFont", presets: FONT_PRESETS.text })
+          ),
           h(
-            "button",
-            {
-              type: "button",
-              className: "cx-settings-adv-head",
-              "aria-expanded": advOpen ? "true" : "false",
-              "aria-controls": "cx-settings-type-advanced",
-              onClick: /* @__PURE__ */ __name(() => setAdvOpen(!advOpen), "onClick")
-            },
+            SettingsRow,
+            { label: t("codeFontLabel"), hint: t("codeFontHint") },
+            h(FontSelect, { field: "codeFont", presets: FONT_PRESETS.code })
+          ),
+          h(
+            SettingsRow,
+            { label: t("sizeTextLabel"), hint: t("sizeTextHint") },
+            h(SizeControl, { role: "text", field: "textSize" }),
+            followBox("textSize", "text")
+          ),
+          h(
+            SettingsRow,
+            { label: t("sizeCodeLabel"), hint: t("sizeCodeHint") },
+            h(SizeControl, { role: "code", field: "codeSize" }),
+            followBox("codeSize", "code")
+          ),
+          h(Segmented, {
+            label: t("widthLabel"),
+            hint: t("widthHint"),
+            wide: true,
+            value: values.width,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ width: next }), "onChange"),
+            options: [
+              { value: "auto", label: t("widthSegAuto") },
+              { value: "narrow", label: t("widthSegNarrow") },
+              { value: "wide", label: t("widthSegWide") }
+            ]
+          }),
+          h(Segmented, {
+            label: t("lineHeightLabel"),
+            hint: t("lineHeightHint"),
+            wide: true,
+            value: values.lineHeight,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ lineHeight: next }), "onChange"),
+            options: [
+              { value: "compact", label: t("lineHeightCompact") },
+              { value: "standard", label: t("lineHeightStandard") },
+              { value: "relaxed", label: t("lineHeightRelaxed") }
+            ]
+          }),
+          h(Segmented, {
+            label: t("densityLabel"),
+            hint: t("densityHint"),
+            wide: true,
+            value: values.density,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ density: next }), "onChange"),
+            options: [
+              { value: "comfortable", label: t("densityComfortable") },
+              { value: "compact", label: t("densityCompact") }
+            ]
+          })
+        ) : null;
+        return h(
+          React2.Fragment,
+          null,
+          h(
+            "div",
+            { className: "cx-settings-presets", role: "radiogroup", "aria-label": t("typePresetTitle") },
+            ...presetTiles
+          ),
+          h(
+            "div",
+            { className: "cx-settings-adv" },
             h(
-              "span",
-              { className: "cx-settings-adv-copy" },
+              "button",
+              {
+                type: "button",
+                className: "cx-settings-adv-head" + (advOpen ? " is-open" : ""),
+                "aria-expanded": advOpen ? "true" : "false",
+                "aria-controls": "cx-settings-type-advanced",
+                onClick: /* @__PURE__ */ __name(() => setAdvOpen((open) => !open), "onClick")
+              },
+              h("svg", {
+                className: "cx-settings-adv-caret",
+                viewBox: "0 0 12 12",
+                width: 12,
+                height: 12,
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: 1.6,
+                "aria-hidden": true
+              }, h("path", { d: "M4 2.5 8 6l-4 3.5", strokeLinecap: "round", strokeLinejoin: "round" })),
               h("span", { className: "cx-settings-adv-title" }, t("typeAdvanced")),
               h("span", { className: "cx-settings-adv-sub" }, summary)
             ),
-            presetId === null ? h("span", { className: "cx-settings-badge" }, t("typeTuned")) : null,
-            h(
-              "span",
-              { className: "cx-settings-adv-chevron", "aria-hidden": true },
-              h(
-                "svg",
-                { viewBox: "0 0 12 12", width: 12, height: 12, fill: "none", stroke: "currentColor", strokeWidth: 1.5 },
-                h("path", { d: "M3 4.5 6 7.5 9 4.5", strokeLinecap: "round", strokeLinejoin: "round" })
-              )
-            )
-          ),
-          advancedBody
-        );
-        const liveSize = (values.textSize ?? SIZE_SPECS.text.fallback) + "px";
-        const liveCodeSize = (values.codeSize ?? SIZE_SPECS.code.fallback) + "px";
-        const liveLh = LINE_HEIGHT_SPECS[values.lineHeight] ?? 1.55;
-        const liveWidth = WIDTH_SPECS[values.width] ?? null;
-        const liveLines = t("typeLiveText").split("\n");
-        const liveCard = h(
-          "div",
-          { className: "cx-settings-live" },
-          h("div", { className: "cx-settings-live-label" }, t("typeLiveLabel")),
-          h(
-            "div",
-            { className: "cx-settings-live-text", style: {
-              fontFamily: values.textFont || void 0,
-              fontSize: liveSize,
-              lineHeight: liveLh,
-              maxWidth: liveWidth === null ? void 0 : liveWidth + "px",
-              marginInline: liveWidth === null ? void 0 : "auto",
-              transition: "max-width .18s ease"
-            } },
-            ...liveLines.map((line, i) => h(React2.Fragment, { key: i }, line, i < liveLines.length - 1 ? h("br") : null)),
-            h("code", { style: { fontFamily: values.codeFont || void 0, fontSize: liveCodeSize } }, t("typeLiveCode"))
+            advBody
           )
         );
-        return h("div", { className: "cx-settings-typography" }, presetCard, advancedCard, liveCard);
       }
       __name(TypographyPanel, "TypographyPanel");
       function SettingsRow({ label, hint, block, disabled, children }) {
@@ -5334,24 +5575,18 @@ window.__ModuleLoader__.load({
           h(
             "div",
             { className: "cx-settings-card-head" },
-            h(
-              "div",
-              { className: "cx-settings-card-main" },
-              h("h3", { className: "cx-settings-card-title" }, t("previewTitleLive")),
-              open ? h("p", { className: "cx-settings-card-desc" }, t("previewSubtitle")) : null
-            ),
-            toggle === null ? null : h(
-              "button",
-              {
-                type: "button",
-                className: "cx-settings-preview-toggle",
-                "aria-expanded": open ? "true" : "false",
-                title: t(open ? "previewCollapse" : "previewExpand"),
-                onClick: toggle
-              },
-              h("span", { className: "cx-settings-preview-toggle-text" }, t(open ? "previewCollapse" : "previewExpand")),
-              h("span", { className: "cx-settings-preview-toggle-caret" + (open ? " is-open" : ""), "aria-hidden": true })
-            )
+            h("h3", { className: "cx-settings-card-title" }, t("previewTitleLive")),
+            /* 页头右侧那行小字就是折叠开关：原型此处只有一个 span，做成按钮会多出
+               24px 高、把页头撑到 47px，右栏高度就再也对不上原型的 41px。保持
+               文本外观，仅补上按钮语义与 hover/focus 反馈。 */
+            toggle === null ? h("span", { className: "cx-settings-card-desc" }, t("previewSubtitle")) : h("button", {
+              type: "button",
+              className: "cx-settings-card-desc cx-settings-preview-toggle",
+              "aria-expanded": open ? "true" : "false",
+              "aria-label": t(open ? "previewCollapse" : "previewExpand"),
+              title: t(open ? "previewCollapse" : "previewExpand"),
+              onClick: toggle
+            }, t("previewSubtitle"))
           ),
           open ? h(
             "div",
@@ -5370,6 +5605,7 @@ window.__ModuleLoader__.load({
               h("div", { className: "cx-settings-preview-title" }, t("previewSidebar")),
               h("div", { className: "cx-settings-preview-msg is-user" }, t("previewUser")),
               h("div", { className: "cx-settings-preview-msg is-assistant" }, t("previewAssistant")),
+              h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
               h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
               h(
                 "div",
@@ -5410,64 +5646,44 @@ window.__ModuleLoader__.load({
           inputRef.current?.click();
         }, "openPicker");
         return h(
-          "div",
-          { className: "cx-settings-block" },
+          React2.Fragment,
+          null,
           h(
-            "div",
-            { className: "cx-settings-block-head" },
-            h("h4", { className: "cx-settings-block-title" }, t("logoTitle")),
-            h("p", { className: "cx-settings-block-desc" }, t("logoDesc"))
-          ),
-          h(
-            "div",
-            { className: "cx-settings-logo-row" },
+            SettingsRow,
+            { label: t("logoTitle"), hint: t("logoDesc") },
             h(
               "div",
-              { className: "cx-settings-logo-preview" },
-              logo === null ? h("span", { className: "cx-settings-logo-empty", "aria-hidden": true }, "\u2014") : h("img", { src: logo.dataUrl, alt: "", decoding: "async" })
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                className: "cx-settings-drop",
-                "data-dragging": dragging ? "true" : "false",
-                "data-busy": busy ? "true" : "false",
-                "aria-label": t("logoAria"),
-                onClick: openPicker,
-                onDragOver: /* @__PURE__ */ __name((event) => {
-                  event.preventDefault();
-                  if (!dragging) setDragging(true);
-                }, "onDragOver"),
-                onDragLeave: /* @__PURE__ */ __name(() => setDragging(false), "onDragLeave"),
-                onDrop: /* @__PURE__ */ __name((event) => {
-                  event.preventDefault();
-                  setDragging(false);
-                  const file = event.dataTransfer?.files?.[0];
-                  void handleFile(file);
-                }, "onDrop")
-              },
-              h("span", { className: "cx-settings-drop-title" }, busy ? t("logoUploading") : t("logoDrop")),
-              h("span", { className: "cx-settings-drop-hint" }, t("logoDropHint"))
-            )
-          ),
-          h(
-            "div",
-            { className: "cx-settings-tools" },
-            h(
-              "span",
-              { className: "cx-settings-status" },
-              logo === null ? t("logoDefault") : t("logoCurrent", { name: logo.name || "image" })
-            ),
-            h(
-              "div",
-              { className: "cx-settings-actions" },
+              { className: "cx-settings-logo-row" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "cx-settings-logo-thumb",
+                  "data-dragging": dragging ? "true" : "false",
+                  "data-busy": busy ? "true" : "false",
+                  "aria-label": t("logoAria"),
+                  title: logo === null ? t("logoDefault") : t("logoCurrent", { name: logo.name || "image" }),
+                  onClick: openPicker,
+                  onDragOver: /* @__PURE__ */ __name((event) => {
+                    event.preventDefault();
+                    if (!dragging) setDragging(true);
+                  }, "onDragOver"),
+                  onDragLeave: /* @__PURE__ */ __name(() => setDragging(false), "onDragLeave"),
+                  onDrop: /* @__PURE__ */ __name((event) => {
+                    event.preventDefault();
+                    setDragging(false);
+                    const file = event.dataTransfer?.files?.[0];
+                    void handleFile(file);
+                  }, "onDrop")
+                },
+                logo === null ? h("span", { className: "cx-settings-logo-empty", "aria-hidden": true }, "\u25CE") : h("img", { src: logo.dataUrl, alt: "", decoding: "async" })
+              ),
               h("button", {
                 type: "button",
                 className: "cx-settings-btn",
                 disabled: busy,
                 onClick: openPicker
-              }, t("logoChoose")),
+              }, busy ? t("logoUploading") : t("logoChoose")),
               h("button", {
                 type: "button",
                 className: "cx-settings-btn cx-settings-btn-ghost",
@@ -5541,43 +5757,12 @@ window.__ModuleLoader__.load({
             setStatus(t("importErrorShape"));
           }
         }, "importFile");
-        const [armed, setArmed] = React2.useState(false);
-        const armTimer = React2.useRef(null);
-        React2.useEffect(() => () => {
-          if (armTimer.current !== null) clearTimeout(armTimer.current);
-        }, []);
-        const resetAll = /* @__PURE__ */ __name(() => {
-          if (!armed) {
-            setArmed(true);
-            if (armTimer.current !== null) clearTimeout(armTimer.current);
-            armTimer.current = setTimeout(() => setArmed(false), 3e3);
-            return;
-          }
-          if (armTimer.current !== null) clearTimeout(armTimer.current);
-          setArmed(false);
-          store.reset();
-          setStatusKind("ok");
-          setStatus(t("resetAllDone"));
-        }, "resetAll");
         return h(
-          "div",
-          { className: "cx-settings-block" },
-          /* 消息区常显开关（宿主无对应渲染逻辑，纯 CSS 覆写，见 styles/message-extras.js） */
-          h(Switch, {
-            label: t("tsLabel"),
-            hint: t("tsHint"),
-            checked: values.ts === true,
-            onChange: /* @__PURE__ */ __name((next) => store.update({ ts: next }), "onChange")
-          }),
-          h(Switch, {
-            label: t("digestLabel"),
-            hint: t("digestHint"),
-            checked: values.digest === true,
-            onChange: /* @__PURE__ */ __name((next) => store.update({ digest: next }), "onChange")
-          }),
+          React2.Fragment,
+          null,
           h(
             "div",
-            { className: "cx-settings-block-head cx-settings-block-head-sep" },
+            { className: "cx-settings-block-head" },
             h("h4", { className: "cx-settings-block-title" }, t("dataBlockTitle")),
             h("p", { className: "cx-settings-block-desc" }, t("dataImportHint"))
           ),
@@ -5587,21 +5772,25 @@ window.__ModuleLoader__.load({
             h("button", { type: "button", className: "cx-settings-btn", onClick: download }, t("dataExport")),
             h("button", { type: "button", className: "cx-settings-btn", onClick: /* @__PURE__ */ __name(() => inputRef.current?.click(), "onClick") }, t("dataImport"))
           ),
-          status ? h("p", { className: "cx-settings-note" + (statusKind === "error" ? " is-error" : ""), role: "status" }, status) : null,
+          status ? h("p", { className: "cx-settings-status" + (statusKind === "error" ? " is-error" : ""), role: "status" }, status) : null,
+          /* 行组单独占一段 card-body：原型里这几个行属于「数据」卡片内的第二个 card-body，
+             与外层 flush 的 SectionCard body 嵌套，才能拿到 2px 4px 6px 的行内缩。 */
+          /* 消息区常显开关（宿主无对应渲染逻辑，纯 CSS 覆写，见 styles/message-extras.js） */
           h(
             "div",
-            { className: "cx-settings-danger" },
-            h(
-              "div",
-              { className: "cx-settings-danger-copy" },
-              h("h5", { className: "cx-settings-danger-title" }, t("resetAllLabel")),
-              h("p", { className: "cx-settings-hint" }, t("resetAllHint"))
-            ),
-            h("button", {
-              type: "button",
-              className: "cx-settings-btn cx-settings-btn-danger" + (armed ? " is-armed" : ""),
-              onClick: resetAll
-            }, armed ? t("resetAllConfirm") : t("resetAllLabel"))
+            { className: "cx-settings-card-body" },
+            h(Switch, {
+              label: t("tsLabel"),
+              hint: t("tsHint"),
+              checked: values.ts === true,
+              onChange: /* @__PURE__ */ __name((next) => store.update({ ts: next }), "onChange")
+            }),
+            h(Switch, {
+              label: t("digestLabel"),
+              hint: t("digestHint"),
+              checked: values.digest === true,
+              onChange: /* @__PURE__ */ __name((next) => store.update({ digest: next }), "onChange")
+            })
           ),
           h("input", {
             ref: inputRef,
@@ -5620,7 +5809,7 @@ window.__ModuleLoader__.load({
         );
       }
       __name(DataTools, "DataTools");
-      function SectionCard({ section, dirty, foot, children }) {
+      function SectionCard({ section, dirty, foot, reset = true, flush = false, children }) {
         const title = t(section.titleKey);
         const body = children === void 0 ? [] : Array.isArray(children) ? children : [children];
         return h(
@@ -5645,7 +5834,7 @@ window.__ModuleLoader__.load({
               ),
               /* 原型 settings-v4 的「本区恢复默认」常显、无改动时置灰：按钮位置固定，
                  不会因为改动数变化而让卡片标题行左右跳动。 */
-              h("button", {
+              reset ? h("button", {
                 type: "button",
                 className: "cx-settings-btn cx-settings-btn-ghost",
                 disabled: dirty === 0,
@@ -5654,10 +5843,10 @@ window.__ModuleLoader__.load({
                   for (const field of section.fields) patch[field] = APPEARANCE_DEFAULTS[field];
                   store.update(patch);
                 }, "onClick")
-              }, t("sectionReset"))
+              }, t("sectionReset")) : null
             )
           ),
-          h("div", { className: "cx-settings-card-body" }, ...body),
+          h("div", { className: "cx-settings-card-body" + (flush ? " is-flush" : "") }, ...body),
           foot ?? null
         );
       }
@@ -5701,20 +5890,35 @@ window.__ModuleLoader__.load({
         }, 0), "dirtyOf");
         const dirtyTotal = SECTIONS.reduce((count, section) => count + dirtyOf(section), 0);
         const nativeMode = values.palette === "native";
-        const pageFoot = h(
+        const [resetArmed, setResetArmed] = React2.useState(false);
+        const resetTimer = React2.useRef(null);
+        React2.useEffect(() => () => {
+          if (resetTimer.current !== null) clearTimeout(resetTimer.current);
+        }, []);
+        const armResetAll = /* @__PURE__ */ __name(() => {
+          if (resetTimer.current !== null) clearTimeout(resetTimer.current);
+          if (resetArmed) {
+            setResetArmed(false);
+            store.reset();
+            return;
+          }
+          setResetArmed(true);
+          resetTimer.current = setTimeout(() => setResetArmed(false), 3e3);
+        }, "armResetAll");
+        const dataFoot = h(
           "div",
           { className: "cx-settings-card-foot" },
-          h("p", { className: "cx-settings-card-foot-note" }, t("footerNote")),
+          h("p", { className: "cx-settings-card-foot-note" }, t("dataFootNote")),
           h("button", {
             type: "button",
-            className: "cx-settings-btn cx-settings-btn-danger",
+            className: "cx-settings-btn cx-settings-btn-danger" + (resetArmed ? " is-armed" : ""),
             disabled: dirtyTotal === 0,
-            onClick: /* @__PURE__ */ __name(() => store.reset(), "onClick")
-          }, t("footerReset"))
+            onClick: armResetAll
+          }, resetArmed ? t("resetAllConfirm") : t("footerReset"))
         );
         const colorSection = h(
           SectionCard,
-          { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]), foot: pageFoot },
+          { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]) },
           h(PalettePicker),
           nativeMode ? h("p", { className: "cx-settings-note" }, t("nativeLimitedHint")) : null,
           h(AccentPicker),
@@ -5737,12 +5941,12 @@ window.__ModuleLoader__.load({
         );
         const typeSection = h(
           SectionCard,
-          { key: "type", section: SECTIONS[1], dirty: dirtyOf(SECTIONS[1]), foot: pageFoot },
+          { key: "type", section: SECTIONS[1], dirty: dirtyOf(SECTIONS[1]), flush: true },
           h(TypographyPanel)
         );
         const uiSection = h(
           SectionCard,
-          { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]), foot: pageFoot },
+          { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]) },
           h(LogoCard),
           h(Segmented, {
             label: t("railLabel"),
@@ -5778,11 +5982,14 @@ window.__ModuleLoader__.load({
             onChange: /* @__PURE__ */ __name((next) => store.update({ grabber: next }), "onChange")
           })
         );
-        const dataSection = h(
-          SectionCard,
-          { key: "data", section: SECTIONS[3], dirty: dirtyOf(SECTIONS[3]), foot: pageFoot },
-          h(DataTools)
-        );
+        const dataSection = h(SectionCard, {
+          key: "data",
+          section: SECTIONS[3],
+          dirty: dirtyOf(SECTIONS[3]),
+          foot: dataFoot,
+          reset: false,
+          flush: true
+        }, h(DataTools));
         const panels = { color: colorSection, type: typeSection, ui: uiSection, data: dataSection };
         const current = SECTIONS.find((section) => section.id === active) ?? SECTIONS[0];
         return h(
@@ -5846,7 +6053,11 @@ window.__ModuleLoader__.load({
                 "aria-labelledby": tabId(current.id),
                 tabIndex: -1
               },
-              current.preview ? h(
+              /* 双栏（方向 A）：左栏设置项流式排列，右栏预览常驻 sticky。
+                 对齐原型 settings-v4：四个 tab 都带右栏预览（原来只有配色/界面两页）。
+                 预览可折叠 —— 收起后 CSS 把网格切成单列，预览变成顶部一行摘要条，
+                 左栏占满整宽，回到熟悉的长页操作路径。 */
+              h(
                 "div",
                 { className: "cx-settings-split" + (previewOpen ? "" : " is-preview-closed") },
                 h("div", { className: "cx-settings-split-main" }, panels[current.id]),
@@ -5856,9 +6067,20 @@ window.__ModuleLoader__.load({
                   h(PreviewCard, {
                     open: previewOpen,
                     onToggle: /* @__PURE__ */ __name(() => store.update({ previewOpen: !previewOpen }), "onToggle")
-                  })
+                  }),
+                  h(
+                    "p",
+                    { className: "cx-settings-rail-note" },
+                    h(
+                      "svg",
+                      { viewBox: "0 0 16 16", width: 13, height: 13, fill: "none", stroke: "currentColor", strokeWidth: 1.3, "aria-hidden": true },
+                      h("circle", { cx: 8, cy: 8, r: 6 }),
+                      h("path", { d: "M8 7.2v4M8 5.2v.1" })
+                    ),
+                    h("span", null, t("footerNote"))
+                  )
                 )
-              ) : panels[current.id]
+              )
             ),
             snapshot.storageError ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError")) : null
           )
