@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @ziyingzhishang/dsh-codex-style@1.15.2 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.15.3 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"184fc505415a5fa9076ca0c9d8f1a0d3c37e72894c2c7befd27b864e5275353e","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"0294495fbf9f77e3b8079356c19909732c639c1ca14be767237d3af483f73295","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"670120123d52db918966bcc60ed6b960baa374f28256953e7d6691b92595f2ab","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"d7be0a1c26bea66d2534de6fc45672ac92a9bb773c6142790ad0f9235dd53dbb","src/styles/appearance-panel.js":"5d270aac01e9aeee5c33af88118db75f73336be1d6b9657a058327ca50651544","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"4acc8515556bbc22869b5d046d340841aadbd05344da9dc5acadaedd07dac0fc","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"d21e755d2f675d2b3d87fa1ccb5aab4558214749c7913a93eb88d395cbf5e13e","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"184fc505415a5fa9076ca0c9d8f1a0d3c37e72894c2c7befd27b864e5275353e","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"0294495fbf9f77e3b8079356c19909732c639c1ca14be767237d3af483f73295","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"670120123d52db918966bcc60ed6b960baa374f28256953e7d6691b92595f2ab","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"d7be0a1c26bea66d2534de6fc45672ac92a9bb773c6142790ad0f9235dd53dbb","src/styles/appearance-panel.js":"5d270aac01e9aeee5c33af88118db75f73336be1d6b9657a058327ca50651544","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"933149ef721681fc1b4f2f9240944c3b62f5918ee8fb9cbccace23053865b6da","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"a76919b5e521ce059efd92939f5286489c17e4297f514eaca6c9ad1b09ec80fb","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -438,12 +438,18 @@ window.__ModuleLoader__.load({
         //  · 连接指示器与 Cordis 徽章：宿主无 Tooltip → 插件自绘是唯一浮层。
         // 于是浮层分两组；收起稳态另补一条 content:none 撤掉 hostGated 那组，
         // 做到「任何状态下同一元素只有一层浮层」。
+        //
+        // 【层叠契约 · tip 恒在最近会话浮层之上】浮层挂在 body 上 z-index 120；
+        // 插件自绘 tip 取 z-index 130（低于宿主模态 1000+）⇒ 展开态（本列无层叠
+        // 上下文）tip 直接压过浮层；收起态由 sidebar-levels 把本列抬到 130，tip 与
+        // 宿主 Tooltip 随列一起抬起来。历史上 tip 取 80 ⇒ 悬停轨道图标时 tip 被
+        // 会话列表浮层整块盖住（2026-08 用户反馈），故两侧统一到 130。
         "  @supports (anchor-name: --cx-panel-hover) {",
         "    " + tipAnchorSel + " { anchor-name: --cx-panel-hover; }",
-        "    " + tipAfterSel + " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+        "    " + tipAfterSel + " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 130; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
         "  }",
         "  @supports not (anchor-name: --cx-panel-hover) {",
-        "    " + tipAfterSel + " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 80; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+        "    " + tipAfterSel + " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 130; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
         "  }",
         // 收起稳态：宿主 Tooltip 启用 → 撤掉插件自绘（transition 期 .fading 不撤，
         // 那一段宿主 wide 仍为 true，插件浮层仍是唯一来源，避免闪断）
@@ -607,8 +613,13 @@ window.__ModuleLoader__.load({
         // = max(轨道宽, 56) 恒 ≥ 56，图标自始至终不被裁剪；收起时列宽随轨道
         // 收窄到 56 后停住（不再瞬间从 280 跳到 56，顺带消掉收起瞬间的左侧空洞）。
         "  " + plat + " > " + APPFRAME.sidebarCol + " { min-width: var(--cx-rail-w, 56px); }",
-        // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
-        "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 2; }",
+        // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上。
+        // z-index 130（2026-08 修复「tip 被会话列表浮层遮挡」）：宿主的悬停 tip 是
+        // 轨内按钮的子节点，一旦本列形成层叠上下文（旧值 2）就整体被压在层 2；
+        // 而最近会话浮层挂在 body 上 z-index 120 ⇒ tip 恒被浮层盖住。抬到 130 后
+        // 轨内所有浮层（tip / 宿主 Tooltip z-index 100）高于浮层、低于宿主模态
+        // （z-index 1000+）；本列盒宽仍为 56px 轨道，纵向不影响浮层本身的可读性。
+        "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 130; }",
         // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
         // 让位 padding 过渡（300ms ease-in-out，与轨道宽度同曲线）：会话卡左缘 =
         // 轨道宽 + padding 恒等于 root 右缘 —— 收起/展开全程侧栏与卡片贴边无沟槽。

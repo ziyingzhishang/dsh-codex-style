@@ -48,8 +48,13 @@ export function sidebarLevelsCss() {
     // = max(轨道宽, 56) 恒 ≥ 56，图标自始至终不被裁剪；收起时列宽随轨道
     // 收窄到 56 后停住（不再瞬间从 280 跳到 56，顺带消掉收起瞬间的左侧空洞）。
     "  " + plat + " > " + F.sidebarCol + " { min-width: var(--cx-rail-w, 56px); }",
-    // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
-    "  " + plat + FA.sidebarCollapsed + " > " + F.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 2; }",
+    // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上。
+    // z-index 130（2026-08 修复「tip 被会话列表浮层遮挡」）：宿主的悬停 tip 是
+    // 轨内按钮的子节点，一旦本列形成层叠上下文（旧值 2）就整体被压在层 2；
+    // 而最近会话浮层挂在 body 上 z-index 120 ⇒ tip 恒被浮层盖住。抬到 130 后
+    // 轨内所有浮层（tip / 宿主 Tooltip z-index 100）高于浮层、低于宿主模态
+    // （z-index 1000+）；本列盒宽仍为 56px 轨道，纵向不影响浮层本身的可读性。
+    "  " + plat + FA.sidebarCollapsed + " > " + F.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 130; }",
     // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
     // 让位 padding 过渡（300ms ease-in-out，与轨道宽度同曲线）：会话卡左缘 =
     // 轨道宽 + padding 恒等于 root 右缘 —— 收起/展开全程侧栏与卡片贴边无沟槽。

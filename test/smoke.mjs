@@ -632,7 +632,11 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (levelsGateLine && !levelsGateLine.trim().startsWith("html")) ok("levels gate is frame-rooted (html platform conditions compose via `html[...] &` prefix)");
   else fail("levels gate must not start with html (composition trap): " + String(levelsGateLine).slice(0, 120));
   const railStayRule = levelsCss.split("\n").find((l) => l.includes(F.sidebarCol) && l.includes("visibility: visible"));
-  if (railStayRule && railStayRule.includes("transform: none") && railStayRule.includes("z-index: 2")) {
+  // 层叠契约（2026-08 用户反馈「悬停侧栏图标 tip 被会话列表浮层遮挡」）：
+  // 收起态本列任何 z-index 都会成为轨内 tip / 宿主 Tooltip 的层叠上下文，
+  // 必须高于 body 级会话浮层（z-index 120）、低于宿主模态（1000+）⇒ 断言 130。
+  const railStayZ = Number((railStayRule || "").match(/z-index:\s*(\d+)/)?.[1] || 0);
+  if (railStayRule && railStayRule.includes("transform: none") && railStayZ === 130) {
     ok("collapsed reinterpretation: icon rail stays mounted over the canvas (host whole-column hide overridden)");
   } else fail("collapsed rail-stay rule wrong: " + String(railStayRule).slice(0, 160));
   // 闪烁回归锁（2026-11-29 用户反馈「展开时图标先消失再出现」）：列宽不得
@@ -696,6 +700,25 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
 
   // ---- 最近会话浮层 CSS（rail 悬停新会话 → 最近 10 条快速切换，2026-11-30）----
   const flyoutCss = (flyoutSheets[0] || {}).textContent || "";
+  // 层叠契约（2026-08 用户反馈「悬停侧栏图标 tip 被会话列表浮层遮挡」）：
+  // 浮层挂 body、z-index 120；插件自绘 tip 与收起态侧栏列必须高于它
+  // （rail tip 130 / sidebarCol 130），否则 tip 被浮层整块盖住。
+  {
+    const railCssText = (railSheets[0] || {}).textContent || "";
+    const zOf = (text, re) => {
+      const m = text.match(re);
+      return m ? Number(m[1]) : 0;
+    };
+    const flyoutZ = zOf(flyoutCss, /\n\s*position: fixed; z-index: (\d+);/);
+    const tipZ = zOf(railCssText, /pointer-events: none; z-index: (\d+);/);
+    const levelsText = (levelsSheets[0] || {}).textContent || "";
+    const colZ = zOf(levelsText, /visibility: visible; transform: none; overflow: visible; z-index: (\d+);/);
+    if (flyoutZ === 120 && tipZ > flyoutZ && colZ > flyoutZ) {
+      ok("layer contract: rail tips (" + tipZ + ") and collapsed sidebar column (" + colZ + ") paint above the session flyout (" + flyoutZ + ")");
+    } else {
+      fail("layer contract broken: flyout=" + flyoutZ + " tip=" + tipZ + " collapsedCol=" + colZ);
+    }
+  }
   for (const marker of [FLYOUT.root, FLYOUT.row, FLYOUT.title, FLYOUT.meta, FLYOUT.dot, FLYOUT.all, FLYOUT.empty,
     OWN.flyoutOpen, "--cx-flyout-surface", "--cx-flyout-border", "--cx-flyout-row-hover",
     "--cx-flyout-text", "--cx-flyout-dot", "min-height: 32px", "prefers-reduced-motion",
