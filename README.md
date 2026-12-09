@@ -3,9 +3,9 @@
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
 [![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-1f6feb)](https://github.com/deepseek-ai)
-[![changelog](https://img.shields.io/badge/changelog-1.15.4-informational)](./CHANGELOG.md)
+[![changelog](https://img.shields.io/badge/changelog-1.15.5-informational)](./CHANGELOG.md)
 
-一款 **DeepSeek Harness（DSH）界面主题插件**：把默认界面换成像 Codex 那样克制、干净的暖色外观 —— 米纸画布、白卡片、发丝级暖色边框、左侧图标轨道，配一套能当场看见效果的外观设置页。
+一款 **DeepSeek Harness（DSH）界面主题插件**：把默认界面换成像 Codex 那样克制、干净的暖色外观 —— 米纸画布、白卡片、发丝级暖色边框、左侧图标轨道，配一套四页外观设置，改完当场生效。
 
 装完只改外观，不改行为：**所有对话、工具、快捷键照旧**，随时一键「原生」回退。
 
@@ -14,19 +14,23 @@
 ## 为什么值得装
 
 - **看久了不累**：整套颜色按 OKLCH 空间推导，深浅两套各自独立取值，不是简单换个背景色。
-- **改外观不用改配置**：配色 / 排版 / 界面 / 数据四页全在 DSH 设置里点，右侧样张随设置实时变化，选完立刻生效。
+- **改外观不用改配置**：配色 / 排版 / 界面 / 数据四页全在 DSH 设置里点，不用翻配置文件；点完即时生效，不用刷新、不用重启。
 - **不会把界面搞坏**：布局规则挂在宿主 DOM 的结构签名下，DSH 升级失配时**自动整体回退到原生布局**，不会出现「半新半旧」的错位。
 - **可随时后悔**：每个分区能单独恢复默认，导出 JSON 备份，卸载也不丢设置（设置存在本机）。
 
 ## 看看效果
 
-配色页：8 套调色板 + 4 种强调色（另可用十六进制自定义），右栏样张常驻，边调边看。
+配色页：8 套调色板 + 4 种强调色（也可填十六进制自定义），背景色温、侧栏层次、对比度各自独立调。
 
-![Codex 风格外观设置页：配色 tab、实时预览、纸张/琥珀纸/石墨/青灰/苔绿/薄荷/靛蓝/原生八张配色卡，每张并列展示浅色与深色两种形态](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/settings.png)
+![Codex 风格外观设置页：配色 tab、纸张/琥珀纸/苔绿/薄荷/青灰/石墨/靛蓝/原生八张配色卡（每张并列展示浅色与深色两组），下方是强调色、背景色温、侧栏层次与对比度](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/settings.png)
 
 一键换调色板（纸张 → 青灰 → 苔绿 → 石墨 → 回纸张），设置页和主界面同时变色：
 
 ![切换调色板的动图演示](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/palette-demo.gif)
+
+深色下换到「石墨」调色板：底色压到低对比，文字与代码块亮度重新算过，强调色不变。
+
+![石墨调色板 + 深色主题的对话界面：深灰画布、深色输入卡、珊瑚色发送按钮](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/screenshot-dark.png)
 
 ## 安装
 
@@ -45,7 +49,7 @@ dsh plugin --profile desktop add @ziyingzhishang/dsh-codex-style@latest
 
 > 「添加插件」里填的就是 `dsh plugin add` 后面那一段包名；`@latest` 表示装最新正式版。
 
-安装后打开 **设置 → 外观**（或侧栏底部的外观按钮），分「配色 / 排版 / 界面 / 数据」四页。
+安装后打开 **设置 → Codex 风格**（或侧栏底部的外观按钮），分「配色 / 排版 / 界面 / 数据」四页。
 
 ## 更新
 
@@ -83,10 +87,9 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 ### 排版
 
 - **四张阅读预设**：标准（完全跟随宿主）/ 舒适阅读（15px · 行高 1.7 · 窄 760）/ 紧凑（13px · 行高 1.45 · 宽 920）/ 大字号（17px · 行高 1.7 · 宽 920），一次调好字号、行距与列宽
-- 预设下方「当前」四个摘要胶囊（字号 / 行高 / 列宽 / 字体）点一下就展开微调；改出非预设组合会自动标「已微调」
-- 字体 / 字号 / 列宽 / **行距** / 信息密度收进「高级微调」折叠区，折叠时仍显示当前摘要
-- 底部常驻「当前效果」预览条，按当前字号 / 行高 / 列宽实排一段中英文 + 代码
-- 字体可从下拉选常用栈（跟随宿主 / 系统 / 等宽 / 中文 / 各式西文），选「自定义…」才展开自由输入；字号用 ±1 步进器 + 「跟随宿主」勾选
+- 先选预设，细节收进「高级微调」折叠区：折叠时只显示一行当前摘要（跟随宿主 · 14px · 适应 · 标准），点开才是完整控件
+- 正文字体 / 代码字体 / 正文字号 / 代码字号 / **内容列宽** / **行距** / 信息密度，每一项都能单独微调，不选预设也能直接改
+- 字体从下拉选常用栈（跟随宿主 / 系统 / 苹方 / 衬线 / 思源黑体 / Inter），选「自定义…」才展开自由输入；字号 ±1 步进 + 可勾「跟随宿主」
 
 ### 界面
 
@@ -110,9 +113,8 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 
 ### 外观设置页本身
 
-- 主页**粘性 tab 栏**（配色 / 排版 / 界面 / 数据），切页时标签栏原地不动
-- 配色 / 界面两页为**左设置右预览双栏**：预览贴右侧常驻（sticky），往下翻设置项时不滚走；可点「收起预览」收成一行摘要、设置区回到单列整宽；面板变窄（≤720px）时**自动单列并隐藏预览卡**
-- 右侧样张与真机同刻度：**字号 / 代码字号 / 行距 / 列宽 / 圆角 / 图标轨宽度 / 时间戳 / 摘要** 8 项改动，样张当场跟着变（默认档零改动，保持像素基线）
+- 主页**粘性 tab 栏**（配色 / 排版 / 界面 / 数据），切页时标签栏原地不动；窗口变窄时标签栏横向滚动，不换行、不挤压
+- 改一项立即作用到主界面，不用刷新；配色卡点下去整窗底色当场换
 - 每个分区可单独「本区恢复默认」，页头显示「已改 N 项 / 未改动」
 
 ## 兼容性与回退
