@@ -314,9 +314,10 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const appearanceSheets = byMarker("cx-settings-card {");
   const appearanceLayerSheets = byMarker("codex-style appearance layer");
   const preferencesSheets = byMarker("codex-style preferences: reduced motion");
-  if (createdStyles.length === 10) ok("ten stylesheets registered (font-fix + preferences + rail + composer + conversation-card + sidebar-levels + panel-switch + session-flyout + appearance-panel + appearance layer)");
-  else fail("expected 10 stylesheets, got " + createdStyles.length);
-  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets], ["session-flyout", flyoutSheets], ["appearance", appearanceSheets], ["appearance-layer", appearanceLayerSheets], ["preferences", preferencesSheets]]) {
+  const messageExtrasSheets = byMarker("body[data-cx-ts=on]");
+  if (createdStyles.length === 11) ok("eleven stylesheets registered (font-fix + preferences + rail + composer + conversation-card + sidebar-levels + panel-switch + session-flyout + appearance-panel + appearance layer + message extras)");
+  else fail("expected 11 stylesheets, got " + createdStyles.length);
+  for (const [name, list] of [["font", fontSheets], ["rail", railSheets], ["composer", composerSheets], ["card", cardSheets], ["levels", levelsSheets], ["panel-switch", panelSheets], ["session-flyout", flyoutSheets], ["appearance", appearanceSheets], ["appearance-layer", appearanceLayerSheets], ["preferences", preferencesSheets], ["message-extras", messageExtrasSheets]]) {
     if (list.length === 1) ok(`stylesheet '${name}' present exactly once`);
     else fail(`stylesheet '${name}' count = ${list.length} (expected 1)`);
   }
@@ -468,18 +469,18 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (gateLine && !gateLine.includes(":not(" + S.collapsed + ")") && !gateLine.includes(":not(" + S.fading + ")")) ok("collapsed + fading states stay inside the gate (two-level sidebar, no transition self-eviction)");
     else fail("gate still excludes collapsed/fading (two-level sidebar broken): " + String(gateLine).slice(0, 160));
     for (const marker of [
-      "width: 56px !important",
+      "width: var(--cx-rail-w, 56px) !important",
       ":is(" + S.collapsed + ", " + S.fading + ")",
       "display: flex; flex-direction: column",
       S.regionArea + " { display: none; }",
-      S.scrollArea + " { grid-template-columns: 56px 0; }",
+      S.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) 0; }",
       S.newSessionRow + " { margin: 4px auto 8px",
       S.newSession + " { width: 40px; height: 36px",
       S.newSessionLabel,
     ]) {
       if (!css.includes(marker)) fail("rail collapsed variant missing marker: " + marker);
     }
-    ok("rail collapsed variant: 56px rail pinned (transition-proof), workspace collapses, new-session chip lands in the rail (row container targeting)");
+    ok("rail collapsed variant: rail width pinned via var(--cx-rail-w, 56px) (transition-proof, user-resizable), workspace collapses, new-session chip lands in the rail (row container targeting)");
     // 顶带契约（2026-11-28）：轨内容让出窗体顶带（红绿灯 y18..30 之下），
     // 开关/Logo 修复回归锁
     if (css.includes("var(" + VARS.frameTopClearance + ", 48px)")) ok("rail top consumes --dsh-frame-top-clearance (window chrome band spacer, host constant)");
@@ -637,14 +638,17 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   // 闪烁回归锁（2026-11-29 用户反馈「展开时图标先消失再出现」）：列宽不得
   // 只钉在收起态——展开瞬间规则失效 + 轨道过渡从 0 起算 ⇒ 列宽经 0 再涨回
   // 56px，图标被 overflow:hidden 裁掉。必须用全态 min-width ≥ 56px 表达。
-  const railMinRule = levelsCss.split("\n").find((l) => l.includes(F.sidebarCol) && l.includes("min-width: 56px"));
-  const pinnedWidth = levelsCss.split("\n").filter((l) => /(?<!min-)width: 56px/.test(l));
+  /* 2026-12-09：轨道宽度变量化后基线是 var(--cx-rail-w, 56px)，回退值仍是 56px；
+     断言同时接受字面值与变量形式，但严格禁止「按状态钉死 width」的写法。 */
+  const RAIL_W = "var(--cx-rail-w, 56px)";
+  const railMinRule = levelsCss.split("\n").find((l) => l.includes(F.sidebarCol) && (l.includes("min-width: " + RAIL_W) || l.includes("min-width: 56px")));
+  const pinnedWidth = levelsCss.split("\n").filter((l) => /(?<!min-)width: (?:56px|var\(--cx-rail-w, 56px\))/.test(l));
   if (railMinRule && !railMinRule.includes(FA.sidebarCollapsed) && pinnedWidth.length === 0) {
     ok("rail column keeps min-width 56px in every state (expand no longer squeezes it through 0 → no icon blink)");
   } else {
     fail("rail column width still state-pinned (expand squeeze / icon blink regression): " + String(pinnedWidth[0] || railMinRule || "min-width rule missing").slice(0, 160));
   }
-  if (levelsCss.includes("padding-left: 56px") && levelsCss.includes("html[data-platform=darwin] &")) ok("darwin collapsed: conversation clears the 56px rail (flush, no gutter)");
+  if ((levelsCss.includes("padding-left: " + RAIL_W) || levelsCss.includes("padding-left: 56px")) && levelsCss.includes("html[data-platform=darwin] &")) ok("darwin collapsed: conversation clears the rail width via var(--cx-rail-w, 56px) (flush, no gutter)");
   else fail("darwin collapsed rail-clearance padding missing");
   // 动画连续性契约（2026-11-28）：让位 padding 过渡必须同时声明在展开态基准规则
   // 里（展开方向 after 状态才有过渡可跑），root 宽度/底色过渡镜像宿主拖拽豁免

@@ -5,9 +5,9 @@
  * 运行：node test/unit/appearance-settings.test.mjs
  * ========================================================================== */
 import {
-  APPEARANCE_DEFAULTS, SIZE_SPECS, FONT_PRESETS, LOGO_LIMITS,
-  normalizeFont, normalizeSize, normalizeLogo, normalizeAppearance, sameAppearance,
-  appearanceLayerCss, createAppearanceStore, safeStorage,
+  APPEARANCE_DEFAULTS, APPEARANCE_VERSION, SIZE_SPECS, FONT_PRESETS, LOGO_LIMITS, TYPOGRAPHY_PRESETS,
+  WIDTH_IDS, normalizeFont, normalizeSize, normalizeLogo, normalizeAppearance, sameAppearance,
+  appearanceLayerCss, createAppearanceStore, safeStorage, matchTypographyPreset, typographyPresetPatch,
 } from "../../src/settings/model.js";
 import { validateLogoFile, LOGO_ERRORS } from "../../src/settings/files.js";
 import { COPY, copyKey, makeTranslate } from "../../src/settings/copy.js";
@@ -92,7 +92,7 @@ let notified = 0;
 const unsubscribe = store.subscribe(() => { notified++; });
 store.update({ textFont: "Inter", textSize: 16 });
 check("update publishes and persists one versioned JSON record", notified === 1
-  && JSON.parse(storage.dump()["cx-appearance-settings"]).v === 2
+  && JSON.parse(storage.dump()["cx-appearance-settings"]).v === APPEARANCE_VERSION
   && JSON.parse(storage.dump()["cx-appearance-settings"]).value.textFont === "Inter");
 store.update({ textFont: "Inter", textSize: 16 });
 check("identical update does not notify twice", notified === 1);
@@ -173,6 +173,73 @@ check("font presets carry concrete stacks", FONT_PRESETS.text.every((preset) => 
   && FONT_PRESETS.code.every((preset) => /mono/i.test(preset.value)));
 check("size specs mirror the host ranges", SIZE_SPECS.text.min === 10 && SIZE_SPECS.text.max === 22
   && SIZE_SPECS.code.min === 10 && SIZE_SPECS.code.max === 16);
+
+// ---------- 排版预设（方向 B） ----------
+
+check("typography presets are unique and stay inside the host size range", (() => {
+  const ids = TYPOGRAPHY_PRESETS.map((preset) => preset.id);
+  if (new Set(ids).size !== ids.length) return false;
+  return TYPOGRAPHY_PRESETS.every((preset) => preset.textSize === null
+    || (Number.isInteger(preset.textSize) && preset.textSize >= SIZE_SPECS.text.min && preset.textSize <= SIZE_SPECS.text.max))
+    && TYPOGRAPHY_PRESETS.every((preset) => WIDTH_IDS.includes(preset.width));
+})());
+check("standard preset clears both overrides", (() => {
+  const patch = typographyPresetPatch("standard");
+  return patch.textSize === null && patch.width === "auto";
+})());
+check("unknown preset id falls back to standard", (() => {
+  const patch = typographyPresetPatch("nope");
+  return patch.textSize === null && patch.width === "auto";
+})());
+check("preset patch round-trips through normalizeAppearance", (() => {
+  return TYPOGRAPHY_PRESETS.every((preset) => {
+    const normalized = normalizeAppearance(typographyPresetPatch(preset.id));
+    return normalized.textSize === preset.textSize && normalized.width === preset.width;
+  });
+})());
+check("matchTypographyPreset ignores fonts and code size, only size + width + lineHeight", (() => {
+  const base = normalizeAppearance({ textSize: 15, width: "narrow", lineHeight: "relaxed" });
+  const withFont = normalizeAppearance({ textSize: 15, width: "narrow", lineHeight: "relaxed", textFont: "Inter", codeSize: 12 });
+  return matchTypographyPreset(base) === "comfort" && matchTypographyPreset(withFont) === "comfort";
+})());
+check("matchTypographyPreset returns null for an off-preset pair", (() => {
+  return matchTypographyPreset(normalizeAppearance({ textSize: 16, width: "narrow" })) === null
+    && matchTypographyPreset(normalizeAppearance({ textSize: null, width: "wide" })) === null
+    && matchTypographyPreset(normalizeAppearance({ textSize: 15, width: "narrow", lineHeight: "standard" })) === null;
+})());
+check("preview defaults open for a brand-new store", (() =>
+  createAppearanceStore({ storage: memoryStorage() }).getSnapshot().values.previewOpen === true)());
+check("a legacy record without previewOpen migrates to collapsed", (() => {
+  const store = createAppearanceStore({
+    storage: memoryStorage({ "cx-appearance-settings": JSON.stringify({ textFont: "Inter" }) }),
+  });
+  return store.getSnapshot().values.previewOpen === false && store.getSnapshot().values.textFont === "Inter";
+})());
+check("an explicit previewOpen survives reload untouched", (() => {
+  const store = createAppearanceStore({
+    storage: memoryStorage({ "cx-appearance-settings": JSON.stringify({ v: APPEARANCE_VERSION, value: { previewOpen: false } }) }),
+  });
+  return store.getSnapshot().values.previewOpen === false;
+})());
+check("toggling previewOpen persists and notifies once per change", (() => {
+  const own = memoryStorage();
+  const store = createAppearanceStore({ storage: own });
+  let notified = 0;
+  store.subscribe(() => { notified++; });
+  store.update({ previewOpen: false });
+  const reloaded = createAppearanceStore({ storage: own });
+  return notified === 1 && reloaded.getSnapshot().values.previewOpen === false;
+})());
+check("reset restores previewOpen to the default", (() => {
+  const store = createAppearanceStore({ storage: memoryStorage() });
+  store.update({ previewOpen: false });
+  store.reset();
+  return store.getSnapshot().values.previewOpen === APPEARANCE_DEFAULTS.previewOpen;
+})());
+check("every preset is reachable from its own patch", (() => {
+  return TYPOGRAPHY_PRESETS.every((preset) =>
+    matchTypographyPreset(normalizeAppearance(typographyPresetPatch(preset.id))) === preset.id);
+})());
 
 console.log(failures === 0 ? "\nALL SETTINGS CHECKS PASSED" : `\n${failures} SETTINGS CHECKS FAILED`);
 process.exit(failures === 0 ? 0 : 1);

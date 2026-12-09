@@ -9,11 +9,11 @@
  *    UI 明示「本次改动仅当前页面生效」，不静默丢失；
  *  - 本模块不碰 DOM（CSS 文本生成是纯函数），DOM 层见 apply.js。
  * ========================================================================== */
-import { STORAGE_KEYS } from "../dom-contract.js";
+import { APPFRAME, STORAGE_KEYS } from "../dom-contract.js";
 
 /**
  * 归一后的外观设置值。
- * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null, palette: string, accent: string, density: string, width: string, radius: string, motion: string, contrast: string, flyoutDots: boolean, grabber: boolean}} AppearanceValues
+ * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null, palette: string, accent: string, accentCustom: string, density: string, width: string, lineHeight: string, radius: string, motion: string, contrast: string, temp: string, layered: string, rail: string, flyoutDots: boolean, grabber: boolean, ts: boolean, digest: boolean, previewOpen: boolean}} AppearanceValues
  */
 
 /**
@@ -29,8 +29,12 @@ import { STORAGE_KEYS } from "../dom-contract.js";
  * }} AppearanceStore
  */
 
-/** 设置结构版本（v2：配色/密度/宽度/圆角/动效/对比度/浮层点/抓手）。 */
-export const APPEARANCE_VERSION = 2;
+/**
+ * 设置结构版本。
+ * v3：新增 previewOpen（外观页右栏预览的折叠状态）。存量记录里没有该字段
+ * 即视为老用户，迁移时补 false 保持原纵向长页；全新记录走默认 true。
+ */
+export const APPEARANCE_VERSION = 3;
 
 /** 默认值：全部「跟随宿主 / 既有外观」。 @type {AppearanceValues} */
 export const APPEARANCE_DEFAULTS = Object.freeze({
@@ -41,29 +45,87 @@ export const APPEARANCE_DEFAULTS = Object.freeze({
   codeSize: null,
   palette: "paper",
   accent: "coral",
+  /**
+   * 自定义强调色（hex，如 "#3B6EA5"）。
+   * 空字符串 = 未启用；accent 为 "custom" 时才消费此值。
+   * 非法/越界一律回落空字符串（不阻断其余设置）。
+   */
+  accentCustom: "",
   density: "comfortable",
   width: "auto",
+  lineHeight: "standard",
   radius: "standard",
   motion: "full",
   contrast: "standard",
+  /** 背景温度：向冷/暖方向微调中性表面（旋转中性族色相）。 */
+  temp: "neutral",
+  /** 侧栏分层：侧栏相对主区的层次深浅（1 = 单层，3 = 层次最分明）。 */
+  layered: "1",
+  /** 侧栏宽度档：图标轨展开宽（紧凑 / 标准 / 宽松）。 */
+  rail: "standard",
   flyoutDots: true,
   grabber: true,
+  /**
+   * 每条消息旁常显发送时间。
+   * 宿主默认只在「回复结束」的那条上常显时间戳（其余消息要悬停操作栏才显），
+   * 打开后由 CSS 把消息操作栏整体常显，时间戳自然跟随——不改宿主渲染。
+   */
+  ts: false,
+  /**
+   * 折叠的「思考 / 工具」摘要标题行常显。
+   * 宿主默认只在流式进行中（data-preview）显示这段摘要，结束后收起；
+   * 打开后由 CSS 取消这条限制，让摘要行在每条推理块上都可见。
+   */
+  digest: false,
+  /**
+   * 外观页右栏实时预览的折叠状态（true = 展开）。
+   * 不是「跟随宿主」类偏好，默认值即展开；旧用户首次读到 v2 数据时由
+   * store 的迁移逻辑显式置 false（保持他们习惯的纵向长页），见 createAppearanceStore。
+   */
+  previewOpen: true,
 });
 
 /* ---- 可选枚举（未知值一律回落默认，导入损坏数据不炸） ---- */
-export const PALETTE_IDS = Object.freeze(["paper", "graphite", "slate", "sage", "indigo", "native"]);
-export const ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber"]);
+/**
+ * 色板档位顺序即设置页卡片顺序：暖 → 中性 → 冷 → 绿 → 紫 → 原生。
+ * native 永远在末位（它关闭配色层，语义上不是一种「颜色」）。
+ * 8 档正好铺满 4×2 网格，无落单卡。
+ */
+export const PALETTE_IDS = Object.freeze(["paper", "sepia", "graphite", "slate", "sage", "mint", "indigo", "native"]);
+export const ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber", "custom"]);
 export const DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
 export const WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);
+export const LINE_HEIGHT_IDS = Object.freeze(["compact", "standard", "relaxed"]);
 export const RADIUS_IDS = Object.freeze(["standard", "sharp", "soft"]);
 export const MOTION_IDS = Object.freeze(["full", "reduced"]);
 export const CONTRAST_IDS = Object.freeze(["standard", "enhanced"]);
+export const TEMP_IDS = Object.freeze(["cool", "neutral", "warm"]);
+export const LAYERED_IDS = Object.freeze(["1", "2", "3"]);
+export const RAIL_IDS = Object.freeze(["compact", "standard", "wide"]);
 
 /**
  * 阅读宽度档位 → 写入 --dsh-chat-user-width 的像素值（null = 不写，跟随宿主）。
  * 760/920 取自宿主 clamp(680, …, 920) 的可用区间中部与上限。
  */
 export const WIDTH_SPECS = Object.freeze({ auto: null, narrow: 760, wide: 920 });
+
+/**
+ * 图标轨宽度档 → 写入 --cx-rail-w 的像素值（standard = 56px 即历史原生宽度）。
+ *
+ * 为什么 56 是 standard 而不是 compact：56px 是插件自 0.2.x 起就钉死的轨道
+ * 宽度，也是全部几何回归锁（smoke/harness）的基线。把它设成默认档，意味着
+ * 「用户没动过设置」时输出的 var 回落到 56px 与旧版逐像素一致；compact/wide
+ * 才是新增自由度。rail.js / sidebar-levels.js 里全部 `56px` 已换成
+ * `var(--cx-rail-w, 56px)`，变量缺失时自动退回基线值。
+ */
+export const RAIL_SPECS = Object.freeze({ compact: 48, standard: 56, wide: 64 });
+
+/**
+ * 行距档位 → 正文行高倍数（null = 不写声明，跟随宿主）。
+ * 宿主没有暴露行高变量，这里是插件对会话正文段落的一次显式覆盖；
+ * standard 保持 null，确保「默认就是原生排版」。
+ */
+export const LINE_HEIGHT_SPECS = Object.freeze({ compact: 1.45, standard: null, relaxed: 1.7 });
 
 /**
  * 圆角档位 → --dsw-radius-* 覆盖值（null = 不写，跟随宿主 token）。
@@ -81,21 +143,64 @@ export const SIZE_SPECS = Object.freeze({
   code: Object.freeze({ min: 10, max: 16, fallback: 11 }),
 });
 
-/** 字体建议（datalist 提示，并非白名单：用户可自由输入）。 */
+/**
+ * 字体快捷选项（排版页下拉用；不是白名单，用户仍可在「自定义…」里写任意字体栈）。
+ * label 为中文、en 为英文，随宿主 locale 切换。
+ */
 export const FONT_PRESETS = Object.freeze({
   text: Object.freeze([
-    { label: "系统无衬线", value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" },
-    { label: "系统衬线", value: "'Songti SC', 'Noto Serif SC', Georgia, serif" },
-    { label: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" },
-    { label: "苹方 / PingFang", value: "'PingFang SC', -apple-system, sans-serif" },
+    { label: "系统无衬线", en: "System sans", value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" },
+    { label: "苹方", en: "PingFang", value: "'PingFang SC', -apple-system, sans-serif" },
+    { label: "系统衬线", en: "System serif", value: "'Songti SC', 'Noto Serif SC', Georgia, serif" },
+    { label: "思源黑体", en: "Source Han Sans", value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif" },
+    { label: "Inter", en: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" },
   ]),
   code: Object.freeze([
-    { label: "SF Mono", value: "'SF Mono', Menlo, monospace" },
-    { label: "Menlo", value: "Menlo, monospace" },
-    { label: "JetBrains Mono", value: "'JetBrains Mono', 'SF Mono', monospace" },
-    { label: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" },
+    { label: "SF Mono", en: "SF Mono", value: "'SF Mono', Menlo, monospace" },
+    { label: "Menlo", en: "Menlo", value: "Menlo, monospace" },
+    { label: "JetBrains Mono", en: "JetBrains Mono", value: "'JetBrains Mono', 'SF Mono', monospace" },
+    { label: "Fira Code", en: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" },
   ]),
 });
+
+/**
+ * 排版预设（方向 B：预设优先）。
+ *
+ * 一个预设只调「正文字号 + 正文列宽」这一对阅读参数：字体与信息密度是
+ * 另一类偏好（身份/密度），换预设时不清空它们，避免「选个字号把自定义
+ * 字体丢了」。standard = 全跟随宿主（textSize null 即不写声明）。
+ * 行距不在预设里：宿主没有暴露行高变量，插件不凭空覆写正文行高。
+ */
+export const TYPOGRAPHY_PRESETS = Object.freeze([
+  Object.freeze({ id: "standard", textSize: null, width: "auto", lineHeight: "standard" }),
+  Object.freeze({ id: "comfort", textSize: 15, width: "narrow", lineHeight: "relaxed" }),
+  Object.freeze({ id: "compact", textSize: 13, width: "wide", lineHeight: "compact" }),
+  Object.freeze({ id: "large", textSize: 17, width: "wide", lineHeight: "relaxed" }),
+]);
+
+/**
+ * 当前值命中了哪个排版预设（只看正文字号、列宽与行距；字体与代码字号不参与）。
+ * @param {AppearanceValues} values 归一设置。
+ * @returns {string|null} 预设 id，或 null（自定义）。
+ */
+export function matchTypographyPreset(values) {
+  const hit = TYPOGRAPHY_PRESETS.find(
+    (preset) => preset.textSize === values.textSize
+      && preset.width === values.width
+      && preset.lineHeight === values.lineHeight
+  );
+  return hit === undefined ? null : hit.id;
+}
+
+/**
+ * 预设 → store.update 补丁（只含预设声明的两个字段）。
+ * @param {string} id 预设 id（未知即 standard）。
+ * @returns {{textSize: number|null, width: string, lineHeight: string}} 补丁。
+ */
+export function typographyPresetPatch(id) {
+  const preset = TYPOGRAPHY_PRESETS.find((item) => item.id === id) ?? TYPOGRAPHY_PRESETS[0];
+  return { textSize: preset.textSize, width: preset.width, lineHeight: preset.lineHeight };
+}
 
 /** logo 约束：上传原图 ≤2MB，处理结果 data URL ≤600KB。 */
 export const LOGO_LIMITS = Object.freeze({
@@ -166,13 +271,21 @@ export function normalizeAppearance(raw) {
     codeSize: normalizeSize(source.codeSize, "code"),
     palette: normalizeEnum(source.palette, PALETTE_IDS, "palette"),
     accent: normalizeEnum(source.accent, ACCENT_IDS, "accent"),
+    accentCustom: normalizeHexColor(source.accentCustom),
     density: normalizeEnum(source.density, DENSITY_IDS, "density"),
     width: normalizeEnum(source.width, WIDTH_IDS, "width"),
+    lineHeight: normalizeEnum(source.lineHeight, LINE_HEIGHT_IDS, "lineHeight"),
     radius: normalizeEnum(source.radius, RADIUS_IDS, "radius"),
     motion: normalizeEnum(source.motion, MOTION_IDS, "motion"),
     contrast: normalizeEnum(source.contrast, CONTRAST_IDS, "contrast"),
+    temp: normalizeEnum(source.temp, TEMP_IDS, "temp"),
+    layered: normalizeEnum(source.layered, LAYERED_IDS, "layered"),
+    rail: normalizeEnum(source.rail, RAIL_IDS, "rail"),
     flyoutDots: normalizeBoolean(source.flyoutDots, true),
     grabber: normalizeBoolean(source.grabber, true),
+    ts: normalizeBoolean(source.ts, APPEARANCE_DEFAULTS.ts),
+    digest: normalizeBoolean(source.digest, APPEARANCE_DEFAULTS.digest),
+    previewOpen: normalizeBoolean(source.previewOpen, APPEARANCE_DEFAULTS.previewOpen),
   });
 }
 
@@ -211,12 +324,33 @@ export function appearanceLayerCss(values) {
   if (values.codeSize !== null) body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
   const widthPx = WIDTH_SPECS[values.width];
   if (typeof widthPx === "number") body.push(`  --dsh-chat-user-width: ${widthPx}px !important;`);
+  /* 图标轨宽度：只在非 standard 档显式声明 —— standard 正是 56px 历史基线，
+     不写声明时 rail.js / sidebar-levels.js 的 var(--cx-rail-w, 56px) 回落到
+     56px，与旧版逐像素一致（也能让用户看到「默认即原生」）。 */
+  const railPx = RAIL_SPECS[values.rail];
+  if (typeof railPx === "number" && values.rail !== "standard") {
+    body.push(`  --cx-rail-w: ${railPx}px;`);
+  }
   const radius = RADIUS_SCALES[values.radius];
   if (radius) {
     for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
   }
-  if (body.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
-  return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", "body {", ...body, "}"].join("\n");
+  const rules = [];
+  if (body.length > 0) rules.push(["body {", ...body, "}"].join("\n"));
+  const lineHeight = LINE_HEIGHT_SPECS[values.lineHeight];
+  if (typeof lineHeight === "number") {
+    /* 行距没有宿主变量可覆盖，只落在会话主面板的正文块上；
+       插件自己的设置页（data-codex-settings）显式排除，避免自伤。 */
+    rules.push([
+      "@supports selector(:has(*)) {",
+      `  ${APPFRAME.frame}:has(> ${APPFRAME.centerCol} > ${APPFRAME.mainPanel}) ${APPFRAME.mainPanel} :where(p, li, blockquote, dd):not([data-codex-settings] *) {`,
+      `    line-height: ${lineHeight} !important;`,
+      "  }",
+      "}",
+    ].join("\n"));
+  }
+  if (rules.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
+  return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", ...rules].join("\n");
 }
 
 /**
@@ -248,9 +382,16 @@ export function createAppearanceStore(options = {}) {
   if (stored !== null) {
     try {
       const parsed = JSON.parse(stored);
-      values = normalizeAppearance(parsed?.value ?? parsed);
+      const body = parsed?.value ?? parsed;
+      values = normalizeAppearance(body);
+      /* 存量用户（v2 及更早数据里没有 previewOpen 字段）保持他们熟悉的纵向长页：
+       * 新布局的右栏预览对他们是一次「布局突变」，默认折叠、由他们自己展开。
+       * 全新用户没有存量数据，走 APPEARANCE_DEFAULTS 的 previewOpen=true。 */
+      if (body !== null && typeof body === "object" && !("previewOpen" in body)) {
+        values = Object.freeze({ ...values, previewOpen: false });
+      }
       if (parsed?.v !== undefined && parsed.v !== APPEARANCE_VERSION) {
-        /* 旧版本结构：已按当前归一规则读取，下次写盘即迁移到 v1 */
+        /* 旧版本结构：已按当前归一规则读取，下次写盘即迁移到当前版本 */
         storageError = false;
       }
     } catch (_error) {
@@ -354,6 +495,24 @@ function normalizeEnum(value, ids, field) {
 /** 布尔归一：只认 true/false，其余回落默认。 */
 function normalizeBoolean(value, fallback) {
   return typeof value === "boolean" ? value : fallback;
+}
+
+/**
+ * 十六进制色归一：只认 #RGB / #RRGGBB（大小写不敏感，统一成小写 #rrggbb）。
+ * 其余（空串/非法字符/超长）一律回落空字符串 = 未启用自定义色。
+ * 设置页的 hex 输入框复用同一份判定，保证「UI 说合法」≡「store 存得下」。
+ * @param {unknown} value 原始值。
+ * @returns {string} 归一后的 #rrggbb 或空字符串。
+ */
+export function normalizeHexColor(value) {
+  if (typeof value !== "string") return "";
+  const raw = value.trim();
+  if (!/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(raw)) return "";
+  const hex = raw.slice(1).toLowerCase();
+  if (hex.length === 3) {
+    return "#" + hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+  }
+  return "#" + hex;
 }
 
 /* ==========================================================================

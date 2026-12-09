@@ -21,6 +21,7 @@ import { sidebarLevelsCss } from "./styles/sidebar-levels.js";
 import { panelSwitchCss } from "./styles/panel-switch.js";
 import { sessionFlyoutCss } from "./styles/session-flyout.js";
 import { preferencesCss } from "./styles/preferences.js";
+import { messageExtrasCss } from "./styles/message-extras.js";
 import { installComposerResize } from "./features/composer-resize.js";
 import { installPanelSwitchGuard } from "./features/panel-switch.js";
 import { installSessionFlyout } from "./features/session-flyout.js";
@@ -46,6 +47,8 @@ const INSTALLABLES = [
       };
     },
   },
+  // 消息区两个常显开关（时间戳 / 思考摘要）：属性门控，默认不设属性 = 零影响。
+  { label: "message extras", install: () => insertStylesheet(messageExtrasCss()) },
   { label: "conversation card", install: () => insertStylesheet(cardCss()) },
   { label: "two-level sidebar", install: () => insertStylesheet(sidebarLevelsCss()) },
   {

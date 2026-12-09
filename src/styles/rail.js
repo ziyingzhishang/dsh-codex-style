@@ -73,7 +73,7 @@ export function railCss() {
     // position: relative：折叠开关（absolute）的包含块。用 root 而不是 topStrip，
     // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
     // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
-    "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
+    "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
     "  & > * { grid-column: 2; }",
     "  & > " + S.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
     // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
@@ -111,7 +111,7 @@ export function railCss() {
     "  & > " + S.scrollRegion + " { grid-column: 1 / -1; grid-row: 3; min-height: 0; margin-top: 0; }",
     "  & " + S.scrollFade + " { display: none; }",
     // ---- scrollArea 改写为“轨 | 内容”两列，取消共享滚动 ----
-    "  & " + S.scrollArea + " { grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: visible; margin: 0; align-content: stretch; }",
+    "  & " + S.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: visible; margin: 0; align-content: stretch; }",
     "  & " + S.scrollArea + "::before, & " + S.scrollArea + "::after { display: none; }",
     // 轨身：入口芯片列，纵向自滚
     "  & " + S.scrollArea + " > " + S.panelList + " { grid-area: 1 / 1 / 2 / 2; min-height: 0; align-items: center; gap: 4px; margin: 0; padding: 8px 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }",
@@ -148,14 +148,14 @@ export function railCss() {
     // 收起态 root 铺 --dsw-alias-bg-base（= 会话卡填充），与侧栏默认
     // --dsw-specific-sidebar-fill 之间做 background-color 过渡；展开即回落到
     // 宿主 darwin 透明地表（tint 叠 vibrancy），恢复原底色。
-    "  &:is(" + S.collapsed + ", " + S.fading + ") { width: 56px !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+    "  &:is(" + S.collapsed + ", " + S.fading + ") { width: var(--cx-rail-w, 56px) !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
     // 过渡期：轨永久元素不淡出（覆盖宿主 .fading > * 的整体淡出——它把"本该
     // 留在原地"的图标和鲸鱼一起抹掉）；工作区（regionArea）自行溶解 150ms
     "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.logoRow + ", &:is(" + S.collapsed + ", " + S.fading + ") > " + S.scrollRegion + ", &:is(" + S.collapsed + ", " + S.fading + ") > " + S.footArea + " { opacity: 1; transition: none; }",
     "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.regionArea + " { opacity: 0; transition: opacity 150ms var(--ds-ease-in-out); }",
     // 终态：轨道布局（flex 纵排 + 56px 钉宽，宽度过渡 280→56 期间轨内容不横移）
     "  &" + S.collapsed + " { display: flex; flex-direction: column; padding: 6px 0; }",
-    "  &" + S.collapsed + " > * { width: 56px; }",
+    "  &" + S.collapsed + " > * { width: var(--cx-rail-w, 56px); }",
     // darwin 窗体顶带让位。平台范围用结构等价锁定：topStrip 仅 darwin 桌面
     // 挂载（SidebarRoot: darwinDesktop && topStrip）⇒ :has(> topStrip) 即
     // 平台签名。注意：html[...] & 前缀不能用在这里——本门控以 html 开头，
@@ -178,7 +178,7 @@ export function railCss() {
     "  &" + S.collapsed + " " + S.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }",
     "  &" + S.collapsed + " " + S.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
     "  &" + S.collapsed + " " + S.newSessionLabel + ", &" + S.collapsed + " " + S.newSessionShortcut + " { display: none; }",
-    "  &" + S.collapsed + " " + S.scrollArea + " { grid-template-columns: 56px 0; }",
+    "  &" + S.collapsed + " " + S.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) 0; }",
     "  &" + S.collapsed + " " + S.regionArea + " { display: none; }",
     // ---- 轨内容纵向接力（替代宿主淡出+滑入，2026-11-28）----
     // 收起过渡期：图标轨从宽态位滑到轨位（+42px，150ms 与工作区溶解同窗）；
@@ -261,9 +261,9 @@ export function railCss() {
     // 那一段宿主 wide 仍为 true，插件浮层仍是唯一来源，避免闪断）
     "  " + tipSuppressSel + " { content: none; }",
     // ---- 轨底：全部按钮收进左轨 56px 列并竖排（操作按钮在上、账户头像在最底）----
-    "  & > " + S.footArea + " { grid-column: 1; grid-row: 4; width: 56px; flex-direction: column; align-items: center; gap: 4px; }",
+    "  & > " + S.footArea + " { grid-column: 1; grid-row: 4; width: var(--cx-rail-w, 56px); flex-direction: column; align-items: center; gap: 4px; }",
     "  & > " + S.footArea + " > " + S.footerActions + " { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }",
-    "  & > " + S.footArea + " > " + S.settingsArea + " { width: 56px; flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
+    "  & > " + S.footArea + " > " + S.settingsArea + " { width: var(--cx-rail-w, 56px); flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
     // Cordis 插件面板按钮（sidebar.footer.action 占位）：仿其折叠导轨形态，收为图标芯片
     "  & " + C.layer + " { width: 100%; display: flex; justify-content: center; }",
     "  & " + C.footerButtons + " { flex-direction: column; align-items: center; gap: 4px; }",

@@ -57,6 +57,8 @@ const UI_ATTRS = Object.freeze({
   motion: "data-cx-motion",
   grabber: "data-cx-grabber",
   flyoutDots: "data-cx-flyout-dots",
+  ts: "data-cx-ts",
+  digest: "data-cx-digest",
 });
 
 /**
@@ -70,6 +72,8 @@ function toAttrs(values) {
     motion: values.motion === "reduced" ? "reduced" : null,
     grabber: values.grabber === false ? "off" : null,
     flyoutDots: values.flyoutDots === false ? "off" : null,
+    ts: values.ts === true ? "on" : null,
+    digest: values.digest === true ? "on" : null,
   };
 }
 

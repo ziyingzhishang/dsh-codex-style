@@ -26,9 +26,17 @@ const BASE_HUE = 90;
  */
 export const PALETTES = {
   paper: { hue: BASE_HUE, chroma: 1, label: { zh: "纸张", en: "Paper" }, hint: { zh: "暖米纸感（默认）", en: "Warm paper (default)" } },
+  /**
+   * 护眼向补充档（与设置页原型 8 档对齐）。
+   * sepia 取 40°（介于珊瑚 33.5 与基准纸 90 之间）——纯琥珀，比纸张更暖偏橙；
+   * mint 取 170°（苔绿 150 与青绿 196 之间）——比苔绿更清透、彩度略低，
+   * 避免与 sage 在深色模式下糊成同一块绿。
+   */
+  sepia: { hue: 40, chroma: 1.35, label: { zh: "琥珀纸", en: "Sepia" }, hint: { zh: "更暖的琥珀纸感", en: "Warmer amber paper" } },
   graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "石墨", en: "Graphite" }, hint: { zh: "中性无彩，专注", en: "Neutral, distraction-free" } },
   slate: { hue: 250, chroma: 1.6, label: { zh: "青灰", en: "Slate" }, hint: { zh: "冷调蓝灰", en: "Cool blue-grey" } },
   sage: { hue: 150, chroma: 1.2, label: { zh: "苔绿", en: "Sage" }, hint: { zh: "低饱和绿", en: "Muted green" } },
+  mint: { hue: 170, chroma: 1.15, label: { zh: "薄荷", en: "Mint" }, hint: { zh: "清透低饱和绿", en: "Crisp pale green" } },
   indigo: { hue: 274, chroma: 1.3, label: { zh: "靛蓝", en: "Indigo" }, hint: { zh: "冷蓝紫", en: "Cool indigo" } },
   native: { hue: null, chroma: null, label: { zh: "原生", en: "Native" }, hint: { zh: "关闭配色层，回宿主外观", en: "Disable palette, use host look" } },
 };
@@ -42,6 +50,12 @@ export const ACCENTS = {
   indigo: { h: 268, chroma: 1.0, dL: -0.02, label: { zh: "靛蓝", en: "Indigo" } },
   teal: { h: 196, chroma: 0.92, dL: -0.03, label: { zh: "青绿", en: "Teal" } },
   amber: { h: 62, chroma: 1.0, dL: -0.02, label: { zh: "琥珀", en: "Amber" } },
+  /**
+   * 「自定义」档不是固定色相：h/chroma/dL 三项在 resolveAccent() 里由用户 hex
+   * 的 OKLCH 反推，这里的数值只是缺值时的兜底（等于珊瑚）。label 必须存在——
+   * AccentPicker 会逐档读 label 渲染芯片，缺了就在渲染期抛错、整页白屏。
+   */
+  custom: { h: 33.5, chroma: 1, dL: 0, label: { zh: "自定义", en: "Custom" } },
 };
 
 /** 强调族：色相跟随 accent 设置。 */
@@ -60,6 +74,13 @@ export const ACCENT_TOKENS = new Set([
 
 /** 宿主原生强调色（原生模式下浮层强调色跟宿主蓝，不跟用户选色）。 */
 const NATIVE_ACCENT = { h: 258, chroma: 0.9, dL: -0.02 };
+
+/**
+ * 自定义强调色的「基准参照」：品牌强调色的实测原色。
+ * 自定义档只取用户给的颜色**色相**，明度差/彩度倍率按「该色 ↔ 基准色」
+ * 的 OKLCH 差值反推——保证白字压强调色的对比度契约同样成立。
+ */
+const CORAL_REF = "#E8583A";
 
 /** 语义族：永远不随主题变换（错误/成功/警告/危险悬停）。 */
 export const SEMANTIC_TOKENS = new Set([
@@ -96,7 +117,43 @@ export const CONTRAST_BORDER_TOKENS = new Set([
   "--dsw-alias-settings-card-stroke",
 ]);
 
-export const DEFAULT_APPEARANCE_THEME = Object.freeze({ palette: "paper", accent: "coral", contrast: "standard" });
+export const DEFAULT_APPEARANCE_THEME = Object.freeze({
+  palette: "paper",
+  accent: "coral",
+  contrast: "standard",
+  temp: "neutral",
+  layered: "1",
+});
+
+/**
+ * 背景温度：在中性族（表面/文字/描边）色相上做的微调（单位：度）。
+ *
+ * 只对**中性族**生效——强调族有自己的色相（accent），语义族跨主题稳定；
+ * 若温度也去转它们，用户选「偏暖」会连带把成功绿变成橄榄黄。
+ * 幅度刻意压得小（±6°）：温度是「体感倾向」而不是换配色，
+ * 12° 以上就会与调色板本身的色相（如 40° 琥珀 / 250° 青灰）打架。
+ */
+const TEMP_SHIFT = { cool: -6, neutral: 0, warm: 6 };
+
+/**
+ * 侧栏分层：侧栏底色相对主区底色的明度差（OKLab L 的绝对值）。
+ *
+ * 1 层 = 侧栏几乎与主区同面（最扁平）；3 层 = 层次最分明。
+ * 宿主本来给了 --dsw-specific-sidebar-fill 的差值，这里在它之上**再**推一步，
+ * 但只推侧栏面（fill / tint / nav 项），不动 bg-base，避免整页发灰。
+ */
+const LAYER_DELTA = { "1": 0, "2": 0.018, "3": 0.036 };
+
+/** 侧栏面 token：分层只作用于这一族。 */
+const SIDEBAR_SURFACE_TOKENS = new Set([
+  "--dsw-specific-sidebar-fill",
+  "--dsw-specific-sidebar-tint",
+  "--dsw-specific-sidebar-nav-item-hover",
+  "--dsw-specific-sidebar-nav-item-active",
+  "--dsw-specific-sidebar-nav-item-active-accent",
+  "--dsw-specific-sidebar-glass-fill",
+  "--dsw-specific-sidebar-glass-hover",
+]);
 
 /** 是否为「默认配色组合」——是则直接用原始 token，保证零回归。 */
 export function isDefaultTheme(theme) {
@@ -105,7 +162,10 @@ export function isDefaultTheme(theme) {
     typeof theme === "object" &&
     theme.palette === "paper" &&
     theme.accent === "coral" &&
-    theme.contrast === "standard"
+    theme.contrast === "standard" &&
+    /* 缺省（旧调用方只传三项）按默认值算，保持 identity 快路径可达 */
+    (theme.temp === undefined || theme.temp === "neutral") &&
+    (theme.layered === undefined || theme.layered === "1")
   );
 }
 
@@ -139,7 +199,7 @@ function awayFrom(L, bgL) {
  * @param {string} name token 名。
  * @param {string} hex 原色值。
  * @param {"light" | "dark"} mode 模式。
- * @param {{palette: string, accent: string, contrast: string}} theme 主题设置。
+ * @param {{palette: string, accent: string, accentCustom?: string, contrast: string, temp?: string, layered?: string}} theme 主题设置。
  * @param {number} bgL 该模式 bg-base 的 OKLab L。
  * @returns {string} 变换后的色值。
  */
@@ -149,7 +209,7 @@ function transformToken(name, hex, mode, theme, bgL) {
   if (SEMANTIC_TOKENS.has(name)) return hex;
 
   const palette = PALETTES[theme.palette] || PALETTES.paper;
-  const accent = theme.accent === "native" ? NATIVE_ACCENT : ACCENTS[theme.accent] || ACCENTS.coral;
+  const accent = resolveAccent(theme);
 
   let L = lch.L;
   let C = lch.C;
@@ -166,6 +226,15 @@ function transformToken(name, hex, mode, theme, bgL) {
       h = lch.h - BASE_HUE + palette.hue;
       C = lch.C * palette.chroma;
     }
+    /* 背景温度：只旋转中性族色相，不动彩度/明度（体感倾向，不是换配色）。 */
+    const shift = TEMP_SHIFT[theme.temp];
+    if (typeof shift === "number" && shift !== 0) h = h + shift;
+  }
+
+  /* 侧栏分层：只推侧栏面，远离主区底色（浅色更深、深色更浅，靠 awayFrom 取符号）。 */
+  const layerDelta = LAYER_DELTA[theme.layered];
+  if (typeof layerDelta === "number" && layerDelta > 0 && SIDEBAR_SURFACE_TOKENS.has(name)) {
+    L = awayFrom(L, bgL)(layerDelta);
   }
 
   if (theme.contrast === "enhanced") {
@@ -177,17 +246,48 @@ function transformToken(name, hex, mode, theme, bgL) {
 }
 
 /**
+ * 取强调色参数（普通档取表，自定义档从 hex 反算）。
+ *
+ * 自定义色只取**色相**，明度差 dL 与彩度倍率按目标色与基准珊瑚的
+ * OKLCH 差值反推——这样「白字压强调色」的对比度契约对自定义色同样成立，
+ * 不会出现用户挑了个亮黄导致按钮白字糊掉。
+ * @param {{accent: string, accentCustom?: string}} theme 主题设置。
+ * @returns {{h: number, chroma: number, dL: number}} 强调色参数。
+ */
+function resolveAccent(theme) {
+  if (theme.accent === "native") return NATIVE_ACCENT;
+  if (theme.accent === "custom") {
+    const lch = toOklch(theme.accentCustom || "");
+    if (lch === null) return ACCENTS.coral;
+    const base = toOklch(CORAL_REF);
+    /* 彩度倍率夹在 0.75–1.35：保持原色的「浓淡感」，又不至于把浅色压成灰。 */
+    const ratio = base !== null && base.C > 1e-4 ? lch.C / base.C : 1;
+    return {
+      h: lch.h,
+      chroma: Math.min(1.35, Math.max(0.75, ratio)),
+      dL: Math.max(-0.06, Math.min(0.06, lch.L - (base === null ? lch.L : base.L))),
+    };
+  }
+  return ACCENTS[theme.accent] || ACCENTS.coral;
+}
+
+/**
  * 生成完整 token 层（与 theme-tokens.js 同形状：{light, dark}）。
- * @param {{palette?: string, accent?: string, contrast?: string}} [theme] 主题设置。
+ * @param {{palette?: string, accent?: string, accentCustom?: string, contrast?: string, temp?: string, layered?: string}} [theme] 主题设置。
  * @returns {Record<string, {light: string, dark: string}>} token 层。
  */
 export function buildTokenLayer(theme) {
   const settings = {
     palette: theme && typeof theme.palette === "string" ? theme.palette : DEFAULT_APPEARANCE_THEME.palette,
     accent: theme && typeof theme.accent === "string" ? theme.accent : DEFAULT_APPEARANCE_THEME.accent,
+    accentCustom: theme && typeof theme.accentCustom === "string" ? theme.accentCustom : "",
     contrast: theme && typeof theme.contrast === "string" ? theme.contrast : DEFAULT_APPEARANCE_THEME.contrast,
+    temp: theme && typeof theme.temp === "string" ? theme.temp : DEFAULT_APPEARANCE_THEME.temp,
+    layered: theme && typeof theme.layered === "string" ? theme.layered : DEFAULT_APPEARANCE_THEME.layered,
   };
   if (settings.palette === "native") return buildNativeLayer();
+  /* 自定义强调色缺值时退回珊瑚（不产生"无强调色"的空窗）。 */
+  if (settings.accent === "custom" && settings.accentCustom === "") settings.accent = "coral";
   if (isDefaultTheme(settings)) return TOKENS;
 
   const bgLight = toOklch(TOKENS["--dsw-alias-bg-base"].light);

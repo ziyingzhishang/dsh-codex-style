@@ -20,3 +20,6 @@ pnpm-debug.log*
 # 临时目录
 .tmp/
 .temp/
+
+# 本地验证截图（几何审计/布局比对，不进包）
+artifacts/

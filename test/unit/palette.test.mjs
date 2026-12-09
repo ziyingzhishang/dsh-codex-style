@@ -19,6 +19,8 @@ import { installThemeTokens } from "../../src/settings/theme.js";
 import { createAppearanceStore } from "../../src/settings/model.js";
 import {
   APPEARANCE_DEFAULTS,
+  APPEARANCE_VERSION,
+  PALETTE_IDS,
   normalizeAppearance,
   appearanceLayerCss,
   parseAppearanceImport,
@@ -115,6 +117,24 @@ check("contrast is symmetric", Math.abs(contrastRatio("#191712", "#F4F2EC") - co
   check("native layer contains only plugin --cx-* tokens", names.length === 7 && names.every((name) => name.startsWith("--cx-")), names.join(","));
 }
 {
+  /* 8 档护眼方案：档位集合、顺序与互异性都不能被静默改动。
+     列数按容器宽度在 2/4 之间切，两路都被 8 整除，任一路都不落单卡；
+     顺序决定卡片排布（真机左栏是 2 列，即 4 行 × 2）。 */
+  const expected = ["paper", "sepia", "graphite", "slate", "sage", "mint", "indigo", "native"];
+  check("palette roster is the 8-slot order (2 or 4 cols both close cleanly)", JSON.stringify(PALETTE_IDS) === JSON.stringify(expected), PALETTE_IDS.join(","));
+  check("palette roster matches PALETTES keys exactly",
+    JSON.stringify(Object.keys(PALETTES)) === JSON.stringify(expected), Object.keys(PALETTES).join(","));
+  check("native stays last (it disables the layer, not a color)", PALETTE_IDS[PALETTE_IDS.length - 1] === "native");
+  /* 每个非 native 档位的浅色 bg 必须两两不同：曾经新增档位漏进 PALETTES 时
+     会静默回落成 paper，外观一致但用户以为没生效。 */
+  const bgs = new Set();
+  for (const id of PALETTE_IDS.filter((x) => x !== "native")) {
+    const light = buildTokenLayer({ palette: id, accent: "coral", contrast: "standard" })["--dsw-alias-bg-base"].light;
+    bgs.add(light);
+  }
+  check("every palette derives a distinct light background", bgs.size === PALETTE_IDS.length - 1, [...bgs].join(","));
+}
+{
   /* 增强对比：文字 token 的对比度必须不低于标准档。 */
   let regressed = 0;
   for (const palette of ["paper", "graphite", "slate", "sage", "indigo"]) {
@@ -153,7 +173,7 @@ check("contrast is symmetric", Math.abs(contrastRatio("#191712", "#F4F2EC") - co
   const text = serializeAppearance(custom);
   const parsed = parseAppearanceImport(text);
   check("export → import round-trips every preference", parsed.ok === true && JSON.stringify(parsed.values) === JSON.stringify(custom));
-  check("export carries the structure version", JSON.parse(text).v === 2 && JSON.parse(text).kind === "codex-style/appearance");
+  check("export carries the structure version", JSON.parse(text).v === APPEARANCE_VERSION && JSON.parse(text).kind === "codex-style/appearance");
   check("bare value object is accepted", parseAppearanceImport(JSON.stringify(custom)).ok === true);
   check("broken JSON is rejected as parse error", parseAppearanceImport("{oops").ok === false && parseAppearanceImport("{oops").error === "parse");
   check("array / scalar payloads are rejected as shape errors", parseAppearanceImport("[]").ok === false && parseAppearanceImport("\"x\"").ok === false);

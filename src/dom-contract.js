@@ -218,9 +218,21 @@ export const OWN_VARS = {
    * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。
    */
   handlePos: "--cx-handle-pos",
+  /**
+   * 图标轨宽度（px）。model.js 的 appearanceLayerCss 只对 compact/wide 两档
+   * 显式写出；standard 档不写声明，rail.js / sidebar-levels.js 里的
+   * `var(--cx-rail-w, 56px)` 直接回落到 56px = 历史基线，逐像素无回归。
+   */
+  railWidth: "--cx-rail-w",
   /** 设置页实时预览的内边距/行距（偏好层按密度改写）。 */
   previewPad: "--cx-preview-pad",
   previewGap: "--cx-preview-gap",
+  /**
+   * 设置页卡片圆角（v1.15.0 统一原型 settings-v4 定稿 16px）。
+   * 宿主 --dsw-radius-md 实测为 12px，直接用它卡片会显扁，故只用自有 token，
+   * 不再跟随宿主圆角档，避免宿主升档时设置页卡片被悄悄改形。
+   */
+  cardRadius: "--cx-card-radius",
 };
 
 /** 本插件自有的类名/属性（绝不与上游冲突，全部带 cx- 前缀）。 */

@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @ziyingzhishang/dsh-codex-style@1.14.1 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.15.1 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"b4a71228d8484a4c54247c705c8a6f86ec48be76002b0a54cb36056d3e530c1c","src/entry.js":"2b2171536f20a32c0eabdda63b94ef858d0e4d7fc57649c561edadcd70e4c907","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"eb73a4dd6755c1cb887b9c995214d26b382e72d5a6dc8ba1837d80df4a6bb374","src/settings/copy.js":"f6498ac564f677bde41367a656b7b532186d948d564e7b7c5018085419ae80b2","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"c7d940a27aab4ad5327b3bbec1b857cc4242b51957b63838c91e32694ff9d22a","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"de098bdd16627242a5bb00725be6b4c6b577ed816922e25d0f6088026a7db291","src/settings/ui.js":"e2cd4a764bae3fefcb6dfac3eb790190229c6db32bc298cb39c58483aab5ee31","src/styles/appearance-panel.js":"c5c2606c4a4679377b8f0e5b3ec616d28dd17c59a3e10947c7d393e6ec2ff0e9","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"208625721013efeb39fe52266db17ed0487402edf70bdb28a6566f56801585b3","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"a7525e2c1ca19e73385cc3e49df69ab678aaae0cf6435c9ca41103aecc77ad04","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"f61ac7e84134e633ea9c98fa8bd659c57deb16b574f14f7f78b17b62ed447e44","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"358861a05876d5ef17d42ae83cf044988bcd23577c93fad00885ec47435450c5","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"5aded7872272ba6db56fbc81816947648b3c5beec0b8f09212cf3667aa8b5516","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"e8f1157ecc0beb30e944ed9064e3fb2d03ac1da1696b2824a23071eb8480e671","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"c0f8b4eecd484f5cd6733a5cec9a9f3d29ef3fbb361c3fa90ef7edec045684ff","src/styles/appearance-panel.js":"41a2d0b7d8993de693519ba639d2eaa5a8b8713e07838a86a42ccfe9da15575a","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"4acc8515556bbc22869b5d046d340841aadbd05344da9dc5acadaedd07dac0fc","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"d21e755d2f675d2b3d87fa1ccb5aab4558214749c7913a93eb88d395cbf5e13e","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"5220d298632d68badb96dedd927690e7d9542005aa2abe4b82fbedcb1c16bdb4","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -176,9 +176,21 @@ window.__ModuleLoader__.load({
        * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。
        */
       handlePos: "--cx-handle-pos",
+      /**
+       * 图标轨宽度（px）。model.js 的 appearanceLayerCss 只对 compact/wide 两档
+       * 显式写出；standard 档不写声明，rail.js / sidebar-levels.js 里的
+       * `var(--cx-rail-w, 56px)` 直接回落到 56px = 历史基线，逐像素无回归。
+       */
+      railWidth: "--cx-rail-w",
       /** 设置页实时预览的内边距/行距（偏好层按密度改写）。 */
       previewPad: "--cx-preview-pad",
-      previewGap: "--cx-preview-gap"
+      previewGap: "--cx-preview-gap",
+      /**
+       * 设置页卡片圆角（v1.15.0 统一原型 settings-v4 定稿 16px）。
+       * 宿主 --dsw-radius-md 实测为 12px，直接用它卡片会显扁，故只用自有 token，
+       * 不再跟随宿主圆角档，避免宿主升档时设置页卡片被悄悄改形。
+       */
+      cardRadius: "--cx-card-radius"
     };
     var OWN = {
       hot: "cx-composer-hot",
@@ -245,7 +257,7 @@ window.__ModuleLoader__.load({
         // position: relative：折叠开关（absolute）的包含块。用 root 而不是 topStrip，
         // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
         // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
-        "  display: grid; grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
+        "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
         "  & > * { grid-column: 2; }",
         "  & > " + SIDEBAR.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
         // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
@@ -283,7 +295,7 @@ window.__ModuleLoader__.load({
         "  & > " + SIDEBAR.scrollRegion + " { grid-column: 1 / -1; grid-row: 3; min-height: 0; margin-top: 0; }",
         "  & " + SIDEBAR.scrollFade + " { display: none; }",
         // ---- scrollArea 改写为“轨 | 内容”两列，取消共享滚动 ----
-        "  & " + SIDEBAR.scrollArea + " { grid-template-columns: 56px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: visible; margin: 0; align-content: stretch; }",
+        "  & " + SIDEBAR.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: visible; margin: 0; align-content: stretch; }",
         "  & " + SIDEBAR.scrollArea + "::before, & " + SIDEBAR.scrollArea + "::after { display: none; }",
         // 轨身：入口芯片列，纵向自滚
         "  & " + SIDEBAR.scrollArea + " > " + SIDEBAR.panelList + " { grid-area: 1 / 1 / 2 / 2; min-height: 0; align-items: center; gap: 4px; margin: 0; padding: 8px 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }",
@@ -320,14 +332,14 @@ window.__ModuleLoader__.load({
         // 收起态 root 铺 --dsw-alias-bg-base（= 会话卡填充），与侧栏默认
         // --dsw-specific-sidebar-fill 之间做 background-color 过渡；展开即回落到
         // 宿主 darwin 透明地表（tint 叠 vibrancy），恢复原底色。
-        "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") { width: 56px !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+        "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") { width: var(--cx-rail-w, 56px) !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
         // 过渡期：轨永久元素不淡出（覆盖宿主 .fading > * 的整体淡出——它把"本该
         // 留在原地"的图标和鲸鱼一起抹掉）；工作区（regionArea）自行溶解 150ms
         "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.logoRow + ", &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.scrollRegion + ", &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.footArea + " { opacity: 1; transition: none; }",
         "  &:is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") " + SIDEBAR.regionArea + " { opacity: 0; transition: opacity 150ms var(--ds-ease-in-out); }",
         // 终态：轨道布局（flex 纵排 + 56px 钉宽，宽度过渡 280→56 期间轨内容不横移）
         "  &" + SIDEBAR.collapsed + " { display: flex; flex-direction: column; padding: 6px 0; }",
-        "  &" + SIDEBAR.collapsed + " > * { width: 56px; }",
+        "  &" + SIDEBAR.collapsed + " > * { width: var(--cx-rail-w, 56px); }",
         // darwin 窗体顶带让位。平台范围用结构等价锁定：topStrip 仅 darwin 桌面
         // 挂载（SidebarRoot: darwinDesktop && topStrip）⇒ :has(> topStrip) 即
         // 平台签名。注意：html[...] & 前缀不能用在这里——本门控以 html 开头，
@@ -350,7 +362,7 @@ window.__ModuleLoader__.load({
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionLabel + ", &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionShortcut + " { display: none; }",
-        "  &" + SIDEBAR.collapsed + " " + SIDEBAR.scrollArea + " { grid-template-columns: 56px 0; }",
+        "  &" + SIDEBAR.collapsed + " " + SIDEBAR.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) 0; }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.regionArea + " { display: none; }",
         // ---- 轨内容纵向接力（替代宿主淡出+滑入，2026-11-28）----
         // 收起过渡期：图标轨从宽态位滑到轨位（+42px，150ms 与工作区溶解同窗）；
@@ -433,9 +445,9 @@ window.__ModuleLoader__.load({
         // 那一段宿主 wide 仍为 true，插件浮层仍是唯一来源，避免闪断）
         "  " + tipSuppressSel + " { content: none; }",
         // ---- 轨底：全部按钮收进左轨 56px 列并竖排（操作按钮在上、账户头像在最底）----
-        "  & > " + SIDEBAR.footArea + " { grid-column: 1; grid-row: 4; width: 56px; flex-direction: column; align-items: center; gap: 4px; }",
+        "  & > " + SIDEBAR.footArea + " { grid-column: 1; grid-row: 4; width: var(--cx-rail-w, 56px); flex-direction: column; align-items: center; gap: 4px; }",
         "  & > " + SIDEBAR.footArea + " > " + SIDEBAR.footerActions + " { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }",
-        "  & > " + SIDEBAR.footArea + " > " + SIDEBAR.settingsArea + " { width: 56px; flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
+        "  & > " + SIDEBAR.footArea + " > " + SIDEBAR.settingsArea + " { width: var(--cx-rail-w, 56px); flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
         // Cordis 插件面板按钮（sidebar.footer.action 占位）：仿其折叠导轨形态，收为图标芯片
         "  & " + CORDIS.layer + " { width: 100%; display: flex; justify-content: center; }",
         "  & " + CORDIS.footerButtons + " { flex-direction: column; align-items: center; gap: 4px; }",
@@ -590,7 +602,7 @@ window.__ModuleLoader__.load({
         // 再随轨道动画涨回 56px（"再出现"）。改为 min-width：展开时列宽
         // = max(轨道宽, 56) 恒 ≥ 56，图标自始至终不被裁剪；收起时列宽随轨道
         // 收窄到 56 后停住（不再瞬间从 280 跳到 56，顺带消掉收起瞬间的左侧空洞）。
-        "  " + plat + " > " + APPFRAME.sidebarCol + " { min-width: 56px; }",
+        "  " + plat + " > " + APPFRAME.sidebarCol + " { min-width: var(--cx-rail-w, 56px); }",
         // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
         "  " + plat + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 2; }",
         // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
@@ -599,7 +611,7 @@ window.__ModuleLoader__.load({
         // 过渡声明必须同时存在于「展开态」（基准规则）与「收起态」（差值规则），
         // 否则展开方向 after 状态没有过渡声明 → padding 56→0 会硬跳（卡左缘闪跳）。
         "  html[data-platform=darwin] & > " + APPFRAME.centerCol + " { transition: padding-left var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
-        "  html[data-platform=darwin] &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { padding-left: 56px; }",
+        "  html[data-platform=darwin] &" + FRAME_ATTRS.sidebarCollapsed + " > " + APPFRAME.centerCol + " { padding-left: var(--cx-rail-w, 56px); }",
         // root 自身的宽度/底色过渡：宿主只在 [data-animating] 期间给 width 过渡，
         // 且不含 background-color。这里补齐两属性并镜像宿主的拖拽豁免——否则
         // 展开时 after 状态没有 bg 过渡声明，轨底色会从 bg-base 硬跳回 tint。
@@ -793,6 +805,16 @@ window.__ModuleLoader__.load({
       ].join("\n");
     }
     __name(preferencesCss, "preferencesCss");
+
+    // src/styles/message-extras.js
+    var ACTIONS = ".ZITbJG_actions";
+    var REASONING_ROOT = ".ijfCxa_root";
+    var REASONING_SUMMARY = ".ijfCxa_summary";
+    var REASONING_SEPARATOR = ".ijfCxa_separator";
+    function messageExtrasCss() {
+      return "/* ts: \u6D88\u606F\u64CD\u4F5C\u680F\u5E38\u663E\uFF0C\u65F6\u95F4\u6233\u968F\u4E4B\u53EF\u89C1 */\nbody[data-cx-ts=on] " + ACTIONS + " { opacity: 1 !important; }\nbody[data-cx-ts=on] " + ACTIONS + " .ZITbJG_action {\n  opacity: 0; transition: opacity 80ms;\n}\nbody[data-cx-ts=on] " + ACTIONS + ":hover .ZITbJG_action,\nbody[data-cx-ts=on] " + ACTIONS + ":focus-within .ZITbJG_action {\n  opacity: 1;\n}\n@media (hover: none) {\n  body[data-cx-ts=on] " + ACTIONS + " .ZITbJG_action { opacity: 1; }\n}\n\n/* digest: \u53D6\u6D88\u300C\u4EC5\u6D41\u5F0F\u4E2D\u663E\u793A\u6458\u8981\u300D\u7684\u9650\u5236 */\nbody[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " + REASONING_SUMMARY + ",\nbody[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: block;\n}\nbody[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: inline-block;\n}\n";
+    }
+    __name(messageExtrasCss, "messageExtrasCss");
 
     // src/features/composer-resize.js
     var MIN_ROWS = 3;
@@ -1754,8 +1776,27 @@ window.__ModuleLoader__.load({
         "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u5916\u89C2\u8BBE\u7F6E\u9762\u677F ===== */",
         root + " {",
         "  display: block;",
+        /* 版心对齐统一原型 settings-v4：max-width 960 居中（真机设置面板 ~720px 时
+           此值不生效，只是给宽窗口兜底，避免设置项被拉成超长行）。 */
+        "  max-width: 960px;",
+        /* 宽度必须写死 100%：插件页里本节点是 .detailSection（column flex）的
+           flex item，而 `margin: 0 auto` 的横向 auto 边距会让它**放弃 flex 拉伸**，
+           退化成 shrink-to-fit；此时若本节点自己带 `container-type: inline-size`，
+           行内轴的尺寸包含会把 max-content 算成 0，整块面板就塌成 0 宽的一条
+           （2026-12-09 插件页「只显示很窄一条」的真凶）。所以：
+             1) 这里显式 width: 100%，不再依赖拉伸；
+             2) 尺寸包含下沉到内层 .cx-settings-container（见下一条规则）。 */
+        "  width: 100%;",
+        "  margin: 0 auto;",
+        "  " + OWN_VARS.cardRadius + ": 16px;",
         "  color: var(--dsw-alias-label-primary);",
         "  font-family: var(--dsh-font-family-text, var(--dsw-font-family));",
+        "}",
+        /* 容器查询的真正宿主：只承载尺寸包含，不参与任何布局（display: block 默认、
+           无 padding/overflow），因此 @container 断点宽度仍等于面板宽度。 */
+        root + " .cx-settings-container {",
+        "  display: block;",
+        "  min-width: 0;",
         "  container-type: inline-size;",
         "}",
         root + " * { box-sizing: border-box; }",
@@ -1763,37 +1804,47 @@ window.__ModuleLoader__.load({
         "  outline: 2px solid var(--dsw-alias-state-business-primary);",
         "  outline-offset: 2px;",
         "}",
+        /* ---- 紧凑页头（统一原型 settings-v4：一行标题 + 右侧状态，无副标题大段说明） ----
+         * 原「标题行 + intro 说明段 + 跟随说明段」三行压成一行：设置页一进来就
+         * 看见卡片，而不是先读两段解释再滚第一屏。intro 文案保留在 copy.js，
+         * 改由 title 属性承载（悬停可见），不再占版面。 */
         root + " .cx-settings-head {",
-        "  margin: 0 0 16px;",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 10px;",
+        "  margin: 2px 0 16px;",
         "}",
         root + " .cx-settings-head h2 {",
         "  margin: 0;",
-        "  font-size: 17px;",
-        "  line-height: 24px;",
+        "  font-size: 15px;",
+        "  line-height: 22px;",
         "  font-weight: 600;",
-        "  letter-spacing: -0.01em;",
+        "  letter-spacing: 0.01em;",
         "}",
-        root + " .cx-settings-intro {",
-        "  margin: 6px 0 0;",
-        "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 12.5px;",
-        "  line-height: 19px;",
+        root + " .cx-settings-head-meta {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 8px;",
+        "  margin-left: auto;",
         "}",
         /* ---- 标签页（tab）骨架 ----
          * 分区改成 tab 切换：一次只显示一个面板，不再靠纵向滚动定位。
-         * 标签栏 sticky 置顶，选完一页仍在原地，不必先向上滑才能切下一格。 */
+         * 2026-12-09 改版（对齐统一原型 settings-v4）：从「药丸容器 + 选中底色」
+         * 改成宿主原生语言的下划线 tab —— 容器自身透明、只留 1px 发丝底线，
+         * 选中态靠 2px 强调条 + 文字提亮，不再用色块兜底（色块会和卡片抢视觉权重）。 */
         root + " .cx-settings-tabs {",
         "  position: sticky;",
         "  top: 0;",
-        "  z-index: 3;",
+        "  z-index: 20;",
         "  display: flex;",
-        "  align-items: center;",
+        "  align-items: stretch;",
         "  gap: 2px;",
-        "  margin: 0 0 14px;",
-        "  padding: 4px;",
-        "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
-        "  border-radius: var(--dsw-radius-md);",
-        "  background: var(--dsw-alias-settings-card-fill);",
+        "  padding: 2px 0 0;",
+        "  margin: 0 0 18px;",
+        "  background: var(--dsw-alias-bg-base);",
+        "  border-bottom: 1px solid var(--dsw-alias-settings-card-stroke);",
+        /* 吸顶时压住下方滚过的内容（负扩散让小阴影只出现在栏底） */
+        "  box-shadow: 0 10px 12px -14px rgba(0, 0, 0, 0.28);",
         "  overflow-x: auto;",
         "  overscroll-behavior-x: contain;",
         "  scrollbar-width: none;",
@@ -1804,39 +1855,56 @@ window.__ModuleLoader__.load({
         "  display: inline-flex;",
         "  flex: none;",
         "  align-items: center;",
-        "  gap: 8px;",
-        "  height: 32px;",
-        "  padding: 0 12px;",
+        "  gap: 7px;",
+        "  padding: 11px 12px 12px;",
         "  border: 0;",
-        "  border-radius: var(--dsw-radius-sm);",
+        "  border-radius: 8px 8px 0 0;",
         "  background: transparent;",
-        "  color: var(--dsw-alias-label-secondary);",
+        "  color: var(--dsw-alias-label-tertiary);",
         "  font: inherit;",
         "  font-size: 13px;",
-        "  line-height: 1;",
+        "  font-weight: 500;",
+        "  letter-spacing: 0.2px;",
+        /* 20px = 原型 settings-v4 的有效行盒（body 13px/1.5）→ 标签高 11+20+12=43px。
+         * 之前写 line-height:1 把标签压到 38px，整条 tab 栏矮 5px，和原型对不上。 */
+        "  line-height: 20px;",
         "  white-space: nowrap;",
         "  cursor: pointer;",
+        "  transition: color 0.15s, background 0.15s;",
         "}",
-        root + " .cx-settings-tab.has-dirty { padding-right: 19px; }",
-        root + " .cx-settings-tab svg { flex: none; opacity: 0.75; }",
+        root + " .cx-settings-tab svg { flex: none; width: 15px; height: 15px; opacity: 1; }",
         root + " .cx-settings-tab:hover {",
-        "  background: var(--dsw-alias-interactive-bg-hover);",
-        "  color: var(--dsw-alias-label-primary);",
+        "  color: var(--dsw-alias-label-secondary);",
         "}",
         root + ' .cx-settings-tab[aria-selected="true"] {',
-        "  background: var(--dsw-alias-state-business-tertiary);",
         "  color: var(--dsw-alias-label-primary);",
         "  font-weight: 600;",
         "}",
-        root + ' .cx-settings-tab[aria-selected="true"] svg {',
-        "  opacity: 1;",
-        "  color: var(--dsw-alias-label-deep-diving);",
-        "}",
-        root + " .cx-settings-tab-dot {",
+        /* 2px 强调条：选中时由 0.6 缩放到 1，切换有「划过去」的手感；左右各留 10px，
+         * 与文字视觉宽度对齐（不做整格通栏，避免相邻两格的下划线连成一条）。 */
+        root + " .cx-settings-tab::after {",
+        '  content: "";',
         "  position: absolute;",
-        "  right: 7px;",
+        "  left: 10px;",
+        "  right: 10px;",
+        "  bottom: -1px;",
+        "  height: 2px;",
+        "  border-radius: 2px;",
+        "  background: var(--dsw-alias-state-business-primary);",
+        "  opacity: 0;",
+        "  transform: scaleX(0.6);",
+        "  transition: opacity 0.16s, transform 0.16s;",
+        "}",
+        root + ' .cx-settings-tab[aria-selected="true"]::after {',
+        "  opacity: 1;",
+        "  transform: scaleX(1);",
+        "}",
+        /* 有未保存改动：小圆点回到文字流内（原型同款），不再绝对定位压右内边距 */
+        root + " .cx-settings-tab-dot {",
         "  width: 5px;",
         "  height: 5px;",
+        "  flex: none;",
+        "  margin-left: 1px;",
         "  border-radius: 50%;",
         "  background: var(--dsw-alias-state-business-primary);",
         "}",
@@ -1851,9 +1919,12 @@ window.__ModuleLoader__.load({
         /* ---- 卡片 ---- */
         root + " .cx-settings-card {",
         "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
-        "  border-radius: var(--dsw-radius-md);",
+        /* 圆角用自有 token（16px），不跟宿主 --dsw-radius-md（实测 12px）——
+           设置页是「大卡片」语境，12px 配 960 版心显扁（原型定稿 16px）。 */
+        "  border-radius: var(" + OWN_VARS.cardRadius + ");",
         "  background: var(--dsw-alias-settings-card-fill);",
         "  padding: 16px 18px 18px;",
+        "  overflow: hidden;",
         "}",
         root + " .cx-settings-card-head {",
         "  display: flex;",
@@ -1990,6 +2061,86 @@ window.__ModuleLoader__.load({
         "  line-height: 18px;",
         "}",
         root + " .cx-settings-note.is-error { color: var(--dsw-alias-state-warn-primary); }",
+        /* ---- 页头：标题 + 右侧「跟随说明 / 全局脏标」 ---- */
+        root + " .cx-settings-badge.cx-settings-badge-head {",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  gap: 6px;",
+        "  flex: none;",
+        /* 原型同款描边胶囊：不用实心色块，避免和右侧 tab 强调条抢注意力 */
+        "  height: 26px;",
+        "  padding: 0 10px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 999px;",
+        "  background: var(--dsw-alias-settings-card-fill);",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font-size: 11.5px;",
+        "}",
+        root + " .cx-settings-badge.cx-settings-badge-head::before {",
+        '  content: "";',
+        "  width: 6px;",
+        "  height: 6px;",
+        "  flex: none;",
+        "  border-radius: 50%;",
+        "  background: var(--dsw-alias-state-business-primary);",
+        "}",
+        root + " .cx-settings-badge.is-idle {",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-quaternary);",
+        "}",
+        /* 未改动时状态点是灰的（与原型一致：绿点/灰点表示「有没有待保存」） */
+        root + " .cx-settings-badge.cx-settings-badge-head.is-idle::before {",
+        "  background: var(--dsw-alias-label-quaternary);",
+        "}",
+        root + " .cx-settings-follow-note {",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  gap: 5px;",
+        "  margin: 0;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11.5px;",
+        "  line-height: 16px;",
+        "  white-space: nowrap;",
+        "}",
+        /* ---- 危险区：恢复全部默认 ---- */
+        root + " .cx-settings-block-head-sep {",
+        "  margin-top: 18px;",
+        "  padding-top: 14px;",
+        "  border-top: 1px solid var(--dsw-alias-border-l2);",
+        "}",
+        root + " .cx-settings-danger {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  justify-content: space-between;",
+        "  gap: 16px;",
+        "  margin-top: 16px;",
+        "  padding-top: 14px;",
+        "  border-top: 1px solid var(--dsw-alias-border-l2);",
+        "}",
+        root + " .cx-settings-danger-copy { min-width: 0; }",
+        root + " .cx-settings-danger-title {",
+        "  margin: 0;",
+        "  font-size: 12.5px;",
+        "  line-height: 18px;",
+        "  font-weight: 600;",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-danger .cx-settings-hint {",
+        "  margin: 2px 0 0;",
+        "  max-width: 34em;",
+        "}",
+        root + " .cx-settings-btn-danger {",
+        "  flex: none;",
+        "  color: var(--dsw-alias-state-warn-primary);",
+        "  border-color: var(--dsw-alias-state-warn-primary);",
+        "}",
+        root + " .cx-settings-btn-danger:hover:not(:disabled) {",
+        "  background: var(--dsw-alias-state-warn-tertiary, var(--dsw-alias-interactive-bg-hover));",
+        "}",
+        root + " .cx-settings-btn-danger.is-armed {",
+        "  background: var(--dsw-alias-state-warn-primary);",
+        "  color: var(--dsw-alias-label-on-color);",
+        "}",
         /* ---- 字号滑杆 ---- */
         root + " .cx-settings-range {",
         "  display: flex;",
@@ -2041,6 +2192,348 @@ window.__ModuleLoader__.load({
         "  font-weight: 600;",
         "  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 0.5px var(--dsw-alias-border-l1);",
         "}",
+        /* ---- 排版预设（方向 B：预设优先） ---- */
+        root + " .cx-settings-type-presets {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 14px;",
+        "  margin-top: 14px;",
+        "}",
+        root + " .cx-settings-tiles {",
+        "  display: grid;",
+        "  grid-template-columns: repeat(2, minmax(0, 1fr));",
+        "  gap: 8px;",
+        "}",
+        root + " .cx-settings-tile {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 10px;",
+        "  padding: 10px 12px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font: inherit;",
+        "  text-align: left;",
+        "  cursor: pointer;",
+        "  transition: border-color .12s ease, background .12s ease;",
+        "}",
+        root + " .cx-settings-tile:hover {",
+        "  border-color: var(--dsw-alias-border-l4);",
+        "  background: var(--dsw-alias-interactive-bg-hover);",
+        "}",
+        root + " .cx-settings-tile.is-on {",
+        "  border-color: var(--dsw-alias-state-business-primary);",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "  box-shadow: inset 0 0 0 1px var(--dsw-alias-state-business-primary);",
+        "}",
+        root + " .cx-settings-tile-text {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 2px;",
+        "  min-width: 0;",
+        "  flex: 1 1 auto;",
+        "}",
+        root + " .cx-settings-tile-name {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 6px;",
+        "  font-size: 13px;",
+        "  line-height: 18px;",
+        "  font-weight: 600;",
+        "}",
+        root + " .cx-settings-tile-tag {",
+        "  padding: 0 5px;",
+        "  border-radius: 999px;",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 10px;",
+        "  line-height: 14px;",
+        "  font-weight: 500;",
+        "}",
+        root + " .cx-settings-tile-spec {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11px;",
+        "  line-height: 15px;",
+        "  font-variant-numeric: tabular-nums;",
+        "  white-space: nowrap;",
+        "  overflow: hidden;",
+        "  text-overflow: ellipsis;",
+        "}",
+        root + " .cx-settings-tile-sub {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 10.5px;",
+        "  line-height: 15px;",
+        "  white-space: nowrap;",
+        "  overflow: hidden;",
+        "  text-overflow: ellipsis;",
+        "}",
+        root + " .cx-settings-tile.is-on .cx-settings-tile-spec,",
+        root + " .cx-settings-tile.is-on .cx-settings-tile-sub {",
+        "  color: var(--dsw-alias-label-deep-diving);",
+        "}",
+        /* 预设缩略图：4 根横条模拟该档的字号与行距。 */
+        root + " .cx-settings-tile-bars {",
+        "  flex: none;",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  justify-content: center;",
+        "  width: 62px;",
+        "  height: 52px;",
+        "  padding: 0 8px;",
+        "  border: 1px solid var(--dsw-alias-border-l1);",
+        "  border-radius: var(--dsw-radius-xs);",
+        "  background: var(--dsw-alias-bg-base);",
+        "}",
+        root + " .cx-settings-tile-bars i {",
+        "  display: block;",
+        "  border-radius: 1px;",
+        "  background: var(--dsw-alias-border-l3);",
+        "}",
+        root + " .cx-settings-tile.is-on .cx-settings-tile-bars {",
+        "  border-color: var(--dsw-alias-state-business-primary);",
+        "}",
+        root + " .cx-settings-tile.is-on .cx-settings-tile-bars i {",
+        "  background: var(--dsw-alias-label-tertiary);",
+        "}",
+        root + " .cx-settings-state {",
+        "  display: flex;",
+        "  flex-wrap: wrap;",
+        "  align-items: center;",
+        "  gap: 6px;",
+        "}",
+        root + " .cx-settings-state-title {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11.5px;",
+        "  margin-right: 2px;",
+        "}",
+        root + " .cx-settings-chip {",
+        "  display: inline-flex;",
+        "  align-items: baseline;",
+        "  gap: 6px;",
+        "  height: 24px;",
+        "  padding: 0 9px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 999px;",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font: inherit;",
+        "  font-size: 11.5px;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-chip:hover {",
+        "  border-color: var(--dsw-alias-border-l4);",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-chip-label { color: var(--dsw-alias-label-tertiary); }",
+        root + " .cx-settings-chip-value { font-variant-numeric: tabular-nums; }",
+        root + " .cx-settings-badge {",
+        "  padding: 2px 8px;",
+        "  border-radius: 999px;",
+        "  background: var(--dsw-alias-state-business-tertiary);",
+        "  color: var(--dsw-alias-label-deep-diving);",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
+        "  white-space: nowrap;",
+        "}",
+        /* ---- 高级微调卡（独立卡片，默认折叠） ---- */
+        root + " .cx-settings-adv {",
+        "  margin-top: 14px;",
+        "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "  border-radius: var(--dsw-radius-md);",
+        "  background: var(--dsw-alias-settings-card-fill);",
+        "  padding: 12px 14px;",
+        "}",
+        root + " .cx-settings-adv-head {",
+        "  display: flex;",
+        "  width: 100%;",
+        "  align-items: center;",
+        "  gap: 10px;",
+        "  padding: 0;",
+        "  border: 0;",
+        "  background: transparent;",
+        "  color: inherit;",
+        "  font: inherit;",
+        "  text-align: left;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-adv-copy {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 1px;",
+        "  min-width: 0;",
+        "  flex: 1 1 auto;",
+        "}",
+        root + " .cx-settings-adv-title {",
+        "  font-size: 13px;",
+        "  line-height: 20px;",
+        "  font-weight: 600;",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-adv-sub {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 11.5px;",
+        "  line-height: 17px;",
+        "}",
+        root + " .cx-settings-adv-chevron {",
+        "  flex: none;",
+        "  display: grid;",
+        "  place-items: center;",
+        "  width: 20px;",
+        "  height: 20px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: var(--dsw-radius-xs);",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  transition: transform .15s ease, color .15s ease, border-color .15s ease;",
+        "}",
+        root + " .cx-settings-adv.is-open .cx-settings-adv-chevron {",
+        "  transform: rotate(180deg);",
+        "  border-color: var(--dsw-alias-border-l4);",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-adv-body { margin-top: 14px; }",
+        /* 两列微调网格。 */
+        root + " .cx-settings-grid {",
+        "  display: grid;",
+        "  grid-template-columns: repeat(2, minmax(0, 1fr));",
+        "  gap: 13px 20px;",
+        "}",
+        root + " .cx-settings-cell {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 7px;",
+        "  min-width: 0;",
+        "}",
+        root + " .cx-settings-cell.is-wide { grid-column: 1 / -1; }",
+        root + " .cx-settings-cell-head {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  justify-content: space-between;",
+        "  gap: 8px;",
+        "  min-height: 16px;",
+        "}",
+        root + " .cx-settings-cell-label {",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font-size: 12px;",
+        "  line-height: 16px;",
+        "}",
+        root + " .cx-settings-cell .cx-settings-seg { align-self: stretch; }",
+        root + " .cx-settings-cell .cx-settings-seg-item { padding: 0 6px; }",
+        root + " .cx-settings-cell .cx-settings-follow { font-size: 11px; }",
+        root + " .cx-settings-cell .cx-settings-stepper { align-self: stretch; justify-content: space-between; }",
+        root + " .cx-settings-cell .cx-settings-stepper-value { flex: 1 1 auto; min-width: 0; }",
+        root + " .cx-settings-font { display: flex; flex-direction: column; gap: 6px; min-width: 0; }",
+        /* ---- 常驻效果预览 ---- */
+        root + " .cx-settings-live {",
+        "  margin-top: 14px;",
+        "  padding: 13px 15px;",
+        "  border: 1px solid var(--dsw-alias-border-l1);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "  overflow: hidden;",
+        "}",
+        root + " .cx-settings-live-label {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 10.5px;",
+        "  line-height: 14px;",
+        "  letter-spacing: .04em;",
+        "  margin-bottom: 6px;",
+        "}",
+        root + " .cx-settings-live-text {",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  word-break: break-word;",
+        "}",
+        root + " .cx-settings-live-text code {",
+        "  display: block;",
+        "  margin-top: 6px;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  white-space: pre-wrap;",
+        "}",
+        /* ---- 跟随开关 / 字号步进器 / 字体下拉 ---- */
+        root + " .cx-settings-follow {",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  gap: 6px;",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font-size: 11.5px;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-follow input {",
+        "  margin: 0;",
+        "  accent-color: var(--dsw-alias-state-business-primary);",
+        "}",
+        root + " .cx-settings-stepper {",
+        "  display: inline-flex;",
+        "  align-self: flex-start;",
+        "  align-items: center;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "  overflow: hidden;",
+        "}",
+        root + " .cx-settings-stepper-btn {",
+        "  width: 32px;",
+        "  height: 30px;",
+        "  border: 0;",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font: inherit;",
+        "  font-size: 15px;",
+        "  line-height: 1;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-stepper-btn:hover:not(:disabled) {",
+        "  background: var(--dsw-alias-interactive-bg-hover);",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-stepper-btn:disabled {",
+        "  opacity: 0.4;",
+        "  cursor: default;",
+        "}",
+        root + " .cx-settings-stepper-value {",
+        "  min-width: 118px;",
+        "  padding: 0 10px;",
+        "  text-align: center;",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font-size: 12.5px;",
+        "  font-variant-numeric: tabular-nums;",
+        "}",
+        root + " .cx-settings-stepper.is-follow .cx-settings-stepper-value {",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "}",
+        root + " .cx-settings-select {",
+        "  width: 100%;",
+        "  height: 34px;",
+        "  padding: 0 8px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: var(--dsw-alias-bg-layer-2);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font: inherit;",
+        "  font-size: 12.5px;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-select:hover { border-color: var(--dsw-alias-border-l4); }",
+        root + " .cx-settings-select:focus { border-color: var(--dsw-alias-state-business-primary); }",
+        /* 窄容器（宿主设置页变窄时）单列回落。 */
+        "@container (max-width: 520px) {",
+        "  " + root + " .cx-settings-tiles { grid-template-columns: 1fr; }",
+        "  " + root + " .cx-settings-state-title { width: 100%; margin: 0 0 2px; }",
+        "  " + root + " .cx-settings-field-head { flex-direction: column; align-items: flex-start; gap: 2px; }",
+        "  " + root + " .cx-settings-hint { text-align: left; }",
+        "  " + root + " .cx-settings-grid { grid-template-columns: 1fr; }",
+        /* 卡片页头换行：标题/说明占满一行，状态徽标 + 本区恢复默认 落到下一行。
+           不这么做时（宿主编栏收窄到 ~220px）标题区被 tools 挤成 ~40px，
+           「界面 + 侧栏标识、圆角…」会竖排成一字一行。 */
+        "  " + root + " .cx-settings-card-head { flex-wrap: wrap; row-gap: 8px; }",
+        "  " + root + " .cx-settings-card-main { flex: 1 1 100%; min-width: 0; }",
+        "  " + root + " .cx-settings-card-tools { width: 100%; justify-content: flex-start; }",
+        "}",
+        /* 极窄（单栏手机宽）：卡片内边距收紧一档，把横向空间让给正文。 */
+        "@container (max-width: 360px) {",
+        "  " + root + " .cx-settings-card { padding: 14px 14px 15px; }",
+        "  " + root + " .cx-settings-field-inline { gap: 10px; }",
+        "}",
         /* ---- 开关 ---- */
         root + " .cx-settings-switch {",
         "  position: relative;",
@@ -2067,11 +2560,20 @@ window.__ModuleLoader__.load({
         "  transition: transform 140ms ease;",
         "}",
         root + " .cx-settings-switch.is-on .cx-settings-switch-knob { transform: translateX(16px); }",
-        /* ---- 色板 ---- */
+        /* ---- 色板 ----
+        * 列数由**实测文字宽度**决定，不是拍脑袋：最长说明「关闭配色层，回宿主外观」
+        * 11 个全角字 × 11px ≈ 121px，加卡片内边距 16px、列间距 8px。
+        *   4 列需左栏 ≥ 572px；2 列只需 ≥ 282px，且 8 档正好 4 行无落单。
+        * 断点查的是 cx-split-main（左栏实际宽度），不是整块面板——面板转双栏后
+        * 左栏会被预览栏挤窄，用面板宽度判断会在宽窗口上错判成 4 列。
+        */
         root + " .cx-settings-palettes {",
         "  display: grid;",
-        "  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));",
+        "  grid-template-columns: repeat(2, minmax(0, 1fr));",
         "  gap: 8px;",
+        "}",
+        "@container cx-split-main (min-width: 572px) {",
+        "  " + root + " .cx-settings-palettes { grid-template-columns: repeat(4, minmax(0, 1fr)); }",
         "}",
         root + " .cx-settings-palette {",
         "  display: flex;",
@@ -2092,52 +2594,49 @@ window.__ModuleLoader__.load({
         "}",
         root + " .cx-settings-palette-face {",
         "  display: flex;",
-        "  flex-direction: column;",
-        "  height: 40px;",
-        "  border-radius: var(--dsw-radius-sm);",
-        "  overflow: hidden;",
-        "  box-shadow: 0 0 0 1px var(--dsw-alias-border-l1) inset;",
+        "  flex-direction: row;",
+        "  gap: 5px;",
+        "  height: 34px;",
         "}",
         root + " .cx-settings-palette-half {",
         "  position: relative;",
         "  flex: 1 1 0;",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  overflow: hidden;",
+        "  box-shadow: 0 0 0 1px var(--dsw-alias-border-l1) inset;",
         "}",
-        /* 每张色板同时带浅/深两套面，只显示当前主题那一套（随宿主深浅自动切换）。 */
-        root + " .cx-settings-palette-half.is-dark { display: none; }",
-        "body[data-ds-dark-theme] " + root + " .cx-settings-palette-half.is-light { display: none; }",
-        "body[data-ds-dark-theme] " + root + " .cx-settings-palette-half.is-dark { display: block; }",
+        /* 浅/深两个色块并排常显：一次看到两种模式下的样子，不再按当前主题隐藏一半。 */
         root + " .cx-settings-palette-sheet {",
         "  position: absolute;",
-        "  left: 6px;",
-        "  top: 3px;",
-        "  bottom: 3px;",
-        "  width: 60%;",
+        "  left: 4px;",
+        "  right: 4px;",
+        "  top: 6px;",
+        "  bottom: 6px;",
         "  border-radius: 2px;",
         "  box-shadow: 0 0 0 1px rgba(0,0,0,.07);",
         "}",
-        root + " .cx-settings-palette-half:nth-child(2) .cx-settings-palette-sheet {",
+        root + " .cx-settings-palette-half.is-dark .cx-settings-palette-sheet {",
         "  box-shadow: 0 0 0 1px rgba(255,255,255,.10);",
         "}",
         root + " .cx-settings-palette-line {",
         "  position: absolute;",
-        "  left: 5px;",
-        "  top: 4px;",
-        "  width: 20px;",
+        "  left: 4px;",
+        "  top: 3px;",
+        "  width: 14px;",
         "  height: 1.5px;",
         "  border-radius: 1px;",
         "}",
         root + " .cx-settings-palette-line.is-dim {",
-        "  top: 7.5px;",
-        "  width: 12px;",
+        "  top: 6.5px;",
+        "  width: 9px;",
         "  opacity: 0.55;",
         "}",
         root + " .cx-settings-palette-dot {",
         "  position: absolute;",
-        "  right: 8px;",
-        "  top: 50%;",
-        "  width: 7px;",
-        "  height: 7px;",
-        "  margin-top: -3.5px;",
+        "  right: 5px;",
+        "  bottom: 5px;",
+        "  width: 6px;",
+        "  height: 6px;",
         "  border-radius: 50%;",
         "}",
         root + " .cx-settings-palette-label {",
@@ -2151,10 +2650,52 @@ window.__ModuleLoader__.load({
         "  line-height: 15px;",
         "  color: var(--dsw-alias-label-tertiary);",
         "}",
+        /* 卡片内文案区：名称 + 说明上下排布。 */
+        root + " .cx-settings-palette-meta {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 1px;",
+        "  min-width: 0;",
+        "}",
+        /* 名称：单行，长了才省略（名称都很短，实际不会触发）。 */
+        root + " .cx-settings-palette-label {",
+        "  overflow: hidden;",
+        "  text-overflow: ellipsis;",
+        "  white-space: nowrap;",
+        "}",
+        /* 说明：允许多行折行——此前强制单行省略，真机 2/4 列下「关闭配色层，回宿主外观」
+           被截成「关闭配色层…」，等于把关键信息吃掉。固定两行高度，保证各卡等高。 */
+        root + " .cx-settings-palette-hint {",
+        "  display: -webkit-box;",
+        "  -webkit-line-clamp: 2;",
+        "  -webkit-box-orient: vertical;",
+        "  overflow: hidden;",
+        "  white-space: normal;",
+        "  overflow-wrap: anywhere;",
+        "  min-height: 30px;",
+        "}",
+        /* 勾选标记：未选中隐藏（不占位），选中时在卡片右上角浮出。 */
+        root + " .cx-settings-palette { position: relative; }",
+        root + " .cx-settings-palette-check {",
+        "  position: absolute;",
+        "  top: 6px;",
+        "  right: 6px;",
+        "  display: none;",
+        "  align-items: center;",
+        "  justify-content: center;",
+        "  width: 15px;",
+        "  height: 15px;",
+        "  border-radius: 50%;",
+        "  background: var(--dsw-alias-state-business-primary);",
+        "  color: var(--dsw-alias-label-primary-foreground);",
+        "  box-shadow: 0 1px 2px rgba(0,0,0,.18);",
+        "}",
+        root + " .cx-settings-palette.is-on .cx-settings-palette-check { display: flex; }",
         /* ---- 强调色 ---- */
         root + " .cx-settings-accents {",
         "  display: flex;",
         "  flex-wrap: wrap;",
+        "  align-items: center;",
         "  gap: 8px;",
         "}",
         root + " .cx-settings-accent {",
@@ -2182,6 +2723,217 @@ window.__ModuleLoader__.load({
         "  width: 11px;",
         "  height: 11px;",
         "  border-radius: 50%;",
+        "}",
+        /* ---- 内嵌十六进制（与芯片同排，空值显「自动」） ---- */
+        root + " .cx-settings-hexwrap {",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  gap: 6px;",
+        "  margin-left: auto;",
+        "}",
+        root + " .cx-settings-hex-text {",
+        "  width: 92px;",
+        "  height: 30px;",
+        "  padding: 0 9px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 8px;",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font: inherit;",
+        "  font-size: 12px;",
+        "  font-variant-numeric: tabular-nums;",
+        "  letter-spacing: 0.02em;",
+        "}",
+        root + " .cx-settings-hex-text::placeholder { color: var(--dsw-alias-label-tertiary); }",
+        root + " .cx-settings-hex-text.is-invalid { border-color: var(--dsw-alias-state-error-primary); }",
+        root + " .cx-settings-hex-text:disabled { opacity: 0.45; cursor: default; }",
+        root + " .cx-settings-hex-pick {",
+        "  flex: none;",
+        "  width: 30px;",
+        "  height: 30px;",
+        "  padding: 0;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 50%;",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  cursor: pointer;",
+        "  overflow: hidden;",
+        "  -webkit-appearance: none;",
+        "  appearance: none;",
+        "}",
+        root + " .cx-settings-hex-pick::-webkit-color-swatch-wrapper { padding: 0; }",
+        root + " .cx-settings-hex-pick::-webkit-color-swatch { border: 0; border-radius: 50%; }",
+        root + " .cx-settings-hex-pick.is-empty {",
+        "  background-image: linear-gradient(135deg, transparent 45%, var(--dsw-alias-border-l3) 45%, var(--dsw-alias-border-l3) 55%, transparent 55%);",
+        "}",
+        root + " .cx-settings-hex-pick:disabled { opacity: 0.45; cursor: default; }",
+        root + " .cx-settings-error {",
+        "  margin: 0;",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
+        "  color: var(--dsw-alias-state-error-primary);",
+        "}",
+        /* ---- 色温滑杆（暖 ← 中性 → 冷，5 档带刻度） ---- */
+        root + " .cx-settings-track {",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 10px;",
+        "}",
+        root + " .cx-settings-track-body {",
+        "  position: relative;",
+        "  flex: 1 1 auto;",
+        "  min-width: 0;",
+        "  padding-bottom: 8px;",
+        "}",
+        root + " .cx-settings-track-extreme {",
+        "  flex: none;",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "}",
+        root + " .cx-settings-range {",
+        "  -webkit-appearance: none;",
+        "  appearance: none;",
+        "  display: block;",
+        "  width: 100%;",
+        "  height: 18px;",
+        "  margin: 0;",
+        "  background: transparent;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-range::-webkit-slider-runnable-track {",
+        "  height: 4px;",
+        "  border-radius: 999px;",
+        "  background: linear-gradient(90deg, #9AA5C4 0%, var(--dsw-alias-bg-layer-2) 50%, #E3B27A 100%);",
+        "}",
+        root + " .cx-settings-range::-webkit-slider-thumb {",
+        "  -webkit-appearance: none;",
+        "  appearance: none;",
+        "  width: 14px;",
+        "  height: 14px;",
+        "  margin-top: -5px;",
+        "  border-radius: 50%;",
+        "  border: 1px solid var(--dsw-alias-border-l4);",
+        "  background: var(--dsw-alias-bg-base);",
+        "  box-shadow: 0 1px 3px rgba(0,0,0,.22);",
+        "}",
+        root + " .cx-settings-range:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: 2px; border-radius: 999px; }",
+        root + " .cx-settings-range-ticks {",
+        "  position: absolute;",
+        "  left: 7px;",
+        "  right: 7px;",
+        "  bottom: 0;",
+        "  display: flex;",
+        "  justify-content: space-between;",
+        "  pointer-events: none;",
+        "}",
+        root + " .cx-settings-range-tick {",
+        "  width: 3px;",
+        "  height: 3px;",
+        "  border-radius: 50%;",
+        "  background: var(--dsw-alias-border-l3);",
+        "}",
+        root + " .cx-settings-range-tick.is-on { background: var(--dsw-alias-state-business-primary); }",
+        root + " .cx-settings-field.is-disabled .cx-settings-hexwrap { opacity: 0.5; }",
+        /* ---- 双栏布局（方向 A）：左栏设置、右栏预览常驻 ----
+         * 2026-12-08 改版：配色/界面两页的预览从「顶部一条」改为右侧 sticky 栏，
+         * 设置项在左栏流式排列。设置面板真机宽度 ~720px 实测无横向溢出、无滚动。
+         */
+        root + " .cx-settings-split {",
+        "  display: grid;",
+        /* 244px / 22px 取自统一原型 settings-v4 定稿（原 232px / 14px 右栏偏窄、
+           两栏贴得太近，预览卡里的消息气泡被压到换行）。 */
+        "  grid-template-columns: minmax(0, 1fr) 244px;",
+        "  gap: 22px;",
+        "  align-items: start;",
+        "}",
+        root + " .cx-settings-split-main {",
+        "  display: flex;",
+        "  flex-direction: column;",
+        "  gap: 14px;",
+        "  min-width: 0;",
+        /* 左栏自带容器上下文：色板列数必须按**左栏实际宽度**判断。
+           曾经按面板宽度窥探，面板跨过 720px 转双栏后左栏被 244px 预览挤窄，
+           但面板宽度仍 ≥572px，于是错判成 4 列，卡片被压到 78px、说明截断。 */
+        "  container-type: inline-size;",
+        "  container-name: cx-split-main;",
+        "}",
+        root + " .cx-settings-split-preview {",
+        "  position: sticky;",
+        /* 58px = 吸顶 tab 栏（43px）+ 上方留白，保证预览卡顶边不钻进 tab 栏下面 */
+        "  top: 58px;",
+        "  min-width: 0;",
+        "}",
+        /* 折叠后：预览回到顶部单行（仍可展开），左栏占满整宽 —— 对存量用户是
+         * 熟悉的纵向长页，对窄窗口则避免右栏挤压。 */
+        root + " .cx-settings-split.is-preview-closed {",
+        "  grid-template-columns: minmax(0, 1fr);",
+        "}",
+        root + " .cx-settings-split.is-preview-closed .cx-settings-split-preview {",
+        "  position: static;",
+        "  order: -1;",
+        "}",
+        /* 右侧栏预览窗口比顶部版更窄，收紧内边距与消息留白 */
+        root + " .cx-settings-split-preview .cx-settings-preview-window {",
+        "  grid-template-columns: 34px minmax(0, 1fr);",
+        "  margin-top: 10px;",
+        "}",
+        root + " .cx-settings-split-preview .cx-settings-preview-main {",
+        "  padding: 10px;",
+        "  gap: 6px;",
+        "}",
+        root + " .cx-settings-split-preview .cx-settings-preview-code {",
+        "  display: none;",
+        "}",
+        /* 窄容器自动回退：面板可用宽不足 720px 时双栏会挤压左栏控件（下拉、色板
+         * 需要最小宽度），此时强制单列。
+         * 720px 门槛对齐统一原型 settings-v4（原 620px 会让 640~719px 的面板硬撑
+         * 双栏，左栏只剩 ~340px，分段控件开始换行）；单列后的顺序也与原型一致：
+         * 设置卡在前、预览卡在后（原型 .page 单列时未改 order）。 */
+        "@container (max-width: 720px) {",
+        "  " + root + " .cx-settings-split {",
+        "    grid-template-columns: minmax(0, 1fr);",
+        "  }",
+        "  " + root + " .cx-settings-split-preview {",
+        "    position: static;",
+        "  }",
+        "}",
+        /* ---- 预览折叠按钮 ---- */
+        root + " .cx-settings-preview-toggle {",
+        "  display: inline-flex;",
+        "  align-items: center;",
+        "  gap: 5px;",
+        "  flex: none;",
+        "  padding: 4px 8px;",
+        "  border: 1px solid var(--dsw-alias-border-l1);",
+        "  border-radius: var(--dsw-radius-sm);",
+        "  background: transparent;",
+        "  color: var(--dsw-alias-label-secondary);",
+        "  font-size: 12px;",
+        "  line-height: 16px;",
+        "  cursor: pointer;",
+        "}",
+        root + " .cx-settings-preview-toggle:hover {",
+        "  background: var(--dsw-alias-interactive-bg-hover);",
+        "  color: var(--dsw-alias-label-primary);",
+        "}",
+        root + " .cx-settings-preview-toggle:focus-visible {",
+        "  outline: 2px solid var(--dsw-alias-state-business-primary);",
+        "  outline-offset: 1px;",
+        "}",
+        root + " .cx-settings-preview-toggle-caret {",
+        "  width: 0;",
+        "  height: 0;",
+        "  border-left: 4px solid transparent;",
+        "  border-right: 4px solid transparent;",
+        "  border-top: 5px solid currentColor;",
+        "  transition: transform 120ms ease;",
+        "}",
+        root + " .cx-settings-preview-toggle-caret.is-open { transform: rotate(180deg); }",
+        'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle-caret,",
+        'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle { transition: none; }",
+        /* 折叠态卡片收成一行摘要：标题 + 展开按钮，不再占纵向空间 */
+        root + " .cx-settings-preview-card.is-collapsed {",
+        "  padding-bottom: 14px;",
         "}",
         /* ---- 预览卡 ---- */
         root + " .cx-settings-preview-window {",
@@ -2364,19 +3116,24 @@ window.__ModuleLoader__.load({
         "  margin-top: 12px;",
         "}",
         /* ---- 页脚 / 摘要 ---- */
-        root + " .cx-settings-footer {",
+        /* 卡片页脚（原型 .card-foot）：贴卡片底边，负边距吃掉卡片内边距，
+         * 让分隔线与下沉底色贯通整宽；卡片自身 overflow:hidden 负责下面两角。 */
+        root + " .cx-settings-card-foot {",
         "  display: flex;",
         "  align-items: center;",
         "  justify-content: space-between;",
         "  gap: 12px;",
         "  flex-wrap: wrap;",
-        "  padding: 2px 2px 0;",
+        "  margin: 18px -18px -18px;",
+        "  padding: 12px 16px;",
+        "  border-top: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "  background: var(--dsw-alias-bg-layer-1);",
         "}",
-        root + " .cx-settings-footer-note {",
+        root + " .cx-settings-card-foot-note {",
         "  margin: 0;",
         "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 12px;",
-        "  line-height: 18px;",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
         "}",
         root + "-summary {",
         "  color: var(--dsw-alias-label-secondary);",
@@ -2387,11 +3144,11 @@ window.__ModuleLoader__.load({
         'body[data-cx-density="compact"] ' + root + " .cx-settings-field { gap: 6px; margin-top: 12px; }",
         'body[data-cx-density="compact"] ' + root + " .cx-settings-panel { gap: 10px; }",
         'body[data-cx-density="compact"] ' + root + " .cx-settings-preview-main { " + OWN_VARS.previewPad + ": 9px; " + OWN_VARS.previewGap + ": 5px; }",
-        /* ---- 窄容器：标签保持横排（可横向滚动），单列内容 ---- */
-        "@container (max-width: 720px) {",
-        "  " + root + " .cx-settings-tab { padding: 0 10px; gap: 6px; }",
-        "  " + root + " .cx-settings-tab.has-dirty { padding-right: 17px; }",
-        "}",
+        /* ---- 窄容器：标签保持横排（超出横向滚动），尺寸不压缩 ----
+         * 原型 settings-v4 在 ≤720px 只改内容单列、不改 tab 度量（72×43 / 内边距
+         * 11 12 12 / 间距 7）；此前这里把 tab 压到 62×36，真机宽度 ~720px 时
+         * 正好踩中，看起来比原型「矮一截」。4 个 tab 在 320px 内仍可容纳，确实
+         * 放不下时由 .cx-settings-tabs 的 overflow-x 横向滚动兜底。 */
         /* ===== 左下角入口（sidebar.footer.action） =====
          * 形态与行为对齐 sidebar 其他图标：纯图标、无文字；命中图标轨结构签名时
          * 收成 40×36 图标芯片（24px 图标，与 Cordis 徽章/主导航入口同规格），
@@ -2453,7 +3210,7 @@ window.__ModuleLoader__.load({
     __name(appearancePanelCss, "appearancePanelCss");
 
     // src/settings/model.js
-    var APPEARANCE_VERSION = 2;
+    var APPEARANCE_VERSION = 3;
     var APPEARANCE_DEFAULTS = Object.freeze({
       logo: null,
       textFont: "",
@@ -2462,22 +3219,59 @@ window.__ModuleLoader__.load({
       codeSize: null,
       palette: "paper",
       accent: "coral",
+      /**
+       * 自定义强调色（hex，如 "#3B6EA5"）。
+       * 空字符串 = 未启用；accent 为 "custom" 时才消费此值。
+       * 非法/越界一律回落空字符串（不阻断其余设置）。
+       */
+      accentCustom: "",
       density: "comfortable",
       width: "auto",
+      lineHeight: "standard",
       radius: "standard",
       motion: "full",
       contrast: "standard",
+      /** 背景温度：向冷/暖方向微调中性表面（旋转中性族色相）。 */
+      temp: "neutral",
+      /** 侧栏分层：侧栏相对主区的层次深浅（1 = 单层，3 = 层次最分明）。 */
+      layered: "1",
+      /** 侧栏宽度档：图标轨展开宽（紧凑 / 标准 / 宽松）。 */
+      rail: "standard",
       flyoutDots: true,
-      grabber: true
+      grabber: true,
+      /**
+       * 每条消息旁常显发送时间。
+       * 宿主默认只在「回复结束」的那条上常显时间戳（其余消息要悬停操作栏才显），
+       * 打开后由 CSS 把消息操作栏整体常显，时间戳自然跟随——不改宿主渲染。
+       */
+      ts: false,
+      /**
+       * 折叠的「思考 / 工具」摘要标题行常显。
+       * 宿主默认只在流式进行中（data-preview）显示这段摘要，结束后收起；
+       * 打开后由 CSS 取消这条限制，让摘要行在每条推理块上都可见。
+       */
+      digest: false,
+      /**
+       * 外观页右栏实时预览的折叠状态（true = 展开）。
+       * 不是「跟随宿主」类偏好，默认值即展开；旧用户首次读到 v2 数据时由
+       * store 的迁移逻辑显式置 false（保持他们习惯的纵向长页），见 createAppearanceStore。
+       */
+      previewOpen: true
     });
-    var PALETTE_IDS = Object.freeze(["paper", "graphite", "slate", "sage", "indigo", "native"]);
-    var ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber"]);
+    var PALETTE_IDS = Object.freeze(["paper", "sepia", "graphite", "slate", "sage", "mint", "indigo", "native"]);
+    var ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber", "custom"]);
     var DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
     var WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);
+    var LINE_HEIGHT_IDS = Object.freeze(["compact", "standard", "relaxed"]);
     var RADIUS_IDS = Object.freeze(["standard", "sharp", "soft"]);
     var MOTION_IDS = Object.freeze(["full", "reduced"]);
     var CONTRAST_IDS = Object.freeze(["standard", "enhanced"]);
+    var TEMP_IDS = Object.freeze(["cool", "neutral", "warm"]);
+    var LAYERED_IDS = Object.freeze(["1", "2", "3"]);
+    var RAIL_IDS = Object.freeze(["compact", "standard", "wide"]);
     var WIDTH_SPECS = Object.freeze({ auto: null, narrow: 760, wide: 920 });
+    var RAIL_SPECS = Object.freeze({ compact: 48, standard: 56, wide: 64 });
+    var LINE_HEIGHT_SPECS = Object.freeze({ compact: 1.45, standard: null, relaxed: 1.7 });
     var RADIUS_SCALES = Object.freeze({
       standard: null,
       sharp: Object.freeze({ xs: 2, sm: 4, md: 6, lg: 8, xl: 10, panel: 12 }),
@@ -2489,18 +3283,37 @@ window.__ModuleLoader__.load({
     });
     var FONT_PRESETS = Object.freeze({
       text: Object.freeze([
-        { label: "\u7CFB\u7EDF\u65E0\u886C\u7EBF", value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" },
-        { label: "\u7CFB\u7EDF\u886C\u7EBF", value: "'Songti SC', 'Noto Serif SC', Georgia, serif" },
-        { label: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" },
-        { label: "\u82F9\u65B9 / PingFang", value: "'PingFang SC', -apple-system, sans-serif" }
+        { label: "\u7CFB\u7EDF\u65E0\u886C\u7EBF", en: "System sans", value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" },
+        { label: "\u82F9\u65B9", en: "PingFang", value: "'PingFang SC', -apple-system, sans-serif" },
+        { label: "\u7CFB\u7EDF\u886C\u7EBF", en: "System serif", value: "'Songti SC', 'Noto Serif SC', Georgia, serif" },
+        { label: "\u601D\u6E90\u9ED1\u4F53", en: "Source Han Sans", value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif" },
+        { label: "Inter", en: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" }
       ]),
       code: Object.freeze([
-        { label: "SF Mono", value: "'SF Mono', Menlo, monospace" },
-        { label: "Menlo", value: "Menlo, monospace" },
-        { label: "JetBrains Mono", value: "'JetBrains Mono', 'SF Mono', monospace" },
-        { label: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" }
+        { label: "SF Mono", en: "SF Mono", value: "'SF Mono', Menlo, monospace" },
+        { label: "Menlo", en: "Menlo", value: "Menlo, monospace" },
+        { label: "JetBrains Mono", en: "JetBrains Mono", value: "'JetBrains Mono', 'SF Mono', monospace" },
+        { label: "Fira Code", en: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" }
       ])
     });
+    var TYPOGRAPHY_PRESETS = Object.freeze([
+      Object.freeze({ id: "standard", textSize: null, width: "auto", lineHeight: "standard" }),
+      Object.freeze({ id: "comfort", textSize: 15, width: "narrow", lineHeight: "relaxed" }),
+      Object.freeze({ id: "compact", textSize: 13, width: "wide", lineHeight: "compact" }),
+      Object.freeze({ id: "large", textSize: 17, width: "wide", lineHeight: "relaxed" })
+    ]);
+    function matchTypographyPreset(values) {
+      const hit = TYPOGRAPHY_PRESETS.find(
+        (preset) => preset.textSize === values.textSize && preset.width === values.width && preset.lineHeight === values.lineHeight
+      );
+      return hit === void 0 ? null : hit.id;
+    }
+    __name(matchTypographyPreset, "matchTypographyPreset");
+    function typographyPresetPatch(id) {
+      const preset = TYPOGRAPHY_PRESETS.find((item) => item.id === id) ?? TYPOGRAPHY_PRESETS[0];
+      return { textSize: preset.textSize, width: preset.width, lineHeight: preset.lineHeight };
+    }
+    __name(typographyPresetPatch, "typographyPresetPatch");
     var LOGO_LIMITS = Object.freeze({
       maxBytes: 2 * 1024 * 1024,
       maxEdge: 256,
@@ -2549,13 +3362,21 @@ window.__ModuleLoader__.load({
         codeSize: normalizeSize(source.codeSize, "code"),
         palette: normalizeEnum(source.palette, PALETTE_IDS, "palette"),
         accent: normalizeEnum(source.accent, ACCENT_IDS, "accent"),
+        accentCustom: normalizeHexColor(source.accentCustom),
         density: normalizeEnum(source.density, DENSITY_IDS, "density"),
         width: normalizeEnum(source.width, WIDTH_IDS, "width"),
+        lineHeight: normalizeEnum(source.lineHeight, LINE_HEIGHT_IDS, "lineHeight"),
         radius: normalizeEnum(source.radius, RADIUS_IDS, "radius"),
         motion: normalizeEnum(source.motion, MOTION_IDS, "motion"),
         contrast: normalizeEnum(source.contrast, CONTRAST_IDS, "contrast"),
+        temp: normalizeEnum(source.temp, TEMP_IDS, "temp"),
+        layered: normalizeEnum(source.layered, LAYERED_IDS, "layered"),
+        rail: normalizeEnum(source.rail, RAIL_IDS, "rail"),
         flyoutDots: normalizeBoolean(source.flyoutDots, true),
-        grabber: normalizeBoolean(source.grabber, true)
+        grabber: normalizeBoolean(source.grabber, true),
+        ts: normalizeBoolean(source.ts, APPEARANCE_DEFAULTS.ts),
+        digest: normalizeBoolean(source.digest, APPEARANCE_DEFAULTS.digest),
+        previewOpen: normalizeBoolean(source.previewOpen, APPEARANCE_DEFAULTS.previewOpen)
       });
     }
     __name(normalizeAppearance, "normalizeAppearance");
@@ -2580,12 +3401,28 @@ window.__ModuleLoader__.load({
       if (values.codeSize !== null) body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
       const widthPx = WIDTH_SPECS[values.width];
       if (typeof widthPx === "number") body.push(`  --dsh-chat-user-width: ${widthPx}px !important;`);
+      const railPx = RAIL_SPECS[values.rail];
+      if (typeof railPx === "number" && values.rail !== "standard") {
+        body.push(`  --cx-rail-w: ${railPx}px;`);
+      }
       const radius = RADIUS_SCALES[values.radius];
       if (radius) {
         for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
       }
-      if (body.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
-      return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", "body {", ...body, "}"].join("\n");
+      const rules = [];
+      if (body.length > 0) rules.push(["body {", ...body, "}"].join("\n"));
+      const lineHeight = LINE_HEIGHT_SPECS[values.lineHeight];
+      if (typeof lineHeight === "number") {
+        rules.push([
+          "@supports selector(:has(*)) {",
+          `  ${APPFRAME.frame}:has(> ${APPFRAME.centerCol} > ${APPFRAME.mainPanel}) ${APPFRAME.mainPanel} :where(p, li, blockquote, dd):not([data-codex-settings] *) {`,
+          `    line-height: ${lineHeight} !important;`,
+          "  }",
+          "}"
+        ].join("\n"));
+      }
+      if (rules.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
+      return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", ...rules].join("\n");
     }
     __name(appearanceLayerCss, "appearanceLayerCss");
     function readRaw(storage) {
@@ -2605,7 +3442,11 @@ window.__ModuleLoader__.load({
       if (stored !== null) {
         try {
           const parsed = JSON.parse(stored);
-          values = normalizeAppearance(parsed?.value ?? parsed);
+          const body = parsed?.value ?? parsed;
+          values = normalizeAppearance(body);
+          if (body !== null && typeof body === "object" && !("previewOpen" in body)) {
+            values = Object.freeze({ ...values, previewOpen: false });
+          }
           if (parsed?.v !== void 0 && parsed.v !== APPEARANCE_VERSION) {
             storageError = false;
           }
@@ -2696,6 +3537,17 @@ window.__ModuleLoader__.load({
       return typeof value === "boolean" ? value : fallback;
     }
     __name(normalizeBoolean, "normalizeBoolean");
+    function normalizeHexColor(value) {
+      if (typeof value !== "string") return "";
+      const raw = value.trim();
+      if (!/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(raw)) return "";
+      const hex = raw.slice(1).toLowerCase();
+      if (hex.length === 3) {
+        return "#" + hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+      }
+      return "#" + hex;
+    }
+    __name(normalizeHexColor, "normalizeHexColor");
     function serializeAppearance(values) {
       return JSON.stringify(
         { v: APPEARANCE_VERSION, kind: "codex-style/appearance", value: normalizeAppearance(values) },
@@ -2751,14 +3603,18 @@ window.__ModuleLoader__.load({
       density: "data-cx-density",
       motion: "data-cx-motion",
       grabber: "data-cx-grabber",
-      flyoutDots: "data-cx-flyout-dots"
+      flyoutDots: "data-cx-flyout-dots",
+      ts: "data-cx-ts",
+      digest: "data-cx-digest"
     });
     function toAttrs(values) {
       return {
         density: values.density === "compact" ? "compact" : null,
         motion: values.motion === "reduced" ? "reduced" : null,
         grabber: values.grabber === false ? "off" : null,
-        flyoutDots: values.flyoutDots === false ? "off" : null
+        flyoutDots: values.flyoutDots === false ? "off" : null,
+        ts: values.ts === true ? "on" : null,
+        digest: values.digest === true ? "on" : null
       };
     }
     __name(toAttrs, "toAttrs");
@@ -3074,9 +3930,17 @@ window.__ModuleLoader__.load({
     var BASE_HUE = 90;
     var PALETTES = {
       paper: { hue: BASE_HUE, chroma: 1, label: { zh: "\u7EB8\u5F20", en: "Paper" }, hint: { zh: "\u6696\u7C73\u7EB8\u611F\uFF08\u9ED8\u8BA4\uFF09", en: "Warm paper (default)" } },
+      /**
+       * 护眼向补充档（与设置页原型 8 档对齐）。
+       * sepia 取 40°（介于珊瑚 33.5 与基准纸 90 之间）——纯琥珀，比纸张更暖偏橙；
+       * mint 取 170°（苔绿 150 与青绿 196 之间）——比苔绿更清透、彩度略低，
+       * 避免与 sage 在深色模式下糊成同一块绿。
+       */
+      sepia: { hue: 40, chroma: 1.35, label: { zh: "\u7425\u73C0\u7EB8", en: "Sepia" }, hint: { zh: "\u66F4\u6696\u7684\u7425\u73C0\u7EB8\u611F", en: "Warmer amber paper" } },
       graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "\u77F3\u58A8", en: "Graphite" }, hint: { zh: "\u4E2D\u6027\u65E0\u5F69\uFF0C\u4E13\u6CE8", en: "Neutral, distraction-free" } },
       slate: { hue: 250, chroma: 1.6, label: { zh: "\u9752\u7070", en: "Slate" }, hint: { zh: "\u51B7\u8C03\u84DD\u7070", en: "Cool blue-grey" } },
       sage: { hue: 150, chroma: 1.2, label: { zh: "\u82D4\u7EFF", en: "Sage" }, hint: { zh: "\u4F4E\u9971\u548C\u7EFF", en: "Muted green" } },
+      mint: { hue: 170, chroma: 1.15, label: { zh: "\u8584\u8377", en: "Mint" }, hint: { zh: "\u6E05\u900F\u4F4E\u9971\u548C\u7EFF", en: "Crisp pale green" } },
       indigo: { hue: 274, chroma: 1.3, label: { zh: "\u975B\u84DD", en: "Indigo" }, hint: { zh: "\u51B7\u84DD\u7D2B", en: "Cool indigo" } },
       native: { hue: null, chroma: null, label: { zh: "\u539F\u751F", en: "Native" }, hint: { zh: "\u5173\u95ED\u914D\u8272\u5C42\uFF0C\u56DE\u5BBF\u4E3B\u5916\u89C2", en: "Disable palette, use host look" } }
     };
@@ -3084,7 +3948,13 @@ window.__ModuleLoader__.load({
       coral: { h: 33.5, chroma: 1, dL: 0, label: { zh: "\u73CA\u745A", en: "Coral" } },
       indigo: { h: 268, chroma: 1, dL: -0.02, label: { zh: "\u975B\u84DD", en: "Indigo" } },
       teal: { h: 196, chroma: 0.92, dL: -0.03, label: { zh: "\u9752\u7EFF", en: "Teal" } },
-      amber: { h: 62, chroma: 1, dL: -0.02, label: { zh: "\u7425\u73C0", en: "Amber" } }
+      amber: { h: 62, chroma: 1, dL: -0.02, label: { zh: "\u7425\u73C0", en: "Amber" } },
+      /**
+       * 「自定义」档不是固定色相：h/chroma/dL 三项在 resolveAccent() 里由用户 hex
+       * 的 OKLCH 反推，这里的数值只是缺值时的兜底（等于珊瑚）。label 必须存在——
+       * AccentPicker 会逐档读 label 渲染芯片，缺了就在渲染期抛错、整页白屏。
+       */
+      custom: { h: 33.5, chroma: 1, dL: 0, label: { zh: "\u81EA\u5B9A\u4E49", en: "Custom" } }
     };
     var ACCENT_TOKENS = /* @__PURE__ */ new Set([
       "--dsw-alias-state-business-primary",
@@ -3099,6 +3969,7 @@ window.__ModuleLoader__.load({
       "--cx-flyout-dot"
     ]);
     var NATIVE_ACCENT = { h: 258, chroma: 0.9, dL: -0.02 };
+    var CORAL_REF = "#E8583A";
     var SEMANTIC_TOKENS = /* @__PURE__ */ new Set([
       "--dsw-alias-state-error-primary",
       "--dsw-alias-state-error-secondary",
@@ -3128,9 +3999,27 @@ window.__ModuleLoader__.load({
       "--dsw-alias-border-l4",
       "--dsw-alias-settings-card-stroke"
     ]);
-    var DEFAULT_APPEARANCE_THEME = Object.freeze({ palette: "paper", accent: "coral", contrast: "standard" });
+    var DEFAULT_APPEARANCE_THEME = Object.freeze({
+      palette: "paper",
+      accent: "coral",
+      contrast: "standard",
+      temp: "neutral",
+      layered: "1"
+    });
+    var TEMP_SHIFT = { cool: -6, neutral: 0, warm: 6 };
+    var LAYER_DELTA = { "1": 0, "2": 0.018, "3": 0.036 };
+    var SIDEBAR_SURFACE_TOKENS = /* @__PURE__ */ new Set([
+      "--dsw-specific-sidebar-fill",
+      "--dsw-specific-sidebar-tint",
+      "--dsw-specific-sidebar-nav-item-hover",
+      "--dsw-specific-sidebar-nav-item-active",
+      "--dsw-specific-sidebar-nav-item-active-accent",
+      "--dsw-specific-sidebar-glass-fill",
+      "--dsw-specific-sidebar-glass-hover"
+    ]);
     function isDefaultTheme(theme) {
-      return theme !== null && typeof theme === "object" && theme.palette === "paper" && theme.accent === "coral" && theme.contrast === "standard";
+      return theme !== null && typeof theme === "object" && theme.palette === "paper" && theme.accent === "coral" && theme.contrast === "standard" && /* 缺省（旧调用方只传三项）按默认值算，保持 identity 快路径可达 */
+      (theme.temp === void 0 || theme.temp === "neutral") && (theme.layered === void 0 || theme.layered === "1");
     }
     __name(isDefaultTheme, "isDefaultTheme");
     function buildNativeLayer() {
@@ -3156,7 +4045,7 @@ window.__ModuleLoader__.load({
       if (lch === null) return hex;
       if (SEMANTIC_TOKENS.has(name)) return hex;
       const palette = PALETTES[theme.palette] || PALETTES.paper;
-      const accent = theme.accent === "native" ? NATIVE_ACCENT : ACCENTS[theme.accent] || ACCENTS.coral;
+      const accent = resolveAccent(theme);
       let L = lch.L;
       let C = lch.C;
       let h = lch.h;
@@ -3171,6 +4060,12 @@ window.__ModuleLoader__.load({
           h = lch.h - BASE_HUE + palette.hue;
           C = lch.C * palette.chroma;
         }
+        const shift = TEMP_SHIFT[theme.temp];
+        if (typeof shift === "number" && shift !== 0) h = h + shift;
+      }
+      const layerDelta = LAYER_DELTA[theme.layered];
+      if (typeof layerDelta === "number" && layerDelta > 0 && SIDEBAR_SURFACE_TOKENS.has(name)) {
+        L = awayFrom(L, bgL)(layerDelta);
       }
       if (theme.contrast === "enhanced") {
         if (CONTRAST_TEXT_TOKENS.has(name)) L = awayFrom(L, bgL)(0.05);
@@ -3179,13 +4074,33 @@ window.__ModuleLoader__.load({
       return fromOklch({ L, C, h }, lch.a);
     }
     __name(transformToken, "transformToken");
+    function resolveAccent(theme) {
+      if (theme.accent === "native") return NATIVE_ACCENT;
+      if (theme.accent === "custom") {
+        const lch = toOklch(theme.accentCustom || "");
+        if (lch === null) return ACCENTS.coral;
+        const base = toOklch(CORAL_REF);
+        const ratio = base !== null && base.C > 1e-4 ? lch.C / base.C : 1;
+        return {
+          h: lch.h,
+          chroma: Math.min(1.35, Math.max(0.75, ratio)),
+          dL: Math.max(-0.06, Math.min(0.06, lch.L - (base === null ? lch.L : base.L)))
+        };
+      }
+      return ACCENTS[theme.accent] || ACCENTS.coral;
+    }
+    __name(resolveAccent, "resolveAccent");
     function buildTokenLayer(theme) {
       const settings = {
         palette: theme && typeof theme.palette === "string" ? theme.palette : DEFAULT_APPEARANCE_THEME.palette,
         accent: theme && typeof theme.accent === "string" ? theme.accent : DEFAULT_APPEARANCE_THEME.accent,
-        contrast: theme && typeof theme.contrast === "string" ? theme.contrast : DEFAULT_APPEARANCE_THEME.contrast
+        accentCustom: theme && typeof theme.accentCustom === "string" ? theme.accentCustom : "",
+        contrast: theme && typeof theme.contrast === "string" ? theme.contrast : DEFAULT_APPEARANCE_THEME.contrast,
+        temp: theme && typeof theme.temp === "string" ? theme.temp : DEFAULT_APPEARANCE_THEME.temp,
+        layered: theme && typeof theme.layered === "string" ? theme.layered : DEFAULT_APPEARANCE_THEME.layered
       };
       if (settings.palette === "native") return buildNativeLayer();
+      if (settings.accent === "custom" && settings.accentCustom === "") settings.accent = "coral";
       if (isDefaultTheme(settings)) return TOKENS;
       const bgLight = toOklch(TOKENS["--dsw-alias-bg-base"].light);
       const bgDark = toOklch(TOKENS["--dsw-alias-bg-base"].dark);
@@ -3210,13 +4125,16 @@ window.__ModuleLoader__.load({
       let strict = true;
       const apply = /* @__PURE__ */ __name(() => {
         const values = store.getSnapshot().values;
-        const key = values.palette + "|" + values.accent + "|" + values.contrast;
+        const key = [values.palette, values.accent, values.accentCustom, values.contrast, values.temp, values.layered].join("|");
         if (key === lastKey) return;
         lastKey = key;
         const layer = buildTokenLayer({
           palette: values.palette,
           accent: values.accent,
-          contrast: values.contrast
+          accentCustom: values.accentCustom,
+          contrast: values.contrast,
+          temp: values.temp,
+          layered: values.layered
         });
         const count = Object.keys(layer).length;
         let next = null;
@@ -3290,6 +4208,50 @@ window.__ModuleLoader__.load({
         sizeCodeLabel: "\u4EE3\u7801\u5B57\u53F7",
         sizeDefault: "\u8DDF\u968F\u5BBF\u4E3B\uFF08{px}px\uFF09",
         sizeValue: "{px}px",
+        typePresetTitle: "\u9605\u8BFB\u9884\u8BBE",
+        typePresetDesc: "\u4E00\u6B21\u8C03\u597D\u6B63\u6587\u5B57\u53F7\u3001\u884C\u8DDD\u4E0E\u5217\u5BBD\u3002\u5B57\u4F53\u4E0E\u4FE1\u606F\u5BC6\u5EA6\u4E0D\u53D7\u5F71\u54CD\uFF0C\u53EF\u968F\u65F6\u5728\u4E0B\u9762\u5FAE\u8C03\u3002",
+        typePresetStandard: "\u6807\u51C6",
+        typePresetStandardSpec: "\u8DDF\u968F\u5BBF\u4E3B \xB7 14px",
+        typePresetStandardSub: "\u5B8C\u5168\u8DDF\u968F\u5BBF\u4E3B\uFF0C\u4E0D\u505A\u4EFB\u4F55\u8986\u76D6",
+        typePresetComfort: "\u8212\u9002\u9605\u8BFB",
+        typePresetComfortSpec: "15px \xB7 \u884C\u9AD8 1.7 \xB7 \u7A84 760",
+        typePresetComfortSub: "\u66F4\u677E\u7684\u884C\u8DDD\uFF0C\u957F\u6587\u7A84\u5217\u66F4\u597D\u8BFB",
+        typePresetCompact: "\u7D27\u51D1",
+        typePresetCompactSpec: "13px \xB7 \u884C\u9AD8 1.45 \xB7 \u5BBD 920",
+        typePresetCompactSub: "\u5C0F\u5B57\u53F7\u5BBD\u5217\uFF0C\u4FE1\u606F\u5BC6\u5EA6\u4F18\u5148",
+        typePresetLarge: "\u5927\u5B57\u53F7",
+        typePresetLargeSpec: "17px \xB7 \u884C\u9AD8 1.7 \xB7 \u5BBD 920",
+        typePresetLargeSub: "\u5927\u5B57\u53F7\u5BBD\u5217\uFF0C\u6295\u5C4F\u4E5F\u6E05\u695A",
+        typePresetDefaultTag: "\u9ED8\u8BA4",
+        typeStateTitle: "\u5F53\u524D",
+        typeStateSize: "\u5B57\u53F7",
+        typeStateLineHeight: "\u884C\u9AD8",
+        typeStateWidth: "\u5217\u5BBD",
+        typeStateFont: "\u5B57\u4F53",
+        typeStateFontHost: "\u8DDF\u968F\u5BBF\u4E3B",
+        typeStateFontCustom: "\u81EA\u5B9A\u4E49",
+        typeCustom: "\u81EA\u5B9A\u4E49",
+        typeCustomHint: "\u5F53\u524D\u7EC4\u5408\u4E0D\u5728\u9884\u8BBE\u5185",
+        typeTuned: "\u5DF2\u5FAE\u8C03",
+        typeAdvanced: "\u9AD8\u7EA7\u5FAE\u8C03",
+        typeAdvancedDesc: "\u5B57\u4F53 \xB7 \u5B57\u53F7 \xB7 \u5217\u5BBD \xB7 \u884C\u8DDD \xB7 \u4FE1\u606F\u5BC6\u5EA6",
+        typeLiveLabel: "\u5F53\u524D\u6548\u679C",
+        typeLiveText: "\u6211\u4EEC\u56DE\u5230\u521A\u624D\u90A3\u4E2A\u95EE\u9898\uFF1A\u4E3A\u4EC0\u4E48\u4E0A\u4E0B\u6587\u7A97\u53E3\u4F1A\u8D8A\u7528\u8D8A\u8D35\uFF1F\u6BCF\u4E00\u8F6E\u90FD\u8981\u91CD\u8BFB\u6574\u6BB5\u5386\u53F2\u3002\n\u4E0A\u4E0B\u6587\u8D8A\u8D35\uFF0C\u8D8A\u8BE5\u628A\u300C\u8BE5\u8BB0\u4F4F\u7684\u300D\u538B\u6210\u7ED3\u6784\u5316\u7684\u4E1C\u897F\u2014\u2014\u6BD4\u5982\u4E00\u4EFD\u53EF\u590D\u7528\u7684\u6700\u5C0F\u5DE5\u4F5C\u96C6\u3002",
+        typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
+        lineHeightLabel: "\u884C\u8DDD",
+        lineHeightCompact: "\u7D27\u51D1",
+        lineHeightStandard: "\u6807\u51C6",
+        lineHeightRelaxed: "\u8212\u5C55",
+        widthSegAuto: "\u9002\u5E94",
+        widthSegNarrow: "760",
+        widthSegWide: "920",
+        fontFollow: "\u8DDF\u968F\u5BBF\u4E3B\uFF08\u9ED8\u8BA4\uFF09",
+        fontCustom: "\u81EA\u5B9A\u4E49\u2026",
+        fontCustomPlaceholder: '\u5B57\u4F53\u540D\uFF0C\u5982 "Inter, -apple-system, sans-serif"',
+        fontCustomHint: "\u56DE\u8F66\u4FDD\u5B58\uFF1B\u7559\u7A7A\u56DE\u5230\u8DDF\u968F\u5BBF\u4E3B\u3002",
+        sizeFollow: "\u8DDF\u968F\u5BBF\u4E3B",
+        sizeStepDown: "\u8C03\u5C0F",
+        sizeStepUp: "\u8C03\u5927",
         reset: "\u6062\u590D\u9ED8\u8BA4",
         previewTitle: "\u9884\u89C8",
         previewText: "\u6B63\u6587\u793A\u4F8B \xB7 The quick brown fox jumps over 0123456789",
@@ -3302,29 +4264,65 @@ window.__ModuleLoader__.load({
         navInterface: "\u754C\u9762",
         navData: "\u6570\u636E",
         sectionColorTitle: "\u914D\u8272",
-        sectionColorDesc: "\u6362\u6389\u9ED8\u8BA4\u7684\u6696\u7C73\u7EB8\u611F\uFF1A\u8C03\u8272\u677F\u53EA\u6539\u8868\u9762\u4E0E\u4E2D\u6027\u6587\u5B57\uFF0C\u8BED\u4E49\u8272\uFF08\u9519\u8BEF/\u6210\u529F/\u8B66\u544A\uFF09\u4E0D\u52A8\u3002",
-        sectionTypeTitle: "\u6392\u7248",
-        sectionTypeDesc: "\u5B57\u4F53\u3001\u5B57\u53F7\u3001\u6B63\u6587\u5217\u5BBD\u4E0E\u4FE1\u606F\u5BC6\u5EA6\u3002",
+        sectionColorDesc: "\u53EA\u6539\u8868\u9762\u4E0E\u4E2D\u6027\u6587\u5B57\uFF0C\u8BED\u4E49\u8272\uFF08\u9519\u8BEF / \u6210\u529F / \u8B66\u544A\uFF09\u4FDD\u6301\u4E0D\u52A8\uFF1B\u660E\u6697\u7531 DSH \u7EDF\u4E00\u51B3\u5B9A\u3002",
+        sectionTypeTitle: "\u6392\u7248\u98CE\u683C",
+        sectionTypeDesc: "\u5148\u9009\u4E00\u5957\u9605\u8BFB\u9884\u8BBE\uFF0C\u7EC6\u8282\u6536\u8FDB\u4E0B\u65B9\u300C\u9AD8\u7EA7\u5FAE\u8C03\u300D\u3002",
         sectionInterfaceTitle: "\u754C\u9762",
-        sectionInterfaceDesc: "\u4FA7\u680F\u6807\u5FD7\u4E0E\u51E0\u4E2A\u7ED3\u6784\u5F00\u5173\uFF1B\u6539\u52A8\u5373\u65F6\u751F\u6548\u3002",
+        sectionInterfaceDesc: "\u4FA7\u680F\u6807\u8BC6\u3001\u5706\u89D2\u3001\u52A8\u6548\u4E0E\u7EC6\u8282\u5F00\u5173\u3002",
         sectionDataTitle: "\u6570\u636E",
-        sectionDataDesc: "\u5907\u4EFD\u6216\u8FC1\u79FB\u672C\u673A\u7684\u5168\u90E8\u5916\u89C2\u8BBE\u7F6E\u3002",
+        sectionDataDesc: "\u5907\u4EFD\u3001\u8FC1\u79FB\u5916\u89C2\u914D\u7F6E\uFF1B\u5371\u9669\u64CD\u4F5C\u5355\u72EC\u5F52\u533A\u3002",
         previewTitleLive: "\u5B9E\u65F6\u9884\u89C8",
         previewSubtitle: "\u4E0B\u9762\u7684\u6837\u5F20\u4F1A\u968F\u8BBE\u7F6E\u7ACB\u5373\u53D8\u5316",
+        previewCollapse: "\u6536\u8D77\u9884\u89C8",
+        previewExpand: "\u5C55\u5F00\u9884\u89C8",
         previewSidebar: "\u65B0\u4F1A\u8BDD",
         previewUser: "\u628A\u8FD9\u4E2A\u9875\u9762\u6362\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7D27\u51D1\u4E00\u70B9",
         previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u5E94\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u84DD\u5F3A\u8C03\u3001\u7D27\u51D1\u5BC6\u5EA6\u3002",
         modifiedCount: "\u5DF2\u6539 {count} \u9879",
+        unchanged: "\u672A\u6539\u52A8",
+        followThemeNote: "\u660E\u6697\u8DDF\u968F DSH \u5916\u89C2",
+        dataBlockTitle: "\u5907\u4EFD\u4E0E\u8FC1\u79FB",
+        resetAllLabel: "\u6062\u590D\u5168\u90E8\u9ED8\u8BA4",
+        resetAllHint: "\u628A\u672C\u9875\u6240\u6709\u5916\u89C2\u8BBE\u7F6E\uFF08\u542B\u81EA\u5B9A\u4E49\u6807\u5FD7\uFF09\u4E00\u6B21\u6027\u6E05\u7A7A\uFF0C\u56DE\u5230\u63D2\u4EF6\u521A\u5B89\u88C5\u65F6\u7684\u6837\u5B50\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002",
+        resetAllConfirm: "\u518D\u70B9\u4E00\u6B21\u786E\u8BA4",
+        resetAllDone: "\u5DF2\u6062\u590D\u5168\u90E8\u9ED8\u8BA4",
+        tsLabel: "\u663E\u793A\u65F6\u95F4\u6233",
+        tsHint: "\u6BCF\u6761\u6D88\u606F\u65C1\u5E38\u663E\u53D1\u9001\u65F6\u95F4\uFF08\u9ED8\u8BA4\u60AC\u505C\u624D\u663E\uFF09\u3002",
+        digestLabel: "\u8FC7\u7A0B\u6458\u8981\u5E38\u663E",
+        digestHint: "\u6298\u53E0\u7684\u300C\u601D\u8003 / \u5DE5\u5177\u300D\u6458\u8981\u6807\u9898\u884C\u9ED8\u8BA4\u5C55\u5F00\u53EF\u89C1\u3002",
         sectionReset: "\u672C\u533A\u6062\u590D\u9ED8\u8BA4",
         paletteLabel: "\u9875\u9762\u8272\u5F69",
         paletteDesc: "\u4EE5\u540C\u4E00\u5957 token \u4E3A\u57FA\u51C6\u5728 OKLCH \u7A7A\u95F4\u6D3E\u751F\uFF0C\u6D45\u6DF1\u53CC\u6A21\u5F0F\u81EA\u52A8\u540C\u6B65\uFF1B\u5BF9\u6BD4\u5EA6\u5728\u6D4B\u8BD5\u91CC\u9010\u5957\u65AD\u8A00\u3002",
         paletteNative: "\u539F\u751F",
         accentLabel: "\u5F3A\u8C03\u8272",
         accentDesc: "\u53EA\u9A71\u52A8\u9009\u4E2D\u6001\u3001\u94FE\u63A5\u3001\u53D1\u9001\u6309\u94AE\u4E0E\u72B6\u6001\u70B9\uFF0C\u4E0D\u52A8\u8868\u9762\u8272\u3002",
+        accentCustomLabel: "\u81EA\u5B9A\u4E49\u5F3A\u8C03\u8272",
+        accentCustomHint: "\u5728\u53F3\u4FA7\u586B\u5165\u5341\u516D\u8FDB\u5236\u8272\u503C\u5373\u81EA\u52A8\u5207\u5230\u300C\u81EA\u5B9A\u4E49\u300D\u3002",
+        accentCustomDisabledHint: "\u539F\u751F\u6A21\u5F0F\u4E0B\u4E0D\u8986\u76D6\u5BBF\u4E3B\u5F3A\u8C03\u8272\uFF0C\u6B64\u63A7\u4EF6\u6682\u4E0D\u53EF\u7528\u3002",
+        accentCustomPick: "\u53D6\u8272",
+        accentCustomPlaceholder: "\u81EA\u52A8",
+        accentCustomInvalid: "\u53EA\u63A5\u53D7 #RGB \u6216 #RRGGBB \u5F62\u5F0F\uFF0C\u672A\u5199\u5165\u8BBE\u7F6E\u3002",
+        tempLabel: "\u80CC\u666F\u8272\u6E29",
+        tempHint: "\u628A\u4E2D\u6027\u8868\u9762\u6574\u4F53\u5411\u6696\u6216\u5411\u51B7\u5FAE\u8C03\uFF1B\u4E2D\u6027\u6863\u5373\u539F\u751F\u7070\u3002",
+        tempCool: "\u51B7",
+        tempWarm: "\u6696",
+        tempCoolLevel: "\u504F\u51B7",
+        tempNeutralLevel: "\u4E2D\u6027",
+        tempWarmLevel: "\u504F\u6696",
         contrastLabel: "\u5BF9\u6BD4\u5EA6",
         contrastStandard: "\u6807\u51C6\uFF08AA\uFF09",
         contrastEnhanced: "\u589E\u5F3A",
         contrastHint: "\u589E\u5F3A\u6863\u628A\u6B63\u6587\u4E0E\u63CF\u8FB9\u7684\u660E\u5EA6\u518D\u63A8\u5F00\u7EA6 5%\uFF0C\u9002\u5408\u5F3A\u5149\u6216\u4F4E\u89C6\u529B\u573A\u666F\u3002",
+        layeredLabel: "\u4FA7\u680F\u5C42\u6B21",
+        layeredHint: "\u4FA7\u680F\u76F8\u5BF9\u4E3B\u533A\u7684\u6DF1\u6D45\u5206\u5C42\uFF1B1 = \u5355\u5C42\u5E73\u9762\uFF0C3 = \u5C42\u6B21\u6700\u5206\u660E\u3002",
+        layeredLevel1: "\u5355\u5C42",
+        layeredLevel2: "\u5FAE\u5C42",
+        layeredLevel3: "\u5206\u660E",
+        railLabel: "\u56FE\u6807\u8F68\u5BBD\u5EA6",
+        railHint: "\u5DE6\u4FA7\u56FE\u6807\u680F\u5C55\u5F00\u65F6\u7684\u5BBD\u5EA6\uFF1B\u6807\u51C6\u6863\u4E0E\u5BBF\u4E3B\u539F\u751F\u4E00\u81F4\u3002",
+        railCompact: "\u7D27\u51D1",
+        railStandard: "\u6807\u51C6",
+        railWide: "\u5BBD\u677E",
         nativeLimitedHint: "\u539F\u751F\u6A21\u5F0F\u5173\u95ED\u672C\u63D2\u4EF6\u914D\u8272\u5C42\uFF1A\u5F3A\u8C03\u8272\u4E0E\u5BF9\u6BD4\u5EA6\u589E\u5F3A\u4E0D\u518D\u751F\u6548\uFF0C\u5916\u89C2\u5B8C\u5168\u8DDF\u968F\u5BBF\u4E3B\u3002",
         densityLabel: "\u4FE1\u606F\u5BC6\u5EA6",
         densityComfortable: "\u8212\u5C55",
@@ -3388,6 +4386,50 @@ window.__ModuleLoader__.load({
         sizeCodeLabel: "Code size",
         sizeDefault: "Host default ({px}px)",
         sizeValue: "{px}px",
+        typePresetTitle: "Reading presets",
+        typePresetDesc: "Set the text size, line spacing and transcript width in one go. Fonts and density stay adjustable below.",
+        typePresetStandard: "Standard",
+        typePresetStandardSpec: "Host default \xB7 14px",
+        typePresetStandardSub: "Follows the host exactly, no overrides",
+        typePresetComfort: "Comfortable",
+        typePresetComfortSpec: "15px \xB7 1.7 line \xB7 narrow 760",
+        typePresetComfortSub: "Looser lines, easier on long narrow reads",
+        typePresetCompact: "Compact",
+        typePresetCompactSpec: "13px \xB7 1.45 line \xB7 wide 920",
+        typePresetCompactSub: "Smaller type, wider column, more per screen",
+        typePresetLarge: "Large type",
+        typePresetLargeSpec: "17px \xB7 1.7 line \xB7 wide 920",
+        typePresetLargeSub: "Bigger type and column, clear when projected",
+        typePresetDefaultTag: "Default",
+        typeStateTitle: "Current",
+        typeStateSize: "Size",
+        typeStateLineHeight: "Line",
+        typeStateWidth: "Width",
+        typeStateFont: "Font",
+        typeStateFontHost: "Host",
+        typeStateFontCustom: "Custom",
+        typeCustom: "Custom",
+        typeCustomHint: "This combination is not a preset",
+        typeTuned: "Tuned",
+        typeAdvanced: "Fine-tune",
+        typeAdvancedDesc: "Fonts \xB7 sizes \xB7 width \xB7 line spacing \xB7 density",
+        typeLiveLabel: "Live preview",
+        typeLiveText: "Back to the question: why does the context window get more expensive every turn? Because every turn re-reads the whole history.\nThe pricier it gets, the more you should compress what must be remembered into something structured \u2014 like a reusable minimal working set.",
+        typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
+        lineHeightLabel: "Line spacing",
+        lineHeightCompact: "Tight",
+        lineHeightStandard: "Standard",
+        lineHeightRelaxed: "Airy",
+        widthSegAuto: "Fit",
+        widthSegNarrow: "760",
+        widthSegWide: "920",
+        fontFollow: "Follow host (default)",
+        fontCustom: "Custom\u2026",
+        fontCustomPlaceholder: 'Family stack, e.g. "Inter, -apple-system, sans-serif"',
+        fontCustomHint: "Press enter to save; leave empty to follow the host.",
+        sizeFollow: "Follow host",
+        sizeStepDown: "Smaller",
+        sizeStepUp: "Larger",
         reset: "Reset",
         previewTitle: "Preview",
         previewText: "Body sample \xB7 The quick brown fox jumps over 0123456789",
@@ -3400,29 +4442,65 @@ window.__ModuleLoader__.load({
         navInterface: "Interface",
         navData: "Data",
         sectionColorTitle: "Color",
-        sectionColorDesc: "Replace the default warm paper: palettes only shift surfaces and neutral text \u2014 semantic colors (error/success/warning) stay intact.",
+        sectionColorDesc: "Surfaces and neutral text only; semantic colors (error / success / warning) stay put. Light and dark are decided by DSH.",
         sectionTypeTitle: "Typography",
-        sectionTypeDesc: "Fonts, sizes, transcript width, and information density.",
+        sectionTypeDesc: "Pick a reading preset first; details live in Fine-tune below.",
         sectionInterfaceTitle: "Interface",
-        sectionInterfaceDesc: "Sidebar mark and a few structural switches; changes apply immediately.",
+        sectionInterfaceDesc: "Sidebar mark, corner radius, motion and detail switches.",
         sectionDataTitle: "Data",
-        sectionDataDesc: "Back up or migrate all appearance settings on this device.",
+        sectionDataDesc: "Back up and migrate appearance config; destructive actions live apart.",
         previewTitleLive: "Live preview",
         previewSubtitle: "The sample below follows every change immediately",
+        previewCollapse: "Hide preview",
+        previewExpand: "Show preview",
         previewSidebar: "New session",
         previewAssistant: "Applied: slate surfaces, indigo accent, compact density.",
         previewUser: "Switch this page to slate and tighten the density",
         modifiedCount: "{count} changed",
+        unchanged: "Unchanged",
+        followThemeNote: "Light and dark follow DSH",
+        dataBlockTitle: "Backup & migrate",
+        resetAllLabel: "Reset everything",
+        resetAllHint: "Clears every appearance setting on this page (including a custom mark) back to a fresh install. This cannot be undone.",
+        resetAllConfirm: "Click again to confirm",
+        resetAllDone: "All settings reset",
+        tsLabel: "Show timestamps",
+        tsHint: "Always show the send time beside each message (hover-only by default).",
+        digestLabel: "Keep process summary visible",
+        digestHint: "The collapsed \u201Cthinking / tool\u201D summary line stays visible by default.",
         sectionReset: "Reset section",
         paletteLabel: "Page color",
         paletteDesc: "Derived in OKLCH from one verified token set, light and dark stay in sync; contrast is asserted per palette in tests.",
         paletteNative: "Native",
         accentLabel: "Accent",
         accentDesc: "Drives selected states, links, send button and status dots only.",
+        accentCustomLabel: "Custom accent",
+        accentCustomHint: "Type a hex color on the right to switch to Custom automatically.",
+        accentCustomDisabledHint: "Native mode does not override the host accent, so this control is unavailable.",
+        accentCustomPick: "Pick",
+        accentCustomPlaceholder: "Auto",
+        accentCustomInvalid: "Only #RGB or #RRGGBB is accepted; nothing was saved.",
+        tempLabel: "Surface temperature",
+        tempHint: "Shifts every neutral surface slightly warmer or cooler; Neutral is the native gray.",
+        tempCool: "Cool",
+        tempWarm: "Warm",
+        tempCoolLevel: "Cool",
+        tempNeutralLevel: "Neutral",
+        tempWarmLevel: "Warm",
         contrastLabel: "Contrast",
         contrastStandard: "Standard (AA)",
         contrastEnhanced: "Enhanced",
         contrastHint: "Enhanced pushes text and hairline lightness about 5% further apart \u2014 useful in bright light or low vision.",
+        layeredLabel: "Sidebar depth",
+        layeredHint: "How far the sidebar sits below the main area; 1 = flat, 3 = most distinct.",
+        layeredLevel1: "Flat",
+        layeredLevel2: "Subtle",
+        layeredLevel3: "Distinct",
+        railLabel: "Icon rail width",
+        railHint: "Width of the expanded left icon rail; Standard matches the host original.",
+        railCompact: "Compact",
+        railStandard: "Standard",
+        railWide: "Wide",
         nativeLimitedHint: "Native mode turns the plugin palette layer off: accent and contrast boost are ignored and the look follows the host exactly.",
         densityLabel: "Density",
         densityComfortable: "Comfortable",
@@ -3605,11 +4683,16 @@ window.__ModuleLoader__.load({
       [LOGO_ERRORS.large]: "logoErrorLarge"
     };
     var SECTIONS = [
-      { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", preview: true, fields: ["palette", "accent", "contrast"] },
-      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: true, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "density"] },
-      { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", preview: true, fields: ["logo", "radius", "motion", "flyoutDots", "grabber"] },
-      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: false, fields: [] }
+      { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", preview: true, fields: ["palette", "accent", "accentCustom", "temp", "layered", "contrast"] },
+      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: false, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "lineHeight", "density"] },
+      { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", preview: true, fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"] },
+      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: false, fields: ["ts", "digest"] }
     ];
+    var TEMP_COPY_KEYS = { cool: "tempCoolLevel", neutral: "tempNeutralLevel", warm: "tempWarmLevel" };
+    function tempKey(id) {
+      return TEMP_COPY_KEYS[id] || TEMP_COPY_KEYS.neutral;
+    }
+    __name(tempKey, "tempKey");
     var NATIVE_SWATCH = {
       light: { bg: "#F4F4F3", card: "#FFFFFF", ink: "#1B1B1B", dim: "#6B6B6B", accent: "#4D6BFE" },
       dark: { bg: "#17181A", card: "#232426", ink: "#F2F2F2", dim: "#A0A0A0", accent: "#6E8BFF" }
@@ -3695,35 +4778,48 @@ window.__ModuleLoader__.load({
         }, ...(NAV_ICONS[id] || []).map((d, index) => h("path", { key: index, d })));
       }
       __name(NavIcon, "NavIcon");
-      function FontRow({ field, labelKey, listId }) {
+      const PRESET_COPY = {
+        standard: { label: "typePresetStandard", spec: "typePresetStandardSpec", sub: "typePresetStandardSub" },
+        comfort: { label: "typePresetComfort", spec: "typePresetComfortSpec", sub: "typePresetComfortSub" },
+        compact: { label: "typePresetCompact", spec: "typePresetCompactSpec", sub: "typePresetCompactSub" },
+        large: { label: "typePresetLarge", spec: "typePresetLargeSpec", sub: "typePresetLargeSub" }
+      };
+      function FontSelect({ field, presets }) {
         const snapshot = useAppearanceSnapshot();
-        const stored = snapshot.values[field];
+        const value = snapshot.values[field];
+        const known = presets.some((preset) => preset.value === value);
+        const custom = value !== "" && !known;
         const [draft, setDraft] = React2.useState(null);
-        const shown = draft === null ? stored : draft;
+        const shown = draft === null ? custom ? value : "" : draft;
         return h(
           "div",
-          { className: "cx-settings-field" },
+          { className: "cx-settings-font" + (custom ? " is-custom" : "") },
           h(
-            "div",
-            { className: "cx-settings-field-head" },
-            h("span", { className: "cx-settings-label" }, t(labelKey)),
-            h("button", {
-              type: "button",
-              className: "cx-settings-btn cx-settings-btn-ghost",
-              disabled: stored === "",
-              onClick: /* @__PURE__ */ __name(() => {
+            "select",
+            {
+              className: "cx-settings-select",
+              value: custom ? "__custom" : "",
+              "aria-label": t(field === "textFont" ? "textFontLabel" : "codeFontLabel"),
+              onChange: /* @__PURE__ */ __name((event) => {
+                const next = event.currentTarget.value;
+                if (next === "__custom") {
+                  setDraft(value);
+                  return;
+                }
                 setDraft(null);
-                store.update({ [field]: "" });
-              }, "onClick")
-            }, t("reset"))
+                store.update({ [field]: next });
+              }, "onChange")
+            },
+            h("option", { value: "" }, t("fontFollow")),
+            ...presets.map((preset) => h("option", { key: preset.value, value: preset.value }, localeKey() === "en" ? preset.en : preset.label)),
+            h("option", { value: "__custom" }, t("fontCustom"))
           ),
-          h("input", {
+          custom ? h("input", {
             className: "cx-settings-input",
             type: "text",
-            list: listId,
             spellCheck: false,
             autoComplete: "off",
-            placeholder: t("fontPlaceholder"),
+            placeholder: t("fontCustomPlaceholder"),
             value: shown,
             onChange: /* @__PURE__ */ __name((event) => {
               const raw = event.currentTarget.value;
@@ -3731,52 +4827,262 @@ window.__ModuleLoader__.load({
               store.update({ [field]: raw });
             }, "onChange"),
             onBlur: /* @__PURE__ */ __name(() => setDraft(null), "onBlur"),
-            "aria-label": t(labelKey)
-          })
+            "aria-label": t(field === "textFont" ? "textFontLabel" : "codeFontLabel") + " " + t("fontCustom")
+          }) : null
         );
       }
-      __name(FontRow, "FontRow");
-      function SizeRow({ role, field, labelKey }) {
+      __name(FontSelect, "FontSelect");
+      function SizeControl({ role, field }) {
         const snapshot = useAppearanceSnapshot();
         const spec = SIZE_SPECS[role];
         const value = snapshot.values[field];
-        const sliderValue = value === null ? spec.fallback : value;
+        const follow = value === null;
+        const current = follow ? spec.fallback : value;
+        const set = /* @__PURE__ */ __name((next) => store.update({ [field]: normalizeSize(next, role) }), "set");
+        const step = /* @__PURE__ */ __name((delta) => set(follow ? spec.fallback + delta : current + delta), "step");
         return h(
           "div",
-          { className: "cx-settings-field" },
+          { className: "cx-settings-stepper" + (follow ? " is-follow" : "") },
+          h("button", {
+            type: "button",
+            className: "cx-settings-stepper-btn",
+            "aria-label": t("sizeStepDown"),
+            disabled: current <= spec.min,
+            onClick: /* @__PURE__ */ __name(() => step(-1), "onClick")
+          }, "\u2212"),
           h(
-            "div",
-            { className: "cx-settings-field-head" },
-            h("span", { className: "cx-settings-label" }, t(labelKey)),
-            h("button", {
-              type: "button",
-              className: "cx-settings-btn cx-settings-btn-ghost",
-              disabled: value === null,
-              onClick: /* @__PURE__ */ __name(() => store.update({ [field]: null }), "onClick")
-            }, t("reset"))
+            "span",
+            { className: "cx-settings-stepper-value", "aria-live": "polite" },
+            follow ? t("sizeDefault", { px: spec.fallback }) : t("sizeValue", { px: current })
           ),
-          h(
-            "div",
-            { className: "cx-settings-range" },
-            h("input", {
-              type: "range",
-              min: spec.min,
-              max: spec.max,
-              step: 1,
-              value: sliderValue,
-              onChange: /* @__PURE__ */ __name((event) => store.update({ [field]: normalizeSize(Number(event.currentTarget.value), role) }), "onChange"),
-              "aria-label": t(labelKey),
-              "aria-valuetext": value === null ? t("sizeDefault", { px: spec.fallback }) : t("sizeValue", { px: value })
-            }),
-            h(
-              "span",
-              { className: "cx-settings-value" },
-              value === null ? t("sizeDefault", { px: spec.fallback }) : t("sizeValue", { px: value })
-            )
-          )
+          h("button", {
+            type: "button",
+            className: "cx-settings-stepper-btn",
+            "aria-label": t("sizeStepUp"),
+            disabled: current >= spec.max,
+            onClick: /* @__PURE__ */ __name(() => step(1), "onClick")
+          }, "+")
         );
       }
-      __name(SizeRow, "SizeRow");
+      __name(SizeControl, "SizeControl");
+      function lineHeightText(id) {
+        return id === "compact" ? t("lineHeightCompact") : id === "relaxed" ? t("lineHeightRelaxed") : t("lineHeightStandard");
+      }
+      __name(lineHeightText, "lineHeightText");
+      function widthText(id) {
+        return id === "narrow" ? t("widthSegNarrow") : id === "wide" ? t("widthSegWide") : t("widthSegAuto");
+      }
+      __name(widthText, "widthText");
+      function PresetBars({ preset }) {
+        const size = preset.textSize ?? SIZE_SPECS.text.fallback;
+        const lh = LINE_HEIGHT_SPECS[preset.lineHeight] ?? 1.55;
+        const barH = Math.max(3, Math.round(size * 0.24));
+        const gap = Math.max(2, Math.round(size * (lh - 1) * 0.75));
+        const widths = [0.94, 1, 0.7, 0.86];
+        return h(
+          "span",
+          { className: "cx-settings-tile-bars", "aria-hidden": true, style: { gap: gap + "px" } },
+          ...widths.map((w, i) => h("i", { key: i, style: { height: barH + "px", width: w * 100 + "%" } }))
+        );
+      }
+      __name(PresetBars, "PresetBars");
+      function TypographyPanel() {
+        const snapshot = useAppearanceSnapshot();
+        const values = snapshot.values;
+        const presetId = matchTypographyPreset(values);
+        const [advOpen, setAdvOpen] = React2.useState(false);
+        const openAdv = /* @__PURE__ */ __name(() => setAdvOpen(true), "openAdv");
+        const tiles = TYPOGRAPHY_PRESETS.map((preset) => {
+          const on = preset.id === presetId;
+          const copy = PRESET_COPY[preset.id] ?? PRESET_COPY.standard;
+          return h(
+            "button",
+            {
+              key: preset.id,
+              type: "button",
+              role: "radio",
+              "aria-checked": on ? "true" : "false",
+              "data-preset": preset.id,
+              className: "cx-settings-tile" + (on ? " is-on" : ""),
+              onClick: /* @__PURE__ */ __name(() => store.update(typographyPresetPatch(preset.id)), "onClick")
+            },
+            h(
+              "span",
+              { className: "cx-settings-tile-text" },
+              h(
+                "span",
+                { className: "cx-settings-tile-name" },
+                t(copy.label),
+                preset.id === "standard" ? h("span", { className: "cx-settings-tile-tag" }, t("typePresetDefaultTag")) : null
+              ),
+              h("span", { className: "cx-settings-tile-spec" }, t(copy.spec)),
+              h("span", { className: "cx-settings-tile-sub" }, t(copy.sub))
+            ),
+            h(PresetBars, { preset })
+          );
+        });
+        const sizeText = values.textSize === null ? t("sizeDefault", { px: SIZE_SPECS.text.fallback }) : t("sizeValue", { px: values.textSize });
+        const fontText = values.textFont === "" && values.codeFont === "" ? t("typeStateFontHost") : t("typeStateFontCustom");
+        const chip = /* @__PURE__ */ __name((key, label, value) => h(
+          "button",
+          {
+            key,
+            type: "button",
+            className: "cx-settings-chip",
+            onClick: openAdv,
+            "aria-label": label + "\uFF1A" + value
+          },
+          h("span", { className: "cx-settings-chip-label" }, label),
+          h("span", { className: "cx-settings-chip-value" }, value)
+        ), "chip");
+        const presetCard = h(
+          "div",
+          { className: "cx-settings-type-presets" },
+          h("div", { className: "cx-settings-tiles", role: "radiogroup", "aria-label": t("typePresetTitle") }, ...tiles),
+          h(
+            "div",
+            { className: "cx-settings-state" },
+            h("span", { className: "cx-settings-state-title" }, t("typeStateTitle")),
+            chip("size", t("typeStateSize"), sizeText),
+            chip("line", t("typeStateLineHeight"), lineHeightText(values.lineHeight)),
+            chip("width", t("typeStateWidth"), widthText(values.width)),
+            chip("font", t("typeStateFont"), fontText),
+            presetId === null ? h("span", { className: "cx-settings-badge", title: t("typeCustomHint") }, t("typeCustom")) : null
+          )
+        );
+        const summary = [sizeText, t("typeStateLineHeight") + " " + lineHeightText(values.lineHeight), widthText(values.width)].join(" \xB7 ");
+        const followBox = /* @__PURE__ */ __name((field) => {
+          const value = values[field];
+          const role = field === "textSize" ? "text" : "code";
+          return h(
+            "label",
+            { className: "cx-settings-follow" },
+            h("input", {
+              type: "checkbox",
+              checked: value === null,
+              onChange: /* @__PURE__ */ __name((event) => store.update({ [field]: event.currentTarget.checked ? null : SIZE_SPECS[role].fallback }), "onChange")
+            }),
+            h("span", null, t("sizeFollow"))
+          );
+        }, "followBox");
+        const cell = /* @__PURE__ */ __name((key, label, control, extra) => h(
+          "div",
+          { key, className: "cx-settings-cell" + (key === "density" ? " is-wide" : "") },
+          h(
+            "div",
+            { className: "cx-settings-cell-head" },
+            h("span", { className: "cx-settings-cell-label" }, label),
+            extra ?? null
+          ),
+          control
+        ), "cell");
+        const seg = /* @__PURE__ */ __name((ariaLabel, current, options2, onChange) => h(
+          "div",
+          { className: "cx-settings-seg is-wide", role: "radiogroup", "aria-label": ariaLabel },
+          ...options2.map((option) => h("button", {
+            key: option.value,
+            type: "button",
+            role: "radio",
+            "aria-checked": option.value === current ? "true" : "false",
+            className: "cx-settings-seg-item" + (option.value === current ? " is-on" : ""),
+            onClick: /* @__PURE__ */ __name(() => onChange(option.value), "onClick")
+          }, option.label))
+        ), "seg");
+        const advancedBody = advOpen ? h(
+          "div",
+          { className: "cx-settings-adv-body", id: "cx-settings-type-advanced" },
+          h(
+            "div",
+            { className: "cx-settings-grid" },
+            cell("textFont", t("textFontLabel"), h(FontSelect, { field: "textFont", presets: FONT_PRESETS.text })),
+            cell("codeFont", t("codeFontLabel"), h(FontSelect, { field: "codeFont", presets: FONT_PRESETS.code })),
+            cell("textSize", t("sizeTextLabel"), h(SizeControl, { role: "text", field: "textSize" }), followBox("textSize")),
+            cell("codeSize", t("sizeCodeLabel"), h(SizeControl, { role: "code", field: "codeSize" }), followBox("codeSize")),
+            cell(
+              "width",
+              t("widthLabel"),
+              seg(t("widthLabel"), values.width, [
+                { value: "auto", label: t("widthSegAuto") },
+                { value: "narrow", label: t("widthSegNarrow") },
+                { value: "wide", label: t("widthSegWide") }
+              ], (next) => store.update({ width: next }))
+            ),
+            cell(
+              "lineHeight",
+              t("lineHeightLabel"),
+              seg(t("lineHeightLabel"), values.lineHeight, [
+                { value: "compact", label: t("lineHeightCompact") },
+                { value: "standard", label: t("lineHeightStandard") },
+                { value: "relaxed", label: t("lineHeightRelaxed") }
+              ], (next) => store.update({ lineHeight: next }))
+            ),
+            cell(
+              "density",
+              t("densityLabel"),
+              seg(t("densityLabel"), values.density, [
+                { value: "comfortable", label: t("densityComfortable") },
+                { value: "compact", label: t("densityCompact") }
+              ], (next) => store.update({ density: next }))
+            )
+          )
+        ) : null;
+        const advancedCard = h(
+          "div",
+          { className: "cx-settings-card cx-settings-adv" + (advOpen ? " is-open" : "") },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cx-settings-adv-head",
+              "aria-expanded": advOpen ? "true" : "false",
+              "aria-controls": "cx-settings-type-advanced",
+              onClick: /* @__PURE__ */ __name(() => setAdvOpen(!advOpen), "onClick")
+            },
+            h(
+              "span",
+              { className: "cx-settings-adv-copy" },
+              h("span", { className: "cx-settings-adv-title" }, t("typeAdvanced")),
+              h("span", { className: "cx-settings-adv-sub" }, summary)
+            ),
+            presetId === null ? h("span", { className: "cx-settings-badge" }, t("typeTuned")) : null,
+            h(
+              "span",
+              { className: "cx-settings-adv-chevron", "aria-hidden": true },
+              h(
+                "svg",
+                { viewBox: "0 0 12 12", width: 12, height: 12, fill: "none", stroke: "currentColor", strokeWidth: 1.5 },
+                h("path", { d: "M3 4.5 6 7.5 9 4.5", strokeLinecap: "round", strokeLinejoin: "round" })
+              )
+            )
+          ),
+          advancedBody
+        );
+        const liveSize = (values.textSize ?? SIZE_SPECS.text.fallback) + "px";
+        const liveCodeSize = (values.codeSize ?? SIZE_SPECS.code.fallback) + "px";
+        const liveLh = LINE_HEIGHT_SPECS[values.lineHeight] ?? 1.55;
+        const liveWidth = WIDTH_SPECS[values.width] ?? null;
+        const liveLines = t("typeLiveText").split("\n");
+        const liveCard = h(
+          "div",
+          { className: "cx-settings-live" },
+          h("div", { className: "cx-settings-live-label" }, t("typeLiveLabel")),
+          h(
+            "div",
+            { className: "cx-settings-live-text", style: {
+              fontFamily: values.textFont || void 0,
+              fontSize: liveSize,
+              lineHeight: liveLh,
+              maxWidth: liveWidth === null ? void 0 : liveWidth + "px",
+              marginInline: liveWidth === null ? void 0 : "auto",
+              transition: "max-width .18s ease"
+            } },
+            ...liveLines.map((line, i) => h(React2.Fragment, { key: i }, line, i < liveLines.length - 1 ? h("br") : null)),
+            h("code", { style: { fontFamily: values.codeFont || void 0, fontSize: liveCodeSize } }, t("typeLiveCode"))
+          )
+        );
+        return h("div", { className: "cx-settings-typography" }, presetCard, advancedCard, liveCard);
+      }
+      __name(TypographyPanel, "TypographyPanel");
       function Segmented({ label, hint, value, options: options2, onChange, wide, disabled }) {
         return h(
           "div",
@@ -3825,6 +5131,20 @@ window.__ModuleLoader__.load({
         );
       }
       __name(Switch, "Switch");
+      function TempControl() {
+        const snapshot = useAppearanceSnapshot();
+        const values = snapshot.values;
+        const disabled = values.palette === "native";
+        return h(Segmented, {
+          label: t("tempLabel"),
+          hint: t("tempHint"),
+          value: values.temp,
+          disabled,
+          onChange: /* @__PURE__ */ __name((next) => store.update({ temp: next }), "onChange"),
+          options: TEMP_IDS.map((id) => ({ value: id, label: t(tempKey(id)) }))
+        });
+      }
+      __name(TempControl, "TempControl");
       function PalettePicker() {
         const snapshot = useAppearanceSnapshot();
         const values = snapshot.values;
@@ -3887,8 +5207,21 @@ window.__ModuleLoader__.load({
                 h("span", { className: "cx-settings-palette-dot", style: { background: swatch[mode].accent } })
               ))
             ),
-            h("span", { className: "cx-settings-palette-label" }, palette.label[localeKey()] || palette.label.zh),
-            h("span", { className: "cx-settings-palette-hint" }, palette.hint[localeKey()] || palette.hint.zh)
+            h(
+              "span",
+              { className: "cx-settings-palette-meta" },
+              h("span", { className: "cx-settings-palette-label" }, palette.label[localeKey()] || palette.label.zh),
+              h("span", { className: "cx-settings-palette-hint" }, palette.hint[localeKey()] || palette.hint.zh)
+            ),
+            h(
+              "span",
+              { className: "cx-settings-palette-check", "aria-hidden": true },
+              h(
+                "svg",
+                { viewBox: "0 0 12 12", width: 10, height: 10, fill: "none", stroke: "currentColor", strokeWidth: 1.8 },
+                h("path", { d: "M2.5 6.2 4.8 8.5 9.5 3.6", strokeLinecap: "round", strokeLinejoin: "round" })
+              )
+            )
           );
         });
         return h(
@@ -3918,9 +5251,38 @@ window.__ModuleLoader__.load({
         const snapshot = useAppearanceSnapshot();
         const values = snapshot.values;
         const disabled = values.palette === "native";
+        const [draft, setDraft] = React2.useState(values.accentCustom || "");
+        const [bad, setBad] = React2.useState(false);
+        React2.useEffect(() => {
+          setDraft(values.accentCustom || "");
+          setBad(false);
+        }, [values.accentCustom]);
+        const commitHex = /* @__PURE__ */ __name((raw) => {
+          const text = typeof raw === "string" ? raw.trim() : "";
+          if (text === "") {
+            setBad(false);
+            if (values.accentCustom !== "") store.update({ accentCustom: "" });
+            return;
+          }
+          const normalized = normalizeHexColor(text);
+          if (normalized === "") {
+            setBad(true);
+            return;
+          }
+          setBad(false);
+          setDraft(normalized);
+          if (normalized !== values.accentCustom) store.update({ accentCustom: normalized, accent: "custom" });
+        }, "commitHex");
         const chips = ACCENT_IDS.map((id) => {
           const accent = ACCENTS[id];
-          const layer = buildTokenLayer({ palette: values.palette === "native" ? "paper" : values.palette, accent: id, contrast: values.contrast });
+          const layer = buildTokenLayer({
+            palette: values.palette === "native" ? "paper" : values.palette,
+            accent: id,
+            accentCustom: values.accentCustom,
+            contrast: values.contrast,
+            temp: values.temp,
+            layered: values.layered
+          });
           const dot = layer["--dsw-alias-state-business-primary"]?.light || "#E8583A";
           return h(
             "button",
@@ -3939,34 +5301,87 @@ window.__ModuleLoader__.load({
         });
         return h(
           "div",
-          { className: "cx-settings-field" },
+          { className: "cx-settings-field" + (disabled ? " is-disabled" : "") },
           h(
             "div",
             { className: "cx-settings-field-head" },
             h("span", { className: "cx-settings-label" }, t("accentLabel")),
             h("span", { className: "cx-settings-hint" }, t("accentDesc"))
           ),
-          h("div", { className: "cx-settings-accents", role: "radiogroup", "aria-label": t("accentLabel") }, ...chips)
+          h(
+            "div",
+            { className: "cx-settings-accents", role: "radiogroup", "aria-label": t("accentLabel") },
+            ...chips,
+            h(
+              "div",
+              { className: "cx-settings-hexwrap" },
+              h("input", {
+                type: "text",
+                className: "cx-settings-hex-text" + (bad ? " is-invalid" : ""),
+                value: draft,
+                disabled,
+                spellCheck: false,
+                placeholder: t("accentCustomPlaceholder"),
+                "aria-label": t("accentCustomLabel"),
+                "aria-invalid": bad ? "true" : void 0,
+                onChange: /* @__PURE__ */ __name((event) => {
+                  setDraft(event.target.value);
+                  if (bad) setBad(false);
+                }, "onChange"),
+                onBlur: /* @__PURE__ */ __name((event) => commitHex(event.target.value), "onBlur"),
+                onKeyDown: /* @__PURE__ */ __name((event) => {
+                  if (event.key === "Enter") commitHex(event.currentTarget.value);
+                }, "onKeyDown")
+              }),
+              h("input", {
+                type: "color",
+                className: "cx-settings-hex-pick" + (values.accentCustom === "" ? " is-empty" : ""),
+                value: values.accentCustom === "" ? "#E8583A" : values.accentCustom,
+                disabled,
+                "aria-label": t("accentCustomPick"),
+                onChange: /* @__PURE__ */ __name((event) => commitHex(event.target.value), "onChange")
+              })
+            )
+          ),
+          bad ? h("p", { className: "cx-settings-error" }, t("accentCustomInvalid")) : null
         );
       }
       __name(AccentPicker, "AccentPicker");
-      function PreviewCard() {
+      function PreviewCard(props) {
+        const given = props === void 0 || props === null ? {} : props;
         const snapshot = useAppearanceSnapshot();
         const logo = snapshot.values.logo;
+        const open = given.open !== false;
+        const toggle = typeof given.onToggle === "function" ? given.onToggle : null;
         return h(
           "section",
-          { className: "cx-settings-card cx-settings-preview-card" },
+          {
+            className: "cx-settings-card cx-settings-preview-card" + (open ? "" : " is-collapsed"),
+            "data-preview": open ? "open" : "closed"
+          },
           h(
             "div",
             { className: "cx-settings-card-head" },
             h(
               "div",
-              null,
+              { className: "cx-settings-card-main" },
               h("h3", { className: "cx-settings-card-title" }, t("previewTitleLive")),
-              h("p", { className: "cx-settings-card-desc" }, t("previewSubtitle"))
+              open ? h("p", { className: "cx-settings-card-desc" }, t("previewSubtitle")) : null
+            ),
+            toggle === null ? null : h(
+              "button",
+              {
+                type: "button",
+                className: "cx-settings-preview-toggle",
+                "aria-expanded": open ? "true" : "false",
+                title: t(open ? "previewCollapse" : "previewExpand"),
+                onClick: toggle
+              },
+              h("span", { className: "cx-settings-preview-toggle-text" }, t(open ? "previewCollapse" : "previewExpand")),
+              h("span", { className: "cx-settings-preview-toggle-caret" + (open ? " is-open" : ""), "aria-hidden": true })
             )
           ),
-          h(
+          open ? h(
             "div",
             { className: "cx-settings-preview-window", "aria-hidden": true },
             h(
@@ -3991,7 +5406,7 @@ window.__ModuleLoader__.load({
                 h("span", { className: "cx-settings-preview-send" })
               )
             )
-          )
+          ) : null
         );
       }
       __name(PreviewCard, "PreviewCard");
@@ -4111,6 +5526,8 @@ window.__ModuleLoader__.load({
       }
       __name(LogoCard, "LogoCard");
       function DataTools() {
+        const snapshot = useAppearanceSnapshot();
+        const values = snapshot.values;
         const inputRef = React2.useRef(null);
         const [status, setStatus] = React2.useState("");
         const [statusKind, setStatusKind] = React2.useState("ok");
@@ -4152,13 +5569,44 @@ window.__ModuleLoader__.load({
             setStatus(t("importErrorShape"));
           }
         }, "importFile");
+        const [armed, setArmed] = React2.useState(false);
+        const armTimer = React2.useRef(null);
+        React2.useEffect(() => () => {
+          if (armTimer.current !== null) clearTimeout(armTimer.current);
+        }, []);
+        const resetAll = /* @__PURE__ */ __name(() => {
+          if (!armed) {
+            setArmed(true);
+            if (armTimer.current !== null) clearTimeout(armTimer.current);
+            armTimer.current = setTimeout(() => setArmed(false), 3e3);
+            return;
+          }
+          if (armTimer.current !== null) clearTimeout(armTimer.current);
+          setArmed(false);
+          store.reset();
+          setStatusKind("ok");
+          setStatus(t("resetAllDone"));
+        }, "resetAll");
         return h(
           "div",
           { className: "cx-settings-block" },
+          /* 消息区常显开关（宿主无对应渲染逻辑，纯 CSS 覆写，见 styles/message-extras.js） */
+          h(Switch, {
+            label: t("tsLabel"),
+            hint: t("tsHint"),
+            checked: values.ts === true,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ ts: next }), "onChange")
+          }),
+          h(Switch, {
+            label: t("digestLabel"),
+            hint: t("digestHint"),
+            checked: values.digest === true,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ digest: next }), "onChange")
+          }),
           h(
             "div",
-            { className: "cx-settings-block-head" },
-            h("h4", { className: "cx-settings-block-title" }, t("navData")),
+            { className: "cx-settings-block-head cx-settings-block-head-sep" },
+            h("h4", { className: "cx-settings-block-title" }, t("dataBlockTitle")),
             h("p", { className: "cx-settings-block-desc" }, t("dataImportHint"))
           ),
           h(
@@ -4168,6 +5616,21 @@ window.__ModuleLoader__.load({
             h("button", { type: "button", className: "cx-settings-btn", onClick: /* @__PURE__ */ __name(() => inputRef.current?.click(), "onClick") }, t("dataImport"))
           ),
           status ? h("p", { className: "cx-settings-note" + (statusKind === "error" ? " is-error" : ""), role: "status" }, status) : null,
+          h(
+            "div",
+            { className: "cx-settings-danger" },
+            h(
+              "div",
+              { className: "cx-settings-danger-copy" },
+              h("h5", { className: "cx-settings-danger-title" }, t("resetAllLabel")),
+              h("p", { className: "cx-settings-hint" }, t("resetAllHint"))
+            ),
+            h("button", {
+              type: "button",
+              className: "cx-settings-btn cx-settings-btn-danger" + (armed ? " is-armed" : ""),
+              onClick: resetAll
+            }, armed ? t("resetAllConfirm") : t("resetAllLabel"))
+          ),
           h("input", {
             ref: inputRef,
             type: "file",
@@ -4185,7 +5648,7 @@ window.__ModuleLoader__.load({
         );
       }
       __name(DataTools, "DataTools");
-      function SectionCard({ section, dirty, children }) {
+      function SectionCard({ section, dirty, foot, children }) {
         const title = t(section.titleKey);
         const body = children === void 0 ? [] : Array.isArray(children) ? children : [children];
         return h(
@@ -4196,26 +5659,34 @@ window.__ModuleLoader__.load({
             { className: "cx-settings-card-head" },
             h(
               "div",
-              null,
+              { className: "cx-settings-card-main" },
               h("h3", { className: "cx-settings-card-title" }, title),
               h("p", { className: "cx-settings-card-desc" }, t(section.descKey))
             ),
             h(
               "div",
               { className: "cx-settings-card-tools" },
-              dirty > 0 ? h("span", { className: "cx-settings-badge" }, t("modifiedCount", { count: dirty })) : null,
-              dirty > 0 ? h("button", {
+              h(
+                "span",
+                { className: "cx-settings-badge" + (dirty > 0 ? "" : " is-idle") },
+                dirty > 0 ? t("modifiedCount", { count: dirty }) : t("unchanged")
+              ),
+              /* 原型 settings-v4 的「本区恢复默认」常显、无改动时置灰：按钮位置固定，
+                 不会因为改动数变化而让卡片标题行左右跳动。 */
+              h("button", {
                 type: "button",
                 className: "cx-settings-btn cx-settings-btn-ghost",
+                disabled: dirty === 0,
                 onClick: /* @__PURE__ */ __name(() => {
                   const patch = {};
                   for (const field of section.fields) patch[field] = APPEARANCE_DEFAULTS[field];
                   store.update(patch);
                 }, "onClick")
-              }, t("sectionReset")) : null
+              }, t("sectionReset"))
             )
           ),
-          ...body
+          ...body,
+          foot ?? null
         );
       }
       __name(SectionCard, "SectionCard");
@@ -4223,6 +5694,7 @@ window.__ModuleLoader__.load({
         const snapshot = useAppearanceSnapshot();
         useLocaleRevision();
         const values = snapshot.values;
+        const previewOpen = values.previewOpen !== false;
         const tabsRef = React2.useRef(null);
         const panelRef = React2.useRef(null);
         const switched = React2.useRef(false);
@@ -4257,12 +5729,31 @@ window.__ModuleLoader__.load({
         }, 0), "dirtyOf");
         const dirtyTotal = SECTIONS.reduce((count, section) => count + dirtyOf(section), 0);
         const nativeMode = values.palette === "native";
+        const pageFoot = h(
+          "div",
+          { className: "cx-settings-card-foot" },
+          h("p", { className: "cx-settings-card-foot-note" }, t("footerNote")),
+          h("button", {
+            type: "button",
+            className: "cx-settings-btn cx-settings-btn-danger",
+            disabled: dirtyTotal === 0,
+            onClick: /* @__PURE__ */ __name(() => store.reset(), "onClick")
+          }, t("footerReset"))
+        );
         const colorSection = h(
           SectionCard,
-          { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]) },
+          { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]), foot: pageFoot },
           h(PalettePicker),
           nativeMode ? h("p", { className: "cx-settings-note" }, t("nativeLimitedHint")) : null,
           h(AccentPicker),
+          h(TempControl),
+          h(Segmented, {
+            label: t("layeredLabel"),
+            hint: t("layeredHint"),
+            value: values.layered,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ layered: next }), "onChange"),
+            options: LAYERED_IDS.map((id) => ({ value: id, label: t("layeredLevel" + id) }))
+          }),
           h(Segmented, {
             label: t("contrastLabel"),
             hint: t("contrastHint"),
@@ -4274,40 +5765,20 @@ window.__ModuleLoader__.load({
         );
         const typeSection = h(
           SectionCard,
-          { key: "type", section: SECTIONS[1], dirty: dirtyOf(SECTIONS[1]) },
-          h(
-            "datalist",
-            { id: "cx-font-text-list" },
-            FONT_PRESETS.text.map((preset) => h("option", { key: preset.value, value: preset.value }, preset.label))
-          ),
-          h(
-            "datalist",
-            { id: "cx-font-code-list" },
-            FONT_PRESETS.code.map((preset) => h("option", { key: preset.value, value: preset.value }, preset.label))
-          ),
-          h(FontRow, { field: "textFont", labelKey: "textFontLabel", listId: "cx-font-text-list" }),
-          h(FontRow, { field: "codeFont", labelKey: "codeFontLabel", listId: "cx-font-code-list" }),
-          h(SizeRow, { role: "text", field: "textSize", labelKey: "sizeTextLabel" }),
-          h(SizeRow, { role: "code", field: "codeSize", labelKey: "sizeCodeLabel" }),
-          h(Segmented, {
-            label: t("widthLabel"),
-            hint: t("widthHint"),
-            value: values.width,
-            onChange: /* @__PURE__ */ __name((next) => store.update({ width: next }), "onChange"),
-            options: WIDTH_IDS.map((id) => ({ value: id, label: t(id === "auto" ? "widthAuto" : id === "narrow" ? "widthNarrow" : "widthWide") }))
-          }),
-          h(Segmented, {
-            label: t("densityLabel"),
-            hint: t("densityHint"),
-            value: values.density,
-            onChange: /* @__PURE__ */ __name((next) => store.update({ density: next }), "onChange"),
-            options: DENSITY_IDS.map((id) => ({ value: id, label: t(id === "comfortable" ? "densityComfortable" : "densityCompact") }))
-          })
+          { key: "type", section: SECTIONS[1], dirty: dirtyOf(SECTIONS[1]), foot: pageFoot },
+          h(TypographyPanel)
         );
         const uiSection = h(
           SectionCard,
-          { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]) },
+          { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]), foot: pageFoot },
           h(LogoCard),
+          h(Segmented, {
+            label: t("railLabel"),
+            hint: t("railHint"),
+            value: values.rail,
+            onChange: /* @__PURE__ */ __name((next) => store.update({ rail: next }), "onChange"),
+            options: RAIL_IDS.map((id) => ({ value: id, label: t(id === "compact" ? "railCompact" : id === "wide" ? "railWide" : "railStandard") }))
+          }),
           h(Segmented, {
             label: t("radiusLabel"),
             hint: t("radiusHint"),
@@ -4337,7 +5808,7 @@ window.__ModuleLoader__.load({
         );
         const dataSection = h(
           SectionCard,
-          { key: "data", section: SECTIONS[3], dirty: dirtyOf(SECTIONS[3]) },
+          { key: "data", section: SECTIONS[3], dirty: dirtyOf(SECTIONS[3]), foot: pageFoot },
           h(DataTools)
         );
         const panels = { color: colorSection, type: typeSection, ui: uiSection, data: dataSection };
@@ -4346,63 +5817,78 @@ window.__ModuleLoader__.load({
           "div",
           { className: OWN.settings, "data-codex-settings": "" },
           h(
-            "header",
-            { className: "cx-settings-head" },
-            h("h2", null, t("title")),
-            h("p", { className: "cx-settings-intro" }, t("intro"))
-          ),
-          h(
             "div",
-            { className: "cx-settings-tabs", role: "tablist", "aria-label": t("title"), ref: tabsRef },
-            SECTIONS.map((section) => {
-              const on = section.id === active;
-              const dirty = dirtyOf(section);
-              return h(
-                "button",
-                {
-                  key: section.id,
-                  type: "button",
-                  role: "tab",
-                  id: tabId(section.id),
-                  "data-tab": section.id,
-                  className: "cx-settings-tab" + (on ? " is-on" : "") + (dirty > 0 ? " has-dirty" : ""),
-                  "aria-selected": on ? "true" : "false",
-                  "aria-controls": panelId(section.id),
-                  tabIndex: on ? 0 : -1,
-                  onClick: /* @__PURE__ */ __name(() => activate(section.id), "onClick"),
-                  onKeyDown: onTabKeyDown
-                },
-                h(NavIcon, { id: section.id }),
-                h("span", null, t(section.navKey)),
-                dirty > 0 ? h("span", { className: "cx-settings-tab-dot", "aria-hidden": true }) : null
-              );
-            })
-          ),
-          h(
-            "div",
-            {
-              key: current.id,
-              className: "cx-settings-panel",
-              ref: panelRef,
-              role: "tabpanel",
-              id: panelId(current.id),
-              "aria-labelledby": tabId(current.id),
-              tabIndex: -1
-            },
-            current.preview ? h(PreviewCard) : null,
-            panels[current.id]
-          ),
-          snapshot.storageError ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError")) : null,
-          h(
-            "footer",
-            { className: "cx-settings-footer" },
-            h("p", { className: "cx-settings-footer-note" }, t("footerNote")),
-            h("button", {
-              type: "button",
-              className: "cx-settings-btn",
-              disabled: dirtyTotal === 0,
-              onClick: /* @__PURE__ */ __name(() => store.reset(), "onClick")
-            }, t("footerReset"))
+            { className: "cx-settings-container" },
+            /* 紧凑页头（对齐统一原型 settings-v4）：一行标题 + 右侧状态。
+               原来的 intro 说明段不占版面了，改挂到 h2 的 title 上（悬停可读），
+               文案本身仍在 copy.js 里，未删。 */
+            h(
+              "header",
+              { className: "cx-settings-head" },
+              h("h2", { className: "cx-settings-title", title: t("intro") }, t("title")),
+              h(
+                "div",
+                { className: "cx-settings-head-meta" },
+                h("span", { className: "cx-settings-follow-note" }, t("followThemeNote")),
+                h("span", {
+                  className: "cx-settings-badge cx-settings-badge-head" + (dirtyTotal > 0 ? "" : " is-idle"),
+                  "data-total-dirty": String(dirtyTotal)
+                }, dirtyTotal > 0 ? t("modifiedCount", { count: dirtyTotal }) : t("unchanged"))
+              )
+            ),
+            h(
+              "div",
+              { className: "cx-settings-tabs", role: "tablist", "aria-label": t("title"), ref: tabsRef },
+              SECTIONS.map((section) => {
+                const on = section.id === active;
+                const dirty = dirtyOf(section);
+                return h(
+                  "button",
+                  {
+                    key: section.id,
+                    type: "button",
+                    role: "tab",
+                    id: tabId(section.id),
+                    "data-tab": section.id,
+                    className: "cx-settings-tab" + (on ? " is-on" : "") + (dirty > 0 ? " has-dirty" : ""),
+                    "aria-selected": on ? "true" : "false",
+                    "aria-controls": panelId(section.id),
+                    tabIndex: on ? 0 : -1,
+                    onClick: /* @__PURE__ */ __name(() => activate(section.id), "onClick"),
+                    onKeyDown: onTabKeyDown
+                  },
+                  h(NavIcon, { id: section.id }),
+                  h("span", null, t(section.navKey)),
+                  dirty > 0 ? h("span", { className: "cx-settings-tab-dot", "aria-hidden": true }) : null
+                );
+              })
+            ),
+            h(
+              "div",
+              {
+                key: current.id,
+                className: "cx-settings-panel",
+                ref: panelRef,
+                role: "tabpanel",
+                id: panelId(current.id),
+                "aria-labelledby": tabId(current.id),
+                tabIndex: -1
+              },
+              current.preview ? h(
+                "div",
+                { className: "cx-settings-split" + (previewOpen ? "" : " is-preview-closed") },
+                h("div", { className: "cx-settings-split-main" }, panels[current.id]),
+                h(
+                  "div",
+                  { className: "cx-settings-split-preview" },
+                  h(PreviewCard, {
+                    open: previewOpen,
+                    onToggle: /* @__PURE__ */ __name(() => store.update({ previewOpen: !previewOpen }), "onToggle")
+                  })
+                )
+              ) : panels[current.id]
+            ),
+            snapshot.storageError ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError")) : null
           )
         );
       }
@@ -4629,6 +6115,8 @@ window.__ModuleLoader__.load({
           };
         }, "install")
       },
+      // 消息区两个常显开关（时间戳 / 思考摘要）：属性门控，默认不设属性 = 零影响。
+      { label: "message extras", install: /* @__PURE__ */ __name(() => insertStylesheet(messageExtrasCss()), "install") },
       { label: "conversation card", install: /* @__PURE__ */ __name(() => insertStylesheet(cardCss()), "install") },
       { label: "two-level sidebar", install: /* @__PURE__ */ __name(() => insertStylesheet(sidebarLevelsCss()), "install") },
       {

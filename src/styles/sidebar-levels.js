@@ -47,7 +47,7 @@ export function sidebarLevelsCss() {
     // 再随轨道动画涨回 56px（"再出现"）。改为 min-width：展开时列宽
     // = max(轨道宽, 56) 恒 ≥ 56，图标自始至终不被裁剪；收起时列宽随轨道
     // 收窄到 56 后停住（不再瞬间从 280 跳到 56，顺带消掉收起瞬间的左侧空洞）。
-    "  " + plat + " > " + F.sidebarCol + " { min-width: 56px; }",
+    "  " + plat + " > " + F.sidebarCol + " { min-width: var(--cx-rail-w, 56px); }",
     // 收起态：图标轨常驻（覆盖宿主「整列滑出隐藏」），56px 浮层压在会话卡上
     "  " + plat + FA.sidebarCollapsed + " > " + F.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 2; }",
     // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
@@ -56,7 +56,7 @@ export function sidebarLevelsCss() {
     // 过渡声明必须同时存在于「展开态」（基准规则）与「收起态」（差值规则），
     // 否则展开方向 after 状态没有过渡声明 → padding 56→0 会硬跳（卡左缘闪跳）。
     "  html[data-platform=darwin] & > " + F.centerCol + " { transition: padding-left var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
-    "  html[data-platform=darwin] &" + FA.sidebarCollapsed + " > " + F.centerCol + " { padding-left: 56px; }",
+    "  html[data-platform=darwin] &" + FA.sidebarCollapsed + " > " + F.centerCol + " { padding-left: var(--cx-rail-w, 56px); }",
     // root 自身的宽度/底色过渡：宿主只在 [data-animating] 期间给 width 过渡，
     // 且不含 background-color。这里补齐两属性并镜像宿主的拖拽豁免——否则
     // 展开时 after 状态没有 bg 过渡声明，轨底色会从 bg-base 硬跳回 tint。
