@@ -3,6 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
 [![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-1f6feb)](https://github.com/deepseek-ai)
+[![changelog](https://img.shields.io/badge/changelog-1.15.4-informational)](./CHANGELOG.md)
 
 一款 **DeepSeek Harness（DSH）界面主题插件**：把默认界面换成像 Codex 那样克制、干净的暖色外观 —— 米纸画布、白卡片、发丝级暖色边框、左侧图标轨道，配一套能当场看见效果的外观设置页。
 
@@ -13,13 +14,13 @@
 ## 为什么值得装
 
 - **看久了不累**：整套颜色按 OKLCH 空间推导，深浅两套各自独立取值，不是简单换个背景色。
-- **改外观不用改配置**：配色 / 排版 / 界面全在 DSH 的设置页里点，带实时预览，选完立刻生效。
+- **改外观不用改配置**：配色 / 排版 / 界面 / 数据四页全在 DSH 设置里点，右侧样张随设置实时变化，选完立刻生效。
 - **不会把界面搞坏**：布局规则挂在宿主 DOM 的结构签名下，DSH 升级失配时**自动整体回退到原生布局**，不会出现「半新半旧」的错位。
-- **可随时后悔**：每个分区能单独恢复默认，「原生」配色一键关掉整个主题层。
+- **可随时后悔**：每个分区能单独恢复默认，导出 JSON 备份，卸载也不丢设置（设置存在本机）。
 
 ## 看看效果
 
-配色页：8 套调色板 + 4 种强调色 + 对比度，右栏实时预览常驻不动，边调边看随点击变化。
+配色页：8 套调色板 + 4 种强调色（另可用十六进制自定义），右栏样张常驻，边调边看。
 
 ![Codex 风格外观设置页：配色 tab、实时预览、纸张/琥珀纸/石墨/青灰/苔绿/薄荷/靛蓝/原生八张配色卡，每张并列展示浅色与深色两种形态](https://raw.githubusercontent.com/ziyingzhishang/dsh-codex-style/main/docs/assets/settings.png)
 
@@ -60,45 +61,59 @@ dsh plugin --profile desktop add @ziyingzhishang/dsh-codex-style@latest
 dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 ```
 
-> 「版本」区块只对**从 npm 注册表安装**的版本出现（即上面推荐的路径）。用本地路径 / Git / 压缩包装的开发版不会出现，改用安装命令重装一次即可。
+> 「版本」区块只对**从 npm 注册表安装**的版本出现。用本地路径（`file:` / `link:`）、Git 或压缩包装的开发版不会出现，改用安装命令重装一次即可。
 
 ## 卸载
 
 - GUI：插件页 → 组合包详情 →「移除」；
 - 命令行：`dsh plugin --profile desktop remove @ziyingzhishang/dsh-codex-style`。
 
-卸载随时可以按「安装」装回，**外观设置保存在本机，不会因卸载丢失**。
+随时可以按「安装」装回，**外观设置保存在本机，不会因卸载丢失**。
 
 ## 特性
 
-**主题层（暖色，亮暗双套）**
+### 主题层（暖色，亮暗双套）
 
 - 米纸画布 / 白卡片 / 暖色发丝边框 / 墨色标签 / 珊瑚强调色，深浅色主题各自独立取值
-- 配色引擎：8 套调色板（纸张 / 琥珀纸 / 石墨 / 青灰 / 苔绿 / 薄荷 / 靛蓝 / 原生）+ 4 种强调色（珊瑚 / 靛蓝 / 青绿 / 琥珀），每套并列展示浅色与深色两种形态，另有「原生」模式一键关闭配色层回宿主外观
-- 对比度可调（标准 / 增强），只动表面与中性文字，语义色（错误 / 成功 / 警告）不动
+- **8 套调色板**：纸张（低蓝光）/ 琥珀纸（最暖）/ 苔绿（护眼绿）/ 薄荷（清新）/ 青灰（舒压）/ 石墨（低对比）/ 靛蓝（深色友好）/ 原生（跟随 DSH）；每档并列展示浅色与深色两组
+- **4 种强调色**：珊瑚 / 靛蓝 / 青绿 / 琥珀，另可填 `#RGB` / `#RRGGBB` 自定义
+- **背景色温**（冷 / 中性 / 暖）微调中性表面；**对比度**（标准 AA / 增强）拉开文字与边线；**侧栏层次**（单层 / 微层 / 分明）控制侧栏相对主区的深浅
+- 只动表面与中性文字，**语义色（错误 / 成功 / 警告）不动**；明暗始终跟随 DSH 外观
 
-**布局**
+### 排版
+
+- **四张阅读预设**：标准（完全跟随宿主）/ 舒适阅读（15px · 行高 1.7 · 窄 760）/ 紧凑（13px · 行高 1.45 · 宽 920）/ 大字号（17px · 行高 1.7 · 宽 920），一次调好字号、行距与列宽
+- 预设下方「当前」四个摘要胶囊（字号 / 行高 / 列宽 / 字体）点一下就展开微调；改出非预设组合会自动标「已微调」
+- 字体 / 字号 / 列宽 / **行距** / 信息密度收进「高级微调」折叠区，折叠时仍显示当前摘要
+- 底部常驻「当前效果」预览条，按当前字号 / 行高 / 列宽实排一段中英文 + 代码
+- 字体可从下拉选常用栈（跟随宿主 / 系统 / 等宽 / 中文 / 各式西文），选「自定义…」才展开自由输入；字号用 ±1 步进器 + 「跟随宿主」勾选
+
+### 界面
+
+- 自定义侧栏 Logo（PNG / JPG / SVG / WebP，≤2MB，可拖入）
+- 侧栏宽度（紧凑 / 标准 / 宽松）、圆角档位（标准 / 硬朗 / 柔和）、动效（标准 / 减弱）
+- 会话浮层状态点开关（运行中脉冲、结束未读变绿点）、输入框抓手开关
+
+### 数据
+
+- **显示时间戳**：每条消息旁常显发送时间（默认悬停才显）
+- **过程摘要常显**：折叠的「思考 / 工具」摘要标题行默认展开可见
+- 外观配置导出 / 导入 JSON；「恢复全部默认」一键回到刚安装时的样子（二次确认）
+
+### 布局与交互
 
 - Codex 风格左侧图标轨道：折叠 / 展开动画连续，收起态与展开态共用同一底色
 - 两级侧栏：面板区与区域区共享滚动列，滚动正文时最近会话浮层不被抽走
-- 右侧栏协同布局，窗口尺寸变化时保持最小宽度、避免图标闪烁
-
-**交互**
-
 - 图标轨道「新会话」悬停弹出最近会话快速切换浮层（按目录分组、带运行态指示点）
 - 输入框抓手跟随指针拖动，64px 加长、两端渐细
-- 最近会话浮层 / 会话切换 / 面板切换的重绘节流
+- 右侧栏协同布局，窗口尺寸变化时保持最小宽度、避免图标闪烁
 
-**外观设置页**
+### 外观设置页本身
 
-- 主页粘性 tab 栏（配色 / 排版 / 界面 / 数据），切页时标签栏原地不动
-- 配色 / 界面两页改成**左设置右预览双栏**：预览贴右侧常驻（sticky），往下翻设置项时预览不滚走；配色、密度、强调色、圆角改动立刻可见。想专心调参数可点「收起预览」，预览收成一行摘要、设置区回到单列整宽；面板变窄（<620px）时自动单列回退，不挤压控件
-- **排版页预设优先**：四张阅读预设卡（标准 / 舒适阅读 / 紧凑 / 大字号）一键同时定字号、行距与列宽，卡片自带迷你排版示意；下方「当前」四个摘要胶囊（字号 / 行高 / 列宽 / 字体）点一下就展开微调
-- 字体、字号步进、列宽、**行距**、密度收进「高级微调」折叠区，折叠时仍显示当前摘要，改过非预设组合会自动标「已微调」
-- 排版页底部常驻「当前效果」预览条，按当前字号 / 行高 / 列宽实排一段中英文 + 代码，调完立刻对得上
-- 字体从下拉选常用栈（跟随宿主 / 系统 / 等宽 / 中文 / 各式西文），选「自定义…」才展开自由输入，字号用 ±1 步进器 + 「跟随宿主」勾选
-- 自定义侧栏 Logo
-- 数据区支持外观配置导出 / 导入 JSON，每个分区可单独恢复默认
+- 主页**粘性 tab 栏**（配色 / 排版 / 界面 / 数据），切页时标签栏原地不动
+- 配色 / 界面两页为**左设置右预览双栏**：预览贴右侧常驻（sticky），往下翻设置项时不滚走；可点「收起预览」收成一行摘要、设置区回到单列整宽；面板变窄（≤720px）时**自动单列并隐藏预览卡**
+- 右侧样张与真机同刻度：**字号 / 代码字号 / 行距 / 列宽 / 圆角 / 图标轨宽度 / 时间戳 / 摘要** 8 项改动，样张当场跟着变（默认档零改动，保持像素基线）
+- 每个分区可单独「本区恢复默认」，页头显示「已改 N 项 / 未改动」
 
 ## 兼容性与回退
 
@@ -120,8 +135,20 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 **DSH 升级后界面变回原样了？**
 这是设计内的安全行为：结构签名失配时布局规则整体失效。等插件发版适配后，在 DSH 里点一次「更新」即可。
 
-**和别的主题插件能一起用吗？**
+**和我别的主题插件能一起用吗？**
 同一个界面改同一批变量，建议只启用一个主题插件，避免互相覆盖。
+
+**「版本」区块里没有「更新」按钮？**
+说明当前装的是本地路径 / Git / 压缩包版本。改用 `dsh plugin --profile desktop add @ziyingzhishang/dsh-codex-style@latest` 重装一次即可切到注册表版本。
+
+## 文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [CHANGELOG.md](./CHANGELOG.md) | 每个版本改了什么、修了哪些坑 |
+| [docs/architecture.md](./docs/architecture.md) | 插件分层、宿主契约、回退机制、预览联动原理 |
+| [docs/releasing.md](./docs/releasing.md) | 维护者发版清单（构建 / 测试 / 2FA 发布 / 产物校验 / 回滚） |
+| [docs/verify/](./docs/verify) | 真机验证取证件（层叠修复、选中态对齐等） |
 
 ## 开发
 
@@ -148,41 +175,46 @@ pnpm add link:/绝对路径/dsh-codex-style
 ```
 src/
   entry.js               客户端入口
-  dom-contract.js        与宿主 DOM 的契约（选择器 / 结构签名）
+  dom-contract.js        与宿主 DOM 的契约（选择器 / 结构签名 / 自绘变量注册）
   stylesheet.js          样式装配
   styles/                各域样式：rail / sidebar-levels / composer / session-flyout /
                          panel-switch / conversation-card / appearance-panel / fonts / preferences
   theme/                 调色板与色彩引擎（palette.js / color.js）
-  settings/              外观设置页（模型 / 落盘 / 应用 / tab / UI）
+  theme-tokens.js        --cx-* 派生 token 层
+  settings/              外观设置页（model / files / apply / register / tabs / ui / copy）
   features/              交互特性：panel-switch / session-flyout / composer-resize
 scripts/
   build.mjs              esbuild 打包
   audit-host-contract.mjs 上游契约体检
   check-nesting-equivalence.mjs  嵌套结构签名等价性校验
 test/
-  smoke.mjs              产物与契约冒烟
+  smoke.mjs              产物与契约冒烟（含层叠契约断言）
   unit/                  单测（composer-resize / panel-switch / session-flyout /
-                         appearance-settings / settings-tabs / palette）
+                         appearance-settings / settings-tabs / settings-layout-contain /
+                         preview-binding / palette）
   nesting-baseline.json  嵌套基线
 bench/                   卡顿基准（HTML + 结果记录）
-docs/                    发布清单（releasing.md）、效果图（assets/）与验证取证件
+docs/                    架构说明、发布清单、效果图（assets/）与验证取证件（verify/）
 ```
 
 ### 发版
 
-见 [docs/releasing.md](docs/releasing.md)。摘要：`npm version patch|minor|major` → `npm publish`（`prepublishOnly` 会自动跑构建与全量测试）→ 打 tag → 用户在 DSH 插件页点「更新」。
+见 [docs/releasing.md](./docs/releasing.md)。摘要：`npm version patch|minor|major` → `npm publish`（`prepublishOnly` 会自动跑构建与全量测试）→ 确认注册表 tarball 可下载 → 推 tag → 用户在 DSH 插件页点「更新」。
 
 ## 维护须知
 
 DSH 升级会重构侧栏 DOM：类名哈希按文件路径稳定，但嵌套结构可能变化。因此**布局规则整体挂在 `:has()` 结构签名下** —— 结构一旦失配，全部规则失效、完整回退到宿主原生布局，避免「半生效」的错乱。改动布局时请同步更新 `test/nesting-baseline.json` 并跑 `npm test`。
 
+改动设置页样张时，新增的设置项要同时接进 `src/settings/model.js` 的 `previewStyle()` 与 `src/styles/appearance-panel.js` 的 `var(--cx-pv-*, 原型基线)` 消费端，并在 `src/dom-contract.js` 注册新变量，否则 `test/unit/preview-binding.test.mjs` 会拦下「只算不用」的假绑定。
+
 文件 / 文档预览的 `--dsw-font` / `--dsw-font-mono` 在宿主侧可能未定义，`src/styles/fonts.js` 会补齐定义；官方修复后该块可整块删除。
 
 ## 版本与发布
 
-- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；
+- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；当前 **1.15.4**；
 - 发布为稳定版（不带 `-rc` 等预发布后缀），DSH 的「更新」只提供非预发布的最新版本；
-- `cordis.patch.yml` 中的插件行 `name` 必须等于 `package.json` 的 `name`（安装后组合包按它解析模块），`npm test` 会校验两者一致。
+- `cordis.patch.yml` 中的插件行 `name` 必须等于 `package.json` 的 `name`（安装后组合包按它解析模块），`npm test` 会校验两者一致；
+- 每个版本的改动记录在 [CHANGELOG.md](./CHANGELOG.md)。
 
 > 注意：npm 上另有一个**不同作者**的包 `dsh-codex-style`（与本插件无关）。请认准 `@ziyingzhishang/` 前缀。
 
