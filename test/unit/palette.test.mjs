@@ -119,8 +119,9 @@ check("contrast is symmetric", Math.abs(contrastRatio("#191712", "#F4F2EC") - co
 {
   /* 8 档护眼方案：档位集合、顺序与互异性都不能被静默改动。
      列数按容器宽度在 2/4 之间切，两路都被 8 整除，任一路都不落单卡；
-     顺序决定卡片排布（真机左栏是 2 列，即 4 行 × 2）。 */
-  const expected = ["paper", "sepia", "graphite", "slate", "sage", "mint", "indigo", "native"];
+     顺序决定卡片排布，按原型 settings-v4 的「按护眼程度排列」：
+     暖纸 → 琥珀纸 → 苔绿 → 薄荷 → 雾蓝 → 石墨 → 靛蓝 → 原生。 */
+  const expected = ["paper", "sepia", "sage", "mint", "slate", "graphite", "indigo", "native"];
   check("palette roster is the 8-slot order (2 or 4 cols both close cleanly)", JSON.stringify(PALETTE_IDS) === JSON.stringify(expected), PALETTE_IDS.join(","));
   check("palette roster matches PALETTES keys exactly",
     JSON.stringify(Object.keys(PALETTES)) === JSON.stringify(expected), Object.keys(PALETTES).join(","));

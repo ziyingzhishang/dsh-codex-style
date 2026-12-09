@@ -213,6 +213,10 @@ export const OWN_VARS = {
   flyoutInset: "--cx-flyout-inset",
   /** 输入框上沿抓手的描件色（composer.js 消费：渐细条的实色端；拖动换品牌色）。 */
   handleColor: "--cx-handle-color",
+  /** 色板卡深色半区里的「纸带」pill 色（ui.js 按每档 ink 注入，appearance-panel.js 消费）。 */
+  palPill: "--cx-pal-pill",
+  /** 强调色色点（ui.js 按档注入；自定义档不注入，回退品牌色）。 */
+  accentDot: "--cx-accent-dot",
   /**
    * 抓手的水平位置（composer.js 的 background-position 消费，行为 JS 写入）。
    * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。

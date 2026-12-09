@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @ziyingzhishang/dsh-codex-style@1.15.1 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.15.2 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"358861a05876d5ef17d42ae83cf044988bcd23577c93fad00885ec47435450c5","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"5aded7872272ba6db56fbc81816947648b3c5beec0b8f09212cf3667aa8b5516","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"e8f1157ecc0beb30e944ed9064e3fb2d03ac1da1696b2824a23071eb8480e671","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"c0f8b4eecd484f5cd6733a5cec9a9f3d29ef3fbb361c3fa90ef7edec045684ff","src/styles/appearance-panel.js":"41a2d0b7d8993de693519ba639d2eaa5a8b8713e07838a86a42ccfe9da15575a","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"4acc8515556bbc22869b5d046d340841aadbd05344da9dc5acadaedd07dac0fc","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"d21e755d2f675d2b3d87fa1ccb5aab4558214749c7913a93eb88d395cbf5e13e","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"5220d298632d68badb96dedd927690e7d9542005aa2abe4b82fbedcb1c16bdb4","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"184fc505415a5fa9076ca0c9d8f1a0d3c37e72894c2c7befd27b864e5275353e","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"5aded7872272ba6db56fbc81816947648b3c5beec0b8f09212cf3667aa8b5516","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"670120123d52db918966bcc60ed6b960baa374f28256953e7d6691b92595f2ab","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"c2a32d8efe61ab262a9af3cfecec9a0f10e59ba2dd6587677b3645a82a237aaf","src/styles/appearance-panel.js":"3d95554e78b746f2440bb4c5c54e3c12643743c11ac042477837d717a7a2c65c","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"4acc8515556bbc22869b5d046d340841aadbd05344da9dc5acadaedd07dac0fc","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"d21e755d2f675d2b3d87fa1ccb5aab4558214749c7913a93eb88d395cbf5e13e","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -171,6 +171,10 @@ window.__ModuleLoader__.load({
       flyoutInset: "--cx-flyout-inset",
       /** 输入框上沿抓手的描件色（composer.js 消费：渐细条的实色端；拖动换品牌色）。 */
       handleColor: "--cx-handle-color",
+      /** 色板卡深色半区里的「纸带」pill 色（ui.js 按每档 ink 注入，appearance-panel.js 消费）。 */
+      palPill: "--cx-pal-pill",
+      /** 强调色色点（ui.js 按档注入；自定义档不注入，回退品牌色）。 */
+      accentDot: "--cx-accent-dot",
       /**
        * 抓手的水平位置（composer.js 的 background-position 消费，行为 JS 写入）。
        * 缺省不写 ⇒ CSS 回落 center；写了就是 px 长度，药丸跟随指针（2026-12-03）。
@@ -1916,14 +1920,17 @@ window.__ModuleLoader__.load({
         /* 切页时把面板顶到视口顶部：留出 sticky 标签栏（42px）的高度，别让标签栏盖住卡片。 */
         "  scroll-margin-top: 54px;",
         "}",
-        /* ---- 卡片 ---- */
+        /* ---- 卡片 ----
+        * 盒模型对齐 settings-v4：卡片自身零内边距，页头 / 正文 / 页脚各自负责内边距
+        * （页头 16px 18px 12px、正文 2px 4px 6px、页脚 12px 16px）。行分隔线因此能
+        * 从卡片一侧通到另一侧——内边距若压在卡片上，分隔线会永远内缩 18px。 */
         root + " .cx-settings-card {",
         "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
         /* 圆角用自有 token（16px），不跟宿主 --dsw-radius-md（实测 12px）——
            设置页是「大卡片」语境，12px 配 960 版心显扁（原型定稿 16px）。 */
         "  border-radius: var(" + OWN_VARS.cardRadius + ");",
         "  background: var(--dsw-alias-settings-card-fill);",
-        "  padding: 16px 18px 18px;",
+        "  padding: 0;",
         "  overflow: hidden;",
         "}",
         root + " .cx-settings-card-head {",
@@ -1931,18 +1938,25 @@ window.__ModuleLoader__.load({
         "  align-items: flex-start;",
         "  justify-content: space-between;",
         "  gap: 12px;",
+        "  padding: 16px 18px 12px;",
+        "}",
+        root + " .cx-settings-card-body {",
+        "  padding: 2px 4px 6px;",
+        "}",
+        root + " .cx-settings-card-main {",
+        "  min-width: 0;",
         "}",
         root + " .cx-settings-card-title {",
         "  margin: 0;",
-        "  font-size: 14.5px;",
-        "  line-height: 21px;",
+        "  font-size: 13.5px;",
+        "  line-height: 20px;",
         "  font-weight: 600;",
         "}",
         root + " .cx-settings-card-desc {",
-        "  margin: 4px 0 0;",
+        "  margin: 3px 0 0;",
         "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 12px;",
-        "  line-height: 18px;",
+        "  font-size: 11.5px;",
+        "  line-height: 17px;",
         "}",
         root + " .cx-settings-card-tools {",
         "  display: flex;",
@@ -1959,45 +1973,57 @@ window.__ModuleLoader__.load({
         "  line-height: 16px;",
         "  white-space: nowrap;",
         "}",
-        /* ---- 字段行 ---- */
+        /* 预览卡复用 .cx-settings-card 的外框，但内容是自有排版，需要把卡片内边距补回来。 */
+        root + " .cx-settings-preview-card {",
+        "  padding: 16px 18px 18px;",
+        "}",
+        /* ---- 字段行（原型 .row）----
+        * 左栏「标题 + 说明」上下堆叠、吃满剩余宽度；右侧控件同一行、靠右对齐。
+        * 旧排法是「标题左、说明右对齐、控件另起一行」，控件被推到标题下方，整页读
+        * 起来像一串分离的表单块，跟原型的两栏行不是一回事。 */
         root + " .cx-settings-field {",
         "  display: flex;",
-        "  flex-direction: column;",
-        "  gap: 8px;",
-        "  margin-top: 16px;",
-        "}",
-        root + " .cx-settings-field-inline {",
-        "  flex-direction: row;",
         "  align-items: center;",
-        "  justify-content: space-between;",
         "  gap: 16px;",
+        "  padding: 12px 14px;",
+        "  border-top: 1px solid var(--dsw-alias-settings-card-stroke);",
+        "}",
+        /* 行间分隔线，但首行不留线；正文里若有前置说明段落，其后的首行也不留。 */
+        root + " .cx-settings-card-body > .cx-settings-field:first-child,",
+        root + " .cx-settings-card-body > .cx-settings-note:first-child + .cx-settings-field {",
+        "  border-top: 0;",
+        "}",
+        /* 色板这类「控件自成一块」的行：copy 在上、整块控件在下，占满整行。 */
+        root + " .cx-settings-field.is-block {",
+        "  display: block;",
+        "  padding: 14px;",
+        "}",
+        root + " .cx-settings-field.is-block .cx-settings-field-ctl {",
+        "  margin-top: 10px;",
         "}",
         root + " .cx-settings-field-copy {",
-        "  display: flex;",
-        "  flex-direction: column;",
-        "  gap: 2px;",
+        "  flex: 1 1 auto;",
         "  min-width: 0;",
         "}",
-        root + " .cx-settings-field-head {",
-        "  display: flex;",
-        "  align-items: baseline;",
-        "  justify-content: space-between;",
-        "  gap: 12px;",
-        "}",
         root + " .cx-settings-label {",
-        "  font-size: 13px;",
-        "  line-height: 20px;",
-        "  font-weight: 600;",
+        "  display: block;",
+        "  font-size: 12.5px;",
+        "  line-height: 18px;",
+        "  font-weight: 500;",
         "}",
         root + " .cx-settings-hint {",
+        "  display: block;",
+        "  margin-top: 2px;",
         "  color: var(--dsw-alias-label-tertiary);",
-        "  font-size: 11.5px;",
-        "  line-height: 17px;",
+        "  font-size: 11px;",
+        "  line-height: 16px;",
         "  font-weight: 400;",
-        "  text-align: right;",
         "}",
-        root + " .cx-settings-field:not(.cx-settings-field-inline) .cx-settings-hint {",
-        "  text-align: left;",
+        root + " .cx-settings-field-ctl {",
+        "  flex: none;",
+        "  display: flex;",
+        "  align-items: center;",
+        "  gap: 8px;",
         "}",
         /* ---- 输入 / 按钮 ---- */
         root + " .cx-settings-input {",
@@ -2160,29 +2186,28 @@ window.__ModuleLoader__.load({
         "  text-align: right;",
         "  font-variant-numeric: tabular-nums;",
         "}",
-        /* ---- 分段控件 ---- */
+        /* ---- 分段控件（原型 .seg）---- */
         root + " .cx-settings-seg {",
         "  display: inline-flex;",
-        "  align-self: flex-start;",
         "  gap: 2px;",
         "  padding: 2px;",
-        "  border: 1px solid var(--dsw-alias-border-l2);",
-        "  border-radius: var(--dsw-radius-sm);",
+        "  border-radius: 9px;",
         "  background: var(--dsw-alias-bg-layer-2);",
         "}",
         root + " .cx-settings-seg.is-wide { align-self: stretch; }",
+        root + " .cx-settings-seg.is-wide .cx-settings-seg-item { flex: 1 1 0; }",
         root + " .cx-settings-seg-item {",
-        "  flex: 1 1 auto;",
         "  height: 26px;",
-        "  padding: 0 10px;",
+        "  padding: 0 11px;",
         "  border: 0;",
-        "  border-radius: var(--dsw-radius-xs);",
+        "  border-radius: 7px;",
         "  background: transparent;",
         "  color: var(--dsw-alias-label-secondary);",
         "  font: inherit;",
         "  font-size: 12px;",
         "  white-space: nowrap;",
         "  cursor: pointer;",
+        "  transition: color 120ms ease, background 120ms ease, box-shadow 120ms ease;",
         "}",
         root + " .cx-settings-seg-item:hover { color: var(--dsw-alias-label-primary); }",
         root + " .cx-settings-seg-item:disabled { opacity: 0.45; cursor: default; }",
@@ -2190,7 +2215,7 @@ window.__ModuleLoader__.load({
         "  background: var(--dsw-alias-bg-layer-1);",
         "  color: var(--dsw-alias-label-primary);",
         "  font-weight: 600;",
-        "  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 0.5px var(--dsw-alias-border-l1);",
+        "  box-shadow: 0 1px 2px rgba(0,0,0,.10), 0 0 0 0.5px var(--dsw-alias-border-l3);",
         "}",
         /* ---- 排版预设（方向 B：预设优先） ---- */
         root + " .cx-settings-type-presets {",
@@ -2515,24 +2540,23 @@ window.__ModuleLoader__.load({
         "}",
         root + " .cx-settings-select:hover { border-color: var(--dsw-alias-border-l4); }",
         root + " .cx-settings-select:focus { border-color: var(--dsw-alias-state-business-primary); }",
-        /* 窄容器（宿主设置页变窄时）单列回落。 */
+        /* 宿主设置页变窄时：控件换行、色板降列（auto-fit 自己处理）。 */
         "@container (max-width: 520px) {",
         "  " + root + " .cx-settings-tiles { grid-template-columns: 1fr; }",
         "  " + root + " .cx-settings-state-title { width: 100%; margin: 0 0 2px; }",
-        "  " + root + " .cx-settings-field-head { flex-direction: column; align-items: flex-start; gap: 2px; }",
-        "  " + root + " .cx-settings-hint { text-align: left; }",
+        /* 原型 ≤720px 让 .row 换行：copy 占满一行、控件落到下一行左对齐。
+           宿主编栏收到 ~220px 时若不换行，标题区会被控件挤成一字一行。 */
+        "  " + root + " .cx-settings-field { flex-wrap: wrap; gap: 10px; }",
         "  " + root + " .cx-settings-grid { grid-template-columns: 1fr; }",
-        /* 卡片页头换行：标题/说明占满一行，状态徽标 + 本区恢复默认 落到下一行。
-           不这么做时（宿主编栏收窄到 ~220px）标题区被 tools 挤成 ~40px，
-           「界面 + 侧栏标识、圆角…」会竖排成一字一行。 */
+        /* 卡片页头换行：标题/说明占满一行，状态徽标 + 本区恢复默认 落到下一行。 */
         "  " + root + " .cx-settings-card-head { flex-wrap: wrap; row-gap: 8px; }",
-        "  " + root + " .cx-settings-card-main { flex: 1 1 100%; min-width: 0; }",
+        "  " + root + " .cx-settings-card-main { flex: 1 1 100%; }",
         "  " + root + " .cx-settings-card-tools { width: 100%; justify-content: flex-start; }",
         "}",
-        /* 极窄（单栏手机宽）：卡片内边距收紧一档，把横向空间让给正文。 */
+        /* 极窄（单栏手机宽）：页头/正文内边距收紧一档，把横向空间让给正文。 */
         "@container (max-width: 360px) {",
-        "  " + root + " .cx-settings-card { padding: 14px 14px 15px; }",
-        "  " + root + " .cx-settings-field-inline { gap: 10px; }",
+        "  " + root + " .cx-settings-card-head { padding: 14px 14px 10px; }",
+        "  " + root + " .cx-settings-field { padding: 10px 12px; }",
         "}",
         /* ---- 开关 ---- */
         root + " .cx-settings-switch {",
@@ -2560,122 +2584,87 @@ window.__ModuleLoader__.load({
         "  transition: transform 140ms ease;",
         "}",
         root + " .cx-settings-switch.is-on .cx-settings-switch-knob { transform: translateX(16px); }",
-        /* ---- 色板 ----
-        * 列数由**实测文字宽度**决定，不是拍脑袋：最长说明「关闭配色层，回宿主外观」
-        * 11 个全角字 × 11px ≈ 121px，加卡片内边距 16px、列间距 8px。
-        *   4 列需左栏 ≥ 572px；2 列只需 ≥ 282px，且 8 档正好 4 行无落单。
-        * 断点查的是 cx-split-main（左栏实际宽度），不是整块面板——面板转双栏后
-        * 左栏会被预览栏挤窄，用面板宽度判断会在宽窗口上错判成 4 列。
-        */
+        /* ---- 色板（原型 .palcard：浅/深双色块大按钮）----
+        * 列数交给 auto-fit minmax(118px) 决定，与原型同一公式：原型左栏 642px 时
+        * 每列 143.5px、正好 4 列；窗口变窄自动降列，不需要手工断点分档。 */
         root + " .cx-settings-palettes {",
         "  display: grid;",
-        "  grid-template-columns: repeat(2, minmax(0, 1fr));",
-        "  gap: 8px;",
+        /* 固定 4 列（原型 settings-v4 是 4×2，8 档两行整齐收口）；auto-fit 在
+           真机 694px 栏内会切出 5 列、第二行只剩 3 张，右边缘参差。窄面板在
+           @container ≤520px 里降成 2 列，同样整除 8。 */
+        "  grid-template-columns: repeat(4, minmax(0, 1fr));",
+        "  gap: 10px;",
+        "  width: 100%;",
         "}",
-        "@container cx-split-main (min-width: 572px) {",
-        "  " + root + " .cx-settings-palettes { grid-template-columns: repeat(4, minmax(0, 1fr)); }",
+        /* 窄面板降 2 列（在基础规则之后声明，否则被上面的 repeat(4) 覆盖）。 */
+        "@container (max-width: 520px) {",
+        "  " + root + " .cx-settings-palettes { grid-template-columns: repeat(2, minmax(0, 1fr)); }",
         "}",
         root + " .cx-settings-palette {",
+        "  position: relative;",
         "  display: flex;",
         "  flex-direction: column;",
-        "  gap: 6px;",
-        "  padding: 8px;",
+        "  padding: 0;",
         "  border: 1px solid var(--dsw-alias-border-l1);",
-        "  border-radius: var(--dsw-radius-md);",
+        "  border-radius: 12px;",
         "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-primary);",
         "  font: inherit;",
         "  text-align: left;",
         "  cursor: pointer;",
+        "  overflow: hidden;",
+        "  transition: border-color 150ms ease, box-shadow 150ms ease;",
         "}",
         root + " .cx-settings-palette:hover { border-color: var(--dsw-alias-border-l4); }",
         root + " .cx-settings-palette.is-on {",
         "  border-color: var(--dsw-alias-state-business-primary);",
-        "  box-shadow: 0 0 0 1px var(--dsw-alias-state-business-primary) inset;",
+        "  box-shadow: 0 0 0 1px var(--dsw-alias-state-business-primary);",
         "}",
+        /* 半幅色块：浅色在左、深色在右，各占一半宽度并排常显。 */
         root + " .cx-settings-palette-face {",
         "  display: flex;",
-        "  flex-direction: row;",
-        "  gap: 5px;",
-        "  height: 34px;",
+        "  height: 52px;",
+        "  flex: none;",
         "}",
         root + " .cx-settings-palette-half {",
         "  position: relative;",
         "  flex: 1 1 0;",
-        "  border-radius: var(--dsw-radius-sm);",
-        "  overflow: hidden;",
-        "  box-shadow: 0 0 0 1px var(--dsw-alias-border-l1) inset;",
         "}",
-        /* 浅/深两个色块并排常显：一次看到两种模式下的样子，不再按当前主题隐藏一半。 */
-        root + " .cx-settings-palette-sheet {",
+        /* 深色半幅里的小胶囊示意「正文行」，颜色取该档深色的墨色。 */
+        root + " .cx-settings-palette-half.is-dark::after {",
+        '  content: "";',
         "  position: absolute;",
-        "  left: 4px;",
-        "  right: 4px;",
-        "  top: 6px;",
-        "  bottom: 6px;",
-        "  border-radius: 2px;",
-        "  box-shadow: 0 0 0 1px rgba(0,0,0,.07);",
+        "  left: 30%;",
+        "  top: 26%;",
+        "  width: 34%;",
+        "  height: 8px;",
+        "  border-radius: 4px;",
+        "  background: var(--cx-pal-pill, rgba(255,255,255,.72));",
         "}",
-        root + " .cx-settings-palette-half.is-dark .cx-settings-palette-sheet {",
-        "  box-shadow: 0 0 0 1px rgba(255,255,255,.10);",
-        "}",
-        root + " .cx-settings-palette-line {",
-        "  position: absolute;",
-        "  left: 4px;",
-        "  top: 3px;",
-        "  width: 14px;",
-        "  height: 1.5px;",
-        "  border-radius: 1px;",
-        "}",
-        root + " .cx-settings-palette-line.is-dim {",
-        "  top: 6.5px;",
-        "  width: 9px;",
-        "  opacity: 0.55;",
-        "}",
-        root + " .cx-settings-palette-dot {",
-        "  position: absolute;",
-        "  right: 5px;",
-        "  bottom: 5px;",
-        "  width: 6px;",
-        "  height: 6px;",
-        "  border-radius: 50%;",
-        "}",
-        root + " .cx-settings-palette-label {",
-        "  font-size: 12.5px;",
-        "  line-height: 17px;",
-        "  font-weight: 600;",
-        "  color: var(--dsw-alias-label-primary);",
-        "}",
-        root + " .cx-settings-palette-hint {",
-        "  font-size: 11px;",
-        "  line-height: 15px;",
-        "  color: var(--dsw-alias-label-tertiary);",
-        "}",
-        /* 卡片内文案区：名称 + 说明上下排布。 */
         root + " .cx-settings-palette-meta {",
         "  display: flex;",
-        "  flex-direction: column;",
-        "  gap: 1px;",
+        "  align-items: center;",
+        "  justify-content: space-between;",
+        "  gap: 4px;",
+        "  padding: 7px 9px 8px;",
         "  min-width: 0;",
         "}",
-        /* 名称：单行，长了才省略（名称都很短，实际不会触发）。 */
         root + " .cx-settings-palette-label {",
+        "  font-size: 11.5px;",
+        "  line-height: 18px;",
+        "  font-weight: 600;",
+        "  white-space: nowrap;",
         "  overflow: hidden;",
         "  text-overflow: ellipsis;",
+        "}",
+        root + " .cx-settings-palette-hint {",
+        "  flex: none;",
+        "  color: var(--dsw-alias-label-tertiary);",
+        "  font-size: 10px;",
+        "  line-height: 16px;",
         "  white-space: nowrap;",
         "}",
-        /* 说明：允许多行折行——此前强制单行省略，真机 2/4 列下「关闭配色层，回宿主外观」
-           被截成「关闭配色层…」，等于把关键信息吃掉。固定两行高度，保证各卡等高。 */
-        root + " .cx-settings-palette-hint {",
-        "  display: -webkit-box;",
-        "  -webkit-line-clamp: 2;",
-        "  -webkit-box-orient: vertical;",
-        "  overflow: hidden;",
-        "  white-space: normal;",
-        "  overflow-wrap: anywhere;",
-        "  min-height: 30px;",
-        "}",
-        /* 勾选标记：未选中隐藏（不占位），选中时在卡片右上角浮出。 */
-        root + " .cx-settings-palette { position: relative; }",
+        /* 勾选标记：未选中隐藏（不占位），选中时浮在卡片右上角。 */
         root + " .cx-settings-palette-check {",
         "  position: absolute;",
         "  top: 6px;",
@@ -2683,77 +2672,56 @@ window.__ModuleLoader__.load({
         "  display: none;",
         "  align-items: center;",
         "  justify-content: center;",
-        "  width: 15px;",
-        "  height: 15px;",
+        "  width: 16px;",
+        "  height: 16px;",
         "  border-radius: 50%;",
         "  background: var(--dsw-alias-state-business-primary);",
         "  color: var(--dsw-alias-label-primary-foreground);",
         "  box-shadow: 0 1px 2px rgba(0,0,0,.18);",
         "}",
         root + " .cx-settings-palette.is-on .cx-settings-palette-check { display: flex; }",
-        /* ---- 强调色 ---- */
+        /* ---- 强调色（原型 .swatch：纯色点，不写字）---- */
         root + " .cx-settings-accents {",
         "  display: flex;",
-        "  flex-wrap: wrap;",
         "  align-items: center;",
         "  gap: 8px;",
         "}",
         root + " .cx-settings-accent {",
-        "  display: inline-flex;",
-        "  align-items: center;",
-        "  gap: 7px;",
-        "  height: 30px;",
-        "  padding: 0 11px;",
-        "  border: 1px solid var(--dsw-alias-border-l2);",
-        "  border-radius: 999px;",
-        "  background: var(--dsw-alias-bg-layer-1);",
-        "  color: var(--dsw-alias-label-secondary);",
-        "  font: inherit;",
-        "  font-size: 12px;",
-        "  cursor: pointer;",
-        "}",
-        root + " .cx-settings-accent:hover:not(:disabled) { border-color: var(--dsw-alias-border-l4); }",
-        root + " .cx-settings-accent:disabled { opacity: 0.45; cursor: default; }",
-        root + " .cx-settings-accent.is-on {",
-        "  border-color: var(--dsw-alias-state-business-primary);",
-        "  color: var(--dsw-alias-label-primary);",
-        "  background: var(--dsw-alias-state-business-tertiary);",
-        "}",
-        root + " .cx-settings-accent-dot {",
-        "  width: 11px;",
-        "  height: 11px;",
+        "  flex: none;",
+        "  width: 26px;",
+        "  height: 26px;",
+        "  padding: 0;",
+        "  border: 2px solid transparent;",
         "  border-radius: 50%;",
+        "  background: var(--cx-accent-dot, var(--dsw-alias-state-business-primary));",
+        "  cursor: pointer;",
+        "  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);",
+        "  transition: border-color 120ms ease, box-shadow 120ms ease;",
         "}",
-        /* ---- 内嵌十六进制（与芯片同排，空值显「自动」） ---- */
+        root + " .cx-settings-accent:hover:not(:disabled) { box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }",
+        root + " .cx-settings-accent:disabled { opacity: 0.45; cursor: default; }",
+        /* 选中态：卡色内圈 + 强调色外环（原型 .swatch.on），浅色卡上也看得清边界。 */
+        root + " .cx-settings-accent.is-on {",
+        "  border-color: var(--dsw-alias-bg-layer-1);",
+        "  box-shadow: 0 0 0 2px var(--dsw-alias-state-business-primary), inset 0 0 0 1px rgba(0,0,0,.08);",
+        "}",
+        /* 自定义档：色轮示意，具体颜色由右侧 hex / 取色器决定。 */
+        root + " .cx-settings-accent.is-custom {",
+        "  background: conic-gradient(from 0deg, #f66, #fc6, #6f9, #6cf, #96f, #f66);",
+        "}",
+        /* ---- 内嵌十六进制（取色块 + 文本框，空值显「自动」）---- */
         root + " .cx-settings-hexwrap {",
         "  display: inline-flex;",
         "  align-items: center;",
         "  gap: 6px;",
-        "  margin-left: auto;",
         "}",
-        root + " .cx-settings-hex-text {",
-        "  width: 92px;",
-        "  height: 30px;",
-        "  padding: 0 9px;",
-        "  border: 1px solid var(--dsw-alias-border-l2);",
-        "  border-radius: 8px;",
-        "  background: var(--dsw-alias-bg-layer-1);",
-        "  color: var(--dsw-alias-label-primary);",
-        "  font: inherit;",
-        "  font-size: 12px;",
-        "  font-variant-numeric: tabular-nums;",
-        "  letter-spacing: 0.02em;",
-        "}",
-        root + " .cx-settings-hex-text::placeholder { color: var(--dsw-alias-label-tertiary); }",
-        root + " .cx-settings-hex-text.is-invalid { border-color: var(--dsw-alias-state-error-primary); }",
-        root + " .cx-settings-hex-text:disabled { opacity: 0.45; cursor: default; }",
         root + " .cx-settings-hex-pick {",
         "  flex: none;",
         "  width: 30px;",
-        "  height: 30px;",
+        "  height: 28px;",
         "  padding: 0;",
         "  border: 1px solid var(--dsw-alias-border-l2);",
-        "  border-radius: 50%;",
+        "  border-radius: 7px;",
         "  background: var(--dsw-alias-bg-layer-1);",
         "  cursor: pointer;",
         "  overflow: hidden;",
@@ -2761,11 +2729,27 @@ window.__ModuleLoader__.load({
         "  appearance: none;",
         "}",
         root + " .cx-settings-hex-pick::-webkit-color-swatch-wrapper { padding: 0; }",
-        root + " .cx-settings-hex-pick::-webkit-color-swatch { border: 0; border-radius: 50%; }",
+        root + " .cx-settings-hex-pick::-webkit-color-swatch { border: 0; border-radius: 6px; }",
         root + " .cx-settings-hex-pick.is-empty {",
         "  background-image: linear-gradient(135deg, transparent 45%, var(--dsw-alias-border-l3) 45%, var(--dsw-alias-border-l3) 55%, transparent 55%);",
         "}",
         root + " .cx-settings-hex-pick:disabled { opacity: 0.45; cursor: default; }",
+        root + " .cx-settings-hex-text {",
+        "  width: 84px;",
+        "  height: 28px;",
+        "  padding: 0 9px;",
+        "  border: 1px solid var(--dsw-alias-border-l2);",
+        "  border-radius: 7px;",
+        "  background: var(--dsw-alias-bg-layer-1);",
+        "  color: var(--dsw-alias-label-primary);",
+        "  font: inherit;",
+        "  font-size: 11.5px;",
+        "  font-variant-numeric: tabular-nums;",
+        "  letter-spacing: 0.02em;",
+        "}",
+        root + " .cx-settings-hex-text::placeholder { color: var(--dsw-alias-label-secondary); }",
+        root + " .cx-settings-hex-text.is-invalid { border-color: var(--dsw-alias-state-error-primary); }",
+        root + " .cx-settings-hex-text:disabled { opacity: 0.45; cursor: default; }",
         root + " .cx-settings-error {",
         "  margin: 0;",
         "  font-size: 11px;",
@@ -3116,15 +3100,14 @@ window.__ModuleLoader__.load({
         "  margin-top: 12px;",
         "}",
         /* ---- 页脚 / 摘要 ---- */
-        /* 卡片页脚（原型 .card-foot）：贴卡片底边，负边距吃掉卡片内边距，
-         * 让分隔线与下沉底色贯通整宽；卡片自身 overflow:hidden 负责下面两角。 */
+        /* 卡片页脚（原型 .card-foot）：贴卡片底边，分隔线与下沉底色贯通整宽，
+         * 下方两角由卡片自身 overflow:hidden 负责切齐。 */
         root + " .cx-settings-card-foot {",
         "  display: flex;",
         "  align-items: center;",
         "  justify-content: space-between;",
         "  gap: 12px;",
         "  flex-wrap: wrap;",
-        "  margin: 18px -18px -18px;",
         "  padding: 12px 16px;",
         "  border-top: 1px solid var(--dsw-alias-settings-card-stroke);",
         "  background: var(--dsw-alias-bg-layer-1);",
@@ -3140,8 +3123,8 @@ window.__ModuleLoader__.load({
         "  font-size: 13px;",
         "}",
         /* ---- 紧凑密度（偏好开关） ---- */
-        'body[data-cx-density="compact"] ' + root + " .cx-settings-card { padding: 12px 14px 14px; }",
-        'body[data-cx-density="compact"] ' + root + " .cx-settings-field { gap: 6px; margin-top: 12px; }",
+        'body[data-cx-density="compact"] ' + root + " .cx-settings-card-head { padding: 12px 14px 10px; }",
+        'body[data-cx-density="compact"] ' + root + " .cx-settings-field { padding: 9px 12px; }",
         'body[data-cx-density="compact"] ' + root + " .cx-settings-panel { gap: 10px; }",
         'body[data-cx-density="compact"] ' + root + " .cx-settings-preview-main { " + OWN_VARS.previewPad + ": 9px; " + OWN_VARS.previewGap + ": 5px; }",
         /* ---- 窄容器：标签保持横排（超出横向滚动），尺寸不压缩 ----
@@ -3258,7 +3241,7 @@ window.__ModuleLoader__.load({
        */
       previewOpen: true
     });
-    var PALETTE_IDS = Object.freeze(["paper", "sepia", "graphite", "slate", "sage", "mint", "indigo", "native"]);
+    var PALETTE_IDS = Object.freeze(["paper", "sepia", "sage", "mint", "slate", "graphite", "indigo", "native"]);
     var ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber", "custom"]);
     var DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
     var WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);
@@ -3929,20 +3912,22 @@ window.__ModuleLoader__.load({
     // src/theme/palette.js
     var BASE_HUE = 90;
     var PALETTES = {
-      paper: { hue: BASE_HUE, chroma: 1, label: { zh: "\u7EB8\u5F20", en: "Paper" }, hint: { zh: "\u6696\u7C73\u7EB8\u611F\uFF08\u9ED8\u8BA4\uFF09", en: "Warm paper (default)" } },
+      paper: { hue: BASE_HUE, chroma: 1, label: { zh: "\u7EB8\u5F20", en: "Paper" }, hint: { zh: "\u4F4E\u84DD\u5149", en: "Low blue light" } },
       /**
        * 护眼向补充档（与设置页原型 8 档对齐）。
        * sepia 取 40°（介于珊瑚 33.5 与基准纸 90 之间）——纯琥珀，比纸张更暖偏橙；
        * mint 取 170°（苔绿 150 与青绿 196 之间）——比苔绿更清透、彩度略低，
        * 避免与 sage 在深色模式下糊成同一块绿。
        */
-      sepia: { hue: 40, chroma: 1.35, label: { zh: "\u7425\u73C0\u7EB8", en: "Sepia" }, hint: { zh: "\u66F4\u6696\u7684\u7425\u73C0\u7EB8\u611F", en: "Warmer amber paper" } },
-      graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "\u77F3\u58A8", en: "Graphite" }, hint: { zh: "\u4E2D\u6027\u65E0\u5F69\uFF0C\u4E13\u6CE8", en: "Neutral, distraction-free" } },
-      slate: { hue: 250, chroma: 1.6, label: { zh: "\u9752\u7070", en: "Slate" }, hint: { zh: "\u51B7\u8C03\u84DD\u7070", en: "Cool blue-grey" } },
-      sage: { hue: 150, chroma: 1.2, label: { zh: "\u82D4\u7EFF", en: "Sage" }, hint: { zh: "\u4F4E\u9971\u548C\u7EFF", en: "Muted green" } },
-      mint: { hue: 170, chroma: 1.15, label: { zh: "\u8584\u8377", en: "Mint" }, hint: { zh: "\u6E05\u900F\u4F4E\u9971\u548C\u7EFF", en: "Crisp pale green" } },
-      indigo: { hue: 274, chroma: 1.3, label: { zh: "\u975B\u84DD", en: "Indigo" }, hint: { zh: "\u51B7\u84DD\u7D2B", en: "Cool indigo" } },
-      native: { hue: null, chroma: null, label: { zh: "\u539F\u751F", en: "Native" }, hint: { zh: "\u5173\u95ED\u914D\u8272\u5C42\uFF0C\u56DE\u5BBF\u4E3B\u5916\u89C2", en: "Disable palette, use host look" } }
+      sepia: { hue: 40, chroma: 1.35, label: { zh: "\u7425\u73C0\u7EB8", en: "Sepia" }, hint: { zh: "\u6700\u6696", en: "Warmest" } },
+      /* 键序即设置页卡片排布（PALETTE_IDS 与之一致）：绿系两档紧跟暖系两档，
+         再接冷蓝/中性，最后是「跟随 DSH」的原生档。 */
+      sage: { hue: 150, chroma: 1.2, label: { zh: "\u82D4\u7EFF", en: "Sage" }, hint: { zh: "\u62A4\u773C\u7EFF", en: "Eye-ease" } },
+      mint: { hue: 170, chroma: 1.15, label: { zh: "\u8584\u8377", en: "Mint" }, hint: { zh: "\u6E05\u65B0", en: "Fresh" } },
+      slate: { hue: 250, chroma: 1.6, label: { zh: "\u9752\u7070", en: "Slate" }, hint: { zh: "\u8212\u538B", en: "Calming" } },
+      graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "\u77F3\u58A8", en: "Graphite" }, hint: { zh: "\u4F4E\u5BF9\u6BD4", en: "Low contrast" } },
+      indigo: { hue: 274, chroma: 1.3, label: { zh: "\u975B\u84DD", en: "Indigo" }, hint: { zh: "\u6DF1\u8272\u53CB\u597D", en: "Dark-friendly" } },
+      native: { hue: null, chroma: null, label: { zh: "\u539F\u751F", en: "Native" }, hint: { zh: "\u8DDF\u968F DSH", en: "Follows DSH" } }
     };
     var ACCENTS = {
       coral: { h: 33.5, chroma: 1, dL: 0, label: { zh: "\u73CA\u745A", en: "Coral" } },
@@ -5083,16 +5068,26 @@ window.__ModuleLoader__.load({
         return h("div", { className: "cx-settings-typography" }, presetCard, advancedCard, liveCard);
       }
       __name(TypographyPanel, "TypographyPanel");
-      function Segmented({ label, hint, value, options: options2, onChange, wide, disabled }) {
+      function SettingsRow({ label, hint, block, disabled, children }) {
         return h(
           "div",
-          { className: "cx-settings-field" },
+          {
+            className: "cx-settings-field" + (block ? " is-block" : "") + (disabled ? " is-disabled" : "")
+          },
           h(
             "div",
-            { className: "cx-settings-field-head" },
+            { className: "cx-settings-field-copy" },
             h("span", { className: "cx-settings-label" }, label),
             hint ? h("span", { className: "cx-settings-hint" }, hint) : null
           ),
+          h("div", { className: "cx-settings-field-ctl" }, children)
+        );
+      }
+      __name(SettingsRow, "SettingsRow");
+      function Segmented({ label, hint, value, options: options2, onChange, wide, disabled }) {
+        return h(
+          SettingsRow,
+          { label, hint, disabled },
           h(
             "div",
             { className: "cx-settings-seg" + (wide ? " is-wide" : ""), role: "radiogroup", "aria-label": label },
@@ -5112,14 +5107,8 @@ window.__ModuleLoader__.load({
       __name(Segmented, "Segmented");
       function Switch({ label, hint, checked, onChange }) {
         return h(
-          "div",
-          { className: "cx-settings-field cx-settings-field-inline" },
-          h(
-            "div",
-            { className: "cx-settings-field-copy" },
-            h("span", { className: "cx-settings-label" }, label),
-            hint ? h("span", { className: "cx-settings-hint" }, hint) : null
-          ),
+          SettingsRow,
+          { label, hint },
           h("button", {
             type: "button",
             role: "switch",
@@ -5188,24 +5177,19 @@ window.__ModuleLoader__.load({
               className: "cx-settings-palette" + (values.palette === id ? " is-on" : ""),
               onClick: /* @__PURE__ */ __name(() => store.update({ palette: id }), "onClick")
             },
+            /* 浅/深双色块并排（原型 .pvw）：深色半幅里那枚小胶囊代表「一行正文」，
+               颜色直接取该档深色下的正文墨色，比画线更接近真机观感。 */
             h(
               "span",
               { className: "cx-settings-palette-face" },
-              ["light", "dark"].map((mode) => h(
-                "span",
-                {
-                  key: mode,
-                  className: "cx-settings-palette-half is-" + mode,
-                  style: { background: swatch[mode].bg }
-                },
-                h(
-                  "span",
-                  { className: "cx-settings-palette-sheet", style: { background: swatch[mode].card } },
-                  h("i", { className: "cx-settings-palette-line", style: { background: swatch[mode].ink } }),
-                  h("i", { className: "cx-settings-palette-line is-dim", style: { background: swatch[mode].dim } })
-                ),
-                h("span", { className: "cx-settings-palette-dot", style: { background: swatch[mode].accent } })
-              ))
+              ["light", "dark"].map((mode) => h("span", {
+                key: mode,
+                className: "cx-settings-palette-half is-" + mode,
+                style: {
+                  background: swatch[mode].bg,
+                  ...mode === "dark" ? { "--cx-pal-pill": swatch[mode].ink } : null
+                }
+              }))
             ),
             h(
               "span",
@@ -5225,14 +5209,8 @@ window.__ModuleLoader__.load({
           );
         });
         return h(
-          "div",
-          { className: "cx-settings-field" },
-          h(
-            "div",
-            { className: "cx-settings-field-head" },
-            h("span", { className: "cx-settings-label" }, t("paletteLabel")),
-            h("span", { className: "cx-settings-hint" }, t("paletteDesc"))
-          ),
+          SettingsRow,
+          { label: t("paletteLabel"), hint: t("paletteDesc"), block: true },
           h("div", { className: "cx-settings-palettes", role: "radiogroup", "aria-label": t("paletteLabel") }, ...cards)
         );
       }
@@ -5284,37 +5262,39 @@ window.__ModuleLoader__.load({
             layered: values.layered
           });
           const dot = layer["--dsw-alias-state-business-primary"]?.light || "#E8583A";
-          return h(
-            "button",
-            {
-              key: id,
-              type: "button",
-              role: "radio",
-              "aria-checked": values.accent === id ? "true" : "false",
-              disabled,
-              className: "cx-settings-accent" + (values.accent === id && !disabled ? " is-on" : ""),
-              onClick: /* @__PURE__ */ __name(() => store.update({ accent: id }), "onClick")
-            },
-            h("span", { className: "cx-settings-accent-dot", style: { background: dot }, "aria-hidden": true }),
-            h("span", null, accent.label[localeKey()] || accent.label.zh)
-          );
+          return h("button", {
+            key: id,
+            type: "button",
+            role: "radio",
+            "aria-checked": values.accent === id ? "true" : "false",
+            disabled,
+            className: "cx-settings-accent" + (id === "custom" ? " is-custom" : "") + (values.accent === id && !disabled ? " is-on" : ""),
+            /* 圆形色点不写字（原型 .swatch）：名字进 title/aria-label，选中态靠外环表达。 */
+            style: id === "custom" ? void 0 : { "--cx-accent-dot": dot },
+            title: accent.label[localeKey()] || accent.label.zh,
+            "aria-label": accent.label[localeKey()] || accent.label.zh,
+            onClick: /* @__PURE__ */ __name(() => store.update({ accent: id }), "onClick")
+          });
         });
         return h(
-          "div",
-          { className: "cx-settings-field" + (disabled ? " is-disabled" : "") },
-          h(
-            "div",
-            { className: "cx-settings-field-head" },
-            h("span", { className: "cx-settings-label" }, t("accentLabel")),
-            h("span", { className: "cx-settings-hint" }, t("accentDesc"))
-          ),
+          SettingsRow,
+          { label: t("accentLabel"), hint: t("accentDesc"), disabled },
           h(
             "div",
             { className: "cx-settings-accents", role: "radiogroup", "aria-label": t("accentLabel") },
             ...chips,
+            /* 取色块在前、hex 框在后（原型 nativeColor + hexin 的顺序）。 */
             h(
               "div",
               { className: "cx-settings-hexwrap" },
+              h("input", {
+                type: "color",
+                className: "cx-settings-hex-pick" + (values.accentCustom === "" ? " is-empty" : ""),
+                value: values.accentCustom === "" ? "#E8583A" : values.accentCustom,
+                disabled,
+                "aria-label": t("accentCustomPick"),
+                onChange: /* @__PURE__ */ __name((event) => commitHex(event.target.value), "onChange")
+              }),
               h("input", {
                 type: "text",
                 className: "cx-settings-hex-text" + (bad ? " is-invalid" : ""),
@@ -5332,14 +5312,6 @@ window.__ModuleLoader__.load({
                 onKeyDown: /* @__PURE__ */ __name((event) => {
                   if (event.key === "Enter") commitHex(event.currentTarget.value);
                 }, "onKeyDown")
-              }),
-              h("input", {
-                type: "color",
-                className: "cx-settings-hex-pick" + (values.accentCustom === "" ? " is-empty" : ""),
-                value: values.accentCustom === "" ? "#E8583A" : values.accentCustom,
-                disabled,
-                "aria-label": t("accentCustomPick"),
-                onChange: /* @__PURE__ */ __name((event) => commitHex(event.target.value), "onChange")
               })
             )
           ),
@@ -5685,7 +5657,7 @@ window.__ModuleLoader__.load({
               }, t("sectionReset"))
             )
           ),
-          ...body,
+          h("div", { className: "cx-settings-card-body" }, ...body),
           foot ?? null
         );
       }

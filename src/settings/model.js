@@ -91,7 +91,9 @@ export const APPEARANCE_DEFAULTS = Object.freeze({
  * native 永远在末位（它关闭配色层，语义上不是一种「颜色」）。
  * 8 档正好铺满 4×2 网格，无落单卡。
  */
-export const PALETTE_IDS = Object.freeze(["paper", "sepia", "graphite", "slate", "sage", "mint", "indigo", "native"]);
+/* 顺序对齐 settings-v4 原型：暖色 → 绿系 → 冷色 → 原生，两行 4 列正好按
+    「护眼程度」由暖到冷走一遍。仅影响展示顺序，不影响取值与存储。 */
+export const PALETTE_IDS = Object.freeze(["paper", "sepia", "sage", "mint", "slate", "graphite", "indigo", "native"]);
 export const ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber", "custom"]);
 export const DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
 export const WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);

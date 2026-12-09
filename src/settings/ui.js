@@ -465,16 +465,32 @@ export function createAppearanceUi(React, options) {
   }
 
   /**
+   * 设置行（原型 settings-v4 的 .row）：左侧「标题 + 说明」上下堆叠、吃满剩余
+   * 宽度，右侧控件同一行、靠右对齐；block 时控件自成一块占满整行（色板用）。
+   * @param {{label: string, hint?: string, block?: boolean, disabled?: boolean, children?: any}} props 参数。
+   * @returns {any} 行节点。
+   */
+  function SettingsRow({ label, hint, block, disabled, children }) {
+    return h("div", {
+      className: "cx-settings-field"
+        + (block ? " is-block" : "")
+        + (disabled ? " is-disabled" : ""),
+    },
+      h("div", { className: "cx-settings-field-copy" },
+        h("span", { className: "cx-settings-label" }, label),
+        hint ? h("span", { className: "cx-settings-hint" }, hint) : null
+      ),
+      h("div", { className: "cx-settings-field-ctl" }, children)
+    );
+  }
+
+  /**
    * 分段选择（单选，role=radiogroup）。
    * @param {{label: string, hint?: string, value: string, options: Array<{value: string, label: string}>, onChange: (value: string) => void, wide?: boolean, disabled?: boolean}} props 参数。
    * @returns {any} 控件节点。
    */
   function Segmented({ label, hint, value, options, onChange, wide, disabled }) {
-    return h("div", { className: "cx-settings-field" },
-      h("div", { className: "cx-settings-field-head" },
-        h("span", { className: "cx-settings-label" }, label),
-        hint ? h("span", { className: "cx-settings-hint" }, hint) : null
-      ),
+    return h(SettingsRow, { label, hint, disabled },
       h("div", { className: "cx-settings-seg" + (wide ? " is-wide" : ""), role: "radiogroup", "aria-label": label },
         options.map((option) => h("button", {
           key: option.value,
@@ -496,11 +512,7 @@ export function createAppearanceUi(React, options) {
    * @returns {any} 控件节点。
    */
   function Switch({ label, hint, checked, onChange }) {
-    return h("div", { className: "cx-settings-field cx-settings-field-inline" },
-      h("div", { className: "cx-settings-field-copy" },
-        h("span", { className: "cx-settings-label" }, label),
-        hint ? h("span", { className: "cx-settings-hint" }, hint) : null
-      ),
+    return h(SettingsRow, { label, hint },
       h("button", {
         type: "button",
         role: "switch",
@@ -579,18 +591,17 @@ export function createAppearanceUi(React, options) {
         className: "cx-settings-palette" + (values.palette === id ? " is-on" : ""),
         onClick: () => store.update({ palette: id }),
       },
+        /* 浅/深双色块并排（原型 .pvw）：深色半幅里那枚小胶囊代表「一行正文」，
+           颜色直接取该档深色下的正文墨色，比画线更接近真机观感。 */
         h("span", { className: "cx-settings-palette-face" },
           ["light", "dark"].map((mode) => h("span", {
             key: mode,
             className: "cx-settings-palette-half is-" + mode,
-            style: { background: swatch[mode].bg },
-          },
-            h("span", { className: "cx-settings-palette-sheet", style: { background: swatch[mode].card } },
-              h("i", { className: "cx-settings-palette-line", style: { background: swatch[mode].ink } }),
-              h("i", { className: "cx-settings-palette-line is-dim", style: { background: swatch[mode].dim } })
-            ),
-            h("span", { className: "cx-settings-palette-dot", style: { background: swatch[mode].accent } })
-          ))
+            style: {
+              background: swatch[mode].bg,
+              ...(mode === "dark" ? { "--cx-pal-pill": swatch[mode].ink } : null),
+            },
+          }))
         ),
         h("span", { className: "cx-settings-palette-meta" },
           h("span", { className: "cx-settings-palette-label" }, palette.label[localeKey()] || palette.label.zh),
@@ -603,11 +614,8 @@ export function createAppearanceUi(React, options) {
         )
       );
     });
-    return h("div", { className: "cx-settings-field" },
-      h("div", { className: "cx-settings-field-head" },
-        h("span", { className: "cx-settings-label" }, t("paletteLabel")),
-        h("span", { className: "cx-settings-hint" }, t("paletteDesc"))
-      ),
+    /* 色板是「整行自成一块」的行：copy 在上、8 张卡在下（原型 data-kind=palette）。 */
+    return h(SettingsRow, { label: t("paletteLabel"), hint: t("paletteDesc"), block: true },
       h("div", { className: "cx-settings-palettes", role: "radiogroup", "aria-label": t("paletteLabel") }, ...cards)
     );
   }
@@ -677,21 +685,29 @@ export function createAppearanceUi(React, options) {
         role: "radio",
         "aria-checked": values.accent === id ? "true" : "false",
         disabled,
-        className: "cx-settings-accent" + (values.accent === id && !disabled ? " is-on" : ""),
+        className: "cx-settings-accent"
+          + (id === "custom" ? " is-custom" : "")
+          + (values.accent === id && !disabled ? " is-on" : ""),
+        /* 圆形色点不写字（原型 .swatch）：名字进 title/aria-label，选中态靠外环表达。 */
+        style: id === "custom" ? undefined : { "--cx-accent-dot": dot },
+        title: accent.label[localeKey()] || accent.label.zh,
+        "aria-label": accent.label[localeKey()] || accent.label.zh,
         onClick: () => store.update({ accent: id }),
-      },
-        h("span", { className: "cx-settings-accent-dot", style: { background: dot }, "aria-hidden": true }),
-        h("span", null, accent.label[localeKey()] || accent.label.zh)
-      );
+      });
     });
-    return h("div", { className: "cx-settings-field" + (disabled ? " is-disabled" : "") },
-      h("div", { className: "cx-settings-field-head" },
-        h("span", { className: "cx-settings-label" }, t("accentLabel")),
-        h("span", { className: "cx-settings-hint" }, t("accentDesc"))
-      ),
+    return h(SettingsRow, { label: t("accentLabel"), hint: t("accentDesc"), disabled },
       h("div", { className: "cx-settings-accents", role: "radiogroup", "aria-label": t("accentLabel") },
         ...chips,
+        /* 取色块在前、hex 框在后（原型 nativeColor + hexin 的顺序）。 */
         h("div", { className: "cx-settings-hexwrap" },
+          h("input", {
+            type: "color",
+            className: "cx-settings-hex-pick" + (values.accentCustom === "" ? " is-empty" : ""),
+            value: values.accentCustom === "" ? "#E8583A" : values.accentCustom,
+            disabled,
+            "aria-label": t("accentCustomPick"),
+            onChange: (event) => commitHex(event.target.value),
+          }),
           h("input", {
             type: "text",
             className: "cx-settings-hex-text" + (bad ? " is-invalid" : ""),
@@ -704,18 +720,12 @@ export function createAppearanceUi(React, options) {
             onChange: (event) => { setDraft(event.target.value); if (bad) setBad(false); },
             onBlur: (event) => commitHex(event.target.value),
             onKeyDown: (event) => { if (event.key === "Enter") commitHex(event.currentTarget.value); },
-          }),
-          h("input", {
-            type: "color",
-            className: "cx-settings-hex-pick" + (values.accentCustom === "" ? " is-empty" : ""),
-            value: values.accentCustom === "" ? "#E8583A" : values.accentCustom,
-            disabled,
-            "aria-label": t("accentCustomPick"),
-            onChange: (event) => commitHex(event.target.value),
           })
         )
       ),
-      bad ? h("p", { className: "cx-settings-error" }, t("accentCustomInvalid")) : null
+      bad
+        ? h("p", { className: "cx-settings-error" }, t("accentCustomInvalid"))
+        : null
     );
   }
 
@@ -1050,7 +1060,7 @@ export function createAppearanceUi(React, options) {
           }, t("sectionReset"))
         )
       ),
-      ...body,
+      h("div", { className: "cx-settings-card-body" }, ...body),
       foot ?? null
     );
   }

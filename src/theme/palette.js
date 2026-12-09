@@ -25,20 +25,22 @@ const BASE_HUE = 90;
  *   这里只给展示用的近似值，真实渲染以 token 层为准）。
  */
 export const PALETTES = {
-  paper: { hue: BASE_HUE, chroma: 1, label: { zh: "纸张", en: "Paper" }, hint: { zh: "暖米纸感（默认）", en: "Warm paper (default)" } },
+  paper: { hue: BASE_HUE, chroma: 1, label: { zh: "纸张", en: "Paper" }, hint: { zh: "低蓝光", en: "Low blue light" } },
   /**
    * 护眼向补充档（与设置页原型 8 档对齐）。
    * sepia 取 40°（介于珊瑚 33.5 与基准纸 90 之间）——纯琥珀，比纸张更暖偏橙；
    * mint 取 170°（苔绿 150 与青绿 196 之间）——比苔绿更清透、彩度略低，
    * 避免与 sage 在深色模式下糊成同一块绿。
    */
-  sepia: { hue: 40, chroma: 1.35, label: { zh: "琥珀纸", en: "Sepia" }, hint: { zh: "更暖的琥珀纸感", en: "Warmer amber paper" } },
-  graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "石墨", en: "Graphite" }, hint: { zh: "中性无彩，专注", en: "Neutral, distraction-free" } },
-  slate: { hue: 250, chroma: 1.6, label: { zh: "青灰", en: "Slate" }, hint: { zh: "冷调蓝灰", en: "Cool blue-grey" } },
-  sage: { hue: 150, chroma: 1.2, label: { zh: "苔绿", en: "Sage" }, hint: { zh: "低饱和绿", en: "Muted green" } },
-  mint: { hue: 170, chroma: 1.15, label: { zh: "薄荷", en: "Mint" }, hint: { zh: "清透低饱和绿", en: "Crisp pale green" } },
-  indigo: { hue: 274, chroma: 1.3, label: { zh: "靛蓝", en: "Indigo" }, hint: { zh: "冷蓝紫", en: "Cool indigo" } },
-  native: { hue: null, chroma: null, label: { zh: "原生", en: "Native" }, hint: { zh: "关闭配色层，回宿主外观", en: "Disable palette, use host look" } },
+  sepia: { hue: 40, chroma: 1.35, label: { zh: "琥珀纸", en: "Sepia" }, hint: { zh: "最暖", en: "Warmest" } },
+  /* 键序即设置页卡片排布（PALETTE_IDS 与之一致）：绿系两档紧跟暖系两档，
+     再接冷蓝/中性，最后是「跟随 DSH」的原生档。 */
+  sage: { hue: 150, chroma: 1.2, label: { zh: "苔绿", en: "Sage" }, hint: { zh: "护眼绿", en: "Eye-ease" } },
+  mint: { hue: 170, chroma: 1.15, label: { zh: "薄荷", en: "Mint" }, hint: { zh: "清新", en: "Fresh" } },
+  slate: { hue: 250, chroma: 1.6, label: { zh: "青灰", en: "Slate" }, hint: { zh: "舒压", en: "Calming" } },
+  graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "石墨", en: "Graphite" }, hint: { zh: "低对比", en: "Low contrast" } },
+  indigo: { hue: 274, chroma: 1.3, label: { zh: "靛蓝", en: "Indigo" }, hint: { zh: "深色友好", en: "Dark-friendly" } },
+  native: { hue: null, chroma: null, label: { zh: "原生", en: "Native" }, hint: { zh: "跟随 DSH", en: "Follows DSH" } },
 };
 
 /**
