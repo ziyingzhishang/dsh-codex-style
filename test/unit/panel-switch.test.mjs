@@ -11,30 +11,56 @@ import { installPanelSwitchGuard } from "../../src/features/panel-switch.js";
 import { APPFRAME as F, MAIN_PANEL, OWN } from "../../src/dom-contract.js";
 
 let failures = 0;
-const fail = (msg) => { failures++; console.log("FAIL:", msg); };
+const fail = (msg) => {
+  failures++;
+  console.log("FAIL:", msg);
+};
 const ok = (msg) => console.log("ok:", msg);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- 最小 DOM stub ----------
 class FakeClassList {
-  constructor() { this.set = new Set(); }
-  add(...cs) { cs.forEach((c) => this.set.add(c)); }
-  remove(...cs) { cs.forEach((c) => this.set.delete(c)); }
-  contains(c) { return this.set.has(c); }
+  constructor() {
+    this.set = new Set();
+  }
+  add(...cs) {
+    cs.forEach((c) => this.set.add(c));
+  }
+  remove(...cs) {
+    cs.forEach((c) => this.set.delete(c));
+  }
+  contains(c) {
+    return this.set.has(c);
+  }
 }
 
 class FakeElement {
-  constructor() { this.classList = new FakeClassList(); }
+  constructor() {
+    this.classList = new FakeClassList();
+  }
 }
 
 /** MutationObserver stub：记录 observe/disconnect，测试手动触发回调。 */
 class FakeObserver {
   static instances = [];
-  constructor(cb) { this.cb = cb; this.observed = null; this.opts = null; this.disconnected = false; FakeObserver.instances.push(this); }
-  observe(target, opts) { this.observed = target; this.opts = opts; }
-  disconnect() { this.disconnected = true; }
+  constructor(cb) {
+    this.cb = cb;
+    this.observed = null;
+    this.opts = null;
+    this.disconnected = false;
+    FakeObserver.instances.push(this);
+  }
+  observe(target, opts) {
+    this.observed = target;
+    this.opts = opts;
+  }
+  disconnect() {
+    this.disconnected = true;
+  }
   /** 模拟一次属性变更通知。 */
-  fire(records) { if (!this.disconnected) this.cb(records, this); }
+  fire(records) {
+    if (!this.disconnected) this.cb(records, this);
+  }
 }
 
 const frame = new FakeElement();
@@ -57,27 +83,38 @@ if (FakeObserver.instances.length === 1) ok("one observer installed for the main
 else fail("expected exactly 1 observer, got " + FakeObserver.instances.length);
 if (obs && obs.observed === panel) ok("observer target = mainPanel (single node, no subtree)");
 else fail("observer target wrong: " + String(obs && obs.observed));
-if (obs && obs.opts && obs.opts.attributes === true && Array.isArray(obs.opts.attributeFilter)
-  && obs.opts.attributeFilter.length === 1 && obs.opts.attributeFilter[0] === MAIN_PANEL.globalPanel) {
+if (
+  obs &&
+  obs.opts &&
+  obs.opts.attributes === true &&
+  Array.isArray(obs.opts.attributeFilter) &&
+  obs.opts.attributeFilter.length === 1 &&
+  obs.opts.attributeFilter[0] === MAIN_PANEL.globalPanel
+) {
   ok("observer filters the single panel-state attribute (zero subtree scans)");
 } else fail("observer options wrong: " + JSON.stringify(obs && obs.opts));
-if (obs && !obs.opts.subtree && !obs.opts.childList) ok("observer does not watch childList/subtree");
+if (obs && !obs.opts.subtree && !obs.opts.childList)
+  ok("observer does not watch childList/subtree");
 else fail("observer over-observes (childList/subtree set)");
 
 // ---------- 2. 面板态翻转 → 打标 ----------
-if (!frame.classList.contains(OWN.panelSwitch)) ok("no marker before any panel switch (host easing untouched)");
+if (!frame.classList.contains(OWN.panelSwitch))
+  ok("no marker before any panel switch (host easing untouched)");
 else fail("marker present before the first switch");
 
 obs.fire([{ attributeName: MAIN_PANEL.globalPanel }]);
-if (frame.classList.contains(OWN.panelSwitch)) ok("panel-state flip stamps cx-panel-switch on the frame");
+if (frame.classList.contains(OWN.panelSwitch))
+  ok("panel-state flip stamps cx-panel-switch on the frame");
 else fail("stamp missing after panel-state flip");
 
 // 无关属性变更不得打标（先撤回再验证）
 await sleep(80);
-if (!frame.classList.contains(OWN.panelSwitch)) ok("marker retracts after the settle window (transition easing restored)");
+if (!frame.classList.contains(OWN.panelSwitch))
+  ok("marker retracts after the settle window (transition easing restored)");
 else fail("marker never retracted");
 obs.fire([{ attributeName: "data-something-else" }]);
-if (!frame.classList.contains(OWN.panelSwitch)) ok("unrelated attribute notifications do not stamp");
+if (!frame.classList.contains(OWN.panelSwitch))
+  ok("unrelated attribute notifications do not stamp");
 else fail("unrelated attribute notification stamped the frame");
 
 // ---------- 3. 重复翻转重置计时窗口 ----------
@@ -85,14 +122,16 @@ obs.fire([{ attributeName: MAIN_PANEL.globalPanel }]);
 await sleep(25);
 obs.fire([{ attributeName: MAIN_PANEL.globalPanel }]);
 await sleep(25);
-if (frame.classList.contains(OWN.panelSwitch)) ok("back-to-back switches extend the window (timer reset, no early retract)");
+if (frame.classList.contains(OWN.panelSwitch))
+  ok("back-to-back switches extend the window (timer reset, no early retract)");
 else fail("window not extended by a second switch");
 
 // ---------- 4. 卸载：断开观察器 + 撤回标记 ----------
 dispose();
 if (obs.disconnected) ok("dispose disconnects the observer");
 else fail("dispose left the observer connected");
-if (!frame.classList.contains(OWN.panelSwitch)) ok("dispose retracts the marker (host behaviour restored)");
+if (!frame.classList.contains(OWN.panelSwitch))
+  ok("dispose retracts the marker (host behaviour restored)");
 else fail("dispose left the marker behind");
 obs.cb([{ attributeName: MAIN_PANEL.globalPanel }], obs);
 await sleep(60);
@@ -105,11 +144,13 @@ ok("dispose is idempotent");
 panelPresent = false;
 FakeObserver.instances.length = 0;
 const disposeLate = installPanelSwitchGuard({ settleMs: 40 });
-if (FakeObserver.instances.length === 0) ok("late mount: no observer while mainPanel is absent (no crash)");
+if (FakeObserver.instances.length === 0)
+  ok("late mount: no observer while mainPanel is absent (no crash)");
 else fail("observer created before mainPanel existed");
 panelPresent = true;
 await sleep(220);
-if (FakeObserver.instances.length === 1 && FakeObserver.instances[0].observed === panel) ok("late mount: bounded retry attaches the observer once the panel appears");
+if (FakeObserver.instances.length === 1 && FakeObserver.instances[0].observed === panel)
+  ok("late mount: bounded retry attaches the observer once the panel appears");
 else fail("late mount retry did not attach: " + FakeObserver.instances.length);
 disposeLate();
 
@@ -121,5 +162,9 @@ if (typeof disposeNoMO === "function") disposeNoMO();
 ok("missing MutationObserver degrades quietly (fail-open to host easing)");
 globalThis.MutationObserver = savedMO;
 
-console.log(failures === 0 ? "\npanel-switch: all assertions passed" : `\npanel-switch: ${failures} failure(s)`);
+console.log(
+  failures === 0
+    ? "\npanel-switch: all assertions passed"
+    : `\npanel-switch: ${failures} failure(s)`
+);
 process.exit(failures === 0 ? 0 : 1);

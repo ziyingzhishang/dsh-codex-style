@@ -41,15 +41,27 @@ const ruleBody = (selector) => {
 
 const rootBody = ruleBody("." + OWN.settings);
 check("根规则存在", rootBody === null, false);
-check("根规则有 width: 100%（不再依赖父级 flex 拉伸）", /(^|\n)\s*width:\s*100%;/.test(rootBody ?? ""), true);
+check(
+  "根规则有 width: 100%（不再依赖父级 flex 拉伸）",
+  /(^|\n)\s*width:\s*100%;/.test(rootBody ?? ""),
+  true
+);
 check("根规则禁止 container-type（钉死事故根因）", /container-type/.test(rootBody ?? ""), false);
 check("根规则禁止 container-name（同上）", /container-name/.test(rootBody ?? ""), false);
 
 const wrapBody = ruleBody("." + OWN.settings + " .cx-settings-container");
 check("内层容器规则存在", wrapBody === null, false);
-check("内层容器承载 container-type: inline-size", /container-type:\s*inline-size;/.test(wrapBody ?? ""), true);
+check(
+  "内层容器承载 container-type: inline-size",
+  /container-type:\s*inline-size;/.test(wrapBody ?? ""),
+  true
+);
 
-check("DOM 里确实包了 .cx-settings-container 一层", uiSrc.includes('className: "cx-settings-container"'), true);
+check(
+  "DOM 里确实包了 .cx-settings-container 一层",
+  uiSrc.includes('className: "cx-settings-container"'),
+  true
+);
 
 // 内容区（panel）不应再自带尺寸包含：它会继承内层容器，自己再加一层会改变断点语义。
 const panelBody = ruleBody("." + OWN.settings + "-panel");

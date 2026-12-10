@@ -16,12 +16,19 @@
  *     组顺序（按最近活跃）、组内顺序与 cwd 透传。
  */
 import {
-  pickRecentSessions, lookupStatus, formatRelativeTime, scrollMovesAnchor,
-  directoryNameOf, groupRecentSessions,
+  pickRecentSessions,
+  lookupStatus,
+  formatRelativeTime,
+  scrollMovesAnchor,
+  directoryNameOf,
+  groupRecentSessions,
 } from "../../src/features/session-flyout.js";
 
 let failures = 0;
-const fail = (msg) => { failures++; console.log("FAIL:", msg); };
+const fail = (msg) => {
+  failures++;
+  console.log("FAIL:", msg);
+};
 const ok = (msg) => console.log("ok:", msg);
 const eq = (actual, expected, msg) => {
   const a = JSON.stringify(actual);
@@ -55,8 +62,16 @@ const snapshot = {
     "s-dup": { displayTitle: "同刻", updatedAt: now - 60_000, blank: false },
   },
 };
-const rows = pickRecentSessions(snapshot, { archived: ["s-archived"], currentId: "s-new", limit: 10 });
-eq(rows.map((r) => r.id), ["s-new", "s-dup", "s-mid", "s-old"], "filters archived/blank/subagent and sorts by updatedAt desc (ties by id)");
+const rows = pickRecentSessions(snapshot, {
+  archived: ["s-archived"],
+  currentId: "s-new",
+  limit: 10,
+});
+eq(
+  rows.map((r) => r.id),
+  ["s-new", "s-dup", "s-mid", "s-old"],
+  "filters archived/blank/subagent and sorts by updatedAt desc (ties by id)"
+);
 eq(rows[0].current, true, "marks the current session");
 eq(rows[2].title, "s-mid", "falls back to the id when the host has no title yet");
 eq(pickRecentSessions(snapshot, { archived: [], limit: 2 }).length, 2, "respects the row cap");
@@ -64,37 +79,89 @@ eq(pickRecentSessions(undefined, {}), [], "tolerates a missing snapshot");
 eq(pickRecentSessions({ ids: [], byId: {} }, {}), [], "handles an empty snapshot");
 eq(pickRecentSessions({ ids: ["missing"], byId: {} }, {}), [], "ignores ids without a byId row");
 const setArchived = pickRecentSessions(snapshot, { archived: new Set(["s-old", "s-archived"]) });
-eq(setArchived.map((r) => r.id), ["s-new", "s-dup", "s-mid"], "accepts a Set for archived ids");
-eq(Object.keys(rows[0]).sort(), ["completed", "current", "cwd", "id", "running", "title", "updatedAt"], "row shape is minimal (no host snapshot leakage; cwd is the grouping key)");
+eq(
+  setArchived.map((r) => r.id),
+  ["s-new", "s-dup", "s-mid"],
+  "accepts a Set for archived ids"
+);
+eq(
+  Object.keys(rows[0]).sort(),
+  ["completed", "current", "cwd", "id", "running", "title", "updatedAt"],
+  "row shape is minimal (no host snapshot leakage; cwd is the grouping key)"
+);
 
 // ---------- 1b. 运行态（uiSession.sessionStatus → running / completed） ----------
-eq(rows.map((r) => r.running), [false, false, false, false], "no statuses: nothing claims to be running");
-eq(rows.map((r) => r.completed), [false, false, false, false], "no statuses: nothing claims an unread completion");
+eq(
+  rows.map((r) => r.running),
+  [false, false, false, false],
+  "no statuses: nothing claims to be running"
+);
+eq(
+  rows.map((r) => r.completed),
+  [false, false, false, false],
+  "no statuses: nothing claims an unread completion"
+);
 const statuses = new Map([
   ["s-new", { running: true, completionUnread: false }],
   ["s-mid", { running: false, completionUnread: true }],
   ["s-dup", { running: false, completionUnread: false }],
 ]);
-const withStatus = pickRecentSessions(snapshot, { archived: ["s-archived"], currentId: "s-new", statuses, limit: 10 });
-eq(withStatus.map((r) => r.id), ["s-new", "s-dup", "s-mid", "s-old"], "statuses do not change ordering");
-eq(withStatus.map((r) => r.running), [true, false, false, false], "Map status marks the running session");
-eq(withStatus.map((r) => r.completed), [false, false, true, false], "Map status marks the finished-but-unopened session");
+const withStatus = pickRecentSessions(snapshot, {
+  archived: ["s-archived"],
+  currentId: "s-new",
+  statuses,
+  limit: 10,
+});
+eq(
+  withStatus.map((r) => r.id),
+  ["s-new", "s-dup", "s-mid", "s-old"],
+  "statuses do not change ordering"
+);
+eq(
+  withStatus.map((r) => r.running),
+  [true, false, false, false],
+  "Map status marks the running session"
+);
+eq(
+  withStatus.map((r) => r.completed),
+  [false, false, true, false],
+  "Map status marks the finished-but-unopened session"
+);
 eq(withStatus[3].running, false, "absent status entry does not invent a running flag");
 const runningUnknown = pickRecentSessions(
-  { ids: ["s-run"], byId: { "s-run": { displayTitle: "跑着", updatedAt: now, blank: false, running: true } } },
-  { statuses: new Map() },
+  {
+    ids: ["s-run"],
+    byId: { "s-run": { displayTitle: "跑着", updatedAt: now, blank: false, running: true } },
+  },
+  { statuses: new Map() }
 );
-eq(runningUnknown[0].running, true, "falls back to the list snapshot running bit when the status map is silent");
+eq(
+  runningUnknown[0].running,
+  true,
+  "falls back to the list snapshot running bit when the status map is silent"
+);
 eq(runningUnknown[0].completed, false, "list-snapshot running does not imply unread completion");
 const bothFlags = pickRecentSessions(
   { ids: ["s-both"], byId: { "s-both": { displayTitle: "都有", updatedAt: now, blank: false } } },
-  { statuses: { "s-both": { running: true, completionUnread: true } } },
+  { statuses: { "s-both": { running: true, completionUnread: true } } }
 );
 eq(bothFlags[0].running, true, "plain-object statuses are accepted (Map or Record)");
-eq(bothFlags[0].completed, false, "running suppresses completed (host clears the done reminder while running)");
+eq(
+  bothFlags[0].completed,
+  false,
+  "running suppresses completed (host clears the done reminder while running)"
+);
 eq(lookupStatus(undefined, "x"), undefined, "lookupStatus tolerates a missing source");
-eq(lookupStatus(new Map([["x", { running: true }]]), "x").running, true, "lookupStatus reads a Map entry");
-eq(lookupStatus({ x: { running: false } }, "x").running, false, "lookupStatus reads a plain-object entry");
+eq(
+  lookupStatus(new Map([["x", { running: true }]]), "x").running,
+  true,
+  "lookupStatus reads a Map entry"
+);
+eq(
+  lookupStatus({ x: { running: false } }, "x").running,
+  false,
+  "lookupStatus reads a plain-object entry"
+);
 eq(lookupStatus({ x: null }, "x"), undefined, "lookupStatus treats null entries as absent");
 
 // ---------- 2. formatRelativeTime ----------
@@ -114,14 +181,30 @@ const button = { id: "rail-icon" };
 const ancestor = { contains: (node) => node === button, id: "rail-scroll-column" };
 const contentArea = { contains: () => false, id: "conversation-scroller" };
 const docLike = { contains: (node) => node === button, id: "document" };
-eq(scrollMovesAnchor(ancestor, button), true, "rail scroll column owns the anchor → flyout closes (anchor moved)");
-eq(scrollMovesAnchor(contentArea, button), false, "conversation-area scroll does not own the anchor → keep the flyout (user ruling 2026-12)");
+eq(
+  scrollMovesAnchor(ancestor, button),
+  true,
+  "rail scroll column owns the anchor → flyout closes (anchor moved)"
+);
+eq(
+  scrollMovesAnchor(contentArea, button),
+  false,
+  "conversation-area scroll does not own the anchor → keep the flyout (user ruling 2026-12)"
+);
 eq(scrollMovesAnchor(docLike, button), true, "document scroll owns the anchor → flyout closes");
 eq(scrollMovesAnchor(null, button), true, "unknown scroll target degrades to close (conservative)");
 eq(scrollMovesAnchor(ancestor, null), true, "missing anchor degrades to close");
 eq(scrollMovesAnchor({}, button), true, "window-like target without contains() degrades to close");
-const throwing = { contains: () => { throw new Error("boom"); } };
-eq(scrollMovesAnchor(throwing, button), true, "throwing contains() degrades to close (never keeps a floating card on a bad host object)");
+const throwing = {
+  contains: () => {
+    throw new Error("boom");
+  },
+};
+eq(
+  scrollMovesAnchor(throwing, button),
+  true,
+  "throwing contains() degrades to close (never keeps a floating card on a bad host object)"
+);
 
 // ---------- 6. 目录分组 ----------
 const withCwd = pickRecentSessions(
@@ -133,12 +216,20 @@ const withCwd = pickRecentSessions(
       c: { displayTitle: "C", updatedAt: now - 3_000, blank: false },
     },
   },
-  {},
+  {}
 );
-eq(withCwd.map((r) => r.cwd), ["/Users/me/proj-alpha", "/Users/me/proj-beta/", null], "cwd is carried through for grouping (null when the host omits it)");
+eq(
+  withCwd.map((r) => r.cwd),
+  ["/Users/me/proj-alpha", "/Users/me/proj-beta/", null],
+  "cwd is carried through for grouping (null when the host omits it)"
+);
 
 eq(directoryNameOf("/Users/me/proj-alpha"), "proj-alpha", "directoryNameOf: posix path");
-eq(directoryNameOf("/Users/me/proj-alpha/"), "proj-alpha", "directoryNameOf: trailing slash ignored");
+eq(
+  directoryNameOf("/Users/me/proj-alpha/"),
+  "proj-alpha",
+  "directoryNameOf: trailing slash ignored"
+);
 eq(directoryNameOf("C:\\Users\\me\\proj"), "proj", "directoryNameOf: windows separators");
 eq(directoryNameOf("/"), "/", "directoryNameOf: filesystem root keeps the root");
 eq(directoryNameOf(""), "", "directoryNameOf: empty path stays empty");
@@ -146,31 +237,77 @@ eq(directoryNameOf(undefined), "", "directoryNameOf: non-string degrades to empt
 
 const workspaceSnapshot = {
   items: [
-    { workspaceId: "w1", path: "/Users/me/proj-alpha", title: "Alpha 项目", sessionIds: ["a", "c-moved"] },
+    {
+      workspaceId: "w1",
+      path: "/Users/me/proj-alpha",
+      title: "Alpha 项目",
+      sessionIds: ["a", "c-moved"],
+    },
     { workspaceId: "w2", path: "/Users/me/proj-beta", title: "", sessionIds: [] },
   ],
 };
 const ungrouped = "未分组";
 const moved = pickRecentSessions(
-  { ids: ["c-moved"], byId: { "c-moved": { displayTitle: "被移动的会话", updatedAt: now, blank: false, cwd: "/elsewhere" } } },
-  {},
+  {
+    ids: ["c-moved"],
+    byId: {
+      "c-moved": { displayTitle: "被移动的会话", updatedAt: now, blank: false, cwd: "/elsewhere" },
+    },
+  },
+  {}
 );
 const groups = groupRecentSessions([...withCwd, ...moved], workspaceSnapshot, ungrouped);
-eq(groups.map((g) => g.key), ["ws:w1", "ws:w2", "ungrouped"], "groups ordered by first appearance (most recent directory first)");
-eq(groups.map((g) => g.label), ["Alpha 项目", "proj-beta", ungrouped], "workspace title wins, cwd basename is the fallback, ungrouped label last");
-eq(groups.map((g) => g.rows.length), [2, 1, 1], "each row lands in exactly one group");
-eq(groups[0].rows.map((r) => r.id), ["a", "c-moved"], "workspace sessionIds membership beats a conflicting cwd (rows keep their input order)");
-eq(groups[0].path, "/Users/me/proj-alpha", "group carries the workspace path (full path in the header tooltip)");
-eq(groups[1].rows.map((r) => r.id), ["b"], "cwd matched to a workspace by path (trailing slash tolerated)");
+eq(
+  groups.map((g) => g.key),
+  ["ws:w1", "ws:w2", "ungrouped"],
+  "groups ordered by first appearance (most recent directory first)"
+);
+eq(
+  groups.map((g) => g.label),
+  ["Alpha 项目", "proj-beta", ungrouped],
+  "workspace title wins, cwd basename is the fallback, ungrouped label last"
+);
+eq(
+  groups.map((g) => g.rows.length),
+  [2, 1, 1],
+  "each row lands in exactly one group"
+);
+eq(
+  groups[0].rows.map((r) => r.id),
+  ["a", "c-moved"],
+  "workspace sessionIds membership beats a conflicting cwd (rows keep their input order)"
+);
+eq(
+  groups[0].path,
+  "/Users/me/proj-alpha",
+  "group carries the workspace path (full path in the header tooltip)"
+);
+eq(
+  groups[1].rows.map((r) => r.id),
+  ["b"],
+  "cwd matched to a workspace by path (trailing slash tolerated)"
+);
 
 const unmatched = groupRecentSessions(
   [{ id: "x", cwd: "/Users/me/other/", title: "X" }],
   { items: workspaceSnapshot.items },
-  ungrouped,
+  ungrouped
 );
-eq(unmatched.map((g) => [g.key, g.label, g.path]), [["dir:/Users/me/other", "other", "/Users/me/other"]], "unregistered directory groups by its own last segment");
+eq(
+  unmatched.map((g) => [g.key, g.label, g.path]),
+  [["dir:/Users/me/other", "other", "/Users/me/other"]],
+  "unregistered directory groups by its own last segment"
+);
 eq(groupRecentSessions([], workspaceSnapshot, ungrouped), [], "no rows means no groups");
-eq(groupRecentSessions([{ id: "n", cwd: null, title: "N" }], undefined, ungrouped).map((g) => g.label), [ungrouped], "no workspace snapshot and no cwd degrades to the ungrouped label");
+eq(
+  groupRecentSessions([{ id: "n", cwd: null, title: "N" }], undefined, ungrouped).map(
+    (g) => g.label
+  ),
+  [ungrouped],
+  "no workspace snapshot and no cwd degrades to the ungrouped label"
+);
 
-console.log(failures === 0 ? "\nALL FLYOUT UNIT CHECKS PASSED" : `\n${failures} FLYOUT UNIT CHECKS FAILED`);
+console.log(
+  failures === 0 ? "\nALL FLYOUT UNIT CHECKS PASSED" : `\n${failures} FLYOUT UNIT CHECKS FAILED`
+);
 process.exit(failures === 0 ? 0 : 1);
