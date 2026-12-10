@@ -3,24 +3,16 @@
     "checkJs": true,
     "strict": false,
     "noEmit": true,
-    "lib": [
-      "es2022",
-      "dom"
-    ],
-    "types": [
-      "node"
-    ],
+    "lib": ["es2022", "dom"],
+    "types": ["node"],
     "target": "es2020",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "punycode": ["./types/punycode.d.ts"]
+    }
   },
-  "include": [
-    "src/**/*.js",
-    "src/**/*.d.ts",
-    "scripts/**/*.mjs"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["scripts/**/*.mjs", "src/**/*.d.ts", "src/**/*.js", "types/**/*.d.ts"],
+  "exclude": ["node_modules"]
 }

@@ -40,11 +40,20 @@
     "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node test/unit/session-flyout.test.mjs && node test/unit/appearance-settings.test.mjs && node test/unit/settings-tabs.test.mjs && node test/unit/settings-layout-contain.test.mjs && node test/unit/preview-binding.test.mjs && node test/unit/palette.test.mjs && node scripts/check-nesting-equivalence.mjs",
     "audit:host": "node scripts/audit-host-contract.mjs",
     "prepublishOnly": "npm run build && npm run test",
-    "pack:check": "npm run build && npm pack --dry-run"
+    "pack:check": "npm run build && npm pack --dry-run",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "pretest": "npm run lint && npm run format:check"
   },
   "devDependencies": {
+    "@eslint/js": "^9.0.0",
     "@types/node": "^26.6.11",
     "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.0.0",
     "typescript": "^7.0.2"
   },
   "dsh": {

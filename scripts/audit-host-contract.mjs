@@ -26,7 +26,9 @@ const asarPath = process.argv[2] || DEFAULT_ASAR;
 /** 从契约源码里抽出待验证字面量（类名 token 与属性锚点）。 */
 function collectTokens() {
   const src = readFileSync(join(PKG_DIR, "src", "dom-contract.js"), "utf8");
-  const strings = [...src.matchAll(/"([^"\n]*)"/g), ...src.matchAll(/'([^'\n]*)'/g)].map((m) => m[1]);
+  const strings = [...src.matchAll(/"([^"\n]*)"/g), ...src.matchAll(/'([^'\n]*)'/g)].map(
+    (m) => m[1]
+  );
   const classes = new Set();
   const attrs = new Set();
   for (const s of strings) {
@@ -53,12 +55,16 @@ function readAsarAssets() {
   readSync(fd, hb, 0, headerSize, 16);
   const header = JSON.parse(hb.toString("utf8").replace(/\0+$/, ""));
   const dataOffset = 16 + headerSize;
-  const want = /@deepseek-ai\/(dsh-client-[^/]+|dsh-web-frontend)\/(lib|dist|src)\/.*\.(js|mjs|css)$/;
+  const want =
+    /@deepseek-ai\/(dsh-client-[^/]+|dsh-web-frontend)\/(lib|dist|src)\/.*\.(js|mjs|css)$/;
   const assets = [];
   (function walk(node, path) {
     for (const [k, v] of Object.entries(node.files || {})) {
       const q = path + "/" + k;
-      if (v.files) { walk(v, q); continue; }
+      if (v.files) {
+        walk(v, q);
+        continue;
+      }
       const offset = Number(v.offset);
       if (!want.test(q) || !Number.isFinite(offset) || v.size > 14e6) continue;
       const buf = Buffer.alloc(v.size);
@@ -95,8 +101,12 @@ const missingAttrs = attrs.filter((a) => !attrRe(a).test(blob));
 const scanned = (assets.reduce((n, a) => n + a.text.length, 0) / 1e6).toFixed(1);
 console.log(`asar: ${asarPath}`);
 console.log(`资产: ${assets.length} 个 / ${scanned} MB`);
-console.log(`上游类名: ${classes.length} 个 → 命中 ${classes.length - missing.length}，缺失 ${missing.length}`);
-console.log(`属性锚点: ${attrs.length} 个 → 命中 ${attrs.length - missingAttrs.length}，缺失 ${missingAttrs.length}`);
+console.log(
+  `上游类名: ${classes.length} 个 → 命中 ${classes.length - missing.length}，缺失 ${missing.length}`
+);
+console.log(
+  `属性锚点: ${attrs.length} 个 → 命中 ${attrs.length - missingAttrs.length}，缺失 ${missingAttrs.length}`
+);
 if (missing.length) {
   console.log("\n缺失类名（选择器将静默失效，必须先修契约再改布局）：");
   for (const m of missing) console.log("  ." + m);

@@ -40,9 +40,7 @@ function collectSources(dir) {
 function sourceManifest() {
   const manifest = {};
   for (const p of collectSources(SRC_DIR)) {
-    manifest[relative(PKG_DIR, p)] = createHash("sha256")
-      .update(readFileSync(p))
-      .digest("hex");
+    manifest[relative(PKG_DIR, p)] = createHash("sha256").update(readFileSync(p)).digest("hex");
   }
   return manifest;
 }
@@ -102,7 +100,9 @@ async function main() {
   }
 
   writeFileSync(OUT_FILE, artifact);
-  console.log(`built client.js (${artifact.length} bytes) ← src/ (${Object.keys(JSON.parse(manifest)).length} files)`);
+  console.log(
+    `built client.js (${artifact.length} bytes) ← src/ (${Object.keys(JSON.parse(manifest)).length} files)`
+  );
 }
 
 main().catch((err) => {

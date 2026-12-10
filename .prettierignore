@@ -1,0 +1,7 @@
+# 与 eslint.config.mjs 的 ignores 保持一致：构建产物与依赖不纳入格式门禁
+node_modules/
+client.js
+dist/
+artifacts/
+*.tgz
+package-lock.json

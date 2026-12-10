@@ -86,10 +86,21 @@ function expand(css) {
   const out = new Map();
   const stack = []; // 混合栈：{ type: "rule", selector } 或 { type: "at", head }（LIFO 关闭）
   const add = (selector, decls) => {
-    const atChain = stack.filter((e) => e.type === "at").map((e) => e.head).join(" ");
+    const atChain = stack
+      .filter((e) => e.type === "at")
+      .map((e) => e.head)
+      .join(" ");
     const key = atChain + " | " + selector;
     const merged = out.get(key) ? out.get(key) + " " + decls : decls;
-    out.set(key, merged.split(";").map((s) => s.trim()).filter(Boolean).sort().join("; "));
+    out.set(
+      key,
+      merged
+        .split(";")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .sort()
+        .join("; ")
+    );
   };
   const parentRule = () => [...stack].reverse().find((e) => e.type === "rule");
   for (const raw of css.split("\n")) {
@@ -134,7 +145,11 @@ function expand(css) {
 
 /** 对象稳定序列化（键排序）。 */
 function serialize(obj) {
-  return JSON.stringify(Object.fromEntries(Object.entries(obj).sort(([a], [b]) => (a < b ? -1 : 1))), null, 2);
+  return JSON.stringify(
+    Object.fromEntries(Object.entries(obj).sort(([a], [b]) => (a < b ? -1 : 1))),
+    null,
+    2
+  );
 }
 
 const sheets = {
@@ -143,15 +158,22 @@ const sheets = {
   "conversation-card.css": expand(cardCss()),
 };
 
-const current = serialize(Object.assign({}, ...Object.entries(sheets).map(([k, v]) => {
-  const prefixed = new Map();
-  for (const [sel, decls] of v) prefixed.set(k + " :: " + sel, decls);
-  return Object.fromEntries(prefixed);
-})));
+const current = serialize(
+  Object.assign(
+    {},
+    ...Object.entries(sheets).map(([k, v]) => {
+      const prefixed = new Map();
+      for (const [sel, decls] of v) prefixed.set(k + " :: " + sel, decls);
+      return Object.fromEntries(prefixed);
+    })
+  )
+);
 
 if (process.argv.includes("--write-baseline")) {
   writeFileSync(BASELINE, current + "\n");
-  const counts = Object.entries(sheets).map(([k, v]) => `${k}=${v.size}`).join(", ");
+  const counts = Object.entries(sheets)
+    .map(([k, v]) => `${k}=${v.size}`)
+    .join(", ");
   console.log(`baseline 已重生成（${counts}）。请在 code review 中确认选择器语义变更。`);
   process.exit(0);
 }
@@ -164,7 +186,9 @@ try {
   process.exit(1);
 }
 if (baselineText === current.trim()) {
-  const counts = Object.entries(sheets).map(([k, v]) => `${k}=${v.size}`).join(", ");
+  const counts = Object.entries(sheets)
+    .map(([k, v]) => `${k}=${v.size}`)
+    .join(", ");
   console.log(`ok: 嵌套展开与基线逐条一致（${counts}）`);
   process.exit(0);
 }
@@ -173,9 +197,18 @@ const base = JSON.parse(baselineText);
 const cur = JSON.parse(current);
 let drift = 0;
 for (const key of new Set([...Object.keys(base), ...Object.keys(cur)])) {
-  if (!(key in base)) { drift++; console.log("  新增:", key); }
-  else if (!(key in cur)) { drift++; console.log("  删除:", key); }
-  else if (base[key] !== cur[key]) { drift++; console.log("  声明变更:", key); }
+  if (!(key in base)) {
+    drift++;
+    console.log("  新增:", key);
+  } else if (!(key in cur)) {
+    drift++;
+    console.log("  删除:", key);
+  } else if (base[key] !== cur[key]) {
+    drift++;
+    console.log("  声明变更:", key);
+  }
 }
-console.error(`FAIL: 嵌套展开与基线漂移 ${drift} 处。若变更是有意的，请确认后运行 --write-baseline。`);
+console.error(
+  `FAIL: 嵌套展开与基线漂移 ${drift} 处。若变更是有意的，请确认后运行 --write-baseline。`
+);
 process.exit(1);
