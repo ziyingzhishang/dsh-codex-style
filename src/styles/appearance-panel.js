@@ -8,8 +8,12 @@
  * 2026-12-04 改版：顶部粘性 tab 栏切页 + 实时预览卡 + 色板/分段/开关控件。
  * 一次只渲染当前分区面板；窄容器（<720px）标签横排可横滚，不遮挡内容。
  * ========================================================================== */
-import { OWN, OWN_VARS } from "../dom-contract.js";
+import { OWN, OWN_ATTRS, OWN_VARS } from "../dom-contract.js";
 import { railGate } from "./rail.js";
+
+/** 偏好门控前缀（属性名见 dom-contract 的 OWN_ATTRS）。 */
+const MOTION_REDUCED = "body[" + OWN_ATTRS.motion + '="reduced"] ';
+const DENSITY_COMPACT = "body[" + OWN_ATTRS.density + '="compact"] ';
 
 /** @returns {string} 外观设置相关样式表全文。 */
 export function appearancePanelCss() {
@@ -161,9 +165,9 @@ export function appearancePanelCss() {
     "  scroll-margin-top: 54px;",
     "}",
     /* ---- 卡片 ----
-   * 盒模型对齐 settings-v4：卡片自身零内边距，页头 / 正文 / 页脚各自负责内边距
-   * （页头 16px 18px 12px、正文 2px 4px 6px、页脚 12px 16px）。行分隔线因此能
-   * 从卡片一侧通到另一侧——内边距若压在卡片上，分隔线会永远内缩 18px。 */
+     * 盒模型对齐 settings-v4：卡片自身零内边距，页头 / 正文 / 页脚各自负责内边距
+     * （页头 16px 18px 12px、正文 2px 4px 6px、页脚 12px 16px）。行分隔线因此能
+     * 从卡片一侧通到另一侧——内边距若压在卡片上，分隔线会永远内缩 18px。 */
     root + " .cx-settings-card {",
     "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
     /* 圆角用自有 token（16px），不跟宿主 --dsw-radius-md（实测 12px）——
@@ -250,9 +254,9 @@ export function appearancePanelCss() {
     "  outline-offset: 2px;",
     "}",
     /* ---- 字段行（原型 .row）----
-   * 左栏「标题 + 说明」上下堆叠、吃满剩余宽度；右侧控件同一行、靠右对齐。
-   * 旧排法是「标题左、说明右对齐、控件另起一行」，控件被推到标题下方，整页读
-   * 起来像一串分离的表单块，跟原型的两栏行不是一回事。 */
+     * 左栏「标题 + 说明」上下堆叠、吃满剩余宽度；右侧控件同一行、靠右对齐。
+     * 旧排法是「标题左、说明右对齐、控件另起一行」，控件被推到标题下方，整页读
+     * 起来像一串分离的表单块，跟原型的两栏行不是一回事。 */
     root + " .cx-settings-field {",
     "  display: flex;",
     "  align-items: center;",
@@ -719,7 +723,8 @@ export function appearancePanelCss() {
     root + " .cx-settings-cell .cx-settings-seg { align-self: stretch; }",
     root + " .cx-settings-cell .cx-settings-seg-item { padding: 0 6px; }",
     root + " .cx-settings-cell .cx-settings-follow { font-size: 11px; }",
-    root + " .cx-settings-cell .cx-settings-stepper { align-self: stretch; justify-content: space-between; }",
+    root +
+      " .cx-settings-cell .cx-settings-stepper { align-self: stretch; justify-content: space-between; }",
     root + " .cx-settings-cell .cx-settings-stepper-value { flex: 1 1 auto; min-width: 0; }",
     root + " .cx-settings-font { display: flex; flex-direction: column; gap: 6px; min-width: 0; }",
     /* ---- 常驻效果预览 ---- */
@@ -861,8 +866,8 @@ export function appearancePanelCss() {
     "}",
     root + " .cx-settings-switch.is-on .cx-settings-switch-knob { transform: translateX(16px); }",
     /* ---- 色板（原型 .palcard：浅/深双色块大按钮）----
-   * 列数交给 auto-fit minmax(118px) 决定，与原型同一公式：原型左栏 642px 时
-   * 每列 143.5px、正好 4 列；窗口变窄自动降列，不需要手工断点分档。 */
+     * 列数交给 auto-fit minmax(118px) 决定，与原型同一公式：原型左栏 642px 时
+     * 每列 143.5px、正好 4 列；窗口变窄自动降列，不需要手工断点分档。 */
     root + " .cx-settings-palettes {",
     "  display: grid;",
     /* 固定 4 列（原型 settings-v4 是 4×2，8 档两行整齐收口）；auto-fit 在
@@ -908,7 +913,7 @@ export function appearancePanelCss() {
     "}",
     /* 深色半幅里的小胶囊示意「正文行」，颜色取该档深色的墨色。 */
     root + " .cx-settings-palette-half.is-dark::after {",
-    "  content: \"\";",
+    '  content: "";',
     "  position: absolute;",
     "  left: 30%;",
     "  top: 26%;",
@@ -976,7 +981,8 @@ export function appearancePanelCss() {
     "  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);",
     "  transition: border-color 120ms ease, box-shadow 120ms ease;",
     "}",
-    root + " .cx-settings-accent:hover:not(:disabled) { box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }",
+    root +
+      " .cx-settings-accent:hover:not(:disabled) { box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }",
     root + " .cx-settings-accent:disabled { opacity: 0.45; cursor: default; }",
     /* 选中态：卡色内圈 + 强调色外环（原型 .swatch.on），浅色卡上也看得清边界。 */
     root + " .cx-settings-accent.is-on {",
@@ -1026,7 +1032,8 @@ export function appearancePanelCss() {
     "  letter-spacing: 0.02em;",
     "}",
     root + " .cx-settings-hex-text::placeholder { color: var(--dsw-alias-label-secondary); }",
-    root + " .cx-settings-hex-text.is-invalid { border-color: var(--dsw-alias-state-error-primary); }",
+    root +
+      " .cx-settings-hex-text.is-invalid { border-color: var(--dsw-alias-state-error-primary); }",
     root + " .cx-settings-hex-text:disabled { opacity: 0.45; cursor: default; }",
     root + " .cx-settings-error {",
     "  margin: 0;",
@@ -1065,7 +1072,7 @@ export function appearancePanelCss() {
     root + " .cx-settings-range::-webkit-slider-runnable-track {",
     "  height: 4px;",
     "  border-radius: 999px;",
-    '  background: linear-gradient(90deg, #9AA5C4 0%, var(--dsw-alias-bg-layer-2) 50%, #E3B27A 100%);',
+    "  background: linear-gradient(90deg, #9AA5C4 0%, var(--dsw-alias-bg-layer-2) 50%, #E3B27A 100%);",
     "}",
     root + " .cx-settings-range::-webkit-slider-thumb {",
     "  -webkit-appearance: none;",
@@ -1078,7 +1085,8 @@ export function appearancePanelCss() {
     "  background: var(--dsw-alias-bg-base);",
     "  box-shadow: 0 1px 3px rgba(0,0,0,.22);",
     "}",
-    root + " .cx-settings-range:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: 2px; border-radius: 999px; }",
+    root +
+      " .cx-settings-range:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: 2px; border-radius: 999px; }",
     root + " .cx-settings-range-ticks {",
     "  position: absolute;",
     "  left: 7px;",
@@ -1094,7 +1102,8 @@ export function appearancePanelCss() {
     "  border-radius: 50%;",
     "  background: var(--dsw-alias-border-l3);",
     "}",
-    root + " .cx-settings-range-tick.is-on { background: var(--dsw-alias-state-business-primary); }",
+    root +
+      " .cx-settings-range-tick.is-on { background: var(--dsw-alias-state-business-primary); }",
     root + " .cx-settings-field.is-disabled .cx-settings-hexwrap { opacity: 0.5; }",
     /* ---- 双栏布局（方向 A）：左栏设置、右栏预览常驻 ----
      * 2026-12-08 改版：配色/界面两页的预览从「顶部一条」改为右侧 sticky 栏，
@@ -1192,8 +1201,8 @@ export function appearancePanelCss() {
     "  transition: transform 120ms ease;",
     "}",
     root + " .cx-settings-preview-toggle-caret.is-open { transform: rotate(180deg); }",
-    'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle-caret,",
-    'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle { transition: none; }",
+    MOTION_REDUCED + root + " .cx-settings-preview-toggle-caret,",
+    MOTION_REDUCED + root + " .cx-settings-preview-toggle { transition: none; }",
     /* 折叠态卡片收成一行摘要：只剩页头（标题 + 可点小字） */
     root + " .cx-settings-preview-card.is-collapsed {",
     "  padding: 0;",
@@ -1436,10 +1445,16 @@ export function appearancePanelCss() {
     "  font-size: 13px;",
     "}",
     /* ---- 紧凑密度（偏好开关） ---- */
-    'body[data-cx-density="compact"] ' + root + " .cx-settings-card-head { padding: 12px 14px 10px; }",
-    'body[data-cx-density="compact"] ' + root + " .cx-settings-field { padding: 9px 12px; }",
-    'body[data-cx-density="compact"] ' + root + " .cx-settings-panel { gap: 10px; }",
-    'body[data-cx-density="compact"] ' + root + " .cx-settings-preview-main { " + OWN_VARS.previewPad + ": 9px; " + OWN_VARS.previewGap + ": 5px; }",
+    DENSITY_COMPACT + root + " .cx-settings-card-head { padding: 12px 14px 10px; }",
+    DENSITY_COMPACT + root + " .cx-settings-field { padding: 9px 12px; }",
+    DENSITY_COMPACT + root + " .cx-settings-panel { gap: 10px; }",
+    DENSITY_COMPACT +
+      root +
+      " .cx-settings-preview-main { " +
+      OWN_VARS.previewPad +
+      ": 9px; " +
+      OWN_VARS.previewGap +
+      ": 5px; }",
     /* ---- 窄容器：标签保持横排（超出横向滚动），尺寸不压缩 ----
      * 原型 settings-v4 在 ≤720px 只改内容单列、不改 tab 度量（72×43 / 内边距
      * 11 12 12 / 间距 7）；此前这里把 tab 压到 62×36，真机宽度 ~720px 时

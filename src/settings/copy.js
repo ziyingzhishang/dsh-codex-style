@@ -66,7 +66,8 @@ export const COPY = {
     typeAdvanced: "高级微调",
     typeAdvancedDesc: "字体 · 字号 · 列宽 · 行距 · 信息密度",
     typeLiveLabel: "当前效果",
-    typeLiveText: "我们回到刚才那个问题：为什么上下文窗口会越用越贵？每一轮都要重读整段历史。\n上下文越贵，越该把「该记住的」压成结构化的东西——比如一份可复用的最小工作集。",
+    typeLiveText:
+      "我们回到刚才那个问题：为什么上下文窗口会越用越贵？每一轮都要重读整段历史。\n上下文越贵，越该把「该记住的」压成结构化的东西——比如一份可复用的最小工作集。",
     typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
     lineHeightLabel: "行距",
     lineHeightHint: "正文字符行高。",
@@ -78,7 +79,7 @@ export const COPY = {
     widthSegWide: "920",
     fontFollow: "跟随宿主（默认）",
     fontCustom: "自定义…",
-    fontCustomPlaceholder: "字体名，如 \"Inter, -apple-system, sans-serif\"",
+    fontCustomPlaceholder: '字体名，如 "Inter, -apple-system, sans-serif"',
     fontCustomHint: "回车保存；留空回到跟随宿主。",
     sizeFollow: "跟随宿主",
     sizeStepDown: "调小",
@@ -95,7 +96,8 @@ export const COPY = {
     navInterface: "界面",
     navData: "数据",
     sectionColorTitle: "配色",
-    sectionColorDesc: "只改表面与中性文字，语义色（错误 / 成功 / 警告）保持不动；明暗由 DSH 统一决定。",
+    sectionColorDesc:
+      "只改表面与中性文字，语义色（错误 / 成功 / 警告）保持不动；明暗由 DSH 统一决定。",
     sectionTypeTitle: "排版",
     sectionTypeDesc: "先选一套阅读预设，细节收进下方「高级微调」。",
     sectionInterfaceTitle: "界面",
@@ -116,7 +118,8 @@ export const COPY = {
     followThemeNote: "明暗跟随 DSH 外观",
     dataBlockTitle: "导入 / 导出",
     resetAllLabel: "恢复全部默认",
-    resetAllHint: "把本页所有外观设置（含自定义标志）一次性清空，回到插件刚安装时的样子。此操作不可撤销。",
+    resetAllHint:
+      "把本页所有外观设置（含自定义标志）一次性清空，回到插件刚安装时的样子。此操作不可撤销。",
     resetAllConfirm: "再点一次确认",
     resetAllDone: "已恢复全部默认",
     tsLabel: "显示时间戳",
@@ -197,7 +200,8 @@ export const COPY = {
     nav: "Codex style",
     entry: "Appearance",
     title: "Codex style appearance",
-    intro: "Color, typography and interface preferences in one place. Changes apply immediately and stay on this device.",
+    intro:
+      "Color, typography and interface preferences in one place. Changes apply immediately and stay on this device.",
     logoTitle: "Sidebar logo",
     logoDesc: "Replaces the top-left mark; supports PNG / JPG / SVG / WebP.",
     logoChoose: "Upload…",
@@ -213,7 +217,8 @@ export const COPY = {
     logoErrorRead: "The image could not be read. Try another one.",
     logoErrorLarge: "The processed image is too large. Try a simpler graphic.",
     fontTitle: "Fonts",
-    fontDesc: "Leave empty to follow the host default; separate several family names with commas (Western first, Chinese last).",
+    fontDesc:
+      "Leave empty to follow the host default; separate several family names with commas (Western first, Chinese last).",
     textFontLabel: "Text font",
     textFontHint: "Leave empty to follow the host default; separate family names with commas.",
     codeFontLabel: "Code font",
@@ -226,7 +231,8 @@ export const COPY = {
     sizeDefault: "Host default ({px}px)",
     sizeValue: "{px}px",
     typePresetTitle: "Reading presets",
-    typePresetDesc: "Set the text size, line spacing and transcript width in one go. Fonts and density stay adjustable below.",
+    typePresetDesc:
+      "Set the text size, line spacing and transcript width in one go. Fonts and density stay adjustable below.",
     typePresetStandard: "Standard",
     typePresetStandardSpec: "Host default · 14px",
     typePresetStandardSub: "Follows the host exactly, no overrides",
@@ -253,7 +259,8 @@ export const COPY = {
     typeAdvanced: "Fine-tune",
     typeAdvancedDesc: "Fonts · sizes · width · line spacing · density",
     typeLiveLabel: "Live preview",
-    typeLiveText: "Back to the question: why does the context window get more expensive every turn? Because every turn re-reads the whole history.\nThe pricier it gets, the more you should compress what must be remembered into something structured — like a reusable minimal working set.",
+    typeLiveText:
+      "Back to the question: why does the context window get more expensive every turn? Because every turn re-reads the whole history.\nThe pricier it gets, the more you should compress what must be remembered into something structured — like a reusable minimal working set.",
     typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
     lineHeightLabel: "Line spacing",
     lineHeightHint: "Line height of body text.",
@@ -265,7 +272,7 @@ export const COPY = {
     widthSegWide: "920",
     fontFollow: "Follow host (default)",
     fontCustom: "Custom…",
-    fontCustomPlaceholder: "Family stack, e.g. \"Inter, -apple-system, sans-serif\"",
+    fontCustomPlaceholder: 'Family stack, e.g. "Inter, -apple-system, sans-serif"',
     fontCustomHint: "Press enter to save; leave empty to follow the host.",
     sizeFollow: "Follow host",
     sizeStepDown: "Smaller",
@@ -275,14 +282,17 @@ export const COPY = {
     previewText: "Body sample · The quick brown fox jumps over 0123456789",
     previewCode: "const answer = 42 // code sample",
     footerReset: "Reset everything",
-    footerNote: "This only affects the local interface; disabling or removing the plugin restores the host look.",
-    storageError: "Settings could not be written to local storage (private mode or quota). Changes last for this page only.",
+    footerNote:
+      "This only affects the local interface; disabling or removing the plugin restores the host look.",
+    storageError:
+      "Settings could not be written to local storage (private mode or quota). Changes last for this page only.",
     navColor: "Color",
     navType: "Type",
     navInterface: "Interface",
     navData: "Data",
     sectionColorTitle: "Color",
-    sectionColorDesc: "Surfaces and neutral text only; semantic colors (error / success / warning) stay put. Light and dark are decided by DSH.",
+    sectionColorDesc:
+      "Surfaces and neutral text only; semantic colors (error / success / warning) stay put. Light and dark are decided by DSH.",
     sectionTypeTitle: "Typography",
     sectionTypeDesc: "Pick a reading preset first; details live in Fine-tune below.",
     sectionInterfaceTitle: "Interface",
@@ -303,7 +313,8 @@ export const COPY = {
     followThemeNote: "Light and dark follow DSH",
     dataBlockTitle: "Backup & migrate",
     resetAllLabel: "Reset everything",
-    resetAllHint: "Clears every appearance setting on this page (including a custom mark) back to a fresh install. This cannot be undone.",
+    resetAllHint:
+      "Clears every appearance setting on this page (including a custom mark) back to a fresh install. This cannot be undone.",
     resetAllConfirm: "Click again to confirm",
     resetAllDone: "All settings reset",
     tsLabel: "Show timestamps",
@@ -318,7 +329,8 @@ export const COPY = {
     accentDesc: "Drives buttons, links and selected states.",
     accentCustomLabel: "Custom accent",
     accentCustomHint: "Type a hex color on the right to switch to Custom automatically.",
-    accentCustomDisabledHint: "Native mode does not override the host accent, so this control is unavailable.",
+    accentCustomDisabledHint:
+      "Native mode does not override the host accent, so this control is unavailable.",
     accentCustomPick: "Pick",
     accentCustomPlaceholder: "Auto",
     accentCustomInvalid: "Only #RGB or #RRGGBB is accepted; nothing was saved.",
@@ -343,7 +355,8 @@ export const COPY = {
     railCompact: "Compact",
     railStandard: "Standard",
     railWide: "Wide",
-    nativeLimitedHint: "Native mode turns the plugin palette layer off: accent and contrast boost are ignored and the look follows the host exactly.",
+    nativeLimitedHint:
+      "Native mode turns the plugin palette layer off: accent and contrast boost are ignored and the look follows the host exactly.",
     densityLabel: "Density",
     densityComfortable: "Comfortable",
     densityCompact: "Compact",
@@ -368,7 +381,8 @@ export const COPY = {
     grabberHint: "Shows the draggable handle on the composer's top edge.",
     dataExport: "Export as JSON",
     dataImport: "Import from JSON",
-    dataImportHint: "Export the current appearance as JSON, or restore from JSON (overwrites current settings).",
+    dataImportHint:
+      "Export the current appearance as JSON, or restore from JSON (overwrites current settings).",
     dataFootNote: "Resetting clears every appearance change saved on this device.",
     importOk: "Settings imported",
     importErrorParse: "The file is not valid JSON",
@@ -400,7 +414,8 @@ export function makeTranslate(locale) {
   /** @returns {string} 当前 locale id（未知时回落到文档 lang / zh-CN）。 */
   const current = () => {
     try {
-      const snapshot = typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : locale?.getLocale?.();
+      const snapshot =
+        typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : locale?.getLocale?.();
       if (typeof snapshot?.active === "string" && snapshot.active) return snapshot.active;
     } catch (_error) {
       /* locale 服务不可用时回落到文档 lang */

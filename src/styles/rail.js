@@ -21,7 +21,14 @@
  *
  * 纯函数：无副作用，选择器类名全部来自 dom-contract.js。
  * ========================================================================== */
-import { SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, OWN, VARS } from "../dom-contract.js";
+import {
+  SIDEBAR as S,
+  ACCOUNT as A,
+  INDICATOR as I,
+  CORDIS as C,
+  OWN,
+  VARS,
+} from "../dom-contract.js";
 
 /**
  * 图标轨结构门控选择器（纯函数）。
@@ -31,9 +38,22 @@ import { SIDEBAR as S, ACCOUNT as A, INDICATOR as I, CORDIS as C, OWN, VARS } fr
  * @returns {string} 完整门控选择器（不含后续后代组合）。
  */
 export function railGate() {
-  return "html:not(" + S.windowsTitlebar + ") " + S.root +
-    ":not(" + S.shortcutModal + ")" +
-    ":has(> " + S.scrollRegion + " > " + S.scrollArea + " > " + S.panelList + ")";
+  return (
+    "html:not(" +
+    S.windowsTitlebar +
+    ") " +
+    S.root +
+    ":not(" +
+    S.shortcutModal +
+    ")" +
+    ":has(> " +
+    S.scrollRegion +
+    " > " +
+    S.scrollArea +
+    " > " +
+    S.panelList +
+    ")"
+  );
 }
 
 /** @returns {string} 图标轨样式表全文（单门控嵌套结构）。 */
@@ -50,6 +70,7 @@ export function railCss() {
   // 悬停浮层分组（双浮层修正，说明见下方 @supports 块）：
   //  hostGated = 宿主 Tooltip 仅收起态启用（展开态禁用）→ 收起稳态让位宿主；
   //  ownOnly   = 宿主无 Tooltip（连接指示器 / Cordis 徽章）→ 始终自绘。
+  /** @type {string[]} */ // 契约表经 Object.freeze，属性保留字面量类型；此处需拓宽
   const tipHostGated = [S.panelRow, S.moreAnchor];
   // 外观入口（自有按钮，宿主无 Tooltip）与 Cordis 徽章同组：自绘是唯一浮层。
   const tipAll = tipHostGated.concat([C.hoverBadge, conn, "." + OWN.settingsEntry]);
@@ -100,24 +121,42 @@ export function railCss() {
     //   · 收起方向把 .fading 也钉成芯片几何 ⇒ settle 换轨时零位移（终点连续）。
     // 两态稳态几何与改动前逐像素一致（244,11,28×28 / 8,54,40×36，smoke 锁）。
     // 平台签名用结构等价 `:has(> topStrip)`（topStrip 仅 darwin 桌面挂载）。
-    "  & > " + S.topStrip + " > " + S.toggle + " { position: absolute; top: 11px; right: 12px; width: 28px; height: 28px; transition: top var(--ds-transition-duration-slow) var(--ds-ease-in-out), right var(--ds-transition-duration-slow) var(--ds-ease-in-out), width var(--ds-transition-duration-slow) var(--ds-ease-in-out), height var(--ds-transition-duration-slow) var(--ds-ease-in-out), transform var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+    "  & > " +
+      S.topStrip +
+      " > " +
+      S.toggle +
+      " { position: absolute; top: 11px; right: 12px; width: 28px; height: 28px; transition: top var(--ds-transition-duration-slow) var(--ds-ease-in-out), right var(--ds-transition-duration-slow) var(--ds-ease-in-out), width var(--ds-transition-duration-slow) var(--ds-ease-in-out), height var(--ds-transition-duration-slow) var(--ds-ease-in-out), transform var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
     // 轨顶：logo（仅图标）+ 折叠按钮竖排
-    "  & > " + S.logoRow + " { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; margin: 0; padding: 8px 0 4px; overflow: visible; }",
+    "  & > " +
+      S.logoRow +
+      " { grid-column: 1; grid-row: 2; flex-direction: column; justify-content: flex-start; align-items: center; height: auto; gap: 4px; margin: 0; padding: 8px 0 4px; overflow: visible; }",
     "  & " + S.brandName + " { display: none; }",
     "  & " + S.brand + " { padding: 0; margin: 0; }",
     // 新会话按钮包在 newSessionRow 行容器内（按钮不是 root 的直接子项），
     // 网格定位必须挂行容器——此前挂在按钮上是死选择器（2026-11-28 修正）
     "  & > " + S.newSessionRow + " { grid-column: 2; grid-row: 2; }",
-    "  & > " + S.scrollRegion + " { grid-column: 1 / -1; grid-row: 3; min-height: 0; margin-top: 0; }",
+    "  & > " +
+      S.scrollRegion +
+      " { grid-column: 1 / -1; grid-row: 3; min-height: 0; margin-top: 0; }",
     "  & " + S.scrollFade + " { display: none; }",
     // ---- scrollArea 改写为“轨 | 内容”两列，取消共享滚动 ----
-    "  & " + S.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: visible; margin: 0; align-content: stretch; }",
+    "  & " +
+      S.scrollArea +
+      " { grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: visible; margin: 0; align-content: stretch; }",
     "  & " + S.scrollArea + "::before, & " + S.scrollArea + "::after { display: none; }",
     // 轨身：入口芯片列，纵向自滚
-    "  & " + S.scrollArea + " > " + S.panelList + " { grid-area: 1 / 1 / 2 / 2; min-height: 0; align-items: center; gap: 4px; margin: 0; padding: 8px 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }",
+    "  & " +
+      S.scrollArea +
+      " > " +
+      S.panelList +
+      " { grid-area: 1 / 1 / 2 / 2; min-height: 0; align-items: center; gap: 4px; margin: 0; padding: 8px 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }",
     "  & " + S.scrollArea + " > " + S.panelList + "::-webkit-scrollbar { width: 0; }",
     // 内容栏：工作区独立滚动
-    "  & " + S.scrollArea + " > " + S.regionArea + " { grid-area: 1 / 2 / 2 / 3; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-left: 8px; }",
+    "  & " +
+      S.scrollArea +
+      " > " +
+      S.regionArea +
+      " { grid-area: 1 / 2 / 2 / 3; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-left: 8px; }",
     // ---- 两级收起（2026-11-27）：收起=只收工作区，图标轨常驻（仿 Codex）----
     // 收起动画连续化（2026-11-28 用户反馈"图标先消失又滑入、跃变严重"）：
     // 宿主原生收起是两段式——0..150ms 冻结宽态布局整体淡出（.fading>* 的
@@ -148,11 +187,39 @@ export function railCss() {
     // 收起态 root 铺 --dsw-alias-bg-base（= 会话卡填充），与侧栏默认
     // --dsw-specific-sidebar-fill 之间做 background-color 过渡；展开即回落到
     // 宿主 darwin 透明地表（tint 叠 vibrancy），恢复原底色。
-    "  &:is(" + S.collapsed + ", " + S.fading + ") { width: var(--cx-rail-w, 56px) !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+    "  &:is(" +
+      S.collapsed +
+      ", " +
+      S.fading +
+      ") { width: var(--cx-rail-w, 56px) !important; background: var(--dsw-alias-bg-base); transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
     // 过渡期：轨永久元素不淡出（覆盖宿主 .fading > * 的整体淡出——它把"本该
     // 留在原地"的图标和鲸鱼一起抹掉）；工作区（regionArea）自行溶解 150ms
-    "  &:is(" + S.collapsed + ", " + S.fading + ") > " + S.logoRow + ", &:is(" + S.collapsed + ", " + S.fading + ") > " + S.scrollRegion + ", &:is(" + S.collapsed + ", " + S.fading + ") > " + S.footArea + " { opacity: 1; transition: none; }",
-    "  &:is(" + S.collapsed + ", " + S.fading + ") " + S.regionArea + " { opacity: 0; transition: opacity 150ms var(--ds-ease-in-out); }",
+    "  &:is(" +
+      S.collapsed +
+      ", " +
+      S.fading +
+      ") > " +
+      S.logoRow +
+      ", &:is(" +
+      S.collapsed +
+      ", " +
+      S.fading +
+      ") > " +
+      S.scrollRegion +
+      ", &:is(" +
+      S.collapsed +
+      ", " +
+      S.fading +
+      ") > " +
+      S.footArea +
+      " { opacity: 1; transition: none; }",
+    "  &:is(" +
+      S.collapsed +
+      ", " +
+      S.fading +
+      ") " +
+      S.regionArea +
+      " { opacity: 0; transition: opacity 150ms var(--ds-ease-in-out); }",
     // 终态：轨道布局（flex 纵排 + 56px 钉宽，宽度过渡 280→56 期间轨内容不横移）
     "  &" + S.collapsed + " { display: flex; flex-direction: column; padding: 6px 0; }",
     "  &" + S.collapsed + " > * { width: var(--cx-rail-w, 56px); }",
@@ -165,42 +232,160 @@ export function railCss() {
     // 收起态顶带：高度 = 窗口 chrome 让位 + 芯片高 + 4px 呼吸（原为
     // padding-top 撑高，芯片是常规流子项；改成 absolute 后必须显式声明高度，
     // 否则顶带塌成 0 会把轨顶后续行顶上来）。全屏（clearance→0）自动退化为 40px。
-    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " { margin: 0; height: calc(var(" + VARS.frameTopClearance + ", 48px) + 40px); padding: 0; }",
+    "  &:has(> " +
+      S.topStrip +
+      ")" +
+      S.collapsed +
+      " > " +
+      S.topStrip +
+      " { margin: 0; height: calc(var(" +
+      VARS.frameTopClearance +
+      ", 48px) + 40px); padding: 0; }",
     // 芯片几何（收起稳态 + 收起过渡期共用：settle 换轨时零位移，见上方运动学注释）
-    "  &:has(> " + S.topStrip + "):is(" + S.collapsed + ", " + S.fading + ") > " + S.topStrip + " > " + S.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
-    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.panelIcon + " { display: none; }",
-    "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.topStrip + " " + S.railMark + " { display: inline-flex; }",
+    "  &:has(> " +
+      S.topStrip +
+      "):is(" +
+      S.collapsed +
+      ", " +
+      S.fading +
+      ") > " +
+      S.topStrip +
+      " > " +
+      S.toggle +
+      " { top: calc(6px + var(" +
+      VARS.frameTopClearance +
+      ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
+    "  &:has(> " +
+      S.topStrip +
+      ")" +
+      S.collapsed +
+      " > " +
+      S.topStrip +
+      " " +
+      S.panelIcon +
+      " { display: none; }",
+    "  &:has(> " +
+      S.topStrip +
+      ")" +
+      S.collapsed +
+      " > " +
+      S.topStrip +
+      " " +
+      S.railMark +
+      " { display: inline-flex; }",
     // 鲸鱼像素接力：宽态鲸在 logoRow（y60..84），终态顶带芯片同像素 → 换手不可见
     "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.logoRow + " { display: none; }",
     // 新会话芯片：行容器入轨（按钮不是 root 直接子项，定位挂行容器），
     // 按钮收 40×36 图标芯片（此前规则挂按钮上是死选择器，芯片溢出到会话区）
-    "  &" + S.collapsed + " > " + S.newSessionRow + " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
-    "  &" + S.collapsed + " " + S.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }",
-    "  &" + S.collapsed + " " + S.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
-    "  &" + S.collapsed + " " + S.newSessionLabel + ", &" + S.collapsed + " " + S.newSessionShortcut + " { display: none; }",
-    "  &" + S.collapsed + " " + S.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) 0; }",
+    "  &" +
+      S.collapsed +
+      " > " +
+      S.newSessionRow +
+      " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
+    "  &" +
+      S.collapsed +
+      " " +
+      S.newSession +
+      " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }",
+    "  &" +
+      S.collapsed +
+      " " +
+      S.newSession +
+      " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
+    "  &" +
+      S.collapsed +
+      " " +
+      S.newSessionLabel +
+      ", &" +
+      S.collapsed +
+      " " +
+      S.newSessionShortcut +
+      " { display: none; }",
+    "  &" +
+      S.collapsed +
+      " " +
+      S.scrollArea +
+      " { grid-template-columns: var(--cx-rail-w, 56px) 0; }",
     "  &" + S.collapsed + " " + S.regionArea + " { display: none; }",
     // ---- 轨内容纵向接力（替代宿主淡出+滑入，2026-11-28）----
     // 收起过渡期：图标轨从宽态位滑到轨位（+42px，150ms 与工作区溶解同窗）；
     // settle 时新会话芯片淡入（.railIn 仅实时收起挂载，冷启动收起态不播）；
     // 宿主 railIn 的 translateX(49px) 滑入全部中和
-    "  &" + S.railIn + " " + S.panelList + ", &" + S.railIn + " " + S.regionArea + ", &" + S.railIn + " " + S.footArea + ", &" + S.railIn + " " + S.iconButton + ", &" + S.railIn + " " + S.newSession + " { animation: none; }",
-    "  &.fading " + S.panelList + " { animation: cx-rail-settle 150ms var(--ds-ease-in-out) both; }",
-    "  &" + S.railIn + " > " + S.newSessionRow + " { animation: cx-rail-chip-in 120ms var(--ds-ease-in-out) both; }",
+    "  &" +
+      S.railIn +
+      " " +
+      S.panelList +
+      ", &" +
+      S.railIn +
+      " " +
+      S.regionArea +
+      ", &" +
+      S.railIn +
+      " " +
+      S.footArea +
+      ", &" +
+      S.railIn +
+      " " +
+      S.iconButton +
+      ", &" +
+      S.railIn +
+      " " +
+      S.newSession +
+      " { animation: none; }",
+    "  &.fading " +
+      S.panelList +
+      " { animation: cx-rail-settle 150ms var(--ds-ease-in-out) both; }",
+    "  &" +
+      S.railIn +
+      " > " +
+      S.newSessionRow +
+      " { animation: cx-rail-chip-in 120ms var(--ds-ease-in-out) both; }",
     // 展开方向（宽态）：图标从收起位（+42px）滑回宽态位；新会话按钮淡入并上滑归位
-    "  &:not(" + S.collapsed + "):not(" + S.fading + ") " + S.panelList + " { animation: cx-rail-rise 150ms var(--ds-ease-in-out) both; }",
-    "  &:not(" + S.collapsed + "):not(" + S.fading + ") > " + S.newSessionRow + " { animation: cx-rail-chip-out 150ms var(--ds-ease-in-out) both; }",
+    "  &:not(" +
+      S.collapsed +
+      "):not(" +
+      S.fading +
+      ") " +
+      S.panelList +
+      " { animation: cx-rail-rise 150ms var(--ds-ease-in-out) both; }",
+    "  &:not(" +
+      S.collapsed +
+      "):not(" +
+      S.fading +
+      ") > " +
+      S.newSessionRow +
+      " { animation: cx-rail-chip-out 150ms var(--ds-ease-in-out) both; }",
     // 减动效偏好：过渡与接力动画全部关掉（宿主 prefers-reduced-motion 同款处理）
     "  @media (prefers-reduced-motion: reduce) {",
-    "    &, & > " + S.scrollRegion + ", & > " + S.newSessionRow + ", & > " + S.logoRow + ", & > " + S.footArea + ", & " + S.panelList + ", & " + S.regionArea + ", & > " + S.topStrip + " > " + S.toggle + " { transition: none !important; animation: none !important; }",
+    "    &, & > " +
+      S.scrollRegion +
+      ", & > " +
+      S.newSessionRow +
+      ", & > " +
+      S.logoRow +
+      ", & > " +
+      S.footArea +
+      ", & " +
+      S.panelList +
+      ", & " +
+      S.regionArea +
+      ", & > " +
+      S.topStrip +
+      " > " +
+      S.toggle +
+      " { transition: none !important; animation: none !important; }",
     "  }",
     // 轨不另铺「第三种底色」：展开态沿用宿主透明地表（tint 叠 vibrancy），
     // 收起态与内容列统一为 bg-base（见上方收起块）——层级表达交给交互态
     // token 与悬停浮层（2026-11-26 会诊 F2 的"统一地表"契约仍成立）。
     // ---- 入口：panelEntry 即 40\u00d736 图标芯片 ----
-    "  & " + S.panelEntry + " { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }",
+    "  & " +
+      S.panelEntry +
+      " { width: 40px; height: 36px; flex: none; margin: 0 auto; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; background-clip: initial; }",
     "  & " + S.panelEntryWide + " > :first-child { flex: none; }",
-    "  & " + S.panelRow + " { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); justify-content: center; background: transparent; }",
+    "  & " +
+      S.panelRow +
+      " { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: none; border-radius: var(--dsw-radius-md, 12px); justify-content: center; background: transparent; }",
     // ---- 选中态：与「工作区 · 被选中会话行」同一套视觉语言（2026-12-05 用户反馈）----
     // 宿主两处的选中态本来就是同一个 token、同一种画法：
     //   rail 入口   .panelEntryActive      → background-color: --dsw-alias-interactive-bg-hover
@@ -213,13 +398,29 @@ export function railCss() {
     //   ② 选中填充显式钉回同一 token，不依赖宿主 .panelEntryActive 的类名哈希；
     //   ③ 结构信号兜底：宿主 panelRow 按钮选中即带 aria-current="page"，类名若在
     //      升级中改名，选中态仍然成立（签名门控不变，仍是整块 fail-closed）。
-    "  & " + S.panelEntry + ":is(" + S.panelEntryActive + ", :has(" + S.panelRow + "[aria-current=\"page\"])) { background-color: var(--dsw-alias-interactive-bg-hover); }",
+    "  & " +
+      S.panelEntry +
+      ":is(" +
+      S.panelEntryActive +
+      ", :has(" +
+      S.panelRow +
+      '[aria-current="page"])) { background-color: var(--dsw-alias-interactive-bg-hover); }',
     "  & " + S.panelTitle + " { display: none; }",
     // unpin 命中盒 24×24（WCAG 2.5.8 最小指针目标），图标仍 12px
     "  & " + S.panelUnpin + " { top: -4px; right: -4px; width: 24px; height: 24px; }",
-    "  & " + S.moreAnchor + " { width: 40px; height: 36px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }",
+    "  & " +
+      S.moreAnchor +
+      " { width: 40px; height: 36px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }",
     // 入口较多时自动加密（32px 高 = 24px 图标 + 上下各 4px，M3 密集比例）
-    "  & " + S.panelList + ":has(> :nth-child(9)) " + S.panelEntry + ", & " + S.panelList + ":has(> :nth-child(9)) " + S.moreAnchor + " { height: 32px; }",
+    "  & " +
+      S.panelList +
+      ":has(> :nth-child(9)) " +
+      S.panelEntry +
+      ", & " +
+      S.panelList +
+      ":has(> :nth-child(9)) " +
+      S.moreAnchor +
+      " { height: 32px; }",
     // ---- 图标尺寸分级（UI 行业规范取值，见 smoke 断言）----
     // 主导航轨 = 24px：Material 系统图标标准 24dp（20dp 仅密集桌面变体）、
     // Lucide/Feather 原生 24×24 画布、Fluent 主导航 24px；
@@ -228,16 +429,52 @@ export function railCss() {
     // 高分/低分屏适配：全部取整数尺寸且 24 网格 1:1——2px 描边在 1×/1.5×/2×
     // 屏上的设备像素均为整数（24→24/36/48，描边 2→2/3/4），低分屏不发虚、
     // 高分屏矢量天然清晰；另对低分屏位图做锐化补偿。
-    "  & > " + S.logoRow + " svg, & > " + S.logoRow + " img, & " + S.panelList + " svg, & " + S.panelList + " img, & > " + S.footArea + " svg, & > " + S.footArea + " img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
-    "  & > " + S.topStrip + " svg { width: var(--cx-icon-dense); height: var(--cx-icon-dense); flex: none; }",
+    "  & > " +
+      S.logoRow +
+      " svg, & > " +
+      S.logoRow +
+      " img, & " +
+      S.panelList +
+      " svg, & " +
+      S.panelList +
+      " img, & > " +
+      S.footArea +
+      " svg, & > " +
+      S.footArea +
+      " img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
+    "  & > " +
+      S.topStrip +
+      " svg { width: var(--cx-icon-dense); height: var(--cx-icon-dense); flex: none; }",
     // 鲸鱼品牌标识恒 24px（品牌画布规范），不随密集按钮图标 20px 缩
-    "  & > " + S.topStrip + " " + S.railMark + " svg, & > " + S.topStrip + " " + S.railMark + " img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
-    "  & " + S.panelGlyph + " { width: var(--cx-icon); height: var(--cx-icon); display: inline-flex; align-items: center; justify-content: center; flex: none; }",
-    "  & " + S.panelEntry + " " + S.panelUnpin + " svg { width: calc(var(--cx-icon) / 2); height: calc(var(--cx-icon) / 2); }",
-    "  & " + A.avatar + " { width: var(--cx-icon); height: var(--cx-icon); border-radius: 50%; overflow: hidden; flex: none; }",
+    "  & > " +
+      S.topStrip +
+      " " +
+      S.railMark +
+      " svg, & > " +
+      S.topStrip +
+      " " +
+      S.railMark +
+      " img { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
+    "  & " +
+      S.panelGlyph +
+      " { width: var(--cx-icon); height: var(--cx-icon); display: inline-flex; align-items: center; justify-content: center; flex: none; }",
+    "  & " +
+      S.panelEntry +
+      " " +
+      S.panelUnpin +
+      " svg { width: calc(var(--cx-icon) / 2); height: calc(var(--cx-icon) / 2); }",
+    "  & " +
+      A.avatar +
+      " { width: var(--cx-icon); height: var(--cx-icon); border-radius: 50%; overflow: hidden; flex: none; }",
     // 低分屏（≤1.5×）位图补偿：缩放位图按对比度优化渲染，避免软糊
     "  @media (max-resolution: 1.5dppx) {",
-    "    & > " + S.logoRow + " img, & " + S.panelList + " img, & > " + S.footArea + " img { image-rendering: -webkit-optimize-contrast; }",
+    "    & > " +
+      S.logoRow +
+      " img, & " +
+      S.panelList +
+      " img, & > " +
+      S.footArea +
+      " img { image-rendering: -webkit-optimize-contrast; }",
     "  }",
     // ---- 悬停名称浮层（文本取真实 aria-label）----
     // 排版对齐宿主 12px/18px 行盒节奏（此前 1.4→16.8px 非整数行盒），
@@ -258,26 +495,46 @@ export function railCss() {
     // 会话列表浮层整块盖住（2026-08 用户反馈），故两侧统一到 130。
     "  @supports (anchor-name: --cx-panel-hover) {",
     "    " + tipAnchorSel + " { anchor-name: --cx-panel-hover; }",
-    "    " + tipAfterSel + " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 130; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+    "    " +
+      tipAfterSel +
+      " { content: attr(aria-label); position: fixed; position-anchor: --cx-panel-hover; position-area: right; margin-left: 8px; white-space: nowrap; pointer-events: none; z-index: 130; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
     "  }",
     "  @supports not (anchor-name: --cx-panel-hover) {",
-    "    " + tipAfterSel + " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 130; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
+    "    " +
+      tipAfterSel +
+      " { content: attr(aria-label); position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; z-index: 130; background: var(--dsw-alias-tooltip-bg); color: var(--dsw-alias-tooltip-label); font-size: 12px; line-height: 18px; padding: 4px 12px; border-radius: 8px; }",
     "  }",
     // 收起稳态：宿主 Tooltip 启用 → 撤掉插件自绘（transition 期 .fading 不撤，
     // 那一段宿主 wide 仍为 true，插件浮层仍是唯一来源，避免闪断）
     "  " + tipSuppressSel + " { content: none; }",
     // ---- 轨底：全部按钮收进左轨 56px 列并竖排（操作按钮在上、账户头像在最底）----
-    "  & > " + S.footArea + " { grid-column: 1; grid-row: 4; width: var(--cx-rail-w, 56px); flex-direction: column; align-items: center; gap: 4px; }",
-    "  & > " + S.footArea + " > " + S.footerActions + " { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }",
-    "  & > " + S.footArea + " > " + S.settingsArea + " { width: var(--cx-rail-w, 56px); flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
+    "  & > " +
+      S.footArea +
+      " { grid-column: 1; grid-row: 4; width: var(--cx-rail-w, 56px); flex-direction: column; align-items: center; gap: 4px; }",
+    "  & > " +
+      S.footArea +
+      " > " +
+      S.footerActions +
+      " { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }",
+    "  & > " +
+      S.footArea +
+      " > " +
+      S.settingsArea +
+      " { width: var(--cx-rail-w, 56px); flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
     // Cordis 插件面板按钮（sidebar.footer.action 占位）：仿其折叠导轨形态，收为图标芯片
     "  & " + C.layer + " { width: 100%; display: flex; justify-content: center; }",
     "  & " + C.footerButtons + " { flex-direction: column; align-items: center; gap: 4px; }",
-    "  & " + C.badge + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; }",
+    "  & " +
+      C.badge +
+      " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; position: relative; }",
     "  & " + C.badgeLabel + " { display: none; }",
-    "  & " + C.badgeCount + " { position: absolute; top: 2px; right: 4px; margin: 0; font-size: 11px; line-height: 15px; }",
+    "  & " +
+      C.badgeCount +
+      " { position: absolute; top: 2px; right: 4px; margin: 0; font-size: 11px; line-height: 15px; }",
     // 触发器定宽 40px 后在 56px 轨内需自动边距居中（否则块级默认左贴 = 头像偏左）
-    "  & " + A.trigger + " { width: 40px; height: 36px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--dsw-radius-md, 12px); position: relative; }",
+    "  & " +
+      A.trigger +
+      " { width: 40px; height: 36px; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: var(--dsw-radius-md, 12px); position: relative; }",
     "  & " + A.label + " { display: none; }",
     // ---- 账户行竖排：升级/连接指示器叠在头像上方（不再与头像挤在同一行）----
     // 上游账户行是横向 flex（头像+连接指示器+升级指示器同排），56px 轨内必挤爆；
@@ -287,10 +544,16 @@ export function railCss() {
     // 向上走）。换取「头像恒在轨底」的设计硬需求；状态芯片为纯展示指示器、
     // 文案由 aria-label 承载，视觉信息不依赖阅读顺序，可感影响有限（2026-11-26
     // 会诊记录在案；若后续要合规，需推动上游调整 DOM 序）。
-    "  & " + A.triggerRow + " { flex-direction: column-reverse; align-items: center; gap: 4px; width: 100%; margin: 0; }",
+    "  & " +
+      A.triggerRow +
+      " { flex-direction: column-reverse; align-items: center; gap: 4px; width: 100%; margin: 0; }",
     // 升级指示器收为 40×36 图标芯片：默认只显图标、不显文字（悬停 Tooltip 显示详情）
-    "  & " + I.updateRoot + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
-    "  & " + I.updateIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
+    "  & " +
+      I.updateRoot +
+      " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; grid-template-columns: none; }",
+    "  & " +
+      I.updateIcon +
+      " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
     "  & " + I.updateLabel + " { display: none; }",
     // 连接指示器同规处理。锚点是通用状态属性，作用域必须收窄到账户行直接
     // 子级（conn）——否则会误伤页面别处的 [data-phase]/[role=status] 元素。
@@ -299,8 +562,14 @@ export function railCss() {
     // 实机 A/B（真 Chromium + 真宿主 CSS，2026-11-27）：
     //   修前：pill 156×28、x=-50（左溢出轨外）、文案可见、账户行 scrollWidth 106>56；
     //   修后：40×36、x=8（轨内居中）、文案 display:none、scrollWidth 56==56。
-    "  & " + conn + " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; }",
-    "  & " + conn + " > " + I.connectionIcon + " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
+    "  & " +
+      conn +
+      " { width: 40px; height: 36px; padding: 0; margin: 0; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; }",
+    "  & " +
+      conn +
+      " > " +
+      I.connectionIcon +
+      " { width: var(--cx-icon); height: var(--cx-icon); display: flex; align-items: center; justify-content: center; }",
     "  & " + conn + " > " + I.connectionLabel + " { display: none; }",
     // 账户触发器悬停浮层交给宿主：宿主 settings trigger 的 Tooltip 常开
     // （label=trigger），插件自绘一层就会出现双浮层（2026-11-27 修正）。

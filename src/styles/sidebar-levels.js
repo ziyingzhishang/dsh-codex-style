@@ -34,7 +34,8 @@ import { APPFRAME as F, FRAME_ATTRS as FA, LEADING as L, SIDEBAR as S } from "..
 export function sidebarLevelsCss() {
   // 唯一门控：frame > sidebarCol 内含 sidebar root（root 层级放宽为后代，
   // 兼容 slot 潜在包装层；轨内结构由 rail.js 门控另行自检）
-  const gate = F.frame + ":not(" + FA.sidebarDrawer + "):has(> " + F.sidebarCol + " " + S.root + ")";
+  const gate =
+    F.frame + ":not(" + FA.sidebarDrawer + "):has(> " + F.sidebarCol + " " + S.root + ")";
   const plat = "html:not(" + S.windowsTitlebar + ") &";
   return [
     "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 \u4e24\u7ea7\u4fa7\u680f\uff08\u56fe\u6807\u8f68\u5e38\u9a7b\uff0c\u53ea\u6536\u5de5\u4f5c\u533a\uff0c\u5355\u95e8\u63a7\uff09 ===== */",
@@ -54,26 +55,61 @@ export function sidebarLevelsCss() {
     // 而最近会话浮层挂在 body 上 z-index 120 ⇒ tip 恒被浮层盖住。抬到 130 后
     // 轨内所有浮层（tip / 宿主 Tooltip z-index 100）高于浮层、低于宿主模态
     // （z-index 1000+）；本列盒宽仍为 56px 轨道，纵向不影响浮层本身的可读性。
-    "  " + plat + FA.sidebarCollapsed + " > " + F.sidebarCol + " { visibility: visible; transform: none; overflow: visible; z-index: 130; }",
+    "  " +
+      plat +
+      FA.sidebarCollapsed +
+      " > " +
+      F.sidebarCol +
+      " { visibility: visible; transform: none; overflow: visible; z-index: 130; }",
     // 收起态会话区左缘让位 56px 给常驻轨（darwin 轨道归零；贴边无沟槽）
     // 让位 padding 过渡（300ms ease-in-out，与轨道宽度同曲线）：会话卡左缘 =
     // 轨道宽 + padding 恒等于 root 右缘 —— 收起/展开全程侧栏与卡片贴边无沟槽。
     // 过渡声明必须同时存在于「展开态」（基准规则）与「收起态」（差值规则），
     // 否则展开方向 after 状态没有过渡声明 → padding 56→0 会硬跳（卡左缘闪跳）。
-    "  html[data-platform=darwin] & > " + F.centerCol + " { transition: padding-left var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
-    "  html[data-platform=darwin] &" + FA.sidebarCollapsed + " > " + F.centerCol + " { padding-left: var(--cx-rail-w, 56px); }",
+    "  html[data-platform=darwin] & > " +
+      F.centerCol +
+      " { transition: padding-left var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+    "  html[data-platform=darwin] &" +
+      FA.sidebarCollapsed +
+      " > " +
+      F.centerCol +
+      " { padding-left: var(--cx-rail-w, 56px); }",
     // root 自身的宽度/底色过渡：宿主只在 [data-animating] 期间给 width 过渡，
     // 且不含 background-color。这里补齐两属性并镜像宿主的拖拽豁免——否则
     // 展开时 after 状态没有 bg 过渡声明，轨底色会从 bg-base 硬跳回 tint。
-    "  &" + FA.animating + ":not(" + FA.dragging + ") > " + F.sidebarCol + " " + S.root + " { transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+    "  &" +
+      FA.animating +
+      ":not(" +
+      FA.dragging +
+      ") > " +
+      F.sidebarCol +
+      " " +
+      S.root +
+      " { transition: width var(--ds-transition-duration-slow) var(--ds-ease-in-out), background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
     // 窗口 chrome 档（2026-11-28）：折叠开关回归宿主 shell.leading 原生座——
     // 放大图标右侧（灯组止于 x68、座 x88）、灯心中线 y24 对齐（top:10px）；
     // 座内 New Session 隐藏（新会话由轨内芯片承担），只留重开钮
-    "  html[data-platform=darwin]:not([data-fullscreen]) &" + FA.sidebarCollapsed + " > " + F.leadingSeat + " { top: 10px; }",
-    "  html[data-platform=darwin]:not([data-fullscreen]) &" + FA.sidebarCollapsed + " > " + F.leadingSeat + " " + L.iconButton + ":not(" + L.opener + ") { display: none; }",
+    "  html[data-platform=darwin]:not([data-fullscreen]) &" +
+      FA.sidebarCollapsed +
+      " > " +
+      F.leadingSeat +
+      " { top: 10px; }",
+    "  html[data-platform=darwin]:not([data-fullscreen]) &" +
+      FA.sidebarCollapsed +
+      " > " +
+      F.leadingSeat +
+      " " +
+      L.iconButton +
+      ":not(" +
+      L.opener +
+      ") { display: none; }",
     // 全屏无红绿灯、无 chrome 档：座（left:12px）会压在常驻轨上 → 隐藏，
     // 轨内鲸鱼开关即折叠开关（rail.js 收起变体）
-    "  html[data-platform=darwin][data-fullscreen] &" + FA.sidebarCollapsed + " > " + F.leadingSeat + " { display: none; }",
+    "  html[data-platform=darwin][data-fullscreen] &" +
+      FA.sidebarCollapsed +
+      " > " +
+      F.leadingSeat +
+      " { display: none; }",
     // 让位带 80px（2026-11-28 复核后保留）：灯止 x68、座 88..116 + 8px 空气
     // = 124px 自框架左缘；会话标题起点 = mainPanel(56) + 让位值 = 136 > 124
     // （ConversationRoot 头部自带 20px padding + titleRow 让位 clearance−20，
@@ -81,7 +117,15 @@ export function sidebarLevelsCss() {
     "  " + plat + FA.sidebarCollapsed + " { --dsh-frame-leading-clearance: 80px; }",
     // 减动效偏好：让位 padding 与 root 宽度/底色过渡一并关掉（宿主 grid 过渡同款）
     "  @media (prefers-reduced-motion: reduce) {",
-    "    html[data-platform=darwin] & > " + F.centerCol + ", &" + FA.animating + " > " + F.sidebarCol + " " + S.root + " { transition: none !important; }",
+    "    html[data-platform=darwin] & > " +
+      F.centerCol +
+      ", &" +
+      FA.animating +
+      " > " +
+      F.sidebarCol +
+      " " +
+      S.root +
+      " { transition: none !important; }",
     "  }",
     "}",
     "}",

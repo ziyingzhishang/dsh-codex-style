@@ -29,7 +29,7 @@
  * 结构：每个 composer 卡片一个独立 binding（多分屏各自可拖）；
  * 发现（scan）/ 绑定（bind）/ 拖拽状态机三层职责分离，无共享可变态。
  * ========================================================================== */
-import { COMPOSER, OWN, STORAGE_KEYS, VARS, OWN_VARS } from "../dom-contract.js";
+import { COMPOSER, OWN, OWN_ATTRS, STORAGE_KEYS, VARS, OWN_VARS } from "../dom-contract.js";
 import { HANDLE } from "../styles/composer.js";
 
 /**
@@ -55,7 +55,7 @@ const REVALIDATE_MS = 250;
 function contentFontDelta() {
   try {
     const size = parseFloat(
-      /** @type {HTMLElement} */ (document.body).style.getPropertyValue(VARS.contentFontSize),
+      /** @type {HTMLElement} */ (document.body).style.getPropertyValue(VARS.contentFontSize)
     );
     return Number.isFinite(size) ? size - BASE_CONTENT_FONT_SIZE : 0;
   } catch (_) {
@@ -128,7 +128,7 @@ function createHeightStore(key) {
 function grabberOff() {
   try {
     return typeof document !== "undefined" && document.body !== null
-      ? document.body.getAttribute("data-cx-grabber") === "off"
+      ? document.body.getAttribute(OWN_ATTRS.grabber) === "off"
       : false;
   } catch (_error) {
     return false;
@@ -237,7 +237,8 @@ function bindComposer(card, scrollEl, slot) {
   // 写合并：一帧最多落一次高度（用本帧最后一条 pointermove 的 Y）
   const applyDragFrame = () => {
     state.frame = 0;
-    scrollEl.style.height = clampHeight(state.startH + (state.startY - state.pendingY), state.min) + "px";
+    scrollEl.style.height =
+      clampHeight(state.startH + (state.startY - state.pendingY), state.min) + "px";
   };
 
   // 抓手位置写入（值 = 药丸左缘 px；null 删除变量回落 center）。
@@ -340,8 +341,7 @@ function bindComposer(card, scrollEl, slot) {
  * @returns {() => void} 卸载函数：解绑全部 binding、断开观察器、还原现场。
  */
 export function installComposerResize() {
-  const canRun =
-    typeof document !== "undefined" && typeof document.querySelector === "function";
+  const canRun = typeof document !== "undefined" && typeof document.querySelector === "function";
   if (!canRun) return function () {};
 
   /** @type {Map<Element, { scrollEl: HTMLElement, dispose: () => void }>} */

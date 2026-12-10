@@ -219,8 +219,14 @@ export function contrastRatio(fg, bg) {
     g: f.g * a + bgOpaque.g * (1 - a),
     b: f.b * a + bgOpaque.b * (1 - a),
   };
-  const l1 = 0.2126 * srgbToLinear(fgOpaque.r) + 0.7152 * srgbToLinear(fgOpaque.g) + 0.0722 * srgbToLinear(fgOpaque.b);
-  const l2 = 0.2126 * srgbToLinear(bgOpaque.r) + 0.7152 * srgbToLinear(bgOpaque.g) + 0.0722 * srgbToLinear(bgOpaque.b);
+  const l1 =
+    0.2126 * srgbToLinear(fgOpaque.r) +
+    0.7152 * srgbToLinear(fgOpaque.g) +
+    0.0722 * srgbToLinear(fgOpaque.b);
+  const l2 =
+    0.2126 * srgbToLinear(bgOpaque.r) +
+    0.7152 * srgbToLinear(bgOpaque.g) +
+    0.0722 * srgbToLinear(bgOpaque.b);
   const hi = Math.max(l1, l2);
   const lo = Math.min(l1, l2);
   return (hi + 0.05) / (lo + 0.05);

@@ -16,7 +16,7 @@
  * [data-composer-card]:has(.scroll .input) 声明一次，子规则全部嵌套继承；
  * 类名/嵌套失配 ⇒ 整块失效 ⇒ 回退原生。纯函数，选择器取自 dom-contract.js。
  * ========================================================================== */
-import { COMPOSER, OWN, OWN_VARS } from "../dom-contract.js";
+import { COMPOSER, OWN, OWN_ATTRS, OWN_VARS } from "../dom-contract.js";
 
 /**
  * 抓手几何（CSS 与行为 JS **同源**，任何一处改动两边一起变）：
@@ -57,11 +57,29 @@ export function composerCss() {
     //     不与 background-image 的几何规则纠缠（拖动品牌色不改变形状）。
     // 渐变两端用 transparent 到实色：Chromium 的渐变插值按预乘 alpha，
     // 不会出现向黑色的灰边。
-    "  &::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 12px; box-sizing: border-box; background-image: linear-gradient(90deg, transparent 0, var(" + OWN_VARS.handleColor + ") " + HANDLE.taper + ", var(" + OWN_VARS.handleColor + ") " + (100 - parseFloat(HANDLE.taper)) + "%, transparent 100%); background-size: " + HANDLE.width + "px 4px; background-repeat: no-repeat; background-position: var(" + OWN_VARS.handlePos + ", center) 4px; " + OWN_VARS.handleColor + ": color-mix(in srgb, var(--dsw-alias-label-tertiary) 40%, transparent); opacity: 0; transition: opacity 120ms ease; pointer-events: auto; cursor: ns-resize; }",
+    "  &::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 12px; box-sizing: border-box; background-image: linear-gradient(90deg, transparent 0, var(" +
+      OWN_VARS.handleColor +
+      ") " +
+      HANDLE.taper +
+      ", var(" +
+      OWN_VARS.handleColor +
+      ") " +
+      (100 - parseFloat(HANDLE.taper)) +
+      "%, transparent 100%); background-size: " +
+      HANDLE.width +
+      "px 4px; background-repeat: no-repeat; background-position: var(" +
+      OWN_VARS.handlePos +
+      ", center) 4px; " +
+      OWN_VARS.handleColor +
+      ": color-mix(in srgb, var(--dsw-alias-label-tertiary) 40%, transparent); opacity: 0; transition: opacity 120ms ease; pointer-events: auto; cursor: ns-resize; }",
     "  &." + OWN.hot + "::before, &." + OWN.dragging + "::before { opacity: 1; }",
-    "  &." + OWN.dragging + "::before { " + OWN_VARS.handleColor + ": var(--dsw-alias-state-business-primary); }",
+    "  &." +
+      OWN.dragging +
+      "::before { " +
+      OWN_VARS.handleColor +
+      ": var(--dsw-alias-state-business-primary); }",
     // 偏好开关：关闭抓手只隐藏可见药丸（从上沿拖拽调高仍可用）。
-    '  body[data-cx-grabber="off"] &::before { display: none; }',
+    "  body[" + OWN_ATTRS.grabber + '="off"] &::before { display: none; }',
     // 偏好开关：动效减弱时抓手淡入直接瞬时（偏好层已全局压时，这里保证
     // 即使偏好层因宿主升级失效，抓手本身也不再有 120ms 淡入）。
     "@media (prefers-reduced-motion: reduce) {",
@@ -72,7 +90,11 @@ export function composerCss() {
     // 首帧）。类改由 JS 挂在卡片上，失效范围 = 卡片 ~30 个元素；拖出卡片范围
     // 的光标形态由指针捕获语义承担（实测偏差如可见，可回退 html 单层无 * 规则）。
     // user-select 仅兜底（onDown 已 preventDefault 取消拖选默认行为）。
-    "  &." + OWN.dragging + ", &." + OWN.dragging + " * { cursor: ns-resize !important; user-select: none !important; }",
+    "  &." +
+      OWN.dragging +
+      ", &." +
+      OWN.dragging +
+      " * { cursor: ns-resize !important; user-select: none !important; }",
     "}",
     "}",
   ].join("\n");

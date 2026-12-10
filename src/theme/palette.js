@@ -25,22 +25,62 @@ const BASE_HUE = 90;
  *   这里只给展示用的近似值，真实渲染以 token 层为准）。
  */
 export const PALETTES = {
-  paper: { hue: BASE_HUE, chroma: 1, label: { zh: "纸张", en: "Paper" }, hint: { zh: "低蓝光", en: "Low blue light" } },
+  paper: {
+    hue: BASE_HUE,
+    chroma: 1,
+    label: { zh: "纸张", en: "Paper" },
+    hint: { zh: "低蓝光", en: "Low blue light" },
+  },
   /**
    * 护眼向补充档（与设置页原型 8 档对齐）。
    * sepia 取 40°（介于珊瑚 33.5 与基准纸 90 之间）——纯琥珀，比纸张更暖偏橙；
    * mint 取 170°（苔绿 150 与青绿 196 之间）——比苔绿更清透、彩度略低，
    * 避免与 sage 在深色模式下糊成同一块绿。
    */
-  sepia: { hue: 40, chroma: 1.35, label: { zh: "琥珀纸", en: "Sepia" }, hint: { zh: "最暖", en: "Warmest" } },
+  sepia: {
+    hue: 40,
+    chroma: 1.35,
+    label: { zh: "琥珀纸", en: "Sepia" },
+    hint: { zh: "最暖", en: "Warmest" },
+  },
   /* 键序即设置页卡片排布（PALETTE_IDS 与之一致）：绿系两档紧跟暖系两档，
      再接冷蓝/中性，最后是「跟随 DSH」的原生档。 */
-  sage: { hue: 150, chroma: 1.2, label: { zh: "苔绿", en: "Sage" }, hint: { zh: "护眼绿", en: "Eye-ease" } },
-  mint: { hue: 170, chroma: 1.15, label: { zh: "薄荷", en: "Mint" }, hint: { zh: "清新", en: "Fresh" } },
-  slate: { hue: 250, chroma: 1.6, label: { zh: "青灰", en: "Slate" }, hint: { zh: "舒压", en: "Calming" } },
-  graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "石墨", en: "Graphite" }, hint: { zh: "低对比", en: "Low contrast" } },
-  indigo: { hue: 274, chroma: 1.3, label: { zh: "靛蓝", en: "Indigo" }, hint: { zh: "深色友好", en: "Dark-friendly" } },
-  native: { hue: null, chroma: null, label: { zh: "原生", en: "Native" }, hint: { zh: "跟随 DSH", en: "Follows DSH" } },
+  sage: {
+    hue: 150,
+    chroma: 1.2,
+    label: { zh: "苔绿", en: "Sage" },
+    hint: { zh: "护眼绿", en: "Eye-ease" },
+  },
+  mint: {
+    hue: 170,
+    chroma: 1.15,
+    label: { zh: "薄荷", en: "Mint" },
+    hint: { zh: "清新", en: "Fresh" },
+  },
+  slate: {
+    hue: 250,
+    chroma: 1.6,
+    label: { zh: "青灰", en: "Slate" },
+    hint: { zh: "舒压", en: "Calming" },
+  },
+  graphite: {
+    hue: BASE_HUE,
+    chroma: 0.08,
+    label: { zh: "石墨", en: "Graphite" },
+    hint: { zh: "低对比", en: "Low contrast" },
+  },
+  indigo: {
+    hue: 274,
+    chroma: 1.3,
+    label: { zh: "靛蓝", en: "Indigo" },
+    hint: { zh: "深色友好", en: "Dark-friendly" },
+  },
+  native: {
+    hue: null,
+    chroma: null,
+    label: { zh: "原生", en: "Native" },
+    hint: { zh: "跟随 DSH", en: "Follows DSH" },
+  },
 };
 
 /**
@@ -144,7 +184,7 @@ const TEMP_SHIFT = { cool: -6, neutral: 0, warm: 6 };
  * 宿主本来给了 --dsw-specific-sidebar-fill 的差值，这里在它之上**再**推一步，
  * 但只推侧栏面（fill / tint / nav 项），不动 bg-base，避免整页发灰。
  */
-const LAYER_DELTA = { "1": 0, "2": 0.018, "3": 0.036 };
+const LAYER_DELTA = { 1: 0, 2: 0.018, 3: 0.036 };
 
 /** 侧栏面 token：分层只作用于这一族。 */
 const SIDEBAR_SURFACE_TOKENS = new Set([
@@ -280,12 +320,18 @@ function resolveAccent(theme) {
  */
 export function buildTokenLayer(theme) {
   const settings = {
-    palette: theme && typeof theme.palette === "string" ? theme.palette : DEFAULT_APPEARANCE_THEME.palette,
-    accent: theme && typeof theme.accent === "string" ? theme.accent : DEFAULT_APPEARANCE_THEME.accent,
+    palette:
+      theme && typeof theme.palette === "string" ? theme.palette : DEFAULT_APPEARANCE_THEME.palette,
+    accent:
+      theme && typeof theme.accent === "string" ? theme.accent : DEFAULT_APPEARANCE_THEME.accent,
     accentCustom: theme && typeof theme.accentCustom === "string" ? theme.accentCustom : "",
-    contrast: theme && typeof theme.contrast === "string" ? theme.contrast : DEFAULT_APPEARANCE_THEME.contrast,
+    contrast:
+      theme && typeof theme.contrast === "string"
+        ? theme.contrast
+        : DEFAULT_APPEARANCE_THEME.contrast,
     temp: theme && typeof theme.temp === "string" ? theme.temp : DEFAULT_APPEARANCE_THEME.temp,
-    layered: theme && typeof theme.layered === "string" ? theme.layered : DEFAULT_APPEARANCE_THEME.layered,
+    layered:
+      theme && typeof theme.layered === "string" ? theme.layered : DEFAULT_APPEARANCE_THEME.layered,
   };
   if (settings.palette === "native") return buildNativeLayer();
   /* 自定义强调色缺值时退回珊瑚（不产生"无强调色"的空窗）。 */
@@ -298,7 +344,13 @@ export function buildTokenLayer(theme) {
   const out = {};
   for (const [name, pair] of Object.entries(TOKENS)) {
     out[name] = {
-      light: transformToken(name, pair.light, "light", settings, bgLight === null ? 0.96 : bgLight.L),
+      light: transformToken(
+        name,
+        pair.light,
+        "light",
+        settings,
+        bgLight === null ? 0.96 : bgLight.L
+      ),
       dark: transformToken(name, pair.dark, "dark", settings, bgDark === null ? 0.21 : bgDark.L),
     };
   }

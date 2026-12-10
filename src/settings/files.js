@@ -43,7 +43,8 @@ export function validateLogoFile(file) {
   if (file === null || typeof file !== "object") throw new Error(LOGO_ERRORS.read);
   const mime = mimeOf(file);
   if (!ALLOWED_TYPES.has(mime)) throw new Error(LOGO_ERRORS.type);
-  if (typeof file.size === "number" && file.size > LOGO_LIMITS.maxBytes) throw new Error(LOGO_ERRORS.size);
+  if (typeof file.size === "number" && file.size > LOGO_LIMITS.maxBytes)
+    throw new Error(LOGO_ERRORS.size);
   return mime;
 }
 
@@ -55,14 +56,15 @@ export function validateLogoFile(file) {
 async function readSvg(file) {
   let text;
   try {
-    text = typeof file.text === "function"
-      ? await file.text()
-      : await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result ?? ""));
-        reader.onerror = () => reject(new Error(LOGO_ERRORS.read));
-        reader.readAsText(file);
-      });
+    text =
+      typeof file.text === "function"
+        ? await file.text()
+        : await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result ?? ""));
+            reader.onerror = () => reject(new Error(LOGO_ERRORS.read));
+            reader.readAsText(file);
+          });
   } catch (_error) {
     throw new Error(LOGO_ERRORS.read);
   }
@@ -80,13 +82,16 @@ async function readSvg(file) {
  */
 async function readRaster(file, mime) {
   const view = typeof document !== "undefined" ? document.defaultView : null;
-  const createObjectURL = view && typeof view.URL?.createObjectURL === "function"
-    ? view.URL.createObjectURL.bind(view.URL)
-    : undefined;
-  const revokeObjectURL = view && typeof view.URL?.revokeObjectURL === "function"
-    ? view.URL.revokeObjectURL.bind(view.URL)
-    : undefined;
-  if (createObjectURL === undefined || typeof Image === "undefined") throw new Error(LOGO_ERRORS.read);
+  const createObjectURL =
+    view && typeof view.URL?.createObjectURL === "function"
+      ? view.URL.createObjectURL.bind(view.URL)
+      : undefined;
+  const revokeObjectURL =
+    view && typeof view.URL?.revokeObjectURL === "function"
+      ? view.URL.revokeObjectURL.bind(view.URL)
+      : undefined;
+  if (createObjectURL === undefined || typeof Image === "undefined")
+    throw new Error(LOGO_ERRORS.read);
   const url = createObjectURL(file);
   try {
     const image = await new Promise((resolve, reject) => {
@@ -99,7 +104,11 @@ async function readRaster(file, mime) {
     const height = image.naturalHeight || image.height;
     if (!width || !height) throw new Error(LOGO_ERRORS.read);
     const canvas = document.createElement("canvas");
-    for (const maxEdge of [LOGO_LIMITS.maxEdge, Math.floor(LOGO_LIMITS.maxEdge * 0.75), Math.floor(LOGO_LIMITS.maxEdge / 2)]) {
+    for (const maxEdge of [
+      LOGO_LIMITS.maxEdge,
+      Math.floor(LOGO_LIMITS.maxEdge * 0.75),
+      Math.floor(LOGO_LIMITS.maxEdge / 2),
+    ]) {
       const scale = Math.min(1, maxEdge / Math.max(width, height));
       canvas.width = Math.max(1, Math.round(width * scale));
       canvas.height = Math.max(1, Math.round(height * scale));
@@ -130,6 +139,9 @@ export async function readLogoFile(file) {
   const mime = validateLogoFile(file);
   const dataUrl = mime === "image/svg+xml" ? await readSvg(file) : await readRaster(file, mime);
   const rawName = typeof file.name === "string" ? file.name : "";
-  const name = rawName.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, LOGO_LIMITS.maxNameLength);
+  const name = rawName
+    .replace(/[\u0000-\u001f\u007f]/g, "")
+    .trim()
+    .slice(0, LOGO_LIMITS.maxNameLength);
   return { dataUrl, name };
 }

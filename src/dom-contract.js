@@ -19,7 +19,7 @@ export const SOURCE = "@ziyingzhishang/dsh-codex-style";
  * 注意：哈希按源文件路径稳定，DSH 升级只可能改嵌套结构，不可能在不改
  * 路径的前提下改类名；结构门控签名见 styles/rail.js。
  */
-export const SIDEBAR = {
+export const SIDEBAR = Object.freeze({
   root: ".kB3qhq_root",
   collapsed: ".kB3qhq_collapsed",
   fading: ".kB3qhq_fading",
@@ -55,7 +55,7 @@ export const SIDEBAR = {
   footArea: ".kB3qhq_footArea",
   footerActions: ".kB3qhq_footerActions",
   settingsArea: ".kB3qhq_settingsArea",
-};
+});
 
 /**
  * 窗口 chrome 档（dsh-client-ui-sidebar · HeaderLeadingControls，挂在
@@ -64,19 +64,19 @@ export const SIDEBAR = {
  * 座几何 = 放大图标右侧（AppFrame 自述 "traffic lights to x 68,
  * controls at x 88"）。
  */
-export const LEADING = {
+export const LEADING = Object.freeze({
   controls: ".xoYuoq_controls",
   iconButton: ".xoYuoq_iconButton",
   opener: "[data-sidebar-opener]",
-};
+});
 
 /** 账户区（hjANda）与设置壳（_77Pn0W）类名。 */
-export const ACCOUNT = {
+export const ACCOUNT = Object.freeze({
   trigger: ".hjANda_trigger",
   label: ".hjANda_label",
   avatar: ".hjANda_avatar",
   triggerRow: "._77Pn0W_triggerRow",
-};
+});
 
 /**
  * 状态指示器：连接（ConnectionIndicator，web-frontend 壳导出）与桌面升级
@@ -92,54 +92,76 @@ export const ACCOUNT = {
  * 故锚定**状态属性**（跨构建稳定），子节点按 aria-hidden 区分图标/文案。
  * 使用方务必以 triggerRow 直接子级收窄作用域（见 styles/rail.js）。
  */
-export const INDICATOR = {
+export const INDICATOR = Object.freeze({
   connectionRoot: ":is([data-phase], [role='status'][aria-label])",
   connectionIcon: "span[aria-hidden='true']",
   connectionLabel: "span:not([aria-hidden])",
   updateRoot: ".G-tjAW_indicator",
   updateIcon: ".G-tjAW_icon",
   updateLabel: ".G-tjAW_indicator > span + span",
-};
+});
 
 /** Cordis 插件面板按钮（sidebar.footer.action 占位）。 */
-export const CORDIS = {
+export const CORDIS = Object.freeze({
   layer: ".sB3NaG_layer",
   footerButtons: ".sB3NaG_footerButtons",
   badge: ".sB3NaG_badge",
   badgeLabel: ".sB3NaG_badgeLabel",
   badgeCount: ".sB3NaG_badgeCount",
   hoverBadge: "[data-cordis-badge]",
-};
+});
+
+/**
+ * 消息区（MessageIconActions / ReasoningRow）——「常显」开关的作用对象
+ * （styles/message-extras.js 消费）。
+ *
+ * 与其它上游类名同属第一契约面：命中的是**宿主已编译样式表里的真实类名**，
+ * 哈希前缀随上游版本变，属签名门控策略的一部分（失配 ⇒ 规则自然失效 ⇒
+ * 回退宿主默认外观，不报错、不阻断）。
+ *
+ * 层级关系（0.2.2 实测）：
+ *  - MessageIconActions 操作栏 `.ZITbJG_actions` 内含 `.ZITbJG_action` 图标钮，
+ *    clock === "end" 时尾部另有 `.ZITbJG_endInfo`；
+ *  - ReasoningRow 摘要行 `.ijfCxa_summary` 被 `.ijfCxa_root:not([data-preview])`
+ *    下的 display:none 关掉（仅流式中显示），分隔点 `.ijfCxa_separator` 同理。
+ */
+export const MESSAGE = Object.freeze({
+  actionsBar: ".ZITbJG_actions",
+  action: ".ZITbJG_action",
+  reasoningRoot: ".ijfCxa_root",
+  reasoningSummary: ".ijfCxa_summary",
+  reasoningSeparator: ".ijfCxa_separator",
+});
 
 /** 输入框（InputBar）：卡片标记与内部滚动盒/输入区。 */
-export const COMPOSER = {
+export const COMPOSER = Object.freeze({
   card: "[data-composer-card]",
   scroll: ".JZLxKW_scroll",
   input: ".JZLxKW_input",
-};
+});
 
 /**
  * 会话区（dsh-client-ui-conversation · ConversationContent，0.2.2 实测）。
  * 对话根内联发布当前会话 id：`data-conversation-session={sessionId}`
  * （ConversationContent.tsx:195）。最近会话浮层用它标记"当前会话"行。
  */
-export const CONVERSATION = {
+export const CONVERSATION = Object.freeze({
   root: "[data-conversation-session]",
   sessionAttr: "data-conversation-session",
-};
+});
 
 /**
  * 应用外框（dsh-client-ui-layout · AppFrame，0.2.2 编译哈希实测）。
  * 会话卡（styles/conversation-card.js）与两级侧栏（styles/sidebar-levels.js）
  * 的结构签名与作用对象。
  */
-export const APPFRAME = {
+export const APPFRAME = Object.freeze({
   frame: ".PIRFFq_frame",
   sidebarCol: ".PIRFFq_sidebarCol",
   centerCol: ".PIRFFq_centerCol",
   mainPanel: ".PIRFFq_mainPanel",
   leadingSeat: ".PIRFFq_leadingSeat",
-};
+});
 
 /**
  * 主面板（mainPanel）的面板态标记。
@@ -147,27 +169,27 @@ export const APPFRAME = {
  * 插件页 / 设置页等全局面板）时为 true，回到会话时为 undefined。本插件用它
  * 判定「面板 ⇄ 会话」这次开关（styles/panel-switch.js + features/panel-switch.js）。
  */
-export const MAIN_PANEL = {
+export const MAIN_PANEL = Object.freeze({
   globalPanel: "data-global-panel",
-};
+});
 
 /**
  * AppFrame 状态属性（JS 内联发布；升级时同批核对 index.ts 的
  * data-sidebar-* / data-rightbar-* 发布点）。
  */
-export const FRAME_ATTRS = {
+export const FRAME_ATTRS = Object.freeze({
   sidebarCollapsed: "[data-sidebar-collapsed]",
   sidebarDrawer: "[data-sidebar-drawer]",
   rightbarInstant: "[data-rightbar-instant]",
   animating: "[data-animating]",
   dragging: "[data-dragging]",
   rightbarFullscreen: "[data-rightbar-fullscreen]",
-};
+});
 
 /** 右侧栏（dsh-client-ui-sidebar-right · SidebarRight）面板状态属性。 */
-export const RIGHTBAR = {
+export const RIGHTBAR = Object.freeze({
   panelOpen: "[data-sidebar-right-open]",
-};
+});
 
 /**
  * 上游 CSS 变量名（第二契约面：升级改名时与类名同批维护本表）。
@@ -175,7 +197,7 @@ export const RIGHTBAR = {
  * 另：--dsw-alias-… 与 --dsw-specific-… 主题 token 键名以 theme-tokens.js
  * 为契约表（第三契约面），此处不重复。
  */
-export const VARS = {
+export const VARS = Object.freeze({
   fontFamilyText: "--dsh-font-family-text",
   fontFamilyCode: "--dsh-font-family-code",
   fontFamilyTextDefault: "--dsh-font-family-text-default",
@@ -188,13 +210,13 @@ export const VARS = {
   /** 代码字号（px，宿主写在 body 内联样式上；markdown 代码 delta 由它派生）。 */
   codeFontSize: "--dsh-code-font-size",
   frameTopClearance: "--dsh-frame-top-clearance",
-};
+});
 
 /**
  * 自有 CSS 变量登记表（--cx-* 唯一出处；smoke 断言 src 内出现的全部
  * --cx-* 字面量都在此登记，防命名漂移）。
  */
-export const OWN_VARS = {
+export const OWN_VARS = Object.freeze({
   icon: "--cx-icon",
   iconDense: "--cx-icon-dense",
   fontText: "--cx-font-text",
@@ -256,10 +278,10 @@ export const OWN_VARS = {
    * 不再跟随宿主圆角档，避免宿主升档时设置页卡片被悄悄改形。
    */
   cardRadius: "--cx-card-radius",
-};
+});
 
 /** 本插件自有的类名/属性（绝不与上游冲突，全部带 cx- 前缀）。 */
-export const OWN = {
+export const OWN = Object.freeze({
   hot: "cx-composer-hot",
   dragging: "cx-composer-dragging",
   panelSwitch: "cx-panel-switch",
@@ -273,17 +295,58 @@ export const OWN = {
   settingsEntry: "cx-appearance-entry",
   /** 侧栏左上角自定义 logo 的 img（注册到 sidebar.brand.mark）。 */
   brandImage: "cx-brand-image",
-};
+});
+
+/**
+ * 自有 body 属性登记表（`data-cx-*` 唯一出处）。
+ *
+ * 写入方只有 settings/apply.js（按设置值 set/removeAttribute），读取方是
+ * 行为 JS 与样式层的 `body[data-cx-…]` 门控。两边都从这里取值，属性名改名
+ * 时不会再出现「JS 写了 A、CSS 看 B」的静默失效（smoke 断言 src 内出现的
+ * 全部 `data-cx-*` 字面量都在此登记，防命名漂移）。
+ */
+export const OWN_ATTRS = Object.freeze({
+  /** 界面密度（compact 档收紧设置页间距）。 */
+  density: "data-cx-density",
+  /** 动效减弱（reduced 档把过渡压到 0.001ms，保留 transitionend）。 */
+  motion: "data-cx-motion",
+  /** 上沿抓手（off 档只隐藏可见药丸，拖拽调高仍可用）。 */
+  grabber: "data-cx-grabber",
+  /** 最近会话浮层行尾色点（off 档隐藏）。 */
+  flyoutDots: "data-cx-flyout-dots",
+  /** 消息时间戳常显（on 档操作栏整体常显）。 */
+  ts: "data-cx-ts",
+  /** 推理/工具摘要行常显（on 档取消「仅流式中显示」）。 */
+  digest: "data-cx-digest",
+  /** 浮层是否打开（行为 JS 自己写自己读，用于 Tooltip 撤除互斥）。 */
+  flyout: "data-cx-flyout",
+});
+
+/**
+ * 设置驱动属性子表 —— apply.js 按表循环 set/removeAttribute 的那 6 个。
+ *
+ * 必须与 OWN_ATTRS 分开：apply.js 是**按键循环写入**的，若直接迭代全表，
+ * 行为 JS 自用的标记（如 flyout）会被当作设置项写成 "undefined"。子表只
+ * 收「设置页有开关、值为 on/off/档位名」的属性。
+ */
+export const PREF_ATTRS = Object.freeze({
+  density: OWN_ATTRS.density,
+  motion: OWN_ATTRS.motion,
+  grabber: OWN_ATTRS.grabber,
+  flyoutDots: OWN_ATTRS.flyoutDots,
+  ts: OWN_ATTRS.ts,
+  digest: OWN_ATTRS.digest,
+});
 
 /**
  * localStorage 键（自有命名空间）。
  * composer-height 是**首槽（单输入框）历史键**——升级到多槽位后仍沿用，
  * 保证老用户拖出的高度无损迁移；槽位 n>1 见 composerHeightSlot 前缀。
  */
-export const STORAGE_KEYS = {
+export const STORAGE_KEYS = Object.freeze({
   composerHeight: "cx-composer-height",
   /** 多卡片槽位键前缀：`<prefix><slot>`（CR-5，2026-11-27）。 */
   composerHeightSlot: "cx-composer-height-slot-",
   /** 外观设置（logo / 字体 / 字号；损坏或缺失即回默认，不阻断插件）。 */
   appearance: "cx-appearance-settings",
-};
+});

@@ -5,8 +5,9 @@
  * 因此走 body 属性门控的纯 CSS 覆写（见 settings/apply.js 的 UI_ATTRS），
  * 不打 JS 补丁、不改宿主 React 树：去掉属性即瞬时回到宿主默认。
  *
- * 选择器来自宿主已编译样式表中的真实类名（哈希前缀会随上游版本变，
- * 属既有签名门控策略的一部分：失配则本表规则自然失效，回退默认外观）。
+ * 选择器来自宿主已编译样式表中的真实类名（从 dom-contract.js 的 MESSAGE 表
+ * 取值；哈希前缀会随上游版本变，属既有签名门控策略的一部分：失配则本表规则
+ * 自然失效，回退默认外观）。
  *
  * ── ts（每条消息旁常显发送时间） ─────────────────────────────
  * 宿主 MessageIconActions 把时间戳渲染在消息操作栏 `.ZITbJG_actions` 内：
@@ -24,12 +25,21 @@
  * 规则保留，因此流式期间行为与宿主一致。
  * ========================================================================== */
 
+import { MESSAGE, OWN_ATTRS } from "../dom-contract.js";
+
 /** 消息操作栏（MessageIconActions）。 */
-const ACTIONS = ".ZITbJG_actions";
+const ACTIONS = MESSAGE.actionsBar;
+/** 操作栏内图标按钮。 */
+const ACTION = MESSAGE.action;
 /** 推理行摘要容器（ReasoningRow）。 */
-const REASONING_ROOT = ".ijfCxa_root";
-const REASONING_SUMMARY = ".ijfCxa_summary";
-const REASONING_SEPARATOR = ".ijfCxa_separator";
+const REASONING_ROOT = MESSAGE.reasoningRoot;
+const REASONING_SUMMARY = MESSAGE.reasoningSummary;
+const REASONING_SEPARATOR = MESSAGE.reasoningSeparator;
+
+/** 门控前缀：`body[<属性>=on]`（属性名见 OWN_ATTRS）。 */
+const gate = (attr) => "body[" + attr + "=on] ";
+const TS_GATE = gate(OWN_ATTRS.ts);
+const DIGEST_GATE = gate(OWN_ATTRS.digest);
 
 /**
  * 消息区常显开关的样式表。
@@ -38,30 +48,58 @@ const REASONING_SEPARATOR = ".ijfCxa_separator";
 export function messageExtrasCss() {
   return (
     "/* ts: 消息操作栏常显，时间戳随之可见 */\n" +
-    "body[data-cx-ts=on] " + ACTIONS + " { opacity: 1 !important; }\n" +
+    TS_GATE +
+    ACTIONS +
+    " { opacity: 1 !important; }\n" +
     /* 图标按钮仍保持「悬停才浮现」，只留下时间戳常显 */
-    "body[data-cx-ts=on] " + ACTIONS + " .ZITbJG_action {\n" +
+    TS_GATE +
+    ACTIONS +
+    " " +
+    ACTION +
+    " {\n" +
     "  opacity: 0; transition: opacity 80ms;\n" +
     "}\n" +
-    "body[data-cx-ts=on] " + ACTIONS + ":hover .ZITbJG_action,\n" +
-    "body[data-cx-ts=on] " + ACTIONS + ":focus-within .ZITbJG_action {\n" +
+    TS_GATE +
+    ACTIONS +
+    ":hover " +
+    ACTION +
+    ",\n" +
+    TS_GATE +
+    ACTIONS +
+    ":focus-within " +
+    ACTION +
+    " {\n" +
     "  opacity: 1;\n" +
     "}\n" +
     /* 触屏 / 无悬停环境：图标也常显，否则永远点不到 */
     "@media (hover: none) {\n" +
-    "  body[data-cx-ts=on] " + ACTIONS + " .ZITbJG_action { opacity: 1; }\n" +
+    "  " +
+    TS_GATE +
+    ACTIONS +
+    " " +
+    ACTION +
+    " { opacity: 1; }\n" +
     "}\n" +
     "\n" +
     "/* digest: 取消「仅流式中显示摘要」的限制 */\n" +
-    "body[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " +
-    REASONING_SUMMARY + ",\n" +
-    "body[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " +
-    REASONING_SEPARATOR + " {\n" +
+    DIGEST_GATE +
+    REASONING_ROOT +
+    ":not([data-preview]) " +
+    REASONING_SUMMARY +
+    ",\n" +
+    DIGEST_GATE +
+    REASONING_ROOT +
+    ":not([data-preview]) " +
+    REASONING_SEPARATOR +
+    " {\n" +
     "  display: block;\n" +
     "}\n" +
-    /* 分隔点原本是 2×2 的 inline 方块，display:block 会拉成竖条，用 inline-block 还原 */
-    "body[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " +
-    REASONING_SEPARATOR + " {\n" +
+    /* 分隔点原本是 2\u00d72 的 inline 方块，display:block 会拉成竖条，用 inline-block 还原 */
+    DIGEST_GATE +
+    REASONING_ROOT +
+    ":not([data-preview]) " +
+    REASONING_SEPARATOR +
+    " {\n" +
     "  display: inline-block;\n" +
     "}\n"
   );

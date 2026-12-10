@@ -40,7 +40,7 @@
  *    的 items，均为宿主公开快照字段），无子树扫描；
  *  - 关闭即解绑订阅/观察器，卸载（dispose）后宿主行为原样恢复。
  * ========================================================================== */
-import { SIDEBAR as S, CONVERSATION as C, OWN } from "../dom-contract.js";
+import { SIDEBAR as S, CONVERSATION as C, OWN, OWN_ATTRS } from "../dom-contract.js";
 import { FLYOUT } from "../styles/session-flyout.js";
 
 /** 悬停意图延迟（ms）：短于宿主 Tooltip 的 500ms，避免两层浮层先后闪出。 */
@@ -125,10 +125,14 @@ export function pickRecentSessions(snapshot, options) {
     // 运行态：uiSession.sessionStatus 为权威（宿主同源），缺失时退回列表快照
     // 自带的 running 位；completed 只认 completionUnread（结束但还没被打开）。
     const status = lookupStatus(statuses, id);
-    const running = status !== undefined && typeof status.running === "boolean" ? status.running : row.running === true;
+    const running =
+      status !== undefined && typeof status.running === "boolean"
+        ? status.running
+        : row.running === true;
     rows.push({
       id,
-      title: typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
+      title:
+        typeof row.displayTitle === "string" && row.displayTitle !== "" ? row.displayTitle : id,
       updatedAt: typeof row.updatedAt === "number" ? row.updatedAt : 0,
       // 宿主列表快照自带会话的项目目录（dsh-api-session-controller 的
       // projectList：`cwd` 为可选字段），分组只依赖它，不额外取服务。
@@ -185,9 +189,12 @@ function normalizePath(path) {
 export function groupRecentSessions(rows, workspaceSnapshot, ungroupedLabel) {
   const groups = [];
   if (!Array.isArray(rows) || rows.length === 0) return groups;
-  const items = workspaceSnapshot !== undefined && workspaceSnapshot !== null && Array.isArray(workspaceSnapshot.items)
-    ? workspaceSnapshot.items
-    : [];
+  const items =
+    workspaceSnapshot !== undefined &&
+    workspaceSnapshot !== null &&
+    Array.isArray(workspaceSnapshot.items)
+      ? workspaceSnapshot.items
+      : [];
   const ownerBySession = new Map();
   const byPath = new Map();
   for (const workspace of items) {
@@ -201,18 +208,26 @@ export function groupRecentSessions(rows, workspaceSnapshot, ungroupedLabel) {
   const index = new Map();
   for (const row of rows) {
     const cwdPath = normalizePath(row.cwd);
-    const workspace = ownerBySession.get(row.id) || (cwdPath === "" ? undefined : byPath.get(cwdPath));
-    const key = workspace !== undefined && typeof workspace.workspaceId === "string" && workspace.workspaceId !== ""
-      ? "ws:" + workspace.workspaceId
-      : cwdPath !== ""
-        ? "dir:" + cwdPath
-        : "ungrouped";
-    const label = workspace !== undefined && typeof workspace.title === "string" && workspace.title !== ""
-      ? workspace.title
-      : cwdPath !== ""
-        ? directoryNameOf(row.cwd)
-        : ungroupedLabel;
-    const path = workspace !== undefined && typeof workspace.path === "string" && workspace.path !== "" ? workspace.path : cwdPath;
+    const workspace =
+      ownerBySession.get(row.id) || (cwdPath === "" ? undefined : byPath.get(cwdPath));
+    const key =
+      workspace !== undefined &&
+      typeof workspace.workspaceId === "string" &&
+      workspace.workspaceId !== ""
+        ? "ws:" + workspace.workspaceId
+        : cwdPath !== ""
+          ? "dir:" + cwdPath
+          : "ungrouped";
+    const label =
+      workspace !== undefined && typeof workspace.title === "string" && workspace.title !== ""
+        ? workspace.title
+        : cwdPath !== ""
+          ? directoryNameOf(row.cwd)
+          : ungroupedLabel;
+    const path =
+      workspace !== undefined && typeof workspace.path === "string" && workspace.path !== ""
+        ? workspace.path
+        : cwdPath;
     let group = index.get(key);
     if (group === undefined) {
       group = { key, label, path, rows: [] };
@@ -292,11 +307,12 @@ function copyFor(lang) {
  */
 export function installSessionFlyout(ctx) {
   const doc = typeof document === "undefined" ? undefined : document;
-  const canRun = doc !== undefined
-    && typeof doc.querySelector === "function"
-    && typeof doc.addEventListener === "function"
-    && typeof window !== "undefined"
-    && typeof window.addEventListener === "function";
+  const canRun =
+    doc !== undefined &&
+    typeof doc.querySelector === "function" &&
+    typeof doc.addEventListener === "function" &&
+    typeof window !== "undefined" &&
+    typeof window.addEventListener === "function";
   if (!canRun) return function () {};
 
   /** @type {any} 当前打开的浮层状态（null = 关闭）。 */
@@ -352,7 +368,8 @@ export function installSessionFlyout(ctx) {
     if (!root.classList.contains(S.collapsed.slice(1))) return false;
     if (root.hasAttribute(S.shortcutModal.slice(1, -1))) return false;
     if (doc.documentElement.hasAttribute(S.windowsTitlebar.slice(1, -1))) return false;
-    if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches) return false;
+    if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches)
+      return false;
     return true;
   };
 
@@ -365,7 +382,8 @@ export function installSessionFlyout(ctx) {
     const uiSession = service("uiSession");
     if (uiSession === undefined || uiSession === null) return undefined;
     const source = uiSession.sessionStatus;
-    if (source === undefined || source === null || typeof source.getSnapshot !== "function") return undefined;
+    if (source === undefined || source === null || typeof source.getSnapshot !== "function")
+      return undefined;
     try {
       return source.getSnapshot();
     } catch (error) {
@@ -383,7 +401,12 @@ export function installSessionFlyout(ctx) {
   /** 打开一个会话（宿主公开导航入口）。 */
   const activate = (id) => {
     const uiWorkspace = service("uiWorkspace");
-    if (uiWorkspace === undefined || uiWorkspace === null || typeof uiWorkspace.openSession !== "function") return false;
+    if (
+      uiWorkspace === undefined ||
+      uiWorkspace === null ||
+      typeof uiWorkspace.openSession !== "function"
+    )
+      return false;
     try {
       uiWorkspace.openSession(id);
       return true;
@@ -402,7 +425,7 @@ export function installSessionFlyout(ctx) {
     root.className = FLYOUT.rootClass;
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-label", copy.title);
-    root.setAttribute("data-cx-flyout", "");
+    root.setAttribute(OWN_ATTRS.flyout, "");
     const head = doc.createElement("div");
     head.className = FLYOUT.headClass;
     head.textContent = copy.title;
@@ -522,17 +545,30 @@ export function installSessionFlyout(ctx) {
     }
     const sessions = service("sessions");
     const list = sessions === undefined || sessions === null ? undefined : sessions.list;
-    const snapshot = list !== undefined && list !== null && typeof list.getSnapshot === "function" ? list.getSnapshot() : undefined;
+    const snapshot =
+      list !== undefined && list !== null && typeof list.getSnapshot === "function"
+        ? list.getSnapshot()
+        : undefined;
     const workspaces = service("workspaces");
-    const workspaceList = workspaces === undefined || workspaces === null ? undefined : workspaces.list;
-    const workspaceSnapshot = workspaceList !== undefined && workspaceList !== null && typeof workspaceList.getSnapshot === "function"
-      ? workspaceList.getSnapshot()
-      : undefined;
-    const archived = workspaceSnapshot !== undefined && Array.isArray(workspaceSnapshot.archivedSessionIds)
-      ? workspaceSnapshot.archivedSessionIds
-      : [];
+    const workspaceList =
+      workspaces === undefined || workspaces === null ? undefined : workspaces.list;
+    const workspaceSnapshot =
+      workspaceList !== undefined &&
+      workspaceList !== null &&
+      typeof workspaceList.getSnapshot === "function"
+        ? workspaceList.getSnapshot()
+        : undefined;
+    const archived =
+      workspaceSnapshot !== undefined && Array.isArray(workspaceSnapshot.archivedSessionIds)
+        ? workspaceSnapshot.archivedSessionIds
+        : [];
     const statuses = statusesSnapshot();
-    const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS, statuses });
+    const rows = pickRecentSessions(snapshot, {
+      archived,
+      currentId: currentSessionId(),
+      limit: MAX_ROWS,
+      statuses,
+    });
     const fragment = doc.createDocumentFragment();
     if (rows.length === 0) {
       const empty = doc.createElement("div");
@@ -556,9 +592,11 @@ export function installSessionFlyout(ctx) {
     const viewportWidth = window.innerWidth || 1200;
     const estimate = Math.min(viewportHeight * FLYOUT_MAX_HEIGHT_RATIO, FLYOUT_MAX_HEIGHT);
     let top = rect.top;
-    if (top + estimate > viewportHeight - EDGE) top = Math.max(EDGE, viewportHeight - EDGE - estimate);
+    if (top + estimate > viewportHeight - EDGE)
+      top = Math.max(EDGE, viewportHeight - EDGE - estimate);
     let left = rect.right + GAP_X;
-    if (left + FLYOUT_WIDTH > viewportWidth - EDGE) left = Math.max(EDGE, viewportWidth - EDGE - FLYOUT_WIDTH);
+    if (left + FLYOUT_WIDTH > viewportWidth - EDGE)
+      left = Math.max(EDGE, viewportWidth - EDGE - FLYOUT_WIDTH);
     root.style.left = Math.round(left) + "px";
     root.style.top = Math.round(top) + "px";
   };
@@ -573,14 +611,25 @@ export function installSessionFlyout(ctx) {
     close();
     const sessions = service("sessions");
     const uiWorkspace = service("uiWorkspace");
-    const canNavigate = uiWorkspace !== undefined && uiWorkspace !== null && typeof uiWorkspace.openSession === "function";
+    const canNavigate =
+      uiWorkspace !== undefined &&
+      uiWorkspace !== null &&
+      typeof uiWorkspace.openSession === "function";
     // 数据或导航任一缺失都不弹：弹出来点不动比不弹更糟（fail-open）。
     if (sessions === undefined || sessions === null || !canNavigate) return;
     const layout = service("layout");
-    const canExpand = layout !== undefined && layout !== null && typeof layout.toggleSidebar === "function";
+    const canExpand =
+      layout !== undefined && layout !== null && typeof layout.toggleSidebar === "function";
     copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
     const shell = buildShell(canExpand);
-    state = { button, root: shell.root, list: shell.list, stops: [], observer: null, statusesBound: false };
+    state = {
+      button,
+      root: shell.root,
+      list: shell.list,
+      stops: [],
+      observer: null,
+      statusesBound: false,
+    };
     if (shell.all !== null) {
       shell.all.addEventListener("click", () => {
         close();
@@ -641,11 +690,14 @@ export function installSessionFlyout(ctx) {
   const scheduleOpen = (button, delay) => {
     cancelOpen();
     cancelClose();
-    openTimer = window.setTimeout(() => {
-      openTimer = null;
-      if (disposed) return;
-      open(button);
-    }, delay === undefined ? OPEN_DELAY_MS : delay);
+    openTimer = window.setTimeout(
+      () => {
+        openTimer = null;
+        if (disposed) return;
+        open(button);
+      },
+      delay === undefined ? OPEN_DELAY_MS : delay
+    );
   };
 
   /** 安排关闭（宽限内再次进入会取消；同时撤销尚未落地的打开意图）。 */
@@ -705,7 +757,13 @@ export function installSessionFlyout(ctx) {
   const onClick = (event) => {
     if (disposed || state === null) return;
     const target = event.target;
-    if (target !== null && target !== undefined && typeof state.root.contains === "function" && state.root.contains(target)) return;
+    if (
+      target !== null &&
+      target !== undefined &&
+      typeof state.root.contains === "function" &&
+      state.root.contains(target)
+    )
+      return;
     close();
   };
 
@@ -773,7 +831,13 @@ export function installSessionFlyout(ctx) {
   const onScroll = (event) => {
     if (state === null || disposed) return;
     const target = event.target;
-    if (target !== null && target !== undefined && typeof state.root.contains === "function" && state.root.contains(target)) return;
+    if (
+      target !== null &&
+      target !== undefined &&
+      typeof state.root.contains === "function" &&
+      state.root.contains(target)
+    )
+      return;
     if (!scrollMovesAnchor(target, state.button)) return;
     close();
   };

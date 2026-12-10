@@ -1,7 +1,7 @@
 /* ==========================================================================
  * @ziyingzhishang/dsh-codex-style@1.15.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"a4db67350309756228a0e3e6eda1c7d857a875b46df978926f1efab41eca2aec","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"e515b45d8a674d07a4743120b98f134090ac4e201a0f011e3c74e3991e76113a","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"9aedf593cedd71642d00a9719ed896df6ee574498b269f788b96ff4104e91f87","src/settings/apply.js":"da2a165a7d2b2c5efb30185f5ff2264f5af14c4f3a82777586809e739e2c7648","src/settings/copy.js":"2d32e9daeb1dbf150fd47eb16c08c7cf18893b3da7555b2faac3ad36370170c7","src/settings/files.js":"91b791b7cc54bd9c6ec7ff1b099205930d95503dd05f638c958280e7e56713ad","src/settings/model.js":"71d24959104237504f847e48c1568cc2ca963a789d035435ce4a5e18002835be","src/settings/register.js":"a7113fcd85c8a0162be12cf841a2c19fc429588fc45dc7a099974494348568ce","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"2509dcbed6474292f581f6f9363e5561133b2ab1706f67fff9c3a68eebc2e088","src/settings/ui.js":"6af9775245294eb9f40cd06c199deb90795d0ce49cfed5491e256054a41fc67e","src/styles/appearance-panel.js":"d171663decf107c899a26b668ff7ce2f8c37464ed8f3df70aa6dd22fa4daa699","src/styles/composer.js":"29dd137e431b295fe5bf8863011dbb015d1ca1037c41ff18be5aaeaf72dcf104","src/styles/conversation-card.js":"986f3be5845f124edf03461c606745206c54c666c19fe6605eb9e5bf790ac131","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"e385db2b143b32098dd24dcff299b066b02886fe51ebf0fe26eddc411b48fa38","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"d0daf3d33496880930b6fb6392b3306de8d2b9bb5d247fe95ba188f09bcfa3db","src/styles/rail.js":"933149ef721681fc1b4f2f9240944c3b62f5918ee8fb9cbccace23053865b6da","src/styles/session-flyout.js":"a5acf89a278dc0bf0e294c94d82efbf699cdee5192ce6f5a8df44343f98e7979","src/styles/sidebar-levels.js":"a76919b5e521ce059efd92939f5286489c17e4297f514eaca6c9ad1b09ec80fb","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"9c6fb4eecb8788809987d517cf28a58b7893a5903cfdde7f198fa6177c51d014","src/theme/palette.js":"34708fc14d5ba27c8fc72706b10b6f50ac3a4a0c669e4f1005082af212be8d65","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"10cc1fb9e396062f523acc82790ab290acc91266114fb1cdbe3980f69d236fcc","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"4f5f6b7eb9e840ca2879e25cf6ee5d685102e190bf52ad2eaa121ad40eb74ffc","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"2b66f26e430a39a816f237043b10735ffa22e723a78a01fd8ccd813e7f5083a4","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"8e6d8ee6f83d93290d63900c72e72f42e8c4992172297f6448847732b72e9d9f","src/settings/register.js":"7f6f4fa4c375a73e48c6e9e5e340105aead3ed642f33645c2af839c3e7b13370","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"9062f04724bf9d92ddc803f2ca72481e980ffad711f94fb765d25e990a76ccab","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"8dd0b0d42b3e4a37957650c4b65cdebdabbb8e2873b313acd82d6831461f13d6","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"c3775e97c89fc5f207bdaa7b7f314e2959fb31404a70fe794add5b259a6c3501","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -47,7 +47,7 @@ window.__ModuleLoader__.load({
 
     // src/dom-contract.js
     var SOURCE = "@ziyingzhishang/dsh-codex-style";
-    var SIDEBAR = {
+    var SIDEBAR = Object.freeze({
       root: ".kB3qhq_root",
       collapsed: ".kB3qhq_collapsed",
       fading: ".kB3qhq_fading",
@@ -83,62 +83,72 @@ window.__ModuleLoader__.load({
       footArea: ".kB3qhq_footArea",
       footerActions: ".kB3qhq_footerActions",
       settingsArea: ".kB3qhq_settingsArea"
-    };
-    var LEADING = {
+    });
+    var LEADING = Object.freeze({
       controls: ".xoYuoq_controls",
       iconButton: ".xoYuoq_iconButton",
       opener: "[data-sidebar-opener]"
-    };
-    var ACCOUNT = {
+    });
+    var ACCOUNT = Object.freeze({
       trigger: ".hjANda_trigger",
       label: ".hjANda_label",
       avatar: ".hjANda_avatar",
       triggerRow: "._77Pn0W_triggerRow"
-    };
-    var INDICATOR = {
+    });
+    var INDICATOR = Object.freeze({
       connectionRoot: ":is([data-phase], [role='status'][aria-label])",
       connectionIcon: "span[aria-hidden='true']",
       connectionLabel: "span:not([aria-hidden])",
       updateRoot: ".G-tjAW_indicator",
       updateIcon: ".G-tjAW_icon",
       updateLabel: ".G-tjAW_indicator > span + span"
-    };
-    var CORDIS = {
+    });
+    var CORDIS = Object.freeze({
       layer: ".sB3NaG_layer",
       footerButtons: ".sB3NaG_footerButtons",
       badge: ".sB3NaG_badge",
       badgeLabel: ".sB3NaG_badgeLabel",
       badgeCount: ".sB3NaG_badgeCount",
       hoverBadge: "[data-cordis-badge]"
-    };
-    var COMPOSER = {
+    });
+    var MESSAGE = Object.freeze({
+      actionsBar: ".ZITbJG_actions",
+      action: ".ZITbJG_action",
+      reasoningRoot: ".ijfCxa_root",
+      reasoningSummary: ".ijfCxa_summary",
+      reasoningSeparator: ".ijfCxa_separator"
+    });
+    var COMPOSER = Object.freeze({
       card: "[data-composer-card]",
       scroll: ".JZLxKW_scroll",
       input: ".JZLxKW_input"
-    };
-    var CONVERSATION = {
+    });
+    var CONVERSATION = Object.freeze({
       root: "[data-conversation-session]",
       sessionAttr: "data-conversation-session"
-    };
-    var APPFRAME = {
+    });
+    var APPFRAME = Object.freeze({
       frame: ".PIRFFq_frame",
       sidebarCol: ".PIRFFq_sidebarCol",
       centerCol: ".PIRFFq_centerCol",
       mainPanel: ".PIRFFq_mainPanel",
       leadingSeat: ".PIRFFq_leadingSeat"
-    };
-    var MAIN_PANEL = {
+    });
+    var MAIN_PANEL = Object.freeze({
       globalPanel: "data-global-panel"
-    };
-    var FRAME_ATTRS = {
+    });
+    var FRAME_ATTRS = Object.freeze({
       sidebarCollapsed: "[data-sidebar-collapsed]",
       sidebarDrawer: "[data-sidebar-drawer]",
       rightbarInstant: "[data-rightbar-instant]",
       animating: "[data-animating]",
       dragging: "[data-dragging]",
       rightbarFullscreen: "[data-rightbar-fullscreen]"
-    };
-    var VARS = {
+    });
+    var RIGHTBAR = Object.freeze({
+      panelOpen: "[data-sidebar-right-open]"
+    });
+    var VARS = Object.freeze({
       fontFamilyText: "--dsh-font-family-text",
       fontFamilyCode: "--dsh-font-family-code",
       fontFamilyTextDefault: "--dsh-font-family-text-default",
@@ -151,8 +161,8 @@ window.__ModuleLoader__.load({
       /** 代码字号（px，宿主写在 body 内联样式上；markdown 代码 delta 由它派生）。 */
       codeFontSize: "--dsh-code-font-size",
       frameTopClearance: "--dsh-frame-top-clearance"
-    };
-    var OWN_VARS = {
+    });
+    var OWN_VARS = Object.freeze({
       icon: "--cx-icon",
       iconDense: "--cx-icon-dense",
       fontText: "--cx-font-text",
@@ -214,8 +224,8 @@ window.__ModuleLoader__.load({
        * 不再跟随宿主圆角档，避免宿主升档时设置页卡片被悄悄改形。
        */
       cardRadius: "--cx-card-radius"
-    };
-    var OWN = {
+    });
+    var OWN = Object.freeze({
       hot: "cx-composer-hot",
       dragging: "cx-composer-dragging",
       panelSwitch: "cx-panel-switch",
@@ -229,14 +239,38 @@ window.__ModuleLoader__.load({
       settingsEntry: "cx-appearance-entry",
       /** 侧栏左上角自定义 logo 的 img（注册到 sidebar.brand.mark）。 */
       brandImage: "cx-brand-image"
-    };
-    var STORAGE_KEYS = {
+    });
+    var OWN_ATTRS = Object.freeze({
+      /** 界面密度（compact 档收紧设置页间距）。 */
+      density: "data-cx-density",
+      /** 动效减弱（reduced 档把过渡压到 0.001ms，保留 transitionend）。 */
+      motion: "data-cx-motion",
+      /** 上沿抓手（off 档只隐藏可见药丸，拖拽调高仍可用）。 */
+      grabber: "data-cx-grabber",
+      /** 最近会话浮层行尾色点（off 档隐藏）。 */
+      flyoutDots: "data-cx-flyout-dots",
+      /** 消息时间戳常显（on 档操作栏整体常显）。 */
+      ts: "data-cx-ts",
+      /** 推理/工具摘要行常显（on 档取消「仅流式中显示」）。 */
+      digest: "data-cx-digest",
+      /** 浮层是否打开（行为 JS 自己写自己读，用于 Tooltip 撤除互斥）。 */
+      flyout: "data-cx-flyout"
+    });
+    var PREF_ATTRS = Object.freeze({
+      density: OWN_ATTRS.density,
+      motion: OWN_ATTRS.motion,
+      grabber: OWN_ATTRS.grabber,
+      flyoutDots: OWN_ATTRS.flyoutDots,
+      ts: OWN_ATTRS.ts,
+      digest: OWN_ATTRS.digest
+    });
+    var STORAGE_KEYS = Object.freeze({
       composerHeight: "cx-composer-height",
       /** 多卡片槽位键前缀：`<prefix><slot>`（CR-5，2026-11-27）。 */
       composerHeightSlot: "cx-composer-height-slot-",
       /** 外观设置（logo / 字体 / 字号；损坏或缺失即回默认，不阻断插件）。 */
       appearance: "cx-appearance-settings"
-    };
+    });
 
     // src/stylesheet.js
     function insertStylesheet(css) {
@@ -258,7 +292,7 @@ window.__ModuleLoader__.load({
     }
     __name(railGate, "railGate");
     function railCss() {
-      const gate = railGate();
+      const gate2 = railGate();
       const conn = ACCOUNT.triggerRow + " > " + INDICATOR.connectionRoot;
       const tipHostGated = [SIDEBAR.panelRow, SIDEBAR.moreAnchor];
       const tipAll = tipHostGated.concat([CORDIS.hoverBadge, conn, "." + OWN.settingsEntry]);
@@ -274,7 +308,7 @@ window.__ModuleLoader__.load({
         "@keyframes cx-rail-chip-out { from { opacity: 0; transform: translateY(var(--cx-rail-delta, 42px)); } }",
         "@supports selector(:has(*)) and selector(&) {",
         "@media (min-width: 768px) {",
-        gate + " {",
+        gate2 + " {",
         // ---- root 两列网格 ----
         // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（42px，推导见下方收起块）
         // position: relative：折叠开关（absolute）的包含块。用 root 而不是 topStrip，
@@ -541,14 +575,14 @@ window.__ModuleLoader__.load({
     // src/styles/composer.js
     var HANDLE = { width: 64, taper: "20%", inset: 12 };
     function composerCss() {
-      const gate = COMPOSER.card + ":has(" + COMPOSER.scroll + " " + COMPOSER.input + ")";
+      const gate2 = COMPOSER.card + ":has(" + COMPOSER.scroll + " " + COMPOSER.input + ")";
       const minH = "calc(3 * (24px + var(--dsh-content-font-delta, 0px)) + 12px)";
       return [
         "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u8F93\u5165\u6846 3 \u884C\u9ED8\u8BA4 + \u4E0A\u6CBF\u62D6\u62FD + 40vh \u5C01\u9876\uFF08\u5355\u95E8\u63A7\u5D4C\u5957\uFF09 ===== */",
         // 探测组合（arch-6）：:has() 与 CSS 嵌套（selector(&)）都可用才生效——
         // 只探 :has() 会让 Safari 15.4-17.1 等「有 :has 无嵌套」引擎半生效错乱。
         "@supports selector(:has(*)) and selector(&) {",
-        gate + " {",
+        gate2 + " {",
         "  & " + COMPOSER.scroll + " { min-height: " + minH + "; max-height: min(40vh, 480px); }",
         "  & " + COMPOSER.input + " { min-height: " + minH + "; }",
         // 隐藏式把手（M3 drag handle 家族的 4px 细条，2026-12-03 会诊改版）：
@@ -571,7 +605,7 @@ window.__ModuleLoader__.load({
         "  &." + OWN.hot + "::before, &." + OWN.dragging + "::before { opacity: 1; }",
         "  &." + OWN.dragging + "::before { " + OWN_VARS.handleColor + ": var(--dsw-alias-state-business-primary); }",
         // 偏好开关：关闭抓手只隐藏可见药丸（从上沿拖拽调高仍可用）。
-        '  body[data-cx-grabber="off"] &::before { display: none; }',
+        "  body[" + OWN_ATTRS.grabber + '="off"] &::before { display: none; }',
         // 偏好开关：动效减弱时抓手淡入直接瞬时（偏好层已全局压时，这里保证
         // 即使偏好层因宿主升级失效，抓手本身也不再有 120ms 淡入）。
         "@media (prefers-reduced-motion: reduce) {",
@@ -591,11 +625,11 @@ window.__ModuleLoader__.load({
 
     // src/styles/conversation-card.js
     function cardCss() {
-      const gate = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
+      const gate2 = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
       return [
         "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u4F1A\u8BDD\u533A\u5185\u5BB9\u5361\uFF08\u96F6\u5916\u8FB9\u8DDD\u8D34\u8FB9\uFF0C\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\uFF09 ===== */",
         "@supports selector(:has(*)) and selector(&) {",
-        gate + " {",
+        gate2 + " {",
         // centerCol = 地表衬垫：只在圆角弧口露出地表材质（无外边距/内边距）
         // 收起态（2026-11-28 用户反馈"折叠后 sidebar 与会话区有明显色差"）：地表与
         // 会话卡统一为 bg-base，并做 background-color 过渡（展开回落地表原色）；
@@ -618,12 +652,12 @@ window.__ModuleLoader__.load({
 
     // src/styles/sidebar-levels.js
     function sidebarLevelsCss() {
-      const gate = APPFRAME.frame + ":not(" + FRAME_ATTRS.sidebarDrawer + "):has(> " + APPFRAME.sidebarCol + " " + SIDEBAR.root + ")";
+      const gate2 = APPFRAME.frame + ":not(" + FRAME_ATTRS.sidebarDrawer + "):has(> " + APPFRAME.sidebarCol + " " + SIDEBAR.root + ")";
       const plat = "html:not(" + SIDEBAR.windowsTitlebar + ") &";
       return [
         "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u4E24\u7EA7\u4FA7\u680F\uFF08\u56FE\u6807\u8F68\u5E38\u9A7B\uFF0C\u53EA\u6536\u5DE5\u4F5C\u533A\uFF0C\u5355\u95E8\u63A7\uFF09 ===== */",
         "@supports selector(:has(*)) and selector(&) {",
-        gate + " {",
+        gate2 + " {",
         // 轨道最小 56px（2026-11-29 图标闪烁根因修复，全态声明）：
         // 收起态宿主的轨道 inline 尺寸是 0，本插件让轨常驻 56px。旧写法把 56px
         // 只在 [data-sidebar-collapsed] 上声明 ⇒ 展开瞬间该规则失效、而轨道过渡
@@ -675,11 +709,11 @@ window.__ModuleLoader__.load({
 
     // src/styles/panel-switch.js
     function panelSwitchCss() {
-      const gate = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
+      const gate2 = APPFRAME.frame + ":has(> " + APPFRAME.centerCol + " > " + APPFRAME.mainPanel + ")";
       return [
         "/* ===== @ziyingzhishang/dsh-codex-style \xB7 \u9762\u677F\u5207\u6362\u77AC\u79FB\uFF08\u5355\u95E8\u63A7\uFF0C\u5931\u914D\u56DE\u9000\u5BBF\u4E3B\u7F13\u52A8\uFF09 ===== */",
         "@supports selector(:has(*)) and selector(&) {",
-        gate + " {",
+        gate2 + " {",
         // 只在 features/panel-switch.js 打标期间生效；!important 因为要盖过
         // 宿主 .frame[data-animating] 的轨道过渡（同类选择器、宿主晚注入）。
         "  &." + OWN.panelSwitch + " { transition: none !important; }",
@@ -690,7 +724,9 @@ window.__ModuleLoader__.load({
     __name(panelSwitchCss, "panelSwitchCss");
 
     // src/styles/session-flyout.js
-    var FLYOUT = {
+    var DENSITY_COMPACT = "body[" + OWN_ATTRS.density + '="compact"] ';
+    var DOTS_OFF = "body[" + OWN_ATTRS.flyoutDots + '="off"] ';
+    var FLYOUT = Object.freeze({
       root: ".cx-flyout",
       rootClass: "cx-flyout",
       head: ".cx-flyout-head",
@@ -728,7 +764,7 @@ window.__ModuleLoader__.load({
       groupNameClass: "cx-flyout-group-name",
       groupCount: ".cx-flyout-group-count",
       groupCountClass: "cx-flyout-group-count"
-    };
+    });
     function sessionFlyoutCss() {
       const F = FLYOUT;
       return [
@@ -802,18 +838,18 @@ window.__ModuleLoader__.load({
         "  " + F.statusDot + " { animation: none !important; }",
         "}",
         // ---- 偏好：状态指示点开关（默认开；关闭时整槽隐藏，标题槽宽不变） ----
-        'body[data-cx-flyout-dots="off"] ' + F.status + " { display: none; }",
+        DOTS_OFF + F.status + " { display: none; }",
         // ---- 偏好：紧凑密度（行高 32→28、上下内边距 3→2、组间距收紧） ----
-        'body[data-cx-density="compact"] ' + F.row + " { min-height: 28px; padding: 2px 10px; }",
-        'body[data-cx-density="compact"] ' + F.head + " { padding: 4px 10px 3px; }",
-        'body[data-cx-density="compact"] ' + F.groupHead + " { padding: 3px 10px 1px; }",
-        'body[data-cx-density="compact"] ' + F.group + " + " + F.group + " { margin-top: 1px; }"
+        DENSITY_COMPACT + F.row + " { min-height: 28px; padding: 2px 10px; }",
+        DENSITY_COMPACT + F.head + " { padding: 4px 10px 3px; }",
+        DENSITY_COMPACT + F.groupHead + " { padding: 3px 10px 1px; }",
+        DENSITY_COMPACT + F.group + " + " + F.group + " { margin-top: 1px; }"
       ].join("\n");
     }
     __name(sessionFlyoutCss, "sessionFlyoutCss");
 
     // src/styles/preferences.js
-    var MANUAL = 'body[data-cx-motion="reduced"]';
+    var MANUAL = "body[" + OWN_ATTRS.motion + '="reduced"]';
     function flatten(prefix) {
       return [
         prefix + " *,",
@@ -841,12 +877,18 @@ window.__ModuleLoader__.load({
     __name(preferencesCss, "preferencesCss");
 
     // src/styles/message-extras.js
-    var ACTIONS = ".ZITbJG_actions";
-    var REASONING_ROOT = ".ijfCxa_root";
-    var REASONING_SUMMARY = ".ijfCxa_summary";
-    var REASONING_SEPARATOR = ".ijfCxa_separator";
+    var ACTIONS = MESSAGE.actionsBar;
+    var ACTION = MESSAGE.action;
+    var REASONING_ROOT = MESSAGE.reasoningRoot;
+    var REASONING_SUMMARY = MESSAGE.reasoningSummary;
+    var REASONING_SEPARATOR = MESSAGE.reasoningSeparator;
+    var gate = /* @__PURE__ */ __name((attr) => "body[" + attr + "=on] ", "gate");
+    var TS_GATE = gate(OWN_ATTRS.ts);
+    var DIGEST_GATE = gate(OWN_ATTRS.digest);
     function messageExtrasCss() {
-      return "/* ts: \u6D88\u606F\u64CD\u4F5C\u680F\u5E38\u663E\uFF0C\u65F6\u95F4\u6233\u968F\u4E4B\u53EF\u89C1 */\nbody[data-cx-ts=on] " + ACTIONS + " { opacity: 1 !important; }\nbody[data-cx-ts=on] " + ACTIONS + " .ZITbJG_action {\n  opacity: 0; transition: opacity 80ms;\n}\nbody[data-cx-ts=on] " + ACTIONS + ":hover .ZITbJG_action,\nbody[data-cx-ts=on] " + ACTIONS + ":focus-within .ZITbJG_action {\n  opacity: 1;\n}\n@media (hover: none) {\n  body[data-cx-ts=on] " + ACTIONS + " .ZITbJG_action { opacity: 1; }\n}\n\n/* digest: \u53D6\u6D88\u300C\u4EC5\u6D41\u5F0F\u4E2D\u663E\u793A\u6458\u8981\u300D\u7684\u9650\u5236 */\nbody[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " + REASONING_SUMMARY + ",\nbody[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: block;\n}\nbody[data-cx-digest=on] " + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: inline-block;\n}\n";
+      return "/* ts: \u6D88\u606F\u64CD\u4F5C\u680F\u5E38\u663E\uFF0C\u65F6\u95F4\u6233\u968F\u4E4B\u53EF\u89C1 */\n" + TS_GATE + ACTIONS + " { opacity: 1 !important; }\n" + /* 图标按钮仍保持「悬停才浮现」，只留下时间戳常显 */
+      TS_GATE + ACTIONS + " " + ACTION + " {\n  opacity: 0; transition: opacity 80ms;\n}\n" + TS_GATE + ACTIONS + ":hover " + ACTION + ",\n" + TS_GATE + ACTIONS + ":focus-within " + ACTION + " {\n  opacity: 1;\n}\n@media (hover: none) {\n  " + TS_GATE + ACTIONS + " " + ACTION + " { opacity: 1; }\n}\n\n/* digest: \u53D6\u6D88\u300C\u4EC5\u6D41\u5F0F\u4E2D\u663E\u793A\u6458\u8981\u300D\u7684\u9650\u5236 */\n" + DIGEST_GATE + REASONING_ROOT + ":not([data-preview]) " + REASONING_SUMMARY + ",\n" + DIGEST_GATE + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: block;\n}\n" + /* 分隔点原本是 2\u00d72 的 inline 方块，display:block 会拉成竖条，用 inline-block 还原 */
+      DIGEST_GATE + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: inline-block;\n}\n";
     }
     __name(messageExtrasCss, "messageExtrasCss");
 
@@ -917,7 +959,7 @@ window.__ModuleLoader__.load({
     __name(createHeightStore, "createHeightStore");
     function grabberOff() {
       try {
-        return typeof document !== "undefined" && document.body !== null ? document.body.getAttribute("data-cx-grabber") === "off" : false;
+        return typeof document !== "undefined" && document.body !== null ? document.body.getAttribute(OWN_ATTRS.grabber) === "off" : false;
       } catch (_error) {
         return false;
       }
@@ -1428,14 +1470,16 @@ window.__ModuleLoader__.load({
         if (!root.classList.contains(SIDEBAR.collapsed.slice(1))) return false;
         if (root.hasAttribute(SIDEBAR.shortcutModal.slice(1, -1))) return false;
         if (doc.documentElement.hasAttribute(SIDEBAR.windowsTitlebar.slice(1, -1))) return false;
-        if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches) return false;
+        if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches)
+          return false;
         return true;
       }, "isRailMode");
       const statusesSnapshot = /* @__PURE__ */ __name(() => {
         const uiSession = service("uiSession");
         if (uiSession === void 0 || uiSession === null) return void 0;
         const source = uiSession.sessionStatus;
-        if (source === void 0 || source === null || typeof source.getSnapshot !== "function") return void 0;
+        if (source === void 0 || source === null || typeof source.getSnapshot !== "function")
+          return void 0;
         try {
           return source.getSnapshot();
         } catch (error) {
@@ -1449,7 +1493,8 @@ window.__ModuleLoader__.load({
       }, "currentSessionId");
       const activate = /* @__PURE__ */ __name((id) => {
         const uiWorkspace = service("uiWorkspace");
-        if (uiWorkspace === void 0 || uiWorkspace === null || typeof uiWorkspace.openSession !== "function") return false;
+        if (uiWorkspace === void 0 || uiWorkspace === null || typeof uiWorkspace.openSession !== "function")
+          return false;
         try {
           uiWorkspace.openSession(id);
           return true;
@@ -1462,7 +1507,7 @@ window.__ModuleLoader__.load({
         root.className = FLYOUT.rootClass;
         root.setAttribute("role", "dialog");
         root.setAttribute("aria-label", copy.title);
-        root.setAttribute("data-cx-flyout", "");
+        root.setAttribute(OWN_ATTRS.flyout, "");
         const head = doc.createElement("div");
         head.className = FLYOUT.headClass;
         head.textContent = copy.title;
@@ -1569,7 +1614,12 @@ window.__ModuleLoader__.load({
         const workspaceSnapshot = workspaceList !== void 0 && workspaceList !== null && typeof workspaceList.getSnapshot === "function" ? workspaceList.getSnapshot() : void 0;
         const archived = workspaceSnapshot !== void 0 && Array.isArray(workspaceSnapshot.archivedSessionIds) ? workspaceSnapshot.archivedSessionIds : [];
         const statuses = statusesSnapshot();
-        const rows = pickRecentSessions(snapshot, { archived, currentId: currentSessionId(), limit: MAX_ROWS, statuses });
+        const rows = pickRecentSessions(snapshot, {
+          archived,
+          currentId: currentSessionId(),
+          limit: MAX_ROWS,
+          statuses
+        });
         const fragment = doc.createDocumentFragment();
         if (rows.length === 0) {
           const empty = doc.createElement("div");
@@ -1589,9 +1639,11 @@ window.__ModuleLoader__.load({
         const viewportWidth = window.innerWidth || 1200;
         const estimate = Math.min(viewportHeight * FLYOUT_MAX_HEIGHT_RATIO, FLYOUT_MAX_HEIGHT);
         let top = rect.top;
-        if (top + estimate > viewportHeight - EDGE) top = Math.max(EDGE, viewportHeight - EDGE - estimate);
+        if (top + estimate > viewportHeight - EDGE)
+          top = Math.max(EDGE, viewportHeight - EDGE - estimate);
         let left = rect.right + GAP_X;
-        if (left + FLYOUT_WIDTH > viewportWidth - EDGE) left = Math.max(EDGE, viewportWidth - EDGE - FLYOUT_WIDTH);
+        if (left + FLYOUT_WIDTH > viewportWidth - EDGE)
+          left = Math.max(EDGE, viewportWidth - EDGE - FLYOUT_WIDTH);
         root.style.left = Math.round(left) + "px";
         root.style.top = Math.round(top) + "px";
       }, "place");
@@ -1610,7 +1662,14 @@ window.__ModuleLoader__.load({
         const canExpand = layout !== void 0 && layout !== null && typeof layout.toggleSidebar === "function";
         copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
         const shell = buildShell(canExpand);
-        state = { button, root: shell.root, list: shell.list, stops: [], observer: null, statusesBound: false };
+        state = {
+          button,
+          root: shell.root,
+          list: shell.list,
+          stops: [],
+          observer: null,
+          statusesBound: false
+        };
         if (shell.all !== null) {
           shell.all.addEventListener("click", () => {
             close();
@@ -1660,11 +1719,14 @@ window.__ModuleLoader__.load({
       const scheduleOpen = /* @__PURE__ */ __name((button, delay) => {
         cancelOpen();
         cancelClose();
-        openTimer = window.setTimeout(() => {
-          openTimer = null;
-          if (disposed) return;
-          open(button);
-        }, delay === void 0 ? OPEN_DELAY_MS : delay);
+        openTimer = window.setTimeout(
+          () => {
+            openTimer = null;
+            if (disposed) return;
+            open(button);
+          },
+          delay === void 0 ? OPEN_DELAY_MS : delay
+        );
       }, "scheduleOpen");
       const scheduleClose = /* @__PURE__ */ __name(() => {
         cancelOpen();
@@ -1715,7 +1777,8 @@ window.__ModuleLoader__.load({
       const onClick = /* @__PURE__ */ __name((event) => {
         if (disposed || state === null) return;
         const target = event.target;
-        if (target !== null && target !== void 0 && typeof state.root.contains === "function" && state.root.contains(target)) return;
+        if (target !== null && target !== void 0 && typeof state.root.contains === "function" && state.root.contains(target))
+          return;
         close();
       }, "onClick");
       const onKeyDown = /* @__PURE__ */ __name((event) => {
@@ -1770,7 +1833,8 @@ window.__ModuleLoader__.load({
       const onScroll = /* @__PURE__ */ __name((event) => {
         if (state === null || disposed) return;
         const target = event.target;
-        if (target !== null && target !== void 0 && typeof state.root.contains === "function" && state.root.contains(target)) return;
+        if (target !== null && target !== void 0 && typeof state.root.contains === "function" && state.root.contains(target))
+          return;
         if (!scrollMovesAnchor(target, state.button)) return;
         close();
       }, "onScroll");
@@ -1802,6 +1866,8 @@ window.__ModuleLoader__.load({
     var import_react = __toESM(require("react"), 1);
 
     // src/styles/appearance-panel.js
+    var MOTION_REDUCED = "body[" + OWN_ATTRS.motion + '="reduced"] ';
+    var DENSITY_COMPACT2 = "body[" + OWN_ATTRS.density + '="compact"] ';
     function appearancePanelCss() {
       const root = "." + OWN.settings;
       const entry = "." + OWN.settingsEntry;
@@ -1951,9 +2017,9 @@ window.__ModuleLoader__.load({
         "  scroll-margin-top: 54px;",
         "}",
         /* ---- 卡片 ----
-        * 盒模型对齐 settings-v4：卡片自身零内边距，页头 / 正文 / 页脚各自负责内边距
-        * （页头 16px 18px 12px、正文 2px 4px 6px、页脚 12px 16px）。行分隔线因此能
-        * 从卡片一侧通到另一侧——内边距若压在卡片上，分隔线会永远内缩 18px。 */
+         * 盒模型对齐 settings-v4：卡片自身零内边距，页头 / 正文 / 页脚各自负责内边距
+         * （页头 16px 18px 12px、正文 2px 4px 6px、页脚 12px 16px）。行分隔线因此能
+         * 从卡片一侧通到另一侧——内边距若压在卡片上，分隔线会永远内缩 18px。 */
         root + " .cx-settings-card {",
         "  border: 1px solid var(--dsw-alias-settings-card-stroke);",
         /* 圆角用自有 token（16px），不跟宿主 --dsw-radius-md（实测 12px）——
@@ -2040,9 +2106,9 @@ window.__ModuleLoader__.load({
         "  outline-offset: 2px;",
         "}",
         /* ---- 字段行（原型 .row）----
-        * 左栏「标题 + 说明」上下堆叠、吃满剩余宽度；右侧控件同一行、靠右对齐。
-        * 旧排法是「标题左、说明右对齐、控件另起一行」，控件被推到标题下方，整页读
-        * 起来像一串分离的表单块，跟原型的两栏行不是一回事。 */
+         * 左栏「标题 + 说明」上下堆叠、吃满剩余宽度；右侧控件同一行、靠右对齐。
+         * 旧排法是「标题左、说明右对齐、控件另起一行」，控件被推到标题下方，整页读
+         * 起来像一串分离的表单块，跟原型的两栏行不是一回事。 */
         root + " .cx-settings-field {",
         "  display: flex;",
         "  align-items: center;",
@@ -2650,8 +2716,8 @@ window.__ModuleLoader__.load({
         "}",
         root + " .cx-settings-switch.is-on .cx-settings-switch-knob { transform: translateX(16px); }",
         /* ---- 色板（原型 .palcard：浅/深双色块大按钮）----
-        * 列数交给 auto-fit minmax(118px) 决定，与原型同一公式：原型左栏 642px 时
-        * 每列 143.5px、正好 4 列；窗口变窄自动降列，不需要手工断点分档。 */
+         * 列数交给 auto-fit minmax(118px) 决定，与原型同一公式：原型左栏 642px 时
+         * 每列 143.5px、正好 4 列；窗口变窄自动降列，不需要手工断点分档。 */
         root + " .cx-settings-palettes {",
         "  display: grid;",
         /* 固定 4 列（原型 settings-v4 是 4×2，8 档两行整齐收口）；auto-fit 在
@@ -2981,8 +3047,8 @@ window.__ModuleLoader__.load({
         "  transition: transform 120ms ease;",
         "}",
         root + " .cx-settings-preview-toggle-caret.is-open { transform: rotate(180deg); }",
-        'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle-caret,",
-        'body[data-cx-motion="reduced"] ' + root + " .cx-settings-preview-toggle { transition: none; }",
+        MOTION_REDUCED + root + " .cx-settings-preview-toggle-caret,",
+        MOTION_REDUCED + root + " .cx-settings-preview-toggle { transition: none; }",
         /* 折叠态卡片收成一行摘要：只剩页头（标题 + 可点小字） */
         root + " .cx-settings-preview-card.is-collapsed {",
         "  padding: 0;",
@@ -3225,10 +3291,10 @@ window.__ModuleLoader__.load({
         "  font-size: 13px;",
         "}",
         /* ---- 紧凑密度（偏好开关） ---- */
-        'body[data-cx-density="compact"] ' + root + " .cx-settings-card-head { padding: 12px 14px 10px; }",
-        'body[data-cx-density="compact"] ' + root + " .cx-settings-field { padding: 9px 12px; }",
-        'body[data-cx-density="compact"] ' + root + " .cx-settings-panel { gap: 10px; }",
-        'body[data-cx-density="compact"] ' + root + " .cx-settings-preview-main { " + OWN_VARS.previewPad + ": 9px; " + OWN_VARS.previewGap + ": 5px; }",
+        DENSITY_COMPACT2 + root + " .cx-settings-card-head { padding: 12px 14px 10px; }",
+        DENSITY_COMPACT2 + root + " .cx-settings-field { padding: 9px 12px; }",
+        DENSITY_COMPACT2 + root + " .cx-settings-panel { gap: 10px; }",
+        DENSITY_COMPACT2 + root + " .cx-settings-preview-main { " + OWN_VARS.previewPad + ": 9px; " + OWN_VARS.previewGap + ": 5px; }",
         /* ---- 窄容器：标签保持横排（超出横向滚动），尺寸不压缩 ----
          * 原型 settings-v4 在 ≤720px 只改内容单列、不改 tab 度量（72×43 / 内边距
          * 11 12 12 / 间距 7）；此前这里把 tab 压到 62×36，真机宽度 ~720px 时
@@ -3585,7 +3651,16 @@ window.__ModuleLoader__.load({
        */
       previewOpen: true
     });
-    var PALETTE_IDS = Object.freeze(["paper", "sepia", "sage", "mint", "slate", "graphite", "indigo", "native"]);
+    var PALETTE_IDS = Object.freeze([
+      "paper",
+      "sepia",
+      "sage",
+      "mint",
+      "slate",
+      "graphite",
+      "indigo",
+      "native"
+    ]);
     var ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber", "custom"]);
     var DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
     var WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);
@@ -3610,16 +3685,32 @@ window.__ModuleLoader__.load({
     });
     var FONT_PRESETS = Object.freeze({
       text: Object.freeze([
-        { label: "\u7CFB\u7EDF\u65E0\u886C\u7EBF", en: "System sans", value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" },
+        {
+          label: "\u7CFB\u7EDF\u65E0\u886C\u7EBF",
+          en: "System sans",
+          value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        },
         { label: "\u82F9\u65B9", en: "PingFang", value: "'PingFang SC', -apple-system, sans-serif" },
-        { label: "\u7CFB\u7EDF\u886C\u7EBF", en: "System serif", value: "'Songti SC', 'Noto Serif SC', Georgia, serif" },
-        { label: "\u601D\u6E90\u9ED1\u4F53", en: "Source Han Sans", value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif" },
+        {
+          label: "\u7CFB\u7EDF\u886C\u7EBF",
+          en: "System serif",
+          value: "'Songti SC', 'Noto Serif SC', Georgia, serif"
+        },
+        {
+          label: "\u601D\u6E90\u9ED1\u4F53",
+          en: "Source Han Sans",
+          value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif"
+        },
         { label: "Inter", en: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" }
       ]),
       code: Object.freeze([
         { label: "SF Mono", en: "SF Mono", value: "'SF Mono', Menlo, monospace" },
         { label: "Menlo", en: "Menlo", value: "Menlo, monospace" },
-        { label: "JetBrains Mono", en: "JetBrains Mono", value: "'JetBrains Mono', 'SF Mono', monospace" },
+        {
+          label: "JetBrains Mono",
+          en: "JetBrains Mono",
+          value: "'JetBrains Mono', 'SF Mono', monospace"
+        },
         { label: "Fira Code", en: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" }
       ])
     });
@@ -3709,7 +3800,8 @@ window.__ModuleLoader__.load({
     __name(normalizeAppearance, "normalizeAppearance");
     function sameAppearance(left, right) {
       if (left === right) return true;
-      if (left === null || right === null || typeof left !== "object" || typeof right !== "object") return false;
+      if (left === null || right === null || typeof left !== "object" || typeof right !== "object")
+        return false;
       return Object.keys(APPEARANCE_DEFAULTS).every((field) => {
         const a = left[field];
         const b = right[field];
@@ -3753,8 +3845,10 @@ window.__ModuleLoader__.load({
       const body = [];
       if (values.textFont) body.push(`  --dsh-font-family-text: ${values.textFont} !important;`);
       if (values.codeFont) body.push(`  --dsh-font-family-code: ${values.codeFont} !important;`);
-      if (values.textSize !== null) body.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
-      if (values.codeSize !== null) body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
+      if (values.textSize !== null)
+        body.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
+      if (values.codeSize !== null)
+        body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
       const widthPx = WIDTH_SPECS[values.width];
       if (typeof widthPx === "number") body.push(`  --dsh-chat-user-width: ${widthPx}px !important;`);
       const railPx = RAIL_SPECS[values.rail];
@@ -3763,19 +3857,22 @@ window.__ModuleLoader__.load({
       }
       const radius = RADIUS_SCALES[values.radius];
       if (radius) {
-        for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
+        for (const [key, px] of Object.entries(radius))
+          body.push(`  --dsw-radius-${key}: ${px}px !important;`);
       }
       const rules = [];
       if (body.length > 0) rules.push(["body {", ...body, "}"].join("\n"));
       const lineHeight = LINE_HEIGHT_SPECS[values.lineHeight];
       if (typeof lineHeight === "number") {
-        rules.push([
-          "@supports selector(:has(*)) {",
-          `  ${APPFRAME.frame}:has(> ${APPFRAME.centerCol} > ${APPFRAME.mainPanel}) ${APPFRAME.mainPanel} :where(p, li, blockquote, dd):not([data-codex-settings] *) {`,
-          `    line-height: ${lineHeight} !important;`,
-          "  }",
-          "}"
-        ].join("\n"));
+        rules.push(
+          [
+            "@supports selector(:has(*)) {",
+            `  ${APPFRAME.frame}:has(> ${APPFRAME.centerCol} > ${APPFRAME.mainPanel}) ${APPFRAME.mainPanel} :where(p, li, blockquote, dd):not([data-codex-settings] *) {`,
+            `    line-height: ${lineHeight} !important;`,
+            "  }",
+            "}"
+          ].join("\n")
+        );
       }
       if (rules.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
       return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", ...rules].join("\n");
@@ -3827,7 +3924,10 @@ window.__ModuleLoader__.load({
           return;
         }
         try {
-          storage.setItem(STORAGE_KEYS.appearance, JSON.stringify({ v: APPEARANCE_VERSION, value: values }));
+          storage.setItem(
+            STORAGE_KEYS.appearance,
+            JSON.stringify({ v: APPEARANCE_VERSION, value: values })
+          );
           storageError = false;
         } catch (_error) {
           storageError = true;
@@ -3920,9 +4020,11 @@ window.__ModuleLoader__.load({
       } catch (_error) {
         return { ok: false, error: "parse" };
       }
-      if (raw === null || typeof raw !== "object" || Array.isArray(raw)) return { ok: false, error: "shape" };
+      if (raw === null || typeof raw !== "object" || Array.isArray(raw))
+        return { ok: false, error: "shape" };
       const body = "value" in raw && raw.value !== null && typeof raw.value === "object" ? raw.value : raw;
-      if (body === null || typeof body !== "object" || Array.isArray(body)) return { ok: false, error: "shape" };
+      if (body === null || typeof body !== "object" || Array.isArray(body))
+        return { ok: false, error: "shape" };
       return { ok: true, values: normalizeAppearance(body) };
     }
     __name(parseAppearanceImport, "parseAppearanceImport");
@@ -3955,14 +4057,6 @@ window.__ModuleLoader__.load({
       };
     }
     __name(installAppearanceLayer, "installAppearanceLayer");
-    var UI_ATTRS = Object.freeze({
-      density: "data-cx-density",
-      motion: "data-cx-motion",
-      grabber: "data-cx-grabber",
-      flyoutDots: "data-cx-flyout-dots",
-      ts: "data-cx-ts",
-      digest: "data-cx-digest"
-    });
     function toAttrs(values) {
       return {
         density: values.density === "compact" ? "compact" : null,
@@ -3979,7 +4073,7 @@ window.__ModuleLoader__.load({
       const apply = /* @__PURE__ */ __name((next) => {
         if (typeof document === "undefined" || document.body === null) return;
         const attrs = toAttrs(next);
-        for (const [field, name] of Object.entries(UI_ATTRS)) {
+        for (const [field, name] of Object.entries(PREF_ATTRS)) {
           const value = attrs[field];
           try {
             if (value === null) {
@@ -4285,22 +4379,62 @@ window.__ModuleLoader__.load({
     // src/theme/palette.js
     var BASE_HUE = 90;
     var PALETTES = {
-      paper: { hue: BASE_HUE, chroma: 1, label: { zh: "\u7EB8\u5F20", en: "Paper" }, hint: { zh: "\u4F4E\u84DD\u5149", en: "Low blue light" } },
+      paper: {
+        hue: BASE_HUE,
+        chroma: 1,
+        label: { zh: "\u7EB8\u5F20", en: "Paper" },
+        hint: { zh: "\u4F4E\u84DD\u5149", en: "Low blue light" }
+      },
       /**
        * 护眼向补充档（与设置页原型 8 档对齐）。
        * sepia 取 40°（介于珊瑚 33.5 与基准纸 90 之间）——纯琥珀，比纸张更暖偏橙；
        * mint 取 170°（苔绿 150 与青绿 196 之间）——比苔绿更清透、彩度略低，
        * 避免与 sage 在深色模式下糊成同一块绿。
        */
-      sepia: { hue: 40, chroma: 1.35, label: { zh: "\u7425\u73C0\u7EB8", en: "Sepia" }, hint: { zh: "\u6700\u6696", en: "Warmest" } },
+      sepia: {
+        hue: 40,
+        chroma: 1.35,
+        label: { zh: "\u7425\u73C0\u7EB8", en: "Sepia" },
+        hint: { zh: "\u6700\u6696", en: "Warmest" }
+      },
       /* 键序即设置页卡片排布（PALETTE_IDS 与之一致）：绿系两档紧跟暖系两档，
          再接冷蓝/中性，最后是「跟随 DSH」的原生档。 */
-      sage: { hue: 150, chroma: 1.2, label: { zh: "\u82D4\u7EFF", en: "Sage" }, hint: { zh: "\u62A4\u773C\u7EFF", en: "Eye-ease" } },
-      mint: { hue: 170, chroma: 1.15, label: { zh: "\u8584\u8377", en: "Mint" }, hint: { zh: "\u6E05\u65B0", en: "Fresh" } },
-      slate: { hue: 250, chroma: 1.6, label: { zh: "\u9752\u7070", en: "Slate" }, hint: { zh: "\u8212\u538B", en: "Calming" } },
-      graphite: { hue: BASE_HUE, chroma: 0.08, label: { zh: "\u77F3\u58A8", en: "Graphite" }, hint: { zh: "\u4F4E\u5BF9\u6BD4", en: "Low contrast" } },
-      indigo: { hue: 274, chroma: 1.3, label: { zh: "\u975B\u84DD", en: "Indigo" }, hint: { zh: "\u6DF1\u8272\u53CB\u597D", en: "Dark-friendly" } },
-      native: { hue: null, chroma: null, label: { zh: "\u539F\u751F", en: "Native" }, hint: { zh: "\u8DDF\u968F DSH", en: "Follows DSH" } }
+      sage: {
+        hue: 150,
+        chroma: 1.2,
+        label: { zh: "\u82D4\u7EFF", en: "Sage" },
+        hint: { zh: "\u62A4\u773C\u7EFF", en: "Eye-ease" }
+      },
+      mint: {
+        hue: 170,
+        chroma: 1.15,
+        label: { zh: "\u8584\u8377", en: "Mint" },
+        hint: { zh: "\u6E05\u65B0", en: "Fresh" }
+      },
+      slate: {
+        hue: 250,
+        chroma: 1.6,
+        label: { zh: "\u9752\u7070", en: "Slate" },
+        hint: { zh: "\u8212\u538B", en: "Calming" }
+      },
+      graphite: {
+        hue: BASE_HUE,
+        chroma: 0.08,
+        label: { zh: "\u77F3\u58A8", en: "Graphite" },
+        hint: { zh: "\u4F4E\u5BF9\u6BD4", en: "Low contrast" }
+      },
+      indigo: {
+        hue: 274,
+        chroma: 1.3,
+        label: { zh: "\u975B\u84DD", en: "Indigo" },
+        hint: { zh: "\u6DF1\u8272\u53CB\u597D", en: "Dark-friendly" }
+      },
+      native: {
+        hue: null,
+        chroma: null,
+        label: { zh: "\u539F\u751F", en: "Native" },
+        hint: { zh: "\u8DDF\u968F DSH", en: "Follows DSH" }
+      }
     };
     var ACCENTS = {
       coral: { h: 33.5, chroma: 1, dL: 0, label: { zh: "\u73CA\u745A", en: "Coral" } },
@@ -4365,7 +4499,7 @@ window.__ModuleLoader__.load({
       layered: "1"
     });
     var TEMP_SHIFT = { cool: -6, neutral: 0, warm: 6 };
-    var LAYER_DELTA = { "1": 0, "2": 0.018, "3": 0.036 };
+    var LAYER_DELTA = { 1: 0, 2: 0.018, 3: 0.036 };
     var SIDEBAR_SURFACE_TOKENS = /* @__PURE__ */ new Set([
       "--dsw-specific-sidebar-fill",
       "--dsw-specific-sidebar-tint",
@@ -4465,7 +4599,13 @@ window.__ModuleLoader__.load({
       const out = {};
       for (const [name, pair] of Object.entries(TOKENS)) {
         out[name] = {
-          light: transformToken(name, pair.light, "light", settings, bgLight === null ? 0.96 : bgLight.L),
+          light: transformToken(
+            name,
+            pair.light,
+            "light",
+            settings,
+            bgLight === null ? 0.96 : bgLight.L
+          ),
           dark: transformToken(name, pair.dark, "dark", settings, bgDark === null ? 0.21 : bgDark.L)
         };
       }
@@ -4483,7 +4623,14 @@ window.__ModuleLoader__.load({
       let strict = true;
       const apply = /* @__PURE__ */ __name(() => {
         const values = store.getSnapshot().values;
-        const key = [values.palette, values.accent, values.accentCustom, values.contrast, values.temp, values.layered].join("|");
+        const key = [
+          values.palette,
+          values.accent,
+          values.accentCustom,
+          values.contrast,
+          values.temp,
+          values.layered
+        ].join("|");
         if (key === lastKey) return;
         lastKey = key;
         const layer = buildTokenLayer({
@@ -4979,7 +5126,8 @@ window.__ModuleLoader__.load({
       if (file === null || typeof file !== "object") throw new Error(LOGO_ERRORS.read);
       const mime = mimeOf(file);
       if (!ALLOWED_TYPES.has(mime)) throw new Error(LOGO_ERRORS.type);
-      if (typeof file.size === "number" && file.size > LOGO_LIMITS.maxBytes) throw new Error(LOGO_ERRORS.size);
+      if (typeof file.size === "number" && file.size > LOGO_LIMITS.maxBytes)
+        throw new Error(LOGO_ERRORS.size);
       return mime;
     }
     __name(validateLogoFile, "validateLogoFile");
@@ -5005,7 +5153,8 @@ window.__ModuleLoader__.load({
       const view = typeof document !== "undefined" ? document.defaultView : null;
       const createObjectURL = view && typeof view.URL?.createObjectURL === "function" ? view.URL.createObjectURL.bind(view.URL) : void 0;
       const revokeObjectURL = view && typeof view.URL?.revokeObjectURL === "function" ? view.URL.revokeObjectURL.bind(view.URL) : void 0;
-      if (createObjectURL === void 0 || typeof Image === "undefined") throw new Error(LOGO_ERRORS.read);
+      if (createObjectURL === void 0 || typeof Image === "undefined")
+        throw new Error(LOGO_ERRORS.read);
       const url = createObjectURL(file);
       try {
         const image = await new Promise((resolve, reject) => {
@@ -5018,7 +5167,11 @@ window.__ModuleLoader__.load({
         const height = image.naturalHeight || image.height;
         if (!width || !height) throw new Error(LOGO_ERRORS.read);
         const canvas = document.createElement("canvas");
-        for (const maxEdge of [LOGO_LIMITS.maxEdge, Math.floor(LOGO_LIMITS.maxEdge * 0.75), Math.floor(LOGO_LIMITS.maxEdge / 2)]) {
+        for (const maxEdge of [
+          LOGO_LIMITS.maxEdge,
+          Math.floor(LOGO_LIMITS.maxEdge * 0.75),
+          Math.floor(LOGO_LIMITS.maxEdge / 2)
+        ]) {
           const scale = Math.min(1, maxEdge / Math.max(width, height));
           canvas.width = Math.max(1, Math.round(width * scale));
           canvas.height = Math.max(1, Math.round(height * scale));
@@ -5057,12 +5210,44 @@ window.__ModuleLoader__.load({
       [LOGO_ERRORS.large]: "logoErrorLarge"
     };
     var SECTIONS = [
-      { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", preview: true, fields: ["palette", "accent", "accentCustom", "temp", "layered", "contrast"] },
-      { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: true, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "lineHeight", "density"] },
-      { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", preview: true, fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"] },
-      { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: true, fields: ["ts", "digest"] }
+      {
+        id: "color",
+        navKey: "navColor",
+        titleKey: "sectionColorTitle",
+        descKey: "sectionColorDesc",
+        preview: true,
+        fields: ["palette", "accent", "accentCustom", "temp", "layered", "contrast"]
+      },
+      {
+        id: "type",
+        navKey: "navType",
+        titleKey: "sectionTypeTitle",
+        descKey: "sectionTypeDesc",
+        preview: true,
+        fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "lineHeight", "density"]
+      },
+      {
+        id: "ui",
+        navKey: "navInterface",
+        titleKey: "sectionInterfaceTitle",
+        descKey: "sectionInterfaceDesc",
+        preview: true,
+        fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"]
+      },
+      {
+        id: "data",
+        navKey: "navData",
+        titleKey: "sectionDataTitle",
+        descKey: "sectionDataDesc",
+        preview: true,
+        fields: ["ts", "digest"]
+      }
     ];
-    var TEMP_COPY_KEYS = { cool: "tempCoolLevel", neutral: "tempNeutralLevel", warm: "tempWarmLevel" };
+    var TEMP_COPY_KEYS = {
+      cool: "tempCoolLevel",
+      neutral: "tempNeutralLevel",
+      warm: "tempWarmLevel"
+    };
     function tempKey(id) {
       return TEMP_COPY_KEYS[id] || TEMP_COPY_KEYS.neutral;
     }
@@ -5072,9 +5257,7 @@ window.__ModuleLoader__.load({
       dark: { bg: "#17181A", card: "#232426", ink: "#F2F2F2", dim: "#A0A0A0", accent: "#6E8BFF" }
     };
     var NAV_ICONS = {
-      color: [
-        "M8 2.2c-2.6 3.2-4 5.2-4 7a4 4 0 0 0 8 0c0-1.8-1.4-3.8-4-7z"
-      ],
+      color: ["M8 2.2c-2.6 3.2-4 5.2-4 7a4 4 0 0 0 8 0c0-1.8-1.4-3.8-4-7z"],
       type: ["M3 4h10", "M8 4v9", "M6 13h4"],
       ui: ["M2.5 4.5h11v7h-11z", "M2.5 7.5h11", "M5.5 4.5v7"],
       data: ["M8 3v7", "M5 7.5L8 10.5l3-3", "M3 12.5h10"]
@@ -5102,12 +5285,14 @@ window.__ModuleLoader__.load({
       __name(useFallback, "useFallback");
       function useLocaleRevision() {
         const subscribe = React2.useCallback((listener) => {
-          if (locale === void 0 || locale === null || typeof locale.subscribe !== "function") return () => {
-          };
+          if (locale === void 0 || locale === null || typeof locale.subscribe !== "function")
+            return () => {
+            };
           return locale.subscribe(listener);
         }, []);
         const getRevision = React2.useCallback(() => {
-          if (locale === void 0 || locale === null || typeof locale.getSnapshot !== "function") return 0;
+          if (locale === void 0 || locale === null || typeof locale.getSnapshot !== "function")
+            return 0;
           const snapshot = locale.getSnapshot();
           if (typeof snapshot?.revision === "number") return snapshot.revision;
           return typeof snapshot?.active === "string" ? snapshot.active : 0;
@@ -5139,23 +5324,39 @@ window.__ModuleLoader__.load({
       }
       __name(SlidersIcon, "SlidersIcon");
       function NavIcon({ id, size = 16 }) {
-        return h("svg", {
-          viewBox: "0 0 16 16",
-          width: size,
-          height: size,
-          fill: "none",
-          stroke: "currentColor",
-          strokeWidth: 1.4,
-          strokeLinecap: "round",
-          strokeLinejoin: "round",
-          "aria-hidden": true
-        }, ...(NAV_ICONS[id] || []).map((d, index) => h("path", { key: index, d })));
+        return h(
+          "svg",
+          {
+            viewBox: "0 0 16 16",
+            width: size,
+            height: size,
+            fill: "none",
+            stroke: "currentColor",
+            strokeWidth: 1.4,
+            strokeLinecap: "round",
+            strokeLinejoin: "round",
+            "aria-hidden": true
+          },
+          ...(NAV_ICONS[id] || []).map((d, index) => h("path", { key: index, d }))
+        );
       }
       __name(NavIcon, "NavIcon");
       const PRESET_COPY = {
-        standard: { label: "typePresetStandard", spec: "typePresetStandardSpec", sub: "typePresetStandardSub" },
-        comfort: { label: "typePresetComfort", spec: "typePresetComfortSpec", sub: "typePresetComfortSub" },
-        compact: { label: "typePresetCompact", spec: "typePresetCompactSpec", sub: "typePresetCompactSub" },
+        standard: {
+          label: "typePresetStandard",
+          spec: "typePresetStandardSpec",
+          sub: "typePresetStandardSub"
+        },
+        comfort: {
+          label: "typePresetComfort",
+          spec: "typePresetComfortSpec",
+          sub: "typePresetComfortSub"
+        },
+        compact: {
+          label: "typePresetCompact",
+          spec: "typePresetCompactSpec",
+          sub: "typePresetCompactSub"
+        },
         large: { label: "typePresetLarge", spec: "typePresetLargeSpec", sub: "typePresetLargeSub" }
       };
       function FontSelect({ field, presets }) {
@@ -5185,7 +5386,13 @@ window.__ModuleLoader__.load({
               }, "onChange")
             },
             h("option", { value: "" }, t("fontFollow")),
-            ...presets.map((preset) => h("option", { key: preset.value, value: preset.value }, localeKey() === "en" ? preset.en : preset.label)),
+            ...presets.map(
+              (preset) => h(
+                "option",
+                { key: preset.value, value: preset.value },
+                localeKey() === "en" ? preset.en : preset.label
+              )
+            ),
             h("option", { value: "__custom" }, t("fontCustom"))
           ),
           custom ? h("input", {
@@ -5217,25 +5424,33 @@ window.__ModuleLoader__.load({
         return h(
           "div",
           { className: "cx-settings-stepper" + (follow ? " is-follow" : "") },
-          h("button", {
-            type: "button",
-            className: "cx-settings-stepper-btn",
-            "aria-label": t("sizeStepDown"),
-            disabled: current <= spec.min,
-            onClick: /* @__PURE__ */ __name(() => step(-1), "onClick")
-          }, "\u2212"),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cx-settings-stepper-btn",
+              "aria-label": t("sizeStepDown"),
+              disabled: current <= spec.min,
+              onClick: /* @__PURE__ */ __name(() => step(-1), "onClick")
+            },
+            "\u2212"
+          ),
           h(
             "span",
             { className: "cx-settings-stepper-value", "aria-live": "polite" },
             follow ? t("sizeDefault", { px: spec.fallback }) : t("sizeValue", { px: current })
           ),
-          h("button", {
-            type: "button",
-            className: "cx-settings-stepper-btn",
-            "aria-label": t("sizeStepUp"),
-            disabled: current >= spec.max,
-            onClick: /* @__PURE__ */ __name(() => step(1), "onClick")
-          }, "+")
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cx-settings-stepper-btn",
+              "aria-label": t("sizeStepUp"),
+              disabled: current >= spec.max,
+              onClick: /* @__PURE__ */ __name(() => step(1), "onClick")
+            },
+            "+"
+          )
         );
       }
       __name(SizeControl, "SizeControl");
@@ -5252,7 +5467,6 @@ window.__ModuleLoader__.load({
         const values = snapshot.values;
         const presetId = matchTypographyPreset(values);
         const [advOpen, setAdvOpen] = React2.useState(false);
-        const openAdv = /* @__PURE__ */ __name(() => setAdvOpen(true), "openAdv");
         const presetTiles = TYPOGRAPHY_PRESETS.map((preset) => {
           const on = preset.id === presetId;
           const copy = PRESET_COPY[preset.id] ?? PRESET_COPY.standard;
@@ -5280,14 +5494,18 @@ window.__ModuleLoader__.load({
         const sizeText = values.textSize === null ? String(SIZE_SPECS.text.fallback) + "px" : String(values.textSize) + "px";
         const fontPreset = FONT_PRESETS.text.find((preset) => preset.value === values.textFont);
         const fontText = values.textFont === "" || values.textFont === null ? t("sizeFollow") : fontPreset ? localeKey() === "en" ? fontPreset.en : fontPreset.label : values.textFont;
-        const summary = presetId === null ? t("typeCustomHint") : [fontText, sizeText, widthText(values.width), lineHeightText(values.lineHeight)].join(" \xB7 ");
+        const summary = presetId === null ? t("typeCustomHint") : [fontText, sizeText, widthText(values.width), lineHeightText(values.lineHeight)].join(
+          " \xB7 "
+        );
         const followBox = /* @__PURE__ */ __name((field, role) => h(
           "label",
           { className: "cx-settings-follow" },
           h("input", {
             type: "checkbox",
             checked: values[field] === null,
-            onChange: /* @__PURE__ */ __name((event) => store.update({ [field]: event.currentTarget.checked ? null : SIZE_SPECS[role].fallback }), "onChange")
+            onChange: /* @__PURE__ */ __name((event) => store.update({
+              [field]: event.currentTarget.checked ? null : SIZE_SPECS[role].fallback
+            }), "onChange")
           }),
           h("span", null, t("sizeFollow"))
         ), "followBox");
@@ -5357,7 +5575,11 @@ window.__ModuleLoader__.load({
           null,
           h(
             "div",
-            { className: "cx-settings-presets", role: "radiogroup", "aria-label": t("typePresetTitle") },
+            {
+              className: "cx-settings-presets",
+              role: "radiogroup",
+              "aria-label": t("typePresetTitle")
+            },
             ...presetTiles
           ),
           h(
@@ -5372,16 +5594,20 @@ window.__ModuleLoader__.load({
                 "aria-controls": "cx-settings-type-advanced",
                 onClick: /* @__PURE__ */ __name(() => setAdvOpen((open) => !open), "onClick")
               },
-              h("svg", {
-                className: "cx-settings-adv-caret",
-                viewBox: "0 0 12 12",
-                width: 12,
-                height: 12,
-                fill: "none",
-                stroke: "currentColor",
-                strokeWidth: 1.6,
-                "aria-hidden": true
-              }, h("path", { d: "M4 2.5 8 6l-4 3.5", strokeLinecap: "round", strokeLinejoin: "round" })),
+              h(
+                "svg",
+                {
+                  className: "cx-settings-adv-caret",
+                  viewBox: "0 0 12 12",
+                  width: 12,
+                  height: 12,
+                  fill: "none",
+                  stroke: "currentColor",
+                  strokeWidth: 1.6,
+                  "aria-hidden": true
+                },
+                h("path", { d: "M4 2.5 8 6l-4 3.5", strokeLinecap: "round", strokeLinejoin: "round" })
+              ),
               h("span", { className: "cx-settings-adv-title" }, t("typeAdvanced")),
               h("span", { className: "cx-settings-adv-sub" }, summary)
             ),
@@ -5412,17 +5638,27 @@ window.__ModuleLoader__.load({
           { label, hint, disabled },
           h(
             "div",
-            { className: "cx-settings-seg" + (wide ? " is-wide" : ""), role: "radiogroup", "aria-label": label },
-            options2.map((option) => h("button", {
-              key: option.value,
-              type: "button",
-              role: "radio",
-              "aria-checked": value === option.value ? "true" : "false",
-              "aria-disabled": disabled ? "true" : void 0,
-              disabled: disabled === true,
-              className: "cx-settings-seg-item" + (value === option.value ? " is-on" : ""),
-              onClick: /* @__PURE__ */ __name(() => onChange(option.value), "onClick")
-            }, option.label))
+            {
+              className: "cx-settings-seg" + (wide ? " is-wide" : ""),
+              role: "radiogroup",
+              "aria-label": label
+            },
+            options2.map(
+              (option) => h(
+                "button",
+                {
+                  key: option.value,
+                  type: "button",
+                  role: "radio",
+                  "aria-checked": value === option.value ? "true" : "false",
+                  "aria-disabled": disabled ? "true" : void 0,
+                  disabled: disabled === true,
+                  className: "cx-settings-seg-item" + (value === option.value ? " is-on" : ""),
+                  onClick: /* @__PURE__ */ __name(() => onChange(option.value), "onClick")
+                },
+                option.label
+              )
+            )
           )
         );
       }
@@ -5431,14 +5667,18 @@ window.__ModuleLoader__.load({
         return h(
           SettingsRow,
           { label, hint },
-          h("button", {
-            type: "button",
-            role: "switch",
-            "aria-checked": checked ? "true" : "false",
-            "aria-label": label,
-            className: "cx-settings-switch" + (checked ? " is-on" : ""),
-            onClick: /* @__PURE__ */ __name(() => onChange(!checked), "onClick")
-          }, h("span", { className: "cx-settings-switch-knob", "aria-hidden": true }))
+          h(
+            "button",
+            {
+              type: "button",
+              role: "switch",
+              "aria-checked": checked ? "true" : "false",
+              "aria-label": label,
+              className: "cx-settings-switch" + (checked ? " is-on" : ""),
+              onClick: /* @__PURE__ */ __name(() => onChange(!checked), "onClick")
+            },
+            h("span", { className: "cx-settings-switch-knob", "aria-hidden": true })
+          )
         );
       }
       __name(Switch, "Switch");
@@ -5459,14 +5699,17 @@ window.__ModuleLoader__.load({
       function PalettePicker() {
         const snapshot = useAppearanceSnapshot();
         const values = snapshot.values;
-        const accent = ACCENTS[values.accent] || ACCENTS.coral;
         const cards = PALETTE_IDS.map((id) => {
           const palette = PALETTES[id];
           let swatch;
           if (id === "native") {
             swatch = NATIVE_SWATCH;
           } else {
-            const layer = buildTokenLayer({ palette: id, accent: values.accent, contrast: values.contrast });
+            const layer = buildTokenLayer({
+              palette: id,
+              accent: values.accent,
+              contrast: values.contrast
+            });
             const pick = /* @__PURE__ */ __name((name, mode) => {
               const pair = layer[name];
               return pair ? pair[mode] : "transparent";
@@ -5504,28 +5747,49 @@ window.__ModuleLoader__.load({
             h(
               "span",
               { className: "cx-settings-palette-face" },
-              ["light", "dark"].map((mode) => h("span", {
-                key: mode,
-                className: "cx-settings-palette-half is-" + mode,
-                style: {
-                  background: swatch[mode].bg,
-                  ...mode === "dark" ? { "--cx-pal-pill": swatch[mode].ink } : null
-                }
-              }))
+              ["light", "dark"].map(
+                (mode) => h("span", {
+                  key: mode,
+                  className: "cx-settings-palette-half is-" + mode,
+                  style: {
+                    background: swatch[mode].bg,
+                    ...mode === "dark" ? { "--cx-pal-pill": swatch[mode].ink } : null
+                  }
+                })
+              )
             ),
             h(
               "span",
               { className: "cx-settings-palette-meta" },
-              h("span", { className: "cx-settings-palette-label" }, palette.label[localeKey()] || palette.label.zh),
-              h("span", { className: "cx-settings-palette-hint" }, palette.hint[localeKey()] || palette.hint.zh)
+              h(
+                "span",
+                { className: "cx-settings-palette-label" },
+                palette.label[localeKey()] || palette.label.zh
+              ),
+              h(
+                "span",
+                { className: "cx-settings-palette-hint" },
+                palette.hint[localeKey()] || palette.hint.zh
+              )
             ),
             h(
               "span",
               { className: "cx-settings-palette-check", "aria-hidden": true },
               h(
                 "svg",
-                { viewBox: "0 0 12 12", width: 10, height: 10, fill: "none", stroke: "currentColor", strokeWidth: 1.8 },
-                h("path", { d: "M2.5 6.2 4.8 8.5 9.5 3.6", strokeLinecap: "round", strokeLinejoin: "round" })
+                {
+                  viewBox: "0 0 12 12",
+                  width: 10,
+                  height: 10,
+                  fill: "none",
+                  stroke: "currentColor",
+                  strokeWidth: 1.8
+                },
+                h("path", {
+                  d: "M2.5 6.2 4.8 8.5 9.5 3.6",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round"
+                })
               )
             )
           );
@@ -5533,7 +5797,11 @@ window.__ModuleLoader__.load({
         return h(
           SettingsRow,
           { label: t("paletteLabel"), hint: t("paletteDesc"), block: true },
-          h("div", { className: "cx-settings-palettes", role: "radiogroup", "aria-label": t("paletteLabel") }, ...cards)
+          h(
+            "div",
+            { className: "cx-settings-palettes", role: "radiogroup", "aria-label": t("paletteLabel") },
+            ...cards
+          )
         );
       }
       __name(PalettePicker, "PalettePicker");
@@ -5571,7 +5839,8 @@ window.__ModuleLoader__.load({
           }
           setBad(false);
           setDraft(normalized);
-          if (normalized !== values.accentCustom) store.update({ accentCustom: normalized, accent: "custom" });
+          if (normalized !== values.accentCustom)
+            store.update({ accentCustom: normalized, accent: "custom" });
         }, "commitHex");
         const chips = ACCENT_IDS.map((id) => {
           const accent = ACCENTS[id];
@@ -5661,14 +5930,18 @@ window.__ModuleLoader__.load({
             /* 页头右侧那行小字就是折叠开关：原型此处只有一个 span，做成按钮会多出
                24px 高、把页头撑到 47px，右栏高度就再也对不上原型的 41px。保持
                文本外观，仅补上按钮语义与 hover/focus 反馈。 */
-            toggle === null ? h("span", { className: "cx-settings-card-desc" }, t("previewSubtitle")) : h("button", {
-              type: "button",
-              className: "cx-settings-card-desc cx-settings-preview-toggle",
-              "aria-expanded": open ? "true" : "false",
-              "aria-label": t(open ? "previewCollapse" : "previewExpand"),
-              title: t(open ? "previewCollapse" : "previewExpand"),
-              onClick: toggle
-            }, t("previewSubtitle"))
+            toggle === null ? h("span", { className: "cx-settings-card-desc" }, t("previewSubtitle")) : h(
+              "button",
+              {
+                type: "button",
+                className: "cx-settings-card-desc cx-settings-preview-toggle",
+                "aria-expanded": open ? "true" : "false",
+                "aria-label": t(open ? "previewCollapse" : "previewExpand"),
+                title: t(open ? "previewCollapse" : "previewExpand"),
+                onClick: toggle
+              },
+              t("previewSubtitle")
+            )
           ),
           open ? h(
             "div",
@@ -5690,7 +5963,11 @@ window.__ModuleLoader__.load({
               { className: "cx-settings-preview-main" },
               h("div", { className: "cx-settings-preview-title" }, t("previewSidebar")),
               h("div", { className: "cx-settings-preview-msg is-user" }, t("previewUser")),
-              h("div", { className: "cx-settings-preview-msg is-assistant" }, t("previewAssistant")),
+              h(
+                "div",
+                { className: "cx-settings-preview-msg is-assistant" },
+                t("previewAssistant")
+              ),
               h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
               values.digest ? h("div", { className: "cx-settings-preview-digest" }, t("previewDigest")) : null,
               h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
@@ -5765,21 +6042,29 @@ window.__ModuleLoader__.load({
                 },
                 logo === null ? h("span", { className: "cx-settings-logo-empty", "aria-hidden": true }, "\u25CE") : h("img", { src: logo.dataUrl, alt: "", decoding: "async" })
               ),
-              h("button", {
-                type: "button",
-                className: "cx-settings-btn",
-                disabled: busy,
-                onClick: openPicker
-              }, busy ? t("logoUploading") : t("logoChoose")),
-              h("button", {
-                type: "button",
-                className: "cx-settings-btn cx-settings-btn-ghost",
-                disabled: logo === null || busy,
-                onClick: /* @__PURE__ */ __name(() => {
-                  setErrorKey("");
-                  store.clearLogo();
-                }, "onClick")
-              }, t("logoReset"))
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "cx-settings-btn",
+                  disabled: busy,
+                  onClick: openPicker
+                },
+                busy ? t("logoUploading") : t("logoChoose")
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "cx-settings-btn cx-settings-btn-ghost",
+                  disabled: logo === null || busy,
+                  onClick: /* @__PURE__ */ __name(() => {
+                    setErrorKey("");
+                    store.clearLogo();
+                  }, "onClick")
+                },
+                t("logoReset")
+              )
             )
           ),
           errorKey ? h("p", { className: "cx-settings-note", role: "alert" }, t(errorKey)) : null,
@@ -5856,10 +6141,29 @@ window.__ModuleLoader__.load({
           h(
             "div",
             { className: "cx-settings-actions" },
-            h("button", { type: "button", className: "cx-settings-btn", onClick: download }, t("dataExport")),
-            h("button", { type: "button", className: "cx-settings-btn", onClick: /* @__PURE__ */ __name(() => inputRef.current?.click(), "onClick") }, t("dataImport"))
+            h(
+              "button",
+              { type: "button", className: "cx-settings-btn", onClick: download },
+              t("dataExport")
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "cx-settings-btn",
+                onClick: /* @__PURE__ */ __name(() => inputRef.current?.click(), "onClick")
+              },
+              t("dataImport")
+            )
           ),
-          status ? h("p", { className: "cx-settings-status" + (statusKind === "error" ? " is-error" : ""), role: "status" }, status) : null,
+          status ? h(
+            "p",
+            {
+              className: "cx-settings-status" + (statusKind === "error" ? " is-error" : ""),
+              role: "status"
+            },
+            status
+          ) : null,
           /* 行组单独占一段 card-body：原型里这几个行属于「数据」卡片内的第二个 card-body，
              与外层 flush 的 SectionCard body 嵌套，才能拿到 2px 4px 6px 的行内缩。 */
           /* 消息区常显开关（宿主无对应渲染逻辑，纯 CSS 覆写，见 styles/message-extras.js） */
@@ -5901,7 +6205,11 @@ window.__ModuleLoader__.load({
         const body = children === void 0 ? [] : Array.isArray(children) ? children : [children];
         return h(
           "section",
-          { className: "cx-settings-card", id: "cx-settings-" + section.id, "data-section": section.id },
+          {
+            className: "cx-settings-card",
+            id: "cx-settings-" + section.id,
+            "data-section": section.id
+          },
           h(
             "div",
             { className: "cx-settings-card-head" },
@@ -5921,16 +6229,20 @@ window.__ModuleLoader__.load({
               ),
               /* 原型 settings-v4 的「本区恢复默认」常显、无改动时置灰：按钮位置固定，
                  不会因为改动数变化而让卡片标题行左右跳动。 */
-              reset ? h("button", {
-                type: "button",
-                className: "cx-settings-btn cx-settings-btn-ghost",
-                disabled: dirty === 0,
-                onClick: /* @__PURE__ */ __name(() => {
-                  const patch = {};
-                  for (const field of section.fields) patch[field] = APPEARANCE_DEFAULTS[field];
-                  store.update(patch);
-                }, "onClick")
-              }, t("sectionReset")) : null
+              reset ? h(
+                "button",
+                {
+                  type: "button",
+                  className: "cx-settings-btn cx-settings-btn-ghost",
+                  disabled: dirty === 0,
+                  onClick: /* @__PURE__ */ __name(() => {
+                    const patch = {};
+                    for (const field of section.fields) patch[field] = APPEARANCE_DEFAULTS[field];
+                    store.update(patch);
+                  }, "onClick")
+                },
+                t("sectionReset")
+              ) : null
             )
           ),
           h("div", { className: "cx-settings-card-body" + (flush ? " is-flush" : "") }, ...body),
@@ -5953,7 +6265,8 @@ window.__ModuleLoader__.load({
             return;
           }
           const panel = panelRef.current;
-          if (panel && typeof panel.scrollIntoView === "function") panel.scrollIntoView({ block: "start" });
+          if (panel && typeof panel.scrollIntoView === "function")
+            panel.scrollIntoView({ block: "start" });
         }, [active]);
         const tabId = /* @__PURE__ */ __name((id) => "cx-settings-tab-" + id, "tabId");
         const panelId = /* @__PURE__ */ __name((id) => "cx-settings-panel-" + id, "panelId");
@@ -5979,9 +6292,12 @@ window.__ModuleLoader__.load({
         const nativeMode = values.palette === "native";
         const [resetArmed, setResetArmed] = React2.useState(false);
         const resetTimer = React2.useRef(null);
-        React2.useEffect(() => () => {
-          if (resetTimer.current !== null) clearTimeout(resetTimer.current);
-        }, []);
+        React2.useEffect(
+          () => () => {
+            if (resetTimer.current !== null) clearTimeout(resetTimer.current);
+          },
+          []
+        );
         const armResetAll = /* @__PURE__ */ __name(() => {
           if (resetTimer.current !== null) clearTimeout(resetTimer.current);
           if (resetArmed) {
@@ -5996,12 +6312,16 @@ window.__ModuleLoader__.load({
           "div",
           { className: "cx-settings-card-foot" },
           h("p", { className: "cx-settings-card-foot-note" }, t("dataFootNote")),
-          h("button", {
-            type: "button",
-            className: "cx-settings-btn cx-settings-btn-danger" + (resetArmed ? " is-armed" : ""),
-            disabled: dirtyTotal === 0,
-            onClick: armResetAll
-          }, resetArmed ? t("resetAllConfirm") : t("footerReset"))
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cx-settings-btn cx-settings-btn-danger" + (resetArmed ? " is-armed" : ""),
+              disabled: dirtyTotal === 0,
+              onClick: armResetAll
+            },
+            resetArmed ? t("resetAllConfirm") : t("footerReset")
+          )
         );
         const colorSection = h(
           SectionCard,
@@ -6023,7 +6343,10 @@ window.__ModuleLoader__.load({
             disabled: nativeMode,
             value: values.contrast,
             onChange: /* @__PURE__ */ __name((next) => store.update({ contrast: next }), "onChange"),
-            options: CONTRAST_IDS.map((id) => ({ value: id, label: t(id === "standard" ? "contrastStandard" : "contrastEnhanced") }))
+            options: CONTRAST_IDS.map((id) => ({
+              value: id,
+              label: t(id === "standard" ? "contrastStandard" : "contrastEnhanced")
+            }))
           })
         );
         const typeSection = h(
@@ -6040,21 +6363,32 @@ window.__ModuleLoader__.load({
             hint: t("railHint"),
             value: values.rail,
             onChange: /* @__PURE__ */ __name((next) => store.update({ rail: next }), "onChange"),
-            options: RAIL_IDS.map((id) => ({ value: id, label: t(id === "compact" ? "railCompact" : id === "wide" ? "railWide" : "railStandard") }))
+            options: RAIL_IDS.map((id) => ({
+              value: id,
+              label: t(id === "compact" ? "railCompact" : id === "wide" ? "railWide" : "railStandard")
+            }))
           }),
           h(Segmented, {
             label: t("radiusLabel"),
             hint: t("radiusHint"),
             value: values.radius,
             onChange: /* @__PURE__ */ __name((next) => store.update({ radius: next }), "onChange"),
-            options: RADIUS_IDS.map((id) => ({ value: id, label: t(id === "standard" ? "radiusStandard" : id === "sharp" ? "radiusSharp" : "radiusSoft") }))
+            options: RADIUS_IDS.map((id) => ({
+              value: id,
+              label: t(
+                id === "standard" ? "radiusStandard" : id === "sharp" ? "radiusSharp" : "radiusSoft"
+              )
+            }))
           }),
           h(Segmented, {
             label: t("motionLabel"),
             hint: t("motionHint"),
             value: values.motion,
             onChange: /* @__PURE__ */ __name((next) => store.update({ motion: next }), "onChange"),
-            options: MOTION_IDS.map((id) => ({ value: id, label: t(id === "full" ? "motionFull" : "motionReduced") }))
+            options: MOTION_IDS.map((id) => ({
+              value: id,
+              label: t(id === "full" ? "motionFull" : "motionReduced")
+            }))
           }),
           h(Switch, {
             label: t("flyoutDotsLabel"),
@@ -6069,14 +6403,18 @@ window.__ModuleLoader__.load({
             onChange: /* @__PURE__ */ __name((next) => store.update({ grabber: next }), "onChange")
           })
         );
-        const dataSection = h(SectionCard, {
-          key: "data",
-          section: SECTIONS[3],
-          dirty: dirtyOf(SECTIONS[3]),
-          foot: dataFoot,
-          reset: false,
-          flush: true
-        }, h(DataTools));
+        const dataSection = h(
+          SectionCard,
+          {
+            key: "data",
+            section: SECTIONS[3],
+            dirty: dirtyOf(SECTIONS[3]),
+            foot: dataFoot,
+            reset: false,
+            flush: true
+          },
+          h(DataTools)
+        );
         const panels = { color: colorSection, type: typeSection, ui: uiSection, data: dataSection };
         const current = SECTIONS.find((section) => section.id === active) ?? SECTIONS[0];
         return h(
@@ -6086,8 +6424,8 @@ window.__ModuleLoader__.load({
             "div",
             { className: "cx-settings-container" },
             /* 紧凑页头（对齐统一原型 settings-v4）：一行标题 + 右侧状态。
-               原来的 intro 说明段不占版面了，改挂到 h2 的 title 上（悬停可读），
-               文案本身仍在 copy.js 里，未删。 */
+             原来的 intro 说明段不占版面了，改挂到 h2 的 title 上（悬停可读），
+             文案本身仍在 copy.js 里，未删。 */
             h(
               "header",
               { className: "cx-settings-head" },
@@ -6096,15 +6434,24 @@ window.__ModuleLoader__.load({
                 "div",
                 { className: "cx-settings-head-meta" },
                 h("span", { className: "cx-settings-follow-note" }, t("followThemeNote")),
-                h("span", {
-                  className: "cx-settings-badge cx-settings-badge-head" + (dirtyTotal > 0 ? "" : " is-idle"),
-                  "data-total-dirty": String(dirtyTotal)
-                }, dirtyTotal > 0 ? t("modifiedCount", { count: dirtyTotal }) : t("unchanged"))
+                h(
+                  "span",
+                  {
+                    className: "cx-settings-badge cx-settings-badge-head" + (dirtyTotal > 0 ? "" : " is-idle"),
+                    "data-total-dirty": String(dirtyTotal)
+                  },
+                  dirtyTotal > 0 ? t("modifiedCount", { count: dirtyTotal }) : t("unchanged")
+                )
               )
             ),
             h(
               "div",
-              { className: "cx-settings-tabs", role: "tablist", "aria-label": t("title"), ref: tabsRef },
+              {
+                className: "cx-settings-tabs",
+                role: "tablist",
+                "aria-label": t("title"),
+                ref: tabsRef
+              },
               SECTIONS.map((section) => {
                 const on = section.id === active;
                 const dirty = dirtyOf(section);
@@ -6141,9 +6488,9 @@ window.__ModuleLoader__.load({
                 tabIndex: -1
               },
               /* 双栏（方向 A）：左栏设置项流式排列，右栏预览常驻 sticky。
-                 对齐原型 settings-v4：四个 tab 都带右栏预览（原来只有配色/界面两页）。
-                 预览可折叠 —— 收起后 CSS 把网格切成单列，预览变成顶部一行摘要条，
-                 左栏占满整宽，回到熟悉的长页操作路径。 */
+               对齐原型 settings-v4：四个 tab 都带右栏预览（原来只有配色/界面两页）。
+               预览可折叠 —— 收起后 CSS 把网格切成单列，预览变成顶部一行摘要条，
+               左栏占满整宽，回到熟悉的长页操作路径。 */
               h(
                 "div",
                 { className: "cx-settings-split" + (previewOpen ? "" : " is-preview-closed") },
@@ -6160,7 +6507,15 @@ window.__ModuleLoader__.load({
                     { className: "cx-settings-rail-note" },
                     h(
                       "svg",
-                      { viewBox: "0 0 16 16", width: 13, height: 13, fill: "none", stroke: "currentColor", strokeWidth: 1.3, "aria-hidden": true },
+                      {
+                        viewBox: "0 0 16 16",
+                        width: 13,
+                        height: 13,
+                        fill: "none",
+                        stroke: "currentColor",
+                        strokeWidth: 1.3,
+                        "aria-hidden": true
+                      },
                       h("circle", { cx: 8, cy: 8, r: 6 }),
                       h("path", { d: "M8 7.2v4M8 5.2v.1" })
                     ),
@@ -6240,9 +6595,10 @@ window.__ModuleLoader__.load({
     }
     __name(serviceOf, "serviceOf");
     function topModalName() {
-      if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return null;
+      if (typeof document === "undefined" || typeof document.querySelectorAll !== "function")
+        return null;
       try {
-        const dialogs = document.querySelectorAll("[data-shortcut-modal]");
+        const dialogs = document.querySelectorAll(SIDEBAR.shortcutModal);
         const top = dialogs[dialogs.length - 1];
         if (top === void 0) return null;
         const name = top.getAttribute("data-shortcut-modal");
@@ -6318,23 +6674,41 @@ window.__ModuleLoader__.load({
           );
           if (typeof disposer === "function") disposers.push(disposer);
         }, "register");
-        inject("settings.section", () => register({
-          name: "settings.section",
-          id: "codex-style",
-          order: SECTION_ORDER,
-          label: /* @__PURE__ */ __name(() => t("nav"), "label"),
-          inject: /* @__PURE__ */ __name(() => ({ store, t, locale }), "inject")
-        }, ui.AppearanceSection));
-        inject("settings.section.icon", () => register({
-          name: "settings.section.icon",
-          id: "codex-style",
-          order: SECTION_ORDER
-        }, ui.SectionIcon));
-        inject("plugins.bundle.config", () => register({
-          name: "plugins.bundle.config",
-          key: BUNDLE_KEY,
-          inject: /* @__PURE__ */ __name(() => ({ store, t, locale }), "inject")
-        }, ui.AppearanceSection));
+        inject(
+          "settings.section",
+          () => register(
+            {
+              name: "settings.section",
+              id: "codex-style",
+              order: SECTION_ORDER,
+              label: /* @__PURE__ */ __name(() => t("nav"), "label"),
+              inject: /* @__PURE__ */ __name(() => ({ store, t, locale }), "inject")
+            },
+            ui.AppearanceSection
+          )
+        );
+        inject(
+          "settings.section.icon",
+          () => register(
+            {
+              name: "settings.section.icon",
+              id: "codex-style",
+              order: SECTION_ORDER
+            },
+            ui.SectionIcon
+          )
+        );
+        inject(
+          "plugins.bundle.config",
+          () => register(
+            {
+              name: "plugins.bundle.config",
+              key: BUNDLE_KEY,
+              inject: /* @__PURE__ */ __name(() => ({ store, t, locale }), "inject")
+            },
+            ui.AppearanceSection
+          )
+        );
         inject("sidebar.brand.mark", () => {
           let unregister;
           const sync = /* @__PURE__ */ __name(() => {
@@ -6356,12 +6730,18 @@ window.__ModuleLoader__.load({
             }
           };
         });
-        inject("sidebar.footer.action", () => register({
-          name: "sidebar.footer.action",
-          id: "codex-appearance",
-          order: ENTRY_ORDER,
-          inject: /* @__PURE__ */ __name(() => ({ openSettings: /* @__PURE__ */ __name(() => openSettingsHome(ctx), "openSettings") }), "inject")
-        }, ui.SettingsEntry));
+        inject(
+          "sidebar.footer.action",
+          () => register(
+            {
+              name: "sidebar.footer.action",
+              id: "codex-appearance",
+              order: ENTRY_ORDER,
+              inject: /* @__PURE__ */ __name(() => ({ openSettings: /* @__PURE__ */ __name(() => openSettingsHome(ctx), "openSettings") }), "inject")
+            },
+            ui.SettingsEntry
+          )
+        );
       }
       return function() {
         const errors = [];
@@ -6373,7 +6753,10 @@ window.__ModuleLoader__.load({
           }
         }
         if (errors.length > 0) {
-          throw new Error("codex-style: appearance dispose \u94FE\u6709 " + errors.length + " \u4E2A disposer \u629B\u9519", { cause: errors });
+          throw new Error(
+            "codex-style: appearance dispose \u94FE\u6709 " + errors.length + " \u4E2A disposer \u629B\u9519",
+            { cause: errors }
+          );
         }
       };
     }

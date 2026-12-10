@@ -33,7 +33,14 @@ export function installThemeTokens(ctx, store) {
     const values = store.getSnapshot().values;
     /* 缓存键必须覆盖全部真正影响 token 的字段：漏一个就会「改了设置不生效」。
      * accentCustom 只在 custom 档参与计算，但纳入键是无害的（多算一次层替换）。 */
-    const key = [values.palette, values.accent, values.accentCustom, values.contrast, values.temp, values.layered].join("|");
+    const key = [
+      values.palette,
+      values.accent,
+      values.accentCustom,
+      values.contrast,
+      values.temp,
+      values.layered,
+    ].join("|");
     if (key === lastKey) return;
     lastKey = key;
     const layer = buildTokenLayer({

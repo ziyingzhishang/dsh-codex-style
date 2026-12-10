@@ -7,7 +7,7 @@
  * 为什么改 textContent 而不是重建标签：一次改动只触发样式重算，不触碰
  * 插件资源账本（样式表数量恒定，smoke 按标记断言）。
  * ========================================================================== */
-import { SOURCE } from "../dom-contract.js";
+import { PREF_ATTRS, SOURCE } from "../dom-contract.js";
 import { appearanceLayerCss } from "./model.js";
 
 /**
@@ -51,15 +51,8 @@ export function installAppearanceLayer(values) {
  * 卸载时只移除本插件设置过的属性，不动宿主自己的 data-*。
  * ========================================================================== */
 
-/** 属性名 → 设置字段；值映射见 toAttrs。 */
-const UI_ATTRS = Object.freeze({
-  density: "data-cx-density",
-  motion: "data-cx-motion",
-  grabber: "data-cx-grabber",
-  flyoutDots: "data-cx-flyout-dots",
-  ts: "data-cx-ts",
-  digest: "data-cx-digest",
-});
+/* 属性名来自 dom-contract 的 PREF_ATTRS（`data-cx-*` 唯一出处）；
+ * 本文件只负责「设置字段 → 属性值」映射（见 toAttrs）。 */
 
 /**
  * 设置值 → 属性值（null 表示移除属性 = 默认行为）。
@@ -87,7 +80,7 @@ export function installUiAttributes(values) {
   const apply = (next) => {
     if (typeof document === "undefined" || document.body === null) return;
     const attrs = toAttrs(next);
-    for (const [field, name] of Object.entries(UI_ATTRS)) {
+    for (const [field, name] of Object.entries(PREF_ATTRS)) {
       const value = attrs[field];
       try {
         if (value === null) {

@@ -14,7 +14,7 @@
  * 字体/logo 的既有能力不受影响（fail-open）。
  * ========================================================================== */
 import React from "react";
-import { SOURCE } from "../dom-contract.js";
+import { SIDEBAR, SOURCE } from "../dom-contract.js";
 import { appearancePanelCss } from "../styles/appearance-panel.js";
 import { insertStylesheet } from "../stylesheet.js";
 import { createAppearanceStore, safeStorage } from "./model.js";
@@ -51,9 +51,10 @@ function serviceOf(ctx, name) {
  * @returns {string|null} 模态名。
  */
 function topModalName() {
-  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return null;
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function")
+    return null;
   try {
-    const dialogs = document.querySelectorAll("[data-shortcut-modal]");
+    const dialogs = document.querySelectorAll(SIDEBAR.shortcutModal);
     const top = dialogs[dialogs.length - 1];
     if (top === undefined) return null;
     const name = top.getAttribute("data-shortcut-modal");
@@ -78,14 +79,20 @@ function invokeSettingsOpen(ctx) {
   const shortcuts = serviceOf(ctx, "shortcuts");
   if (shortcuts === undefined || shortcuts === null) return false;
   const registry = shortcuts.registry;
-  const invoke = typeof shortcuts.invoke === "function"
-    ? shortcuts.invoke.bind(shortcuts)
-    : registry !== undefined && registry !== null && typeof registry.invoke === "function"
-      ? registry.invoke.bind(registry)
-      : undefined;
+  const invoke =
+    typeof shortcuts.invoke === "function"
+      ? shortcuts.invoke.bind(shortcuts)
+      : registry !== undefined && registry !== null && typeof registry.invoke === "function"
+        ? registry.invoke.bind(registry)
+        : undefined;
   if (invoke === undefined) return false;
   const commands = registry?.commands;
-  if (commands !== undefined && commands !== null && typeof commands.has === "function" && !commands.has("settings.open")) {
+  if (
+    commands !== undefined &&
+    commands !== null &&
+    typeof commands.has === "function" &&
+    !commands.has("settings.open")
+  ) {
     return false;
   }
   /* settings.open 的 resolve 只读 { modal }：null＝无模态，放行后自己 open()。 */
@@ -109,7 +116,11 @@ function openSettingsHome(ctx) {
   try {
     const navigation = serviceOf(ctx, "pluginNavigation");
     const layout = serviceOf(ctx, "layout");
-    if (navigation !== undefined && navigation !== null && typeof navigation.openBundle === "function") {
+    if (
+      navigation !== undefined &&
+      navigation !== null &&
+      typeof navigation.openBundle === "function"
+    ) {
       navigation.openBundle(BUNDLE_KEY);
       return;
     }
@@ -151,7 +162,12 @@ export function installAppearance(ctx) {
 
   const ui = createAppearanceUi(React, { store, t, locale });
 
-  if (slots !== undefined && slots !== null && typeof slots.inject === "function" && typeof slots.register === "function") {
+  if (
+    slots !== undefined &&
+    slots !== null &&
+    typeof slots.inject === "function" &&
+    typeof slots.register === "function"
+  ) {
     /** @param {string} key slot 名 @param {() => (() => void)|void} callback 声明回调 */
     const inject = (key, callback) => {
       try {
@@ -169,27 +185,42 @@ export function installAppearance(ctx) {
     };
 
     /* 1) 设置面板里独立一页（入口 C 的落点）。 */
-    inject("settings.section", () => register({
-      name: "settings.section",
-      id: "codex-style",
-      order: SECTION_ORDER,
-      label: () => t("nav"),
-      inject: () => ({ store, t, locale }),
-    }, ui.AppearanceSection));
+    inject("settings.section", () =>
+      register(
+        {
+          name: "settings.section",
+          id: "codex-style",
+          order: SECTION_ORDER,
+          label: () => t("nav"),
+          inject: () => ({ store, t, locale }),
+        },
+        ui.AppearanceSection
+      )
+    );
 
     /* 2) 该页的导航图标（id 与 section 对齐）。 */
-    inject("settings.section.icon", () => register({
-      name: "settings.section.icon",
-      id: "codex-style",
-      order: SECTION_ORDER,
-    }, ui.SectionIcon));
+    inject("settings.section.icon", () =>
+      register(
+        {
+          name: "settings.section.icon",
+          id: "codex-style",
+          order: SECTION_ORDER,
+        },
+        ui.SectionIcon
+      )
+    );
 
     /* 3) 插件设置页（Plugins 面板 → 本包详情）里的配置面板；key 必须是包名。 */
-    inject("plugins.bundle.config", () => register({
-      name: "plugins.bundle.config",
-      key: BUNDLE_KEY,
-      inject: () => ({ store, t, locale }),
-    }, ui.AppearanceSection));
+    inject("plugins.bundle.config", () =>
+      register(
+        {
+          name: "plugins.bundle.config",
+          key: BUNDLE_KEY,
+          inject: () => ({ store, t, locale }),
+        },
+        ui.AppearanceSection
+      )
+    );
 
     /* 4) 侧栏左上角自定义标志：只在用户设置后占用，清除即释放（宿主默认标回来）。 */
     inject("sidebar.brand.mark", () => {
@@ -218,12 +249,17 @@ export function installAppearance(ctx) {
     });
 
     /* 5) 账户行正上方的外观入口。 */
-    inject("sidebar.footer.action", () => register({
-      name: "sidebar.footer.action",
-      id: "codex-appearance",
-      order: ENTRY_ORDER,
-      inject: () => ({ openSettings: () => openSettingsHome(ctx) }),
-    }, ui.SettingsEntry));
+    inject("sidebar.footer.action", () =>
+      register(
+        {
+          name: "sidebar.footer.action",
+          id: "codex-appearance",
+          order: ENTRY_ORDER,
+          inject: () => ({ openSettings: () => openSettingsHome(ctx) }),
+        },
+        ui.SettingsEntry
+      )
+    );
   }
 
   return function () {
@@ -236,7 +272,10 @@ export function installAppearance(ctx) {
       }
     }
     if (errors.length > 0) {
-      throw new Error("codex-style: appearance dispose 链有 " + errors.length + " 个 disposer 抛错", { cause: errors });
+      throw new Error(
+        "codex-style: appearance dispose 链有 " + errors.length + " 个 disposer 抛错",
+        { cause: errors }
+      );
     }
   };
 }

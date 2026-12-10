@@ -10,8 +10,10 @@
  * 两路。后者始终生效——这是无障碍基线，不随用户开关放宽。
  * ========================================================================== */
 
-/** 选择器前缀：用户手动开关。 */
-const MANUAL = 'body[data-cx-motion="reduced"]';
+import { OWN_ATTRS } from "../dom-contract.js";
+
+/** 选择器前缀：用户手动开关（属性名见 OWN_ATTRS）。 */
+const MANUAL = "body[" + OWN_ATTRS.motion + '="reduced"]';
 
 /** 一条「压平动效」规则体（逗号分隔的多选择器共用）。 */
 function flatten(prefix) {

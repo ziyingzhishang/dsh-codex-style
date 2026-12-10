@@ -19,7 +19,6 @@ import {
   ACCENT_IDS,
   APPEARANCE_DEFAULTS,
   CONTRAST_IDS,
-  DENSITY_IDS,
   FONT_PRESETS,
   LAYERED_IDS,
   MOTION_IDS,
@@ -27,11 +26,8 @@ import {
   RADIUS_IDS,
   RAIL_IDS,
   TEMP_IDS,
-  LINE_HEIGHT_SPECS,
   SIZE_SPECS,
   TYPOGRAPHY_PRESETS,
-  WIDTH_IDS,
-  WIDTH_SPECS,
   matchTypographyPreset,
   normalizeHexColor,
   normalizeSize,
@@ -54,14 +50,46 @@ const LOGO_ERROR_COPY = {
 
 /** 分区定义（id 同时用于 tab 面板与脏计数；preview = 该页顶部带迷你预览）。 */
 const SECTIONS = [
-  { id: "color", navKey: "navColor", titleKey: "sectionColorTitle", descKey: "sectionColorDesc", preview: true, fields: ["palette", "accent", "accentCustom", "temp", "layered", "contrast"] },
-  { id: "type", navKey: "navType", titleKey: "sectionTypeTitle", descKey: "sectionTypeDesc", preview: true, fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "lineHeight", "density"] },
-  { id: "ui", navKey: "navInterface", titleKey: "sectionInterfaceTitle", descKey: "sectionInterfaceDesc", preview: true, fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"] },
-  { id: "data", navKey: "navData", titleKey: "sectionDataTitle", descKey: "sectionDataDesc", preview: true, fields: ["ts", "digest"] },
+  {
+    id: "color",
+    navKey: "navColor",
+    titleKey: "sectionColorTitle",
+    descKey: "sectionColorDesc",
+    preview: true,
+    fields: ["palette", "accent", "accentCustom", "temp", "layered", "contrast"],
+  },
+  {
+    id: "type",
+    navKey: "navType",
+    titleKey: "sectionTypeTitle",
+    descKey: "sectionTypeDesc",
+    preview: true,
+    fields: ["textFont", "codeFont", "textSize", "codeSize", "width", "lineHeight", "density"],
+  },
+  {
+    id: "ui",
+    navKey: "navInterface",
+    titleKey: "sectionInterfaceTitle",
+    descKey: "sectionInterfaceDesc",
+    preview: true,
+    fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"],
+  },
+  {
+    id: "data",
+    navKey: "navData",
+    titleKey: "sectionDataTitle",
+    descKey: "sectionDataDesc",
+    preview: true,
+    fields: ["ts", "digest"],
+  },
 ];
 
 /** 色温档 → 文案键（滑杆的 aria-valuetext 与档位名共用）。 */
-const TEMP_COPY_KEYS = { cool: "tempCoolLevel", neutral: "tempNeutralLevel", warm: "tempWarmLevel" };
+const TEMP_COPY_KEYS = {
+  cool: "tempCoolLevel",
+  neutral: "tempNeutralLevel",
+  warm: "tempWarmLevel",
+};
 
 /**
  * 色温档取文案键。
@@ -80,9 +108,7 @@ const NATIVE_SWATCH = {
 
 /** 分区标签图标（16px 线性图标，与宿主设置页同语言）。 */
 const NAV_ICONS = {
-  color: [
-    "M8 2.2c-2.6 3.2-4 5.2-4 7a4 4 0 0 0 8 0c0-1.8-1.4-3.8-4-7z",
-  ],
+  color: ["M8 2.2c-2.6 3.2-4 5.2-4 7a4 4 0 0 0 8 0c0-1.8-1.4-3.8-4-7z"],
   type: ["M3 4h10", "M8 4v9", "M6 13h4"],
   ui: ["M2.5 4.5h11v7h-11z", "M2.5 7.5h11", "M5.5 4.5v7"],
   data: ["M8 3v7", "M5 7.5L8 10.5l3-3", "M3 12.5h10"],
@@ -98,7 +124,8 @@ export function createAppearanceUi(React, options) {
   const { store, t, locale } = options;
   const h = React.createElement;
   /** useSyncExternalStore 可用性在装配期一次确定（同一组件内分支恒定）。 */
-  const useExternal = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore : null;
+  const useExternal =
+    typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore : null;
 
   /**
    * 订阅 store 快照。
@@ -130,11 +157,13 @@ export function createAppearanceUi(React, options) {
   /** 订阅 locale 版本，仅用于切换语言后重绘文案。 */
   function useLocaleRevision() {
     const subscribe = React.useCallback((listener) => {
-      if (locale === undefined || locale === null || typeof locale.subscribe !== "function") return () => {};
+      if (locale === undefined || locale === null || typeof locale.subscribe !== "function")
+        return () => {};
       return locale.subscribe(listener);
     }, []);
     const getRevision = React.useCallback(() => {
-      if (locale === undefined || locale === null || typeof locale.getSnapshot !== "function") return 0;
+      if (locale === undefined || locale === null || typeof locale.getSnapshot !== "function")
+        return 0;
       const snapshot = locale.getSnapshot();
       if (typeof snapshot?.revision === "number") return snapshot.revision;
       return typeof snapshot?.active === "string" ? snapshot.active : 0;
@@ -145,16 +174,18 @@ export function createAppearanceUi(React, options) {
 
   /** 滑杆图标（外观设置语义）。 */
   function SlidersIcon({ size = 16 }) {
-    return h("svg", {
-      viewBox: "0 0 16 16",
-      width: size,
-      height: size,
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth: 1.4,
-      strokeLinecap: "round",
-      "aria-hidden": true,
-    },
+    return h(
+      "svg",
+      {
+        viewBox: "0 0 16 16",
+        width: size,
+        height: size,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.4,
+        strokeLinecap: "round",
+        "aria-hidden": true,
+      },
       h("path", { d: "M2 4.5h7" }),
       h("path", { d: "M12.6 4.5H14" }),
       h("circle", { cx: 10.8, cy: 4.5, r: 1.6 }),
@@ -166,24 +197,40 @@ export function createAppearanceUi(React, options) {
 
   /** 分区标签图标。 */
   function NavIcon({ id, size = 16 }) {
-    return h("svg", {
-      viewBox: "0 0 16 16",
-      width: size,
-      height: size,
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth: 1.4,
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      "aria-hidden": true,
-    }, ...(NAV_ICONS[id] || []).map((d, index) => h("path", { key: index, d })));
+    return h(
+      "svg",
+      {
+        viewBox: "0 0 16 16",
+        width: size,
+        height: size,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.4,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": true,
+      },
+      ...(NAV_ICONS[id] || []).map((d, index) => h("path", { key: index, d }))
+    );
   }
 
   /** 预设 id → 文案键（标题 / 参数摘要 / 一句话说明分开，摘要写死档位便于比较）。 */
   const PRESET_COPY = {
-    standard: { label: "typePresetStandard", spec: "typePresetStandardSpec", sub: "typePresetStandardSub" },
-    comfort: { label: "typePresetComfort", spec: "typePresetComfortSpec", sub: "typePresetComfortSub" },
-    compact: { label: "typePresetCompact", spec: "typePresetCompactSpec", sub: "typePresetCompactSub" },
+    standard: {
+      label: "typePresetStandard",
+      spec: "typePresetStandardSpec",
+      sub: "typePresetStandardSub",
+    },
+    comfort: {
+      label: "typePresetComfort",
+      spec: "typePresetComfortSpec",
+      sub: "typePresetComfortSub",
+    },
+    compact: {
+      label: "typePresetCompact",
+      spec: "typePresetCompactSpec",
+      sub: "typePresetCompactSub",
+    },
     large: { label: "typePresetLarge", spec: "typePresetLargeSpec", sub: "typePresetLargeSub" },
   };
 
@@ -195,37 +242,53 @@ export function createAppearanceUi(React, options) {
     const custom = value !== "" && !known;
     const [draft, setDraft] = React.useState(null);
     const shown = draft === null ? (custom ? value : "") : draft;
-    return h("div", { className: "cx-settings-font" + (custom ? " is-custom" : "") },
-      h("select", {
-        className: "cx-settings-select",
-        value: custom ? "__custom" : "",
-        "aria-label": t(field === "textFont" ? "textFontLabel" : "codeFontLabel"),
-        onChange: (event) => {
-          const next = event.currentTarget.value;
-          if (next === "__custom") { setDraft(value); return; }
-          setDraft(null);
-          store.update({ [field]: next });
+    return h(
+      "div",
+      { className: "cx-settings-font" + (custom ? " is-custom" : "") },
+      h(
+        "select",
+        {
+          className: "cx-settings-select",
+          value: custom ? "__custom" : "",
+          "aria-label": t(field === "textFont" ? "textFontLabel" : "codeFontLabel"),
+          onChange: (event) => {
+            const next = event.currentTarget.value;
+            if (next === "__custom") {
+              setDraft(value);
+              return;
+            }
+            setDraft(null);
+            store.update({ [field]: next });
+          },
         },
-      },
         h("option", { value: "" }, t("fontFollow")),
-        ...presets.map((preset) => h("option", { key: preset.value, value: preset.value }, localeKey() === "en" ? preset.en : preset.label)),
+        ...presets.map((preset) =>
+          h(
+            "option",
+            { key: preset.value, value: preset.value },
+            localeKey() === "en" ? preset.en : preset.label
+          )
+        ),
         h("option", { value: "__custom" }, t("fontCustom"))
       ),
-      custom ? h("input", {
-        className: "cx-settings-input",
-        type: "text",
-        spellCheck: false,
-        autoComplete: "off",
-        placeholder: t("fontCustomPlaceholder"),
-        value: shown,
-        onChange: (event) => {
-          const raw = event.currentTarget.value;
-          setDraft(raw);
-          store.update({ [field]: raw });
-        },
-        onBlur: () => setDraft(null),
-        "aria-label": t(field === "textFont" ? "textFontLabel" : "codeFontLabel") + " " + t("fontCustom"),
-      }) : null
+      custom
+        ? h("input", {
+            className: "cx-settings-input",
+            type: "text",
+            spellCheck: false,
+            autoComplete: "off",
+            placeholder: t("fontCustomPlaceholder"),
+            value: shown,
+            onChange: (event) => {
+              const raw = event.currentTarget.value;
+              setDraft(raw);
+              store.update({ [field]: raw });
+            },
+            onBlur: () => setDraft(null),
+            "aria-label":
+              t(field === "textFont" ? "textFontLabel" : "codeFontLabel") + " " + t("fontCustom"),
+          })
+        : null
     );
   }
 
@@ -239,36 +302,55 @@ export function createAppearanceUi(React, options) {
     const set = (next) => store.update({ [field]: normalizeSize(next, role) });
     /* 跟随状态下点 ± 视为「从默认档开始微调」：直接落到默认值 ±1，而不是无反应。 */
     const step = (delta) => set(follow ? spec.fallback + delta : current + delta);
-    return h("div", { className: "cx-settings-stepper" + (follow ? " is-follow" : "") },
-      h("button", {
-        type: "button",
-        className: "cx-settings-stepper-btn",
-        "aria-label": t("sizeStepDown"),
-        disabled: current <= spec.min,
-        onClick: () => step(-1),
-      }, "\u2212"),
-      h("span", { className: "cx-settings-stepper-value", "aria-live": "polite" },
-        follow ? t("sizeDefault", { px: spec.fallback }) : t("sizeValue", { px: current })),
-      h("button", {
-        type: "button",
-        className: "cx-settings-stepper-btn",
-        "aria-label": t("sizeStepUp"),
-        disabled: current >= spec.max,
-        onClick: () => step(1),
-      }, "+")
+    return h(
+      "div",
+      { className: "cx-settings-stepper" + (follow ? " is-follow" : "") },
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cx-settings-stepper-btn",
+          "aria-label": t("sizeStepDown"),
+          disabled: current <= spec.min,
+          onClick: () => step(-1),
+        },
+        "\u2212"
+      ),
+      h(
+        "span",
+        { className: "cx-settings-stepper-value", "aria-live": "polite" },
+        follow ? t("sizeDefault", { px: spec.fallback }) : t("sizeValue", { px: current })
+      ),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cx-settings-stepper-btn",
+          "aria-label": t("sizeStepUp"),
+          disabled: current >= spec.max,
+          onClick: () => step(1),
+        },
+        "+"
+      )
     );
   }
 
   /** 行距档位 → 摘要文案。 */
   function lineHeightText(id) {
-    return id === "compact" ? t("lineHeightCompact")
-      : id === "relaxed" ? t("lineHeightRelaxed") : t("lineHeightStandard");
+    return id === "compact"
+      ? t("lineHeightCompact")
+      : id === "relaxed"
+        ? t("lineHeightRelaxed")
+        : t("lineHeightStandard");
   }
 
   /** 列宽档位 → 摘要文案。 */
   function widthText(id) {
-    return id === "narrow" ? t("widthSegNarrow")
-      : id === "wide" ? t("widthSegWide") : t("widthSegAuto");
+    return id === "narrow"
+      ? t("widthSegNarrow")
+      : id === "wide"
+        ? t("widthSegWide")
+        : t("widthSegAuto");
   }
 
   /**
@@ -285,21 +367,24 @@ export function createAppearanceUi(React, options) {
     const values = snapshot.values;
     const presetId = matchTypographyPreset(values);
     const [advOpen, setAdvOpen] = React.useState(false);
-    const openAdv = () => setAdvOpen(true);
 
     const presetTiles = TYPOGRAPHY_PRESETS.map((preset) => {
       const on = preset.id === presetId;
       const copy = PRESET_COPY[preset.id] ?? PRESET_COPY.standard;
-      return h("button", {
-        key: preset.id,
-        type: "button",
-        role: "radio",
-        "aria-checked": on ? "true" : "false",
-        "data-preset": preset.id,
-        className: "cx-settings-preset" + (on ? " is-on" : ""),
-        onClick: () => store.update(typographyPresetPatch(preset.id)),
-      },
-        h("span", { className: "cx-settings-preset-name" },
+      return h(
+        "button",
+        {
+          key: preset.id,
+          type: "button",
+          role: "radio",
+          "aria-checked": on ? "true" : "false",
+          "data-preset": preset.id,
+          className: "cx-settings-preset" + (on ? " is-on" : ""),
+          onClick: () => store.update(typographyPresetPatch(preset.id)),
+        },
+        h(
+          "span",
+          { className: "cx-settings-preset-name" },
           t(copy.label),
           preset.id === "standard"
             ? h("span", { className: "cx-settings-preset-tag" }, t("typePresetDefaultTag"))
@@ -310,45 +395,72 @@ export function createAppearanceUi(React, options) {
       );
     });
 
-    const sizeText = values.textSize === null
-      ? String(SIZE_SPECS.text.fallback) + "px"
-      : String(values.textSize) + "px";
+    const sizeText =
+      values.textSize === null
+        ? String(SIZE_SPECS.text.fallback) + "px"
+        : String(values.textSize) + "px";
     /* 摘要按原型顺序拼：字体 · 字号 · 列宽 · 行距（原型 id=typeAdvSub 的
        写法是 `${font} · ${px} · ${width} · ${lineHeight}`）。 */
     const fontPreset = FONT_PRESETS.text.find((preset) => preset.value === values.textFont);
     /* "" / null 都表示跟随宿主（下拉首项的空值），与字号的 overlay 语义一致。 */
-    const fontText = values.textFont === "" || values.textFont === null
-      ? t("sizeFollow")
-      : fontPreset
-        ? (localeKey() === "en" ? fontPreset.en : fontPreset.label)
-        : values.textFont;
-    const summary = presetId === null
-      ? t("typeCustomHint")
-      : [fontText, sizeText, widthText(values.width), lineHeightText(values.lineHeight)].join(" · ");
+    const fontText =
+      values.textFont === "" || values.textFont === null
+        ? t("sizeFollow")
+        : fontPreset
+          ? localeKey() === "en"
+            ? fontPreset.en
+            : fontPreset.label
+          : values.textFont;
+    const summary =
+      presetId === null
+        ? t("typeCustomHint")
+        : [fontText, sizeText, widthText(values.width), lineHeightText(values.lineHeight)].join(
+            " · "
+          );
 
     /* 「跟随宿主」复选框挂在字号步进右侧：原型里字号只有步进器，但插件这边
        需要一条回到「不覆盖」的路，否则一旦调过就回不去 null。 */
-    const followBox = (field, role) => h("label", { className: "cx-settings-follow" },
-      h("input", {
-        type: "checkbox",
-        checked: values[field] === null,
-        onChange: (event) => store.update({ [field]: event.currentTarget.checked ? null : SIZE_SPECS[role].fallback }),
-      }),
-      h("span", null, t("sizeFollow"))
-    );
+    const followBox = (field, role) =>
+      h(
+        "label",
+        { className: "cx-settings-follow" },
+        h("input", {
+          type: "checkbox",
+          checked: values[field] === null,
+          onChange: (event) =>
+            store.update({
+              [field]: event.currentTarget.checked ? null : SIZE_SPECS[role].fallback,
+            }),
+        }),
+        h("span", null, t("sizeFollow"))
+      );
 
     const advBody = advOpen
-      ? h("div", { className: "cx-settings-adv-body", id: "cx-settings-type-advanced" },
-          h(SettingsRow, { label: t("textFontLabel"), hint: t("textFontHint") },
-            h(FontSelect, { field: "textFont", presets: FONT_PRESETS.text })),
-          h(SettingsRow, { label: t("codeFontLabel"), hint: t("codeFontHint") },
-            h(FontSelect, { field: "codeFont", presets: FONT_PRESETS.code })),
-          h(SettingsRow, { label: t("sizeTextLabel"), hint: t("sizeTextHint") },
+      ? h(
+          "div",
+          { className: "cx-settings-adv-body", id: "cx-settings-type-advanced" },
+          h(
+            SettingsRow,
+            { label: t("textFontLabel"), hint: t("textFontHint") },
+            h(FontSelect, { field: "textFont", presets: FONT_PRESETS.text })
+          ),
+          h(
+            SettingsRow,
+            { label: t("codeFontLabel"), hint: t("codeFontHint") },
+            h(FontSelect, { field: "codeFont", presets: FONT_PRESETS.code })
+          ),
+          h(
+            SettingsRow,
+            { label: t("sizeTextLabel"), hint: t("sizeTextHint") },
             h(SizeControl, { role: "text", field: "textSize" }),
-            followBox("textSize", "text")),
-          h(SettingsRow, { label: t("sizeCodeLabel"), hint: t("sizeCodeHint") },
+            followBox("textSize", "text")
+          ),
+          h(
+            SettingsRow,
+            { label: t("sizeCodeLabel"), hint: t("sizeCodeHint") },
             h(SizeControl, { role: "code", field: "codeSize" }),
-            followBox("codeSize", "code")),
+            followBox("codeSize", "code")
+          ),
           h(Segmented, {
             label: t("widthLabel"),
             hint: t("widthHint"),
@@ -387,27 +499,44 @@ export function createAppearanceUi(React, options) {
         )
       : null;
 
-    return h(React.Fragment, null,
-      h("div", { className: "cx-settings-presets", role: "radiogroup", "aria-label": t("typePresetTitle") },
-        ...presetTiles),
-      h("div", { className: "cx-settings-adv" },
-        h("button", {
-          type: "button",
-          className: "cx-settings-adv-head" + (advOpen ? " is-open" : ""),
-          "aria-expanded": advOpen ? "true" : "false",
-          "aria-controls": "cx-settings-type-advanced",
-          onClick: () => setAdvOpen((open) => !open),
+    return h(
+      React.Fragment,
+      null,
+      h(
+        "div",
+        {
+          className: "cx-settings-presets",
+          role: "radiogroup",
+          "aria-label": t("typePresetTitle"),
         },
-          h("svg", {
-            className: "cx-settings-adv-caret",
-            viewBox: "0 0 12 12",
-            width: 12,
-            height: 12,
-            fill: "none",
-            stroke: "currentColor",
-            strokeWidth: 1.6,
-            "aria-hidden": true,
-          }, h("path", { d: "M4 2.5 8 6l-4 3.5", strokeLinecap: "round", strokeLinejoin: "round" })),
+        ...presetTiles
+      ),
+      h(
+        "div",
+        { className: "cx-settings-adv" },
+        h(
+          "button",
+          {
+            type: "button",
+            className: "cx-settings-adv-head" + (advOpen ? " is-open" : ""),
+            "aria-expanded": advOpen ? "true" : "false",
+            "aria-controls": "cx-settings-type-advanced",
+            onClick: () => setAdvOpen((open) => !open),
+          },
+          h(
+            "svg",
+            {
+              className: "cx-settings-adv-caret",
+              viewBox: "0 0 12 12",
+              width: 12,
+              height: 12,
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: 1.6,
+              "aria-hidden": true,
+            },
+            h("path", { d: "M4 2.5 8 6l-4 3.5", strokeLinecap: "round", strokeLinejoin: "round" })
+          ),
           h("span", { className: "cx-settings-adv-title" }, t("typeAdvanced")),
           h("span", { className: "cx-settings-adv-sub" }, summary)
         ),
@@ -423,12 +552,15 @@ export function createAppearanceUi(React, options) {
    * @returns {any} 行节点。
    */
   function SettingsRow({ label, hint, block, disabled, children }) {
-    return h("div", {
-      className: "cx-settings-field"
-        + (block ? " is-block" : "")
-        + (disabled ? " is-disabled" : ""),
-    },
-      h("div", { className: "cx-settings-field-copy" },
+    return h(
+      "div",
+      {
+        className:
+          "cx-settings-field" + (block ? " is-block" : "") + (disabled ? " is-disabled" : ""),
+      },
+      h(
+        "div",
+        { className: "cx-settings-field-copy" },
         h("span", { className: "cx-settings-label" }, label),
         hint ? h("span", { className: "cx-settings-hint" }, hint) : null
       ),
@@ -442,18 +574,32 @@ export function createAppearanceUi(React, options) {
    * @returns {any} 控件节点。
    */
   function Segmented({ label, hint, value, options, onChange, wide, disabled }) {
-    return h(SettingsRow, { label, hint, disabled },
-      h("div", { className: "cx-settings-seg" + (wide ? " is-wide" : ""), role: "radiogroup", "aria-label": label },
-        options.map((option) => h("button", {
-          key: option.value,
-          type: "button",
-          role: "radio",
-          "aria-checked": value === option.value ? "true" : "false",
-          "aria-disabled": disabled ? "true" : undefined,
-          disabled: disabled === true,
-          className: "cx-settings-seg-item" + (value === option.value ? " is-on" : ""),
-          onClick: () => onChange(option.value),
-        }, option.label))
+    return h(
+      SettingsRow,
+      { label, hint, disabled },
+      h(
+        "div",
+        {
+          className: "cx-settings-seg" + (wide ? " is-wide" : ""),
+          role: "radiogroup",
+          "aria-label": label,
+        },
+        options.map((option) =>
+          h(
+            "button",
+            {
+              key: option.value,
+              type: "button",
+              role: "radio",
+              "aria-checked": value === option.value ? "true" : "false",
+              "aria-disabled": disabled ? "true" : undefined,
+              disabled: disabled === true,
+              className: "cx-settings-seg-item" + (value === option.value ? " is-on" : ""),
+              onClick: () => onChange(option.value),
+            },
+            option.label
+          )
+        )
       )
     );
   }
@@ -464,15 +610,21 @@ export function createAppearanceUi(React, options) {
    * @returns {any} 控件节点。
    */
   function Switch({ label, hint, checked, onChange }) {
-    return h(SettingsRow, { label, hint },
-      h("button", {
-        type: "button",
-        role: "switch",
-        "aria-checked": checked ? "true" : "false",
-        "aria-label": label,
-        className: "cx-settings-switch" + (checked ? " is-on" : ""),
-        onClick: () => onChange(!checked),
-      }, h("span", { className: "cx-settings-switch-knob", "aria-hidden": true }))
+    return h(
+      SettingsRow,
+      { label, hint },
+      h(
+        "button",
+        {
+          type: "button",
+          role: "switch",
+          "aria-checked": checked ? "true" : "false",
+          "aria-label": label,
+          className: "cx-settings-switch" + (checked ? " is-on" : ""),
+          onClick: () => onChange(!checked),
+        },
+        h("span", { className: "cx-settings-switch-knob", "aria-hidden": true })
+      )
     );
   }
 
@@ -505,14 +657,17 @@ export function createAppearanceUi(React, options) {
   function PalettePicker() {
     const snapshot = useAppearanceSnapshot();
     const values = snapshot.values;
-    const accent = ACCENTS[values.accent] || ACCENTS.coral;
     const cards = PALETTE_IDS.map((id) => {
       const palette = PALETTES[id];
       let swatch;
       if (id === "native") {
         swatch = NATIVE_SWATCH;
       } else {
-        const layer = buildTokenLayer({ palette: id, accent: values.accent, contrast: values.contrast });
+        const layer = buildTokenLayer({
+          palette: id,
+          accent: values.accent,
+          contrast: values.contrast,
+        });
         const pick = (name, mode) => {
           const pair = layer[name];
           return pair ? pair[mode] : "transparent";
@@ -534,41 +689,78 @@ export function createAppearanceUi(React, options) {
           },
         };
       }
-      return h("button", {
-        key: id,
-        type: "button",
-        role: "radio",
-        "aria-checked": values.palette === id ? "true" : "false",
-        "aria-label": palette.label[localeKey()] || palette.label.zh,
-        className: "cx-settings-palette" + (values.palette === id ? " is-on" : ""),
-        onClick: () => store.update({ palette: id }),
-      },
+      return h(
+        "button",
+        {
+          key: id,
+          type: "button",
+          role: "radio",
+          "aria-checked": values.palette === id ? "true" : "false",
+          "aria-label": palette.label[localeKey()] || palette.label.zh,
+          className: "cx-settings-palette" + (values.palette === id ? " is-on" : ""),
+          onClick: () => store.update({ palette: id }),
+        },
         /* 浅/深双色块并排（原型 .pvw）：深色半幅里那枚小胶囊代表「一行正文」，
            颜色直接取该档深色下的正文墨色，比画线更接近真机观感。 */
-        h("span", { className: "cx-settings-palette-face" },
-          ["light", "dark"].map((mode) => h("span", {
-            key: mode,
-            className: "cx-settings-palette-half is-" + mode,
-            style: {
-              background: swatch[mode].bg,
-              ...(mode === "dark" ? { "--cx-pal-pill": swatch[mode].ink } : null),
+        h(
+          "span",
+          { className: "cx-settings-palette-face" },
+          ["light", "dark"].map((mode) =>
+            h("span", {
+              key: mode,
+              className: "cx-settings-palette-half is-" + mode,
+              style: {
+                background: swatch[mode].bg,
+                ...(mode === "dark" ? { "--cx-pal-pill": swatch[mode].ink } : null),
+              },
+            })
+          )
+        ),
+        h(
+          "span",
+          { className: "cx-settings-palette-meta" },
+          h(
+            "span",
+            { className: "cx-settings-palette-label" },
+            palette.label[localeKey()] || palette.label.zh
+          ),
+          h(
+            "span",
+            { className: "cx-settings-palette-hint" },
+            palette.hint[localeKey()] || palette.hint.zh
+          )
+        ),
+        h(
+          "span",
+          { className: "cx-settings-palette-check", "aria-hidden": true },
+          h(
+            "svg",
+            {
+              viewBox: "0 0 12 12",
+              width: 10,
+              height: 10,
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: 1.8,
             },
-          }))
-        ),
-        h("span", { className: "cx-settings-palette-meta" },
-          h("span", { className: "cx-settings-palette-label" }, palette.label[localeKey()] || palette.label.zh),
-          h("span", { className: "cx-settings-palette-hint" }, palette.hint[localeKey()] || palette.hint.zh)
-        ),
-        h("span", { className: "cx-settings-palette-check", "aria-hidden": true },
-          h("svg", { viewBox: "0 0 12 12", width: 10, height: 10, fill: "none", stroke: "currentColor", strokeWidth: 1.8 },
-            h("path", { d: "M2.5 6.2 4.8 8.5 9.5 3.6", strokeLinecap: "round", strokeLinejoin: "round" })
+            h("path", {
+              d: "M2.5 6.2 4.8 8.5 9.5 3.6",
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+            })
           )
         )
       );
     });
     /* 色板是「整行自成一块」的行：copy 在上、8 张卡在下（原型 data-kind=palette）。 */
-    return h(SettingsRow, { label: t("paletteLabel"), hint: t("paletteDesc"), block: true },
-      h("div", { className: "cx-settings-palettes", role: "radiogroup", "aria-label": t("paletteLabel") }, ...cards)
+    return h(
+      SettingsRow,
+      { label: t("paletteLabel"), hint: t("paletteDesc"), block: true },
+      h(
+        "div",
+        { className: "cx-settings-palettes", role: "radiogroup", "aria-label": t("paletteLabel") },
+        ...cards
+      )
     );
   }
 
@@ -600,7 +792,10 @@ export function createAppearanceUi(React, options) {
     /* 空值语义统一为 ""：空串 = 未启用自定义，十六进制框显示「自动」。 */
     const [draft, setDraft] = React.useState(values.accentCustom || "");
     const [bad, setBad] = React.useState(false);
-    React.useEffect(() => { setDraft(values.accentCustom || ""); setBad(false); }, [values.accentCustom]);
+    React.useEffect(() => {
+      setDraft(values.accentCustom || "");
+      setBad(false);
+    }, [values.accentCustom]);
 
     const commitHex = (raw) => {
       const text = typeof raw === "string" ? raw.trim() : "";
@@ -612,10 +807,14 @@ export function createAppearanceUi(React, options) {
       /* normalizeHexColor 对非法值与空串都返回 ""，空串已在上面的分支处理完，
          走到这里仍是 "" 就只可能是非法格式：给错误提示并拦住不写库。 */
       const normalized = normalizeHexColor(text);
-      if (normalized === "") { setBad(true); return; }
+      if (normalized === "") {
+        setBad(true);
+        return;
+      }
       setBad(false);
       setDraft(normalized);
-      if (normalized !== values.accentCustom) store.update({ accentCustom: normalized, accent: "custom" });
+      if (normalized !== values.accentCustom)
+        store.update({ accentCustom: normalized, accent: "custom" });
     };
 
     const chips = ACCENT_IDS.map((id) => {
@@ -637,9 +836,10 @@ export function createAppearanceUi(React, options) {
         role: "radio",
         "aria-checked": values.accent === id ? "true" : "false",
         disabled,
-        className: "cx-settings-accent"
-          + (id === "custom" ? " is-custom" : "")
-          + (values.accent === id && !disabled ? " is-on" : ""),
+        className:
+          "cx-settings-accent" +
+          (id === "custom" ? " is-custom" : "") +
+          (values.accent === id && !disabled ? " is-on" : ""),
         /* 圆形色点不写字（原型 .swatch）：名字进 title/aria-label，选中态靠外环表达。 */
         style: id === "custom" ? undefined : { "--cx-accent-dot": dot },
         title: accent.label[localeKey()] || accent.label.zh,
@@ -647,11 +847,17 @@ export function createAppearanceUi(React, options) {
         onClick: () => store.update({ accent: id }),
       });
     });
-    return h(SettingsRow, { label: t("accentLabel"), hint: t("accentDesc"), disabled },
-      h("div", { className: "cx-settings-accents", role: "radiogroup", "aria-label": t("accentLabel") },
+    return h(
+      SettingsRow,
+      { label: t("accentLabel"), hint: t("accentDesc"), disabled },
+      h(
+        "div",
+        { className: "cx-settings-accents", role: "radiogroup", "aria-label": t("accentLabel") },
         ...chips,
         /* 取色块在前、hex 框在后（原型 nativeColor + hexin 的顺序）。 */
-        h("div", { className: "cx-settings-hexwrap" },
+        h(
+          "div",
+          { className: "cx-settings-hexwrap" },
           h("input", {
             type: "color",
             className: "cx-settings-hex-pick" + (values.accentCustom === "" ? " is-empty" : ""),
@@ -669,15 +875,18 @@ export function createAppearanceUi(React, options) {
             placeholder: t("accentCustomPlaceholder"),
             "aria-label": t("accentCustomLabel"),
             "aria-invalid": bad ? "true" : undefined,
-            onChange: (event) => { setDraft(event.target.value); if (bad) setBad(false); },
+            onChange: (event) => {
+              setDraft(event.target.value);
+              if (bad) setBad(false);
+            },
             onBlur: (event) => commitHex(event.target.value),
-            onKeyDown: (event) => { if (event.key === "Enter") commitHex(event.currentTarget.value); },
+            onKeyDown: (event) => {
+              if (event.key === "Enter") commitHex(event.currentTarget.value);
+            },
           })
         )
       ),
-      bad
-        ? h("p", { className: "cx-settings-error" }, t("accentCustomInvalid"))
-        : null
+      bad ? h("p", { className: "cx-settings-error" }, t("accentCustomInvalid")) : null
     );
   }
 
@@ -697,56 +906,75 @@ export function createAppearanceUi(React, options) {
     const logo = values.logo;
     const open = given.open !== false;
     const toggle = typeof given.onToggle === "function" ? given.onToggle : null;
-    return h("section", {
-      className: "cx-settings-card cx-settings-preview-card"
-        + (open ? "" : " is-collapsed"),
-      "data-preview": open ? "open" : "closed",
-    },
-      h("div", { className: "cx-settings-card-head" },
+    return h(
+      "section",
+      {
+        className: "cx-settings-card cx-settings-preview-card" + (open ? "" : " is-collapsed"),
+        "data-preview": open ? "open" : "closed",
+      },
+      h(
+        "div",
+        { className: "cx-settings-card-head" },
         h("h3", { className: "cx-settings-card-title" }, t("previewTitleLive")),
         /* 页头右侧那行小字就是折叠开关：原型此处只有一个 span，做成按钮会多出
            24px 高、把页头撑到 47px，右栏高度就再也对不上原型的 41px。保持
            文本外观，仅补上按钮语义与 hover/focus 反馈。 */
         toggle === null
           ? h("span", { className: "cx-settings-card-desc" }, t("previewSubtitle"))
-          : h("button", {
-            type: "button",
-            className: "cx-settings-card-desc cx-settings-preview-toggle",
-            "aria-expanded": open ? "true" : "false",
-            "aria-label": t(open ? "previewCollapse" : "previewExpand"),
-            title: t(open ? "previewCollapse" : "previewExpand"),
-            onClick: toggle,
-          }, t("previewSubtitle"))
+          : h(
+              "button",
+              {
+                type: "button",
+                className: "cx-settings-card-desc cx-settings-preview-toggle",
+                "aria-expanded": open ? "true" : "false",
+                "aria-label": t(open ? "previewCollapse" : "previewExpand"),
+                title: t(open ? "previewCollapse" : "previewExpand"),
+                onClick: toggle,
+              },
+              t("previewSubtitle")
+            )
       ),
       open
-        ? h("div", {
-          className: "cx-settings-preview-window",
-          style: previewStyle(values),
-          "aria-hidden": true,
-        },
-          h("div", { className: "cx-settings-preview-rail" },
-            logo === null
-              ? h("span", { className: "cx-settings-preview-logo" })
-              : h("img", { className: "cx-settings-preview-logo", src: logo.dataUrl, alt: "" }),
-            h("span", { className: "cx-settings-preview-chip is-accent" }),
-            h("span", { className: "cx-settings-preview-chip" }),
-            h("span", { className: "cx-settings-preview-chip" })
-          ),
-          h("div", { className: "cx-settings-preview-main" },
-            h("div", { className: "cx-settings-preview-title" }, t("previewSidebar")),
-            h("div", { className: "cx-settings-preview-msg is-user" }, t("previewUser")),
-            h("div", { className: "cx-settings-preview-msg is-assistant" }, t("previewAssistant")),
-            h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
-            values.digest
-              ? h("div", { className: "cx-settings-preview-digest" }, t("previewDigest"))
-              : null,
-            h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
-            h("div", { className: "cx-settings-preview-composer" },
-              h("span", { className: "cx-settings-preview-placeholder" }, t("fontPlaceholder")),
-              h("span", { className: "cx-settings-preview-send" })
+        ? h(
+            "div",
+            {
+              className: "cx-settings-preview-window",
+              style: previewStyle(values),
+              "aria-hidden": true,
+            },
+            h(
+              "div",
+              { className: "cx-settings-preview-rail" },
+              logo === null
+                ? h("span", { className: "cx-settings-preview-logo" })
+                : h("img", { className: "cx-settings-preview-logo", src: logo.dataUrl, alt: "" }),
+              h("span", { className: "cx-settings-preview-chip is-accent" }),
+              h("span", { className: "cx-settings-preview-chip" }),
+              h("span", { className: "cx-settings-preview-chip" })
+            ),
+            h(
+              "div",
+              { className: "cx-settings-preview-main" },
+              h("div", { className: "cx-settings-preview-title" }, t("previewSidebar")),
+              h("div", { className: "cx-settings-preview-msg is-user" }, t("previewUser")),
+              h(
+                "div",
+                { className: "cx-settings-preview-msg is-assistant" },
+                t("previewAssistant")
+              ),
+              h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
+              values.digest
+                ? h("div", { className: "cx-settings-preview-digest" }, t("previewDigest"))
+                : null,
+              h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
+              h(
+                "div",
+                { className: "cx-settings-preview-composer" },
+                h("span", { className: "cx-settings-preview-placeholder" }, t("fontPlaceholder")),
+                h("span", { className: "cx-settings-preview-send" })
+              )
             )
           )
-        )
         : null
     );
   }
@@ -782,53 +1010,68 @@ export function createAppearanceUi(React, options) {
       inputRef.current?.click();
     };
 
-    return h(React.Fragment, null,
-      h(SettingsRow, { label: t("logoTitle"), hint: t("logoDesc") },
-        h("div", { className: "cx-settings-logo-row" },
-          h("button", {
-            type: "button",
-            className: "cx-settings-logo-thumb",
-            "data-dragging": dragging ? "true" : "false",
-            "data-busy": busy ? "true" : "false",
-            "aria-label": t("logoAria"),
-            title: logo === null ? t("logoDefault") : t("logoCurrent", { name: logo.name || "image" }),
-            onClick: openPicker,
-            onDragOver: (event) => {
-              event.preventDefault();
-              if (!dragging) setDragging(true);
+    return h(
+      React.Fragment,
+      null,
+      h(
+        SettingsRow,
+        { label: t("logoTitle"), hint: t("logoDesc") },
+        h(
+          "div",
+          { className: "cx-settings-logo-row" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cx-settings-logo-thumb",
+              "data-dragging": dragging ? "true" : "false",
+              "data-busy": busy ? "true" : "false",
+              "aria-label": t("logoAria"),
+              title:
+                logo === null ? t("logoDefault") : t("logoCurrent", { name: logo.name || "image" }),
+              onClick: openPicker,
+              onDragOver: (event) => {
+                event.preventDefault();
+                if (!dragging) setDragging(true);
+              },
+              onDragLeave: () => setDragging(false),
+              onDrop: (event) => {
+                event.preventDefault();
+                setDragging(false);
+                const file = event.dataTransfer?.files?.[0];
+                void handleFile(file);
+              },
             },
-            onDragLeave: () => setDragging(false),
-            onDrop: (event) => {
-              event.preventDefault();
-              setDragging(false);
-              const file = event.dataTransfer?.files?.[0];
-              void handleFile(file);
-            },
-          },
             logo === null
               ? h("span", { className: "cx-settings-logo-empty", "aria-hidden": true }, "\u25CE")
               : h("img", { src: logo.dataUrl, alt: "", decoding: "async" })
           ),
-          h("button", {
-            type: "button",
-            className: "cx-settings-btn",
-            disabled: busy,
-            onClick: openPicker,
-          }, busy ? t("logoUploading") : t("logoChoose")),
-          h("button", {
-            type: "button",
-            className: "cx-settings-btn cx-settings-btn-ghost",
-            disabled: logo === null || busy,
-            onClick: () => {
-              setErrorKey("");
-              store.clearLogo();
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cx-settings-btn",
+              disabled: busy,
+              onClick: openPicker,
             },
-          }, t("logoReset"))
+            busy ? t("logoUploading") : t("logoChoose")
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "cx-settings-btn cx-settings-btn-ghost",
+              disabled: logo === null || busy,
+              onClick: () => {
+                setErrorKey("");
+                store.clearLogo();
+              },
+            },
+            t("logoReset")
+          )
         )
       ),
-      errorKey
-        ? h("p", { className: "cx-settings-note", role: "alert" }, t(errorKey))
-        : null,
+      errorKey ? h("p", { className: "cx-settings-note", role: "alert" }, t(errorKey)) : null,
       h("input", {
         ref: inputRef,
         type: "file",
@@ -897,22 +1140,49 @@ export function createAppearanceUi(React, options) {
       }
     };
 
-    return h(React.Fragment, null,
-      h("div", { className: "cx-settings-block-head" },
+    return h(
+      React.Fragment,
+      null,
+      h(
+        "div",
+        { className: "cx-settings-block-head" },
         h("h4", { className: "cx-settings-block-title" }, t("dataBlockTitle")),
         h("p", { className: "cx-settings-block-desc" }, t("dataImportHint"))
       ),
-      h("div", { className: "cx-settings-actions" },
-        h("button", { type: "button", className: "cx-settings-btn", onClick: download }, t("dataExport")),
-        h("button", { type: "button", className: "cx-settings-btn", onClick: () => inputRef.current?.click() }, t("dataImport"))
+      h(
+        "div",
+        { className: "cx-settings-actions" },
+        h(
+          "button",
+          { type: "button", className: "cx-settings-btn", onClick: download },
+          t("dataExport")
+        ),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "cx-settings-btn",
+            onClick: () => inputRef.current?.click(),
+          },
+          t("dataImport")
+        )
       ),
       status
-        ? h("p", { className: "cx-settings-status" + (statusKind === "error" ? " is-error" : ""), role: "status" }, status)
+        ? h(
+            "p",
+            {
+              className: "cx-settings-status" + (statusKind === "error" ? " is-error" : ""),
+              role: "status",
+            },
+            status
+          )
         : null,
       /* 行组单独占一段 card-body：原型里这几个行属于「数据」卡片内的第二个 card-body，
          与外层 flush 的 SectionCard body 嵌套，才能拿到 2px 4px 6px 的行内缩。 */
       /* 消息区常显开关（宿主无对应渲染逻辑，纯 CSS 覆写，见 styles/message-extras.js） */
-      h("div", { className: "cx-settings-card-body" },
+      h(
+        "div",
+        { className: "cx-settings-card-body" },
         h(Switch, {
           label: t("tsLabel"),
           hint: t("tsHint"),
@@ -953,28 +1223,47 @@ export function createAppearanceUi(React, options) {
     /* React 的 props.children：0 个 = undefined，1 个 = 元素本身，多个 = 数组。
      * 统一成数组再展开（否则单子元素时展开会抛 not iterable）。 */
     const body = children === undefined ? [] : Array.isArray(children) ? children : [children];
-    return h("section", { className: "cx-settings-card", id: "cx-settings-" + section.id, "data-section": section.id },
-      h("div", { className: "cx-settings-card-head" },
-        h("div", { className: "cx-settings-card-main" },
+    return h(
+      "section",
+      {
+        className: "cx-settings-card",
+        id: "cx-settings-" + section.id,
+        "data-section": section.id,
+      },
+      h(
+        "div",
+        { className: "cx-settings-card-head" },
+        h(
+          "div",
+          { className: "cx-settings-card-main" },
           h("h3", { className: "cx-settings-card-title" }, title),
           h("p", { className: "cx-settings-card-desc" }, t(section.descKey))
         ),
-        h("div", { className: "cx-settings-card-tools" },
-          h("span", { className: "cx-settings-badge" + (dirty > 0 ? "" : " is-idle") },
-            dirty > 0 ? t("modifiedCount", { count: dirty }) : t("unchanged")),
+        h(
+          "div",
+          { className: "cx-settings-card-tools" },
+          h(
+            "span",
+            { className: "cx-settings-badge" + (dirty > 0 ? "" : " is-idle") },
+            dirty > 0 ? t("modifiedCount", { count: dirty }) : t("unchanged")
+          ),
           /* 原型 settings-v4 的「本区恢复默认」常显、无改动时置灰：按钮位置固定，
              不会因为改动数变化而让卡片标题行左右跳动。 */
           reset
-            ? h("button", {
-              type: "button",
-              className: "cx-settings-btn cx-settings-btn-ghost",
-              disabled: dirty === 0,
-              onClick: () => {
-                const patch = {};
-                for (const field of section.fields) patch[field] = APPEARANCE_DEFAULTS[field];
-                store.update(patch);
-              },
-            }, t("sectionReset"))
+            ? h(
+                "button",
+                {
+                  type: "button",
+                  className: "cx-settings-btn cx-settings-btn-ghost",
+                  disabled: dirty === 0,
+                  onClick: () => {
+                    const patch = {};
+                    for (const field of section.fields) patch[field] = APPEARANCE_DEFAULTS[field];
+                    store.update(patch);
+                  },
+                },
+                t("sectionReset")
+              )
             : null
         )
       ),
@@ -1006,7 +1295,8 @@ export function createAppearanceUi(React, options) {
         return;
       }
       const panel = panelRef.current;
-      if (panel && typeof panel.scrollIntoView === "function") panel.scrollIntoView({ block: "start" });
+      if (panel && typeof panel.scrollIntoView === "function")
+        panel.scrollIntoView({ block: "start" });
     }, [active]);
 
     /** 标签 / 面板的 DOM id（ARIA tabs 双向往来）。 */
@@ -1038,14 +1328,19 @@ export function createAppearanceUi(React, options) {
      * @param {any} section 分区。
      * @returns {number} 改动项数。
      */
-    const dirtyOf = (section) => section.fields.reduce((count, field) => {
-      const current = values[field];
-      const base = APPEARANCE_DEFAULTS[field];
-      if (Array.isArray(current) || Array.isArray(base) || (current && typeof current === "object")) {
-        return count + (JSON.stringify(current) === JSON.stringify(base) ? 0 : 1);
-      }
-      return count + (current === base ? 0 : 1);
-    }, 0);
+    const dirtyOf = (section) =>
+      section.fields.reduce((count, field) => {
+        const current = values[field];
+        const base = APPEARANCE_DEFAULTS[field];
+        if (
+          Array.isArray(current) ||
+          Array.isArray(base) ||
+          (current && typeof current === "object")
+        ) {
+          return count + (JSON.stringify(current) === JSON.stringify(base) ? 0 : 1);
+        }
+        return count + (current === base ? 0 : 1);
+      }, 0);
 
     const dirtyTotal = SECTIONS.reduce((count, section) => count + dirtyOf(section), 0);
 
@@ -1055,9 +1350,12 @@ export function createAppearanceUi(React, options) {
        二次点击确认：3 秒内不点第二下即复位。 */
     const [resetArmed, setResetArmed] = React.useState(false);
     const resetTimer = React.useRef(null);
-    React.useEffect(() => () => {
-      if (resetTimer.current !== null) clearTimeout(resetTimer.current);
-    }, []);
+    React.useEffect(
+      () => () => {
+        if (resetTimer.current !== null) clearTimeout(resetTimer.current);
+      },
+      []
+    );
     const armResetAll = () => {
       if (resetTimer.current !== null) clearTimeout(resetTimer.current);
       if (resetArmed) {
@@ -1068,17 +1366,25 @@ export function createAppearanceUi(React, options) {
       setResetArmed(true);
       resetTimer.current = setTimeout(() => setResetArmed(false), 3000);
     };
-    const dataFoot = h("div", { className: "cx-settings-card-foot" },
+    const dataFoot = h(
+      "div",
+      { className: "cx-settings-card-foot" },
       h("p", { className: "cx-settings-card-foot-note" }, t("dataFootNote")),
-      h("button", {
-        type: "button",
-        className: "cx-settings-btn cx-settings-btn-danger" + (resetArmed ? " is-armed" : ""),
-        disabled: dirtyTotal === 0,
-        onClick: armResetAll,
-      }, resetArmed ? t("resetAllConfirm") : t("footerReset"))
+      h(
+        "button",
+        {
+          type: "button",
+          className: "cx-settings-btn cx-settings-btn-danger" + (resetArmed ? " is-armed" : ""),
+          disabled: dirtyTotal === 0,
+          onClick: armResetAll,
+        },
+        resetArmed ? t("resetAllConfirm") : t("footerReset")
+      )
     );
 
-    const colorSection = h(SectionCard, { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]) },
+    const colorSection = h(
+      SectionCard,
+      { key: "color", section: SECTIONS[0], dirty: dirtyOf(SECTIONS[0]) },
       h(PalettePicker),
       nativeMode ? h("p", { className: "cx-settings-note" }, t("nativeLimitedHint")) : null,
       h(AccentPicker),
@@ -1096,36 +1402,54 @@ export function createAppearanceUi(React, options) {
         disabled: nativeMode,
         value: values.contrast,
         onChange: (next) => store.update({ contrast: next }),
-        options: CONTRAST_IDS.map((id) => ({ value: id, label: t(id === "standard" ? "contrastStandard" : "contrastEnhanced") })),
+        options: CONTRAST_IDS.map((id) => ({
+          value: id,
+          label: t(id === "standard" ? "contrastStandard" : "contrastEnhanced"),
+        })),
       })
     );
 
-    const typeSection = h(SectionCard, { key: "type", section: SECTIONS[1], dirty: dirtyOf(SECTIONS[1]), flush: true },
+    const typeSection = h(
+      SectionCard,
+      { key: "type", section: SECTIONS[1], dirty: dirtyOf(SECTIONS[1]), flush: true },
       h(TypographyPanel)
     );
 
-    const uiSection = h(SectionCard, { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]) },
+    const uiSection = h(
+      SectionCard,
+      { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]) },
       h(LogoCard),
       h(Segmented, {
         label: t("railLabel"),
         hint: t("railHint"),
         value: values.rail,
         onChange: (next) => store.update({ rail: next }),
-        options: RAIL_IDS.map((id) => ({ value: id, label: t(id === "compact" ? "railCompact" : id === "wide" ? "railWide" : "railStandard") })),
+        options: RAIL_IDS.map((id) => ({
+          value: id,
+          label: t(id === "compact" ? "railCompact" : id === "wide" ? "railWide" : "railStandard"),
+        })),
       }),
       h(Segmented, {
         label: t("radiusLabel"),
         hint: t("radiusHint"),
         value: values.radius,
         onChange: (next) => store.update({ radius: next }),
-        options: RADIUS_IDS.map((id) => ({ value: id, label: t(id === "standard" ? "radiusStandard" : id === "sharp" ? "radiusSharp" : "radiusSoft") })),
+        options: RADIUS_IDS.map((id) => ({
+          value: id,
+          label: t(
+            id === "standard" ? "radiusStandard" : id === "sharp" ? "radiusSharp" : "radiusSoft"
+          ),
+        })),
       }),
       h(Segmented, {
         label: t("motionLabel"),
         hint: t("motionHint"),
         value: values.motion,
         onChange: (next) => store.update({ motion: next }),
-        options: MOTION_IDS.map((id) => ({ value: id, label: t(id === "full" ? "motionFull" : "motionReduced") })),
+        options: MOTION_IDS.map((id) => ({
+          value: id,
+          label: t(id === "full" ? "motionFull" : "motionReduced"),
+        })),
       }),
       h(Switch, {
         label: t("flyoutDotsLabel"),
@@ -1141,14 +1465,18 @@ export function createAppearanceUi(React, options) {
       })
     );
 
-    const dataSection = h(SectionCard, {
-      key: "data",
-      section: SECTIONS[3],
-      dirty: dirtyOf(SECTIONS[3]),
-      foot: dataFoot,
-      reset: false,
-      flush: true,
-    }, h(DataTools));
+    const dataSection = h(
+      SectionCard,
+      {
+        key: "data",
+        section: SECTIONS[3],
+        dirty: dirtyOf(SECTIONS[3]),
+        foot: dataFoot,
+        reset: false,
+        flush: true,
+      },
+      h(DataTools)
+    );
 
     const panels = { color: colorSection, type: typeSection, ui: uiSection, data: dataSection };
     const current = SECTIONS.find((section) => section.id === active) ?? SECTIONS[0];
@@ -1160,78 +1488,121 @@ export function createAppearanceUi(React, options) {
        column flex 的 flex item，`margin:0 auto` 让它放弃拉伸退化成
        shrink-to-fit，inline-size 包含再把 max-content 记成 0，整页塌成 0 宽
        的一条（2026-12-09 插件页事故）。 */
-    return h("div", { className: OWN.settings, "data-codex-settings": "" },
-     h("div", { className: "cx-settings-container" },
-      /* 紧凑页头（对齐统一原型 settings-v4）：一行标题 + 右侧状态。
+    return h(
+      "div",
+      { className: OWN.settings, "data-codex-settings": "" },
+      h(
+        "div",
+        { className: "cx-settings-container" },
+        /* 紧凑页头（对齐统一原型 settings-v4）：一行标题 + 右侧状态。
          原来的 intro 说明段不占版面了，改挂到 h2 的 title 上（悬停可读），
          文案本身仍在 copy.js 里，未删。 */
-      h("header", { className: "cx-settings-head" },
-        h("h2", { className: "cx-settings-title", title: t("intro") }, t("title")),
-        h("div", { className: "cx-settings-head-meta" },
-          h("span", { className: "cx-settings-follow-note" }, t("followThemeNote")),
-          h("span", {
-            className: "cx-settings-badge cx-settings-badge-head" + (dirtyTotal > 0 ? "" : " is-idle"),
-            "data-total-dirty": String(dirtyTotal),
-          }, dirtyTotal > 0 ? t("modifiedCount", { count: dirtyTotal }) : t("unchanged"))
-        )
-      ),
-      h("div", { className: "cx-settings-tabs", role: "tablist", "aria-label": t("title"), ref: tabsRef },
-        SECTIONS.map((section) => {
-          const on = section.id === active;
-          const dirty = dirtyOf(section);
-          return h("button", {
-            key: section.id,
-            type: "button",
-            role: "tab",
-            id: tabId(section.id),
-            "data-tab": section.id,
-            className: "cx-settings-tab" + (on ? " is-on" : "") + (dirty > 0 ? " has-dirty" : ""),
-            "aria-selected": on ? "true" : "false",
-            "aria-controls": panelId(section.id),
-            tabIndex: on ? 0 : -1,
-            onClick: () => activate(section.id),
-            onKeyDown: onTabKeyDown,
+        h(
+          "header",
+          { className: "cx-settings-head" },
+          h("h2", { className: "cx-settings-title", title: t("intro") }, t("title")),
+          h(
+            "div",
+            { className: "cx-settings-head-meta" },
+            h("span", { className: "cx-settings-follow-note" }, t("followThemeNote")),
+            h(
+              "span",
+              {
+                className:
+                  "cx-settings-badge cx-settings-badge-head" + (dirtyTotal > 0 ? "" : " is-idle"),
+                "data-total-dirty": String(dirtyTotal),
+              },
+              dirtyTotal > 0 ? t("modifiedCount", { count: dirtyTotal }) : t("unchanged")
+            )
+          )
+        ),
+        h(
+          "div",
+          {
+            className: "cx-settings-tabs",
+            role: "tablist",
+            "aria-label": t("title"),
+            ref: tabsRef,
           },
-            h(NavIcon, { id: section.id }),
-            h("span", null, t(section.navKey)),
-            dirty > 0 ? h("span", { className: "cx-settings-tab-dot", "aria-hidden": true }) : null
-          );
-        })
-      ),
-      h("div", {
-        key: current.id,
-        className: "cx-settings-panel",
-        ref: panelRef,
-        role: "tabpanel",
-        id: panelId(current.id),
-        "aria-labelledby": tabId(current.id),
-        tabIndex: -1,
-      },
-        /* 双栏（方向 A）：左栏设置项流式排列，右栏预览常驻 sticky。
+          SECTIONS.map((section) => {
+            const on = section.id === active;
+            const dirty = dirtyOf(section);
+            return h(
+              "button",
+              {
+                key: section.id,
+                type: "button",
+                role: "tab",
+                id: tabId(section.id),
+                "data-tab": section.id,
+                className:
+                  "cx-settings-tab" + (on ? " is-on" : "") + (dirty > 0 ? " has-dirty" : ""),
+                "aria-selected": on ? "true" : "false",
+                "aria-controls": panelId(section.id),
+                tabIndex: on ? 0 : -1,
+                onClick: () => activate(section.id),
+                onKeyDown: onTabKeyDown,
+              },
+              h(NavIcon, { id: section.id }),
+              h("span", null, t(section.navKey)),
+              dirty > 0
+                ? h("span", { className: "cx-settings-tab-dot", "aria-hidden": true })
+                : null
+            );
+          })
+        ),
+        h(
+          "div",
+          {
+            key: current.id,
+            className: "cx-settings-panel",
+            ref: panelRef,
+            role: "tabpanel",
+            id: panelId(current.id),
+            "aria-labelledby": tabId(current.id),
+            tabIndex: -1,
+          },
+          /* 双栏（方向 A）：左栏设置项流式排列，右栏预览常驻 sticky。
            对齐原型 settings-v4：四个 tab 都带右栏预览（原来只有配色/界面两页）。
            预览可折叠 —— 收起后 CSS 把网格切成单列，预览变成顶部一行摘要条，
            左栏占满整宽，回到熟悉的长页操作路径。 */
-        h("div", { className: "cx-settings-split" + (previewOpen ? "" : " is-preview-closed") },
-          h("div", { className: "cx-settings-split-main" }, panels[current.id]),
-          h("div", { className: "cx-settings-split-preview" },
-            h(PreviewCard, {
-              open: previewOpen,
-              onToggle: () => store.update({ previewOpen: !previewOpen }),
-            }),
-            h("p", { className: "cx-settings-rail-note" },
-              h("svg", { viewBox: "0 0 16 16", width: 13, height: 13, fill: "none", stroke: "currentColor", strokeWidth: 1.3, "aria-hidden": true },
-                h("circle", { cx: 8, cy: 8, r: 6 }),
-                h("path", { d: "M8 7.2v4M8 5.2v.1" })
-              ),
-              h("span", null, t("footerNote"))
+          h(
+            "div",
+            { className: "cx-settings-split" + (previewOpen ? "" : " is-preview-closed") },
+            h("div", { className: "cx-settings-split-main" }, panels[current.id]),
+            h(
+              "div",
+              { className: "cx-settings-split-preview" },
+              h(PreviewCard, {
+                open: previewOpen,
+                onToggle: () => store.update({ previewOpen: !previewOpen }),
+              }),
+              h(
+                "p",
+                { className: "cx-settings-rail-note" },
+                h(
+                  "svg",
+                  {
+                    viewBox: "0 0 16 16",
+                    width: 13,
+                    height: 13,
+                    fill: "none",
+                    stroke: "currentColor",
+                    strokeWidth: 1.3,
+                    "aria-hidden": true,
+                  },
+                  h("circle", { cx: 8, cy: 8, r: 6 }),
+                  h("path", { d: "M8 7.2v4M8 5.2v.1" })
+                ),
+                h("span", null, t("footerNote"))
+              )
             )
           )
-        )
-      ),
-      snapshot.storageError
-        ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError"))
-        : null
-     )
+        ),
+        snapshot.storageError
+          ? h("p", { className: "cx-settings-note", role: "status" }, t("storageError"))
+          : null
+      )
     );
   }
 
@@ -1281,17 +1652,19 @@ export function createAppearanceUi(React, options) {
   function SettingsEntry({ openSettings }) {
     useLocaleRevision();
     const label = t("entry");
-    return h("button", {
-      type: "button",
-      className: OWN.settingsEntry,
-      "aria-label": label,
-      "aria-haspopup": "dialog",
-      onClick: (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        if (typeof openSettings === "function") openSettings();
+    return h(
+      "button",
+      {
+        type: "button",
+        className: OWN.settingsEntry,
+        "aria-label": label,
+        "aria-haspopup": "dialog",
+        onClick: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (typeof openSettings === "function") openSettings();
+        },
       },
-    },
       h(SlidersIcon, { size: 24 })
     );
   }

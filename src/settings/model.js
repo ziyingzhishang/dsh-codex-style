@@ -93,7 +93,16 @@ export const APPEARANCE_DEFAULTS = Object.freeze({
  */
 /* 顺序对齐 settings-v4 原型：暖色 → 绿系 → 冷色 → 原生，两行 4 列正好按
     「护眼程度」由暖到冷走一遍。仅影响展示顺序，不影响取值与存储。 */
-export const PALETTE_IDS = Object.freeze(["paper", "sepia", "sage", "mint", "slate", "graphite", "indigo", "native"]);
+export const PALETTE_IDS = Object.freeze([
+  "paper",
+  "sepia",
+  "sage",
+  "mint",
+  "slate",
+  "graphite",
+  "indigo",
+  "native",
+]);
 export const ACCENT_IDS = Object.freeze(["coral", "indigo", "teal", "amber", "custom"]);
 export const DENSITY_IDS = Object.freeze(["comfortable", "compact"]);
 export const WIDTH_IDS = Object.freeze(["auto", "narrow", "wide"]);
@@ -151,16 +160,32 @@ export const SIZE_SPECS = Object.freeze({
  */
 export const FONT_PRESETS = Object.freeze({
   text: Object.freeze([
-    { label: "系统无衬线", en: "System sans", value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" },
+    {
+      label: "系统无衬线",
+      en: "System sans",
+      value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    },
     { label: "苹方", en: "PingFang", value: "'PingFang SC', -apple-system, sans-serif" },
-    { label: "系统衬线", en: "System serif", value: "'Songti SC', 'Noto Serif SC', Georgia, serif" },
-    { label: "思源黑体", en: "Source Han Sans", value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif" },
+    {
+      label: "系统衬线",
+      en: "System serif",
+      value: "'Songti SC', 'Noto Serif SC', Georgia, serif",
+    },
+    {
+      label: "思源黑体",
+      en: "Source Han Sans",
+      value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif",
+    },
     { label: "Inter", en: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" },
   ]),
   code: Object.freeze([
     { label: "SF Mono", en: "SF Mono", value: "'SF Mono', Menlo, monospace" },
     { label: "Menlo", en: "Menlo", value: "Menlo, monospace" },
-    { label: "JetBrains Mono", en: "JetBrains Mono", value: "'JetBrains Mono', 'SF Mono', monospace" },
+    {
+      label: "JetBrains Mono",
+      en: "JetBrains Mono",
+      value: "'JetBrains Mono', 'SF Mono', monospace",
+    },
     { label: "Fira Code", en: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" },
   ]),
 });
@@ -187,9 +212,10 @@ export const TYPOGRAPHY_PRESETS = Object.freeze([
  */
 export function matchTypographyPreset(values) {
   const hit = TYPOGRAPHY_PRESETS.find(
-    (preset) => preset.textSize === values.textSize
-      && preset.width === values.width
-      && preset.lineHeight === values.lineHeight
+    (preset) =>
+      preset.textSize === values.textSize &&
+      preset.width === values.width &&
+      preset.lineHeight === values.lineHeight
   );
   return hit === undefined ? null : hit.id;
 }
@@ -252,9 +278,13 @@ export function normalizeLogo(value) {
   const { dataUrl, name } = /** @type {Record<string, unknown>} */ (value);
   if (typeof dataUrl !== "string" || !/^data:image\/[a-z0-9.+-]+[;,]/i.test(dataUrl)) return null;
   if (dataUrl.length > LOGO_LIMITS.maxDataUrlLength) return null;
-  const safeName = typeof name === "string"
-    ? name.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, LOGO_LIMITS.maxNameLength)
-    : "";
+  const safeName =
+    typeof name === "string"
+      ? name
+          .replace(/[\u0000-\u001f\u007f]/g, "")
+          .trim()
+          .slice(0, LOGO_LIMITS.maxNameLength)
+      : "";
   return { dataUrl, name: safeName };
 }
 
@@ -264,7 +294,8 @@ export function normalizeLogo(value) {
  * @returns {AppearanceValues} 归一结果。
  */
 export function normalizeAppearance(raw) {
-  const source = raw !== null && typeof raw === "object" ? /** @type {Record<string, unknown>} */ (raw) : {};
+  const source =
+    raw !== null && typeof raw === "object" ? /** @type {Record<string, unknown>} */ (raw) : {};
   return Object.freeze({
     logo: normalizeLogo(source.logo),
     textFont: normalizeFont(source.textFont),
@@ -299,7 +330,8 @@ export function normalizeAppearance(raw) {
  */
 export function sameAppearance(left, right) {
   if (left === right) return true;
-  if (left === null || right === null || typeof left !== "object" || typeof right !== "object") return false;
+  if (left === null || right === null || typeof left !== "object" || typeof right !== "object")
+    return false;
   /* 逐字段比较：新增偏好（配色/密度/宽度/圆角/动效/对比度/开关）必须参与，
    * 否则「只改配色」会被判等而静默丢更新（2026-12-04 实渲发现）。 */
   return Object.keys(APPEARANCE_DEFAULTS).every((field) => {
@@ -352,7 +384,7 @@ export function previewStyle(values) {
   /* 图标轨：46px 是原型基线，按 rail 档相对 standard(56px) 等比缩放。 */
   const railPx = RAIL_SPECS[values.rail];
   if (values.rail !== "standard" && typeof railPx === "number") {
-    vars["--cx-pv-rail-w"] = Math.round((46 * railPx) / RAIL_SPECS.standard * 10) / 10 + "px";
+    vars["--cx-pv-rail-w"] = Math.round(((46 * railPx) / RAIL_SPECS.standard) * 10) / 10 + "px";
   }
   /* 时间戳：默认（悬停才显）保持 8.5px 三级灰；常显档提对比、放大半号。 */
   if (values.ts) {
@@ -372,8 +404,10 @@ export function appearanceLayerCss(values) {
   const body = [];
   if (values.textFont) body.push(`  --dsh-font-family-text: ${values.textFont} !important;`);
   if (values.codeFont) body.push(`  --dsh-font-family-code: ${values.codeFont} !important;`);
-  if (values.textSize !== null) body.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
-  if (values.codeSize !== null) body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
+  if (values.textSize !== null)
+    body.push(`  --dsh-content-font-size: ${values.textSize}px !important;`);
+  if (values.codeSize !== null)
+    body.push(`  --dsh-code-font-size: ${values.codeSize}px !important;`);
   const widthPx = WIDTH_SPECS[values.width];
   if (typeof widthPx === "number") body.push(`  --dsh-chat-user-width: ${widthPx}px !important;`);
   /* 图标轨宽度：只在非 standard 档显式声明 —— standard 正是 56px 历史基线，
@@ -385,7 +419,8 @@ export function appearanceLayerCss(values) {
   }
   const radius = RADIUS_SCALES[values.radius];
   if (radius) {
-    for (const [key, px] of Object.entries(radius)) body.push(`  --dsw-radius-${key}: ${px}px !important;`);
+    for (const [key, px] of Object.entries(radius))
+      body.push(`  --dsw-radius-${key}: ${px}px !important;`);
   }
   const rules = [];
   if (body.length > 0) rules.push(["body {", ...body, "}"].join("\n"));
@@ -393,13 +428,15 @@ export function appearanceLayerCss(values) {
   if (typeof lineHeight === "number") {
     /* 行距没有宿主变量可覆盖，只落在会话主面板的正文块上；
        插件自己的设置页（data-codex-settings）显式排除，避免自伤。 */
-    rules.push([
-      "@supports selector(:has(*)) {",
-      `  ${APPFRAME.frame}:has(> ${APPFRAME.centerCol} > ${APPFRAME.mainPanel}) ${APPFRAME.mainPanel} :where(p, li, blockquote, dd):not([data-codex-settings] *) {`,
-      `    line-height: ${lineHeight} !important;`,
-      "  }",
-      "}",
-    ].join("\n"));
+    rules.push(
+      [
+        "@supports selector(:has(*)) {",
+        `  ${APPFRAME.frame}:has(> ${APPFRAME.centerCol} > ${APPFRAME.mainPanel}) ${APPFRAME.mainPanel} :where(p, li, blockquote, dd):not([data-codex-settings] *) {`,
+        `    line-height: ${lineHeight} !important;`,
+        "  }",
+        "}",
+      ].join("\n")
+    );
   }
   if (rules.length === 0) return "/* @ziyingzhishang/dsh-codex-style appearance layer (empty) */";
   return ["/* @ziyingzhishang/dsh-codex-style appearance layer */", ...rules].join("\n");
@@ -474,7 +511,10 @@ export function createAppearanceStore(options = {}) {
       return;
     }
     try {
-      storage.setItem(STORAGE_KEYS.appearance, JSON.stringify({ v: APPEARANCE_VERSION, value: values }));
+      storage.setItem(
+        STORAGE_KEYS.appearance,
+        JSON.stringify({ v: APPEARANCE_VERSION, value: values })
+      );
       storageError = false;
     } catch (_error) {
       storageError = true;
@@ -600,8 +640,11 @@ export function parseAppearanceImport(text) {
   } catch (_error) {
     return { ok: false, error: "parse" };
   }
-  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) return { ok: false, error: "shape" };
-  const body = "value" in raw && raw.value !== null && typeof raw.value === "object" ? raw.value : raw;
-  if (body === null || typeof body !== "object" || Array.isArray(body)) return { ok: false, error: "shape" };
+  if (raw === null || typeof raw !== "object" || Array.isArray(raw))
+    return { ok: false, error: "shape" };
+  const body =
+    "value" in raw && raw.value !== null && typeof raw.value === "object" ? raw.value : raw;
+  if (body === null || typeof body !== "object" || Array.isArray(body))
+    return { ok: false, error: "shape" };
   return { ok: true, values: normalizeAppearance(body) };
 }

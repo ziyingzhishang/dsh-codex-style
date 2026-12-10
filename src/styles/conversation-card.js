@@ -33,13 +33,29 @@ export function cardCss() {
     // 收起态（2026-11-28 用户反馈"折叠后 sidebar 与会话区有明显色差"）：地表与
     // 会话卡统一为 bg-base，并做 background-color 过渡（展开回落地表原色）；
     // darwin 规则同特异性前缀，避免被下面的 tint 规则盖掉
-    "  & > " + F.centerCol + " { background: var(--dsw-specific-sidebar-fill); transition: background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
-    "  &" + FA.sidebarCollapsed + " > " + F.centerCol + " { background: var(--dsw-alias-bg-base); }",
-    "  html[data-platform=darwin] &" + FA.sidebarCollapsed + " > " + F.centerCol + " { background: var(--dsw-alias-bg-base); }",
+    "  & > " +
+      F.centerCol +
+      " { background: var(--dsw-specific-sidebar-fill); transition: background-color var(--ds-transition-duration-slow) var(--ds-ease-in-out); }",
+    "  &" +
+      FA.sidebarCollapsed +
+      " > " +
+      F.centerCol +
+      " { background: var(--dsw-alias-bg-base); }",
+    "  html[data-platform=darwin] &" +
+      FA.sidebarCollapsed +
+      " > " +
+      F.centerCol +
+      " { background: var(--dsw-alias-bg-base); }",
     // mainPanel = 卡本体：零外边距全面贴边，靠侧栏一侧两角 16px 圆角
-    "  & > " + F.centerCol + " > " + F.mainPanel + " { background: var(--dsw-alias-bg-base); border-radius: 16px 0 0 16px; }",
+    "  & > " +
+      F.centerCol +
+      " > " +
+      F.mainPanel +
+      " { background: var(--dsw-alias-bg-base); border-radius: 16px 0 0 16px; }",
     // darwin：弧口露出的地表与侧栏同一暖玻璃材质（tint），地表一体
-    "  html[data-platform=darwin] & > " + F.centerCol + " { background: var(--dsw-specific-sidebar-tint); }",
+    "  html[data-platform=darwin] & > " +
+      F.centerCol +
+      " { background: var(--dsw-specific-sidebar-tint); }",
     "  @media (prefers-reduced-motion: reduce) {",
     "    & > " + F.centerCol + " { transition: none; }",
     "  }",
