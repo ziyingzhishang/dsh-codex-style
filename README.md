@@ -145,12 +145,12 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 
 ## 文档
 
-| 文档 | 内容 |
-| --- | --- |
-| [CHANGELOG.md](./CHANGELOG.md) | 每个版本改了什么、修了哪些坑 |
-| [docs/architecture.md](./docs/architecture.md) | 插件分层、宿主契约、回退机制、预览联动原理 |
-| [docs/releasing.md](./docs/releasing.md) | 维护者发版清单（构建 / 测试 / 2FA 发布 / 产物校验 / 回滚） |
-| [docs/verify/](./docs/verify) | 真机验证取证件（层叠修复、选中态对齐等） |
+| 文档                                           | 内容                                                       |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| [CHANGELOG.md](./CHANGELOG.md)                 | 每个版本改了什么、修了哪些坑                               |
+| [docs/architecture.md](./docs/architecture.md) | 插件分层、宿主契约、回退机制、预览联动原理                 |
+| [docs/releasing.md](./docs/releasing.md)       | 维护者发版清单（构建 / 测试 / 2FA 发布 / 产物校验 / 回滚） |
+| [docs/verify/](./docs/verify)                  | 真机验证取证件（层叠修复、选中态对齐等）                   |
 
 ## 开发
 

@@ -99,11 +99,11 @@ git push origin main --tags
 
 ## 7. 应急
 
-| 情形 | 处理 |
-| --- | --- |
-| 版本有严重问题 | `npm deprecate @ziyingzhishang/dsh-codex-style@x.y.z "原因"` 提醒用户，随后尽快发 patch |
-| 想在 72 小时内撤掉整个版本 | `npm unpublish @ziyingzhishang/dsh-codex-style@x.y.z --force`（慎用；同一版本号 unpublish 后可重用，但会被镜像缓存影响） |
-| 已发布的 tarball 损坏 / 缺失 | 同上 unpublish 后重发 |
-| 只发现文档过期 | 改文档随下一个 patch 一起发；npm 页面上的 README 只在发布时更新 |
+| 情形                         | 处理                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 版本有严重问题               | `npm deprecate @ziyingzhishang/dsh-codex-style@x.y.z "原因"` 提醒用户，随后尽快发 patch                                  |
+| 想在 72 小时内撤掉整个版本   | `npm unpublish @ziyingzhishang/dsh-codex-style@x.y.z --force`（慎用；同一版本号 unpublish 后可重用，但会被镜像缓存影响） |
+| 已发布的 tarball 损坏 / 缺失 | 同上 unpublish 后重发                                                                                                    |
+| 只发现文档过期               | 改文档随下一个 patch 一起发；npm 页面上的 README 只在发布时更新                                                          |
 
 更稳妥的通用做法：**尽快发布修复版 `patch`**，用户点一次「更新」即可，避免折腾下架。
