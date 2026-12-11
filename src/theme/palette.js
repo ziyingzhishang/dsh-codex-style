@@ -28,8 +28,8 @@ export const PALETTES = {
   paper: {
     hue: BASE_HUE,
     chroma: 1,
-    label: { zh: "纸张", en: "Paper" },
-    hint: { zh: "低蓝光", en: "Low blue light" },
+    label: { zh: "纸张", en: "Paper", "zh-HK": "紙張", "zh-TW": "紙張" },
+    hint: { zh: "低蓝光", en: "Low blue light", "zh-HK": "低藍光", "zh-TW": "低藍光" },
   },
   /**
    * 护眼向补充档（与设置页原型 8 档对齐）。
@@ -40,46 +40,46 @@ export const PALETTES = {
   sepia: {
     hue: 40,
     chroma: 1.35,
-    label: { zh: "琥珀纸", en: "Sepia" },
-    hint: { zh: "最暖", en: "Warmest" },
+    label: { zh: "琥珀纸", en: "Sepia", "zh-HK": "琥珀紙", "zh-TW": "琥珀紙" },
+    hint: { zh: "最暖", en: "Warmest", "zh-HK": "最暖", "zh-TW": "最暖" },
   },
   /* 键序即设置页卡片排布（PALETTE_IDS 与之一致）：绿系两档紧跟暖系两档，
      再接冷蓝/中性，最后是「跟随 DSH」的原生档。 */
   sage: {
     hue: 150,
     chroma: 1.2,
-    label: { zh: "苔绿", en: "Sage" },
-    hint: { zh: "护眼绿", en: "Eye-ease" },
+    label: { zh: "苔绿", en: "Sage", "zh-HK": "苔綠", "zh-TW": "苔綠" },
+    hint: { zh: "护眼绿", en: "Eye-ease", "zh-HK": "護眼綠", "zh-TW": "護眼綠" },
   },
   mint: {
     hue: 170,
     chroma: 1.15,
-    label: { zh: "薄荷", en: "Mint" },
-    hint: { zh: "清新", en: "Fresh" },
+    label: { zh: "薄荷", en: "Mint", "zh-HK": "薄荷", "zh-TW": "薄荷" },
+    hint: { zh: "清新", en: "Fresh", "zh-HK": "清新", "zh-TW": "清新" },
   },
   slate: {
     hue: 250,
     chroma: 1.6,
-    label: { zh: "青灰", en: "Slate" },
-    hint: { zh: "舒压", en: "Calming" },
+    label: { zh: "青灰", en: "Slate", "zh-HK": "青灰", "zh-TW": "青灰" },
+    hint: { zh: "舒压", en: "Calming", "zh-HK": "舒壓", "zh-TW": "舒壓" },
   },
   graphite: {
     hue: BASE_HUE,
     chroma: 0.08,
-    label: { zh: "石墨", en: "Graphite" },
-    hint: { zh: "低对比", en: "Low contrast" },
+    label: { zh: "石墨", en: "Graphite", "zh-HK": "石墨", "zh-TW": "石墨" },
+    hint: { zh: "低对比", en: "Low contrast", "zh-HK": "低對比", "zh-TW": "低對比" },
   },
   indigo: {
     hue: 274,
     chroma: 1.3,
-    label: { zh: "靛蓝", en: "Indigo" },
-    hint: { zh: "深色友好", en: "Dark-friendly" },
+    label: { zh: "靛蓝", en: "Indigo", "zh-HK": "靛藍", "zh-TW": "靛藍" },
+    hint: { zh: "深色友好", en: "Dark-friendly", "zh-HK": "深色友好", "zh-TW": "深色友好" },
   },
   native: {
     hue: null,
     chroma: null,
-    label: { zh: "原生", en: "Native" },
-    hint: { zh: "跟随 DSH", en: "Follows DSH" },
+    label: { zh: "原生", en: "Native", "zh-HK": "原生", "zh-TW": "原生" },
+    hint: { zh: "跟随 DSH", en: "Follows DSH", "zh-HK": "跟隨 DSH", "zh-TW": "跟隨 DSH" },
   },
 };
 
@@ -88,16 +88,41 @@ export const PALETTES = {
  * 目标色相取自 M3 / Radix 的常用强调色相分布，避免相邻色相在深色模式下糊成一片。
  */
 export const ACCENTS = {
-  coral: { h: 33.5, chroma: 1, dL: 0, label: { zh: "珊瑚", en: "Coral" } },
-  indigo: { h: 268, chroma: 1.0, dL: -0.02, label: { zh: "靛蓝", en: "Indigo" } },
-  teal: { h: 196, chroma: 0.92, dL: -0.03, label: { zh: "青绿", en: "Teal" } },
-  amber: { h: 62, chroma: 1.0, dL: -0.02, label: { zh: "琥珀", en: "Amber" } },
+  coral: {
+    h: 33.5,
+    chroma: 1,
+    dL: 0,
+    label: { zh: "珊瑚", en: "Coral", "zh-HK": "珊瑚", "zh-TW": "珊瑚" },
+  },
+  indigo: {
+    h: 268,
+    chroma: 1.0,
+    dL: -0.02,
+    label: { zh: "靛蓝", en: "Indigo", "zh-HK": "靛藍", "zh-TW": "靛藍" },
+  },
+  teal: {
+    h: 196,
+    chroma: 0.92,
+    dL: -0.03,
+    label: { zh: "青绿", en: "Teal", "zh-HK": "青綠", "zh-TW": "青綠" },
+  },
+  amber: {
+    h: 62,
+    chroma: 1.0,
+    dL: -0.02,
+    label: { zh: "琥珀", en: "Amber", "zh-HK": "琥珀", "zh-TW": "琥珀" },
+  },
   /**
    * 「自定义」档不是固定色相：h/chroma/dL 三项在 resolveAccent() 里由用户 hex
    * 的 OKLCH 反推，这里的数值只是缺值时的兜底（等于珊瑚）。label 必须存在——
    * AccentPicker 会逐档读 label 渲染芯片，缺了就在渲染期抛错、整页白屏。
    */
-  custom: { h: 33.5, chroma: 1, dL: 0, label: { zh: "自定义", en: "Custom" } },
+  custom: {
+    h: 33.5,
+    chroma: 1,
+    dL: 0,
+    label: { zh: "自定义", en: "Custom", "zh-HK": "自定義", "zh-TW": "自定義" },
+  },
 };
 
 /** 强调族：色相跟随 accent 设置。 */

@@ -14,7 +14,7 @@
  *
  * 这里不做任何宿主 DOM 读取/改写：入口、标志、设置页都通过公开 Slot 挂载。
  * ========================================================================== */
-import { detectLocale, localeKey as pickDictKey } from "../i18n.js";
+import { detectLocale, resolveKey } from "../i18n.js";
 import { OWN } from "../dom-contract.js";
 import {
   ACCENT_IDS,
@@ -25,6 +25,7 @@ import {
   MOTION_IDS,
   PALETTE_IDS,
   RADIUS_IDS,
+  LANG_OPTIONS,
   RAIL_IDS,
   TEMP_IDS,
   SIZE_SPECS,
@@ -73,7 +74,7 @@ const SECTIONS = [
     titleKey: "sectionInterfaceTitle",
     descKey: "sectionInterfaceDesc",
     preview: true,
-    fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"],
+    fields: ["uiLang", "logo", "rail", "radius", "motion", "flyoutDots", "grabber"],
   },
   {
     id: "data",
@@ -763,9 +764,10 @@ export function createAppearanceUi(React, options) {
     );
   }
 
-  /** 当前 locale 的词典键（检测链统一在 i18n.js：locale 服务 → 文档 lang → zh）。 */
+  /** 当前 locale 的词典键（检测链统一在 i18n.js：locale 服务 → 文档 lang → zh；
+   *  用户语言覆盖经 resolveKey 合流点生效，切换即时反映到本页所有词典消费方）。 */
   function localeKey() {
-    return pickDictKey(detectLocale(locale));
+    return resolveKey(detectLocale(locale));
   }
 
   /**
@@ -969,6 +971,41 @@ export function createAppearanceUi(React, options) {
             )
           )
         : null
+    );
+  }
+
+  /**
+   * 界面语言行：覆盖插件界面语言的四语选择器（空串 = 跟随宿主）。
+   * 选中后由 register.js 同步进 i18n 覆盖注册表，所有词典消费方
+   * （含本页色板/强调色标签与浮层文案）即时生效，无需重绘。
+   * @returns {any} 行节点。
+   */
+  function LangRow() {
+    const snapshot = useAppearanceSnapshot();
+    /* 小写别名：DOM 契约门禁按 `.<hash>_<part>` 形状抓上游类名，
+     * `...LANG_OPTIONS` 的展开写法会误中该形状，故先落成小写局部量。 */
+    const langOptions = LANG_OPTIONS.map((option) =>
+      h(
+        "option",
+        { key: option.id, value: option.id },
+        "labelKey" in option ? t(option.labelKey) : option.label
+      )
+    );
+    return h(
+      SettingsRow,
+      { label: t("langTitle"), hint: t("langDesc") },
+      h(
+        "select",
+        {
+          className: "cx-settings-select",
+          value: snapshot.values.uiLang,
+          "aria-label": t("langTitle"),
+          onChange: (event) => {
+            store.update({ uiLang: event.currentTarget.value });
+          },
+        },
+        ...langOptions
+      )
     );
   }
 
@@ -1411,6 +1448,7 @@ export function createAppearanceUi(React, options) {
     const uiSection = h(
       SectionCard,
       { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]) },
+      h(LangRow),
       h(LogoCard),
       h(Segmented, {
         label: t("railLabel"),

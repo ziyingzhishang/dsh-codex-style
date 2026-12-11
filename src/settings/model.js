@@ -13,7 +13,7 @@ import { APPFRAME, STORAGE_KEYS } from "../dom-contract.js";
 
 /**
  * 归一后的外观设置值。
- * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null, palette: string, accent: string, accentCustom: string, density: string, width: string, lineHeight: string, radius: string, motion: string, contrast: string, temp: string, layered: string, rail: string, flyoutDots: boolean, grabber: boolean, ts: boolean, digest: boolean, previewOpen: boolean}} AppearanceValues
+ * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null, palette: string, accent: string, accentCustom: string, density: string, width: string, lineHeight: string, radius: string, motion: string, contrast: string, temp: string, layered: string, rail: string, flyoutDots: boolean, grabber: boolean, ts: boolean, digest: boolean, previewOpen: boolean, uiLang: string}} AppearanceValues
  */
 
 /**
@@ -33,8 +33,11 @@ import { APPFRAME, STORAGE_KEYS } from "../dom-contract.js";
  * 设置结构版本。
  * v3：新增 previewOpen（外观页右栏预览的折叠状态）。存量记录里没有该字段
  * 即视为老用户，迁移时补 false 保持原纵向长页；全新记录走默认 true。
+ * v4：新增 uiLang（界面语言覆盖："" = 跟随宿主 / en / zh / zh-HK / zh-TW）。
+ * 缺失字段由 normalizeAppearance 补默认空串（跟随宿主），旧导出文件同样
+ * 按归一规则兼容导入，无需单独迁移逻辑。
  */
-export const APPEARANCE_VERSION = 3;
+export const APPEARANCE_VERSION = 4;
 
 /** 默认值：全部「跟随宿主 / 既有外观」。 @type {AppearanceValues} */
 export const APPEARANCE_DEFAULTS = Object.freeze({
@@ -83,6 +86,12 @@ export const APPEARANCE_DEFAULTS = Object.freeze({
    * store 的迁移逻辑显式置 false（保持他们习惯的纵向长页），见 createAppearanceStore。
    */
   previewOpen: true,
+  /**
+   * 界面语言覆盖（"" = 跟随宿主语言；en / zh / zh-HK / zh-TW 强制覆盖
+   * 插件全部界面文案）。宿主 locale 服务只有 8 种语言（无繁中），
+   * 繁中界面由本设置项补齐；空串时行为与旧版完全一致。
+   */
+  uiLang: "",
 });
 
 /* ---- 可选枚举（未知值一律回落默认，导入损坏数据不炸） ---- */
@@ -113,6 +122,26 @@ export const CONTRAST_IDS = Object.freeze(["standard", "enhanced"]);
 export const TEMP_IDS = Object.freeze(["cool", "neutral", "warm"]);
 export const LAYERED_IDS = Object.freeze(["1", "2", "3"]);
 export const RAIL_IDS = Object.freeze(["compact", "standard", "wide"]);
+
+/**
+ * 界面语言档位（设置页「界面语言」行）。"" = 跟随宿主；其余强制覆盖插件
+ * 全部界面文案（宿主 locale 服务无繁中，由插件词典补齐）。
+ * 顺序即下拉排布：跟随宿主在前，英语次之，简中 → 繁港 → 繁台。
+ */
+export const LANG_IDS = Object.freeze(["", "en", "zh", "zh-HK", "zh-TW"]);
+
+/**
+ * 语言选项（UI 无关：选项名是语言本身的自称，不随当前界面语言翻译，
+ * 保证「切到繁中后选项仍显示繁中自称」）。labelKey 项由设置页经 t()
+ * 解析（「跟随宿主」需要随当前界面语言翻译）；label 项为字面量。
+ */
+export const LANG_OPTIONS = Object.freeze([
+  Object.freeze({ id: "", labelKey: "langFollowHost" }),
+  Object.freeze({ id: "en", label: "English" }),
+  Object.freeze({ id: "zh", label: "\u7b80\u4f53\u4e2d\u6587" }),
+  Object.freeze({ id: "zh-HK", label: "\u7e41\u4f53\u4e2d\u6587\uff08\u9999\u6e2f\uff09" }),
+  Object.freeze({ id: "zh-TW", label: "\u7e41\u4f53\u4e2d\u6587\uff08\u53f0\u7063\uff09" }),
+]);
 
 /**
  * 阅读宽度档位 → 写入 --dsh-chat-user-width 的像素值（null = 不写，跟随宿主）。
@@ -156,36 +185,79 @@ export const SIZE_SPECS = Object.freeze({
 
 /**
  * 字体快捷选项（排版页下拉用；不是白名单，用户仍可在「自定义…」里写任意字体栈）。
- * label 为 { zh, en } 双语标签，随宿主 locale 切换（形态与 theme/palette.js 对齐）。
+ * label 为 { zh, en, zh-HK, zh-TW } 四语标签，随界面语言切换（形态与
+ * theme/palette.js 对齐；键集由测试锁定，新增档位必须四语齐全）。
  */
 export const FONT_PRESETS = Object.freeze({
   text: Object.freeze([
     {
-      label: { zh: "系统无衬线", en: "System sans" },
+      label: {
+        zh: "系统无衬线",
+        en: "System sans",
+        "zh-HK": "\u7cfb\u7d71\u7121\u896f\u7dda",
+        "zh-TW": "\u7cfb\u7d71\u7121\u896f\u7dda",
+      },
       value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif",
     },
-    { label: { zh: "苹方", en: "PingFang" }, value: "'PingFang SC', -apple-system, sans-serif" },
     {
-      label: { zh: "系统衬线", en: "System serif" },
+      label: {
+        zh: "\u82f9\u65b9",
+        en: "PingFang",
+        "zh-HK": "\u860b\u65b9",
+        "zh-TW": "\u860b\u65b9",
+      },
+      value: "'PingFang SC', -apple-system, sans-serif",
+    },
+    {
+      label: {
+        zh: "系统衬线",
+        en: "System serif",
+        "zh-HK": "\u7cfb\u7d71\u896f\u7dda",
+        "zh-TW": "\u7cfb\u7d71\u896f\u7dda",
+      },
       value: "'Songti SC', 'Noto Serif SC', Georgia, serif",
     },
     {
-      label: { zh: "思源黑体", en: "Source Han Sans" },
+      label: {
+        zh: "思源黑体",
+        en: "Source Han Sans",
+        "zh-HK": "\u601d\u6e90\u9ed1\u9ad4",
+        "zh-TW": "\u601d\u6e90\u9ed1\u9ad4",
+      },
       value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif",
     },
     {
-      label: { zh: "Inter", en: "Inter" },
+      label: { zh: "Inter", en: "Inter", "zh-HK": "Inter", "zh-TW": "Inter" },
       value: "Inter, -apple-system, 'PingFang SC', sans-serif",
     },
   ]),
   code: Object.freeze([
-    { label: { zh: "SF Mono", en: "SF Mono" }, value: "'SF Mono', Menlo, monospace" },
-    { label: { zh: "Menlo", en: "Menlo" }, value: "Menlo, monospace" },
     {
-      label: { zh: "JetBrains Mono", en: "JetBrains Mono" },
+      label: { zh: "SF Mono", en: "SF Mono", "zh-HK": "SF Mono", "zh-TW": "SF Mono" },
+      value: "'SF Mono', Menlo, monospace",
+    },
+    {
+      label: { zh: "Menlo", en: "Menlo", "zh-HK": "Menlo", "zh-TW": "Menlo" },
+      value: "Menlo, monospace",
+    },
+    {
+      label: {
+        zh: "JetBrains Mono",
+        en: "JetBrains Mono",
+        "zh-HK": "JetBrains Mono",
+        "zh-TW": "JetBrains Mono",
+      },
       value: "'JetBrains Mono', 'SF Mono', monospace",
     },
-    { label: { zh: "Fira Code", en: "Fira Code" }, value: "'Fira Code', 'SF Mono', monospace" },
+    {
+      label: {
+        zh: "Fira Code",
+        en: "Fira Code",
+        "zh-HK": "Fira Code",
+        "zh-TW": "Fira Code",
+      },
+      value: "'Fira Code', 'SF Mono', monospace",
+    },
   ]),
 });
 
@@ -318,6 +390,7 @@ export function normalizeAppearance(raw) {
     ts: normalizeBoolean(source.ts, APPEARANCE_DEFAULTS.ts),
     digest: normalizeBoolean(source.digest, APPEARANCE_DEFAULTS.digest),
     previewOpen: normalizeBoolean(source.previewOpen, APPEARANCE_DEFAULTS.previewOpen),
+    uiLang: normalizeEnum(source.uiLang, LANG_IDS, "uiLang"),
   });
 }
 

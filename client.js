@@ -1,7 +1,7 @@
 /* ==========================================================================
  * @ziyingzhishang/dsh-codex-style@1.15.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"10cc1fb9e396062f523acc82790ab290acc91266114fb1cdbe3980f69d236fcc","src/entry.js":"e3d51837c0040fdd4e936ac11923fc7d58374a569df83a22177ab2ecf7692bf4","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"76798d386fb2265da599a56b5929c634abafaa781ebca2f70edf24e021e6e15c","src/i18n.js":"88b84a2cff5a43e286915d4cd0674928a3d44df601c6e03991d571464f0aea1c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"52e11a6a8807dd5bb536321739cb130416bd23310d74feafdb6970baddaf26e9","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"87a82335507cb1bdd435a59773924f509e3ec4aaa0c4b99f2ae8471fefad5785","src/settings/register.js":"c3f99cf4b6f97859bd7013eb9205225a5f027a1e115a3747d2db4ccf1a112265","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"71053c1d582530e013fbe170aa921d3adacab99f857d483df88864467c537f20","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"8dd0b0d42b3e4a37957650c4b65cdebdabbb8e2873b313acd82d6831461f13d6","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"c3775e97c89fc5f207bdaa7b7f314e2959fb31404a70fe794add5b259a6c3501","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"10cc1fb9e396062f523acc82790ab290acc91266114fb1cdbe3980f69d236fcc","src/entry.js":"e3d51837c0040fdd4e936ac11923fc7d58374a569df83a22177ab2ecf7692bf4","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"c70bd98799917e4f3eb7a79aa8a3e027fa9e78129a3be64ad1af83c24e2d2331","src/i18n.js":"1342c82d7f2b2e0e6ba0d410648b4a28fe9435a382c5d5f3116f527603745b39","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"f21b8362f698abee181076ccc2b98c4c1caf7dfb42a25636200ca505ccac030d","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"d5397969d465e86380b7dd284edfe42af777a2e4a143306f6dcf82b57eb1f956","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"8dd0b0d42b3e4a37957650c4b65cdebdabbb8e2873b313acd82d6831461f13d6","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -1288,13 +1288,36 @@ window.__ModuleLoader__.load({
     }
     __name(detectLocale, "detectLocale");
     function localeKey(active) {
-      return typeof active === "string" && /^en\b/i.test(active) ? "en" : "zh";
+      if (typeof active !== "string") return "zh";
+      const id = active.toLowerCase().replace(/_/g, "-");
+      if (/^en\b/.test(id)) return "en";
+      if (!/^zh\b/.test(id)) return "zh";
+      if (id.includes("hk")) return "zh-HK";
+      if (id.includes("tw") || id.includes("hant") || id.includes("mo")) return "zh-TW";
+      return "zh";
     }
     __name(localeKey, "localeKey");
+    var localeOverride = "";
+    var OVERRIDE_KEYS = ["zh", "en", "zh-HK", "zh-TW"];
+    function setLocaleOverride(value) {
+      localeOverride = typeof value === "string" ? value : "";
+    }
+    __name(setLocaleOverride, "setLocaleOverride");
+    function resolveKey(active, override) {
+      const use = override === void 0 ? localeOverride : override;
+      if (typeof use === "string" && OVERRIDE_KEYS.includes(use)) {
+        return (
+          /** @type {"zh"|"en"|"zh-HK"|"zh-TW"} */
+          use
+        );
+      }
+      return localeKey(active);
+    }
+    __name(resolveKey, "resolveKey");
     function makeTranslate(locale, dictionaries, fallbackKey = "zh") {
       const fallback = dictionaries[fallbackKey] || {};
       return (key, params) => {
-        const dict = dictionaries[localeKey(detectLocale(locale))] || fallback;
+        const dict = dictionaries[resolveKey(detectLocale(locale))] || fallback;
         const template = dict[key] ?? fallback[key] ?? key;
         if (!params) return template;
         return template.replace(
@@ -1459,10 +1482,38 @@ window.__ModuleLoader__.load({
         hours: /* @__PURE__ */ __name((n) => n + "h ago", "hours"),
         days: /* @__PURE__ */ __name((n) => n + "d ago", "days"),
         date: /* @__PURE__ */ __name((d) => d.toISOString().slice(0, 10), "date")
+      }),
+      /* 繁中（港澳用字）。键集与 zh/en 一致，由测试锁定。 */
+      "zh-HK": Object.freeze({
+        title: "\u6700\u8FD1\u6703\u8A71",
+        all: "\u5168\u90E8\u6703\u8A71",
+        empty: "\u66AB\u7121\u6700\u8FD1\u6703\u8A71",
+        ungrouped: "\u672A\u5206\u7D44",
+        running: "\u904B\u884C\u4E2D",
+        completed: "\u904B\u884C\u7D50\u675F\uFF0C\u672A\u6253\u958B",
+        justNow: "\u525B\u525B",
+        minutes: /* @__PURE__ */ __name((n) => n + " \u5206\u9418\u524D", "minutes"),
+        hours: /* @__PURE__ */ __name((n) => n + " \u5C0F\u6642\u524D", "hours"),
+        days: /* @__PURE__ */ __name((n) => n + " \u5929\u524D", "days"),
+        date: /* @__PURE__ */ __name((d) => d.getFullYear() + " \u5E74 " + (d.getMonth() + 1) + " \u6708 " + d.getDate() + " \u65E5", "date")
+      }),
+      /* 繁中（台灣用字）。与 zh-HK 仅「打開/開啟」一处地区词差异。 */
+      "zh-TW": Object.freeze({
+        title: "\u6700\u8FD1\u6703\u8A71",
+        all: "\u5168\u90E8\u6703\u8A71",
+        empty: "\u66AB\u7121\u6700\u8FD1\u6703\u8A71",
+        ungrouped: "\u672A\u5206\u7D44",
+        running: "\u904B\u884C\u4E2D",
+        completed: "\u904B\u884C\u7D50\u675F\uFF0C\u672A\u958B\u555F",
+        justNow: "\u525B\u525B",
+        minutes: /* @__PURE__ */ __name((n) => n + " \u5206\u9418\u524D", "minutes"),
+        hours: /* @__PURE__ */ __name((n) => n + " \u5C0F\u6642\u524D", "hours"),
+        days: /* @__PURE__ */ __name((n) => n + " \u5929\u524D", "days"),
+        date: /* @__PURE__ */ __name((d) => d.getFullYear() + " \u5E74 " + (d.getMonth() + 1) + " \u6708 " + d.getDate() + " \u65E5", "date")
       })
     });
     function copyFor(lang) {
-      return FLYOUT_COPY[localeKey(lang)] || FLYOUT_COPY.zh;
+      return FLYOUT_COPY[resolveKey(lang)] || FLYOUT_COPY.zh;
     }
     __name(copyFor, "copyFor");
     function installSessionFlyout(ctx) {
@@ -3634,7 +3685,7 @@ window.__ModuleLoader__.load({
     __name(appearancePanelCss, "appearancePanelCss");
 
     // src/settings/model.js
-    var APPEARANCE_VERSION = 3;
+    var APPEARANCE_VERSION = 4;
     var APPEARANCE_DEFAULTS = Object.freeze({
       logo: null,
       textFont: "",
@@ -3680,7 +3731,13 @@ window.__ModuleLoader__.load({
        * 不是「跟随宿主」类偏好，默认值即展开；旧用户首次读到 v2 数据时由
        * store 的迁移逻辑显式置 false（保持他们习惯的纵向长页），见 createAppearanceStore。
        */
-      previewOpen: true
+      previewOpen: true,
+      /**
+       * 界面语言覆盖（"" = 跟随宿主语言；en / zh / zh-HK / zh-TW 强制覆盖
+       * 插件全部界面文案）。宿主 locale 服务只有 8 种语言（无繁中），
+       * 繁中界面由本设置项补齐；空串时行为与旧版完全一致。
+       */
+      uiLang: ""
     });
     var PALETTE_IDS = Object.freeze([
       "paper",
@@ -3702,6 +3759,14 @@ window.__ModuleLoader__.load({
     var TEMP_IDS = Object.freeze(["cool", "neutral", "warm"]);
     var LAYERED_IDS = Object.freeze(["1", "2", "3"]);
     var RAIL_IDS = Object.freeze(["compact", "standard", "wide"]);
+    var LANG_IDS = Object.freeze(["", "en", "zh", "zh-HK", "zh-TW"]);
+    var LANG_OPTIONS = Object.freeze([
+      Object.freeze({ id: "", labelKey: "langFollowHost" }),
+      Object.freeze({ id: "en", label: "English" }),
+      Object.freeze({ id: "zh", label: "\u7B80\u4F53\u4E2D\u6587" }),
+      Object.freeze({ id: "zh-HK", label: "\u7E41\u4F53\u4E2D\u6587\uFF08\u9999\u6E2F\uFF09" }),
+      Object.freeze({ id: "zh-TW", label: "\u7E41\u4F53\u4E2D\u6587\uFF08\u53F0\u7063\uFF09" })
+    ]);
     var WIDTH_SPECS = Object.freeze({ auto: null, narrow: 760, wide: 920 });
     var RAIL_SPECS = Object.freeze({ compact: 48, standard: 56, wide: 64 });
     var LINE_HEIGHT_SPECS = Object.freeze({ compact: 1.45, standard: null, relaxed: 1.7 });
@@ -3717,31 +3782,73 @@ window.__ModuleLoader__.load({
     var FONT_PRESETS = Object.freeze({
       text: Object.freeze([
         {
-          label: { zh: "\u7CFB\u7EDF\u65E0\u886C\u7EBF", en: "System sans" },
+          label: {
+            zh: "\u7CFB\u7EDF\u65E0\u886C\u7EBF",
+            en: "System sans",
+            "zh-HK": "\u7CFB\u7D71\u7121\u896F\u7DDA",
+            "zh-TW": "\u7CFB\u7D71\u7121\u896F\u7DDA"
+          },
           value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
         },
-        { label: { zh: "\u82F9\u65B9", en: "PingFang" }, value: "'PingFang SC', -apple-system, sans-serif" },
         {
-          label: { zh: "\u7CFB\u7EDF\u886C\u7EBF", en: "System serif" },
+          label: {
+            zh: "\u82F9\u65B9",
+            en: "PingFang",
+            "zh-HK": "\u860B\u65B9",
+            "zh-TW": "\u860B\u65B9"
+          },
+          value: "'PingFang SC', -apple-system, sans-serif"
+        },
+        {
+          label: {
+            zh: "\u7CFB\u7EDF\u886C\u7EBF",
+            en: "System serif",
+            "zh-HK": "\u7CFB\u7D71\u896F\u7DDA",
+            "zh-TW": "\u7CFB\u7D71\u896F\u7DDA"
+          },
           value: "'Songti SC', 'Noto Serif SC', Georgia, serif"
         },
         {
-          label: { zh: "\u601D\u6E90\u9ED1\u4F53", en: "Source Han Sans" },
+          label: {
+            zh: "\u601D\u6E90\u9ED1\u4F53",
+            en: "Source Han Sans",
+            "zh-HK": "\u601D\u6E90\u9ED1\u9AD4",
+            "zh-TW": "\u601D\u6E90\u9ED1\u9AD4"
+          },
           value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif"
         },
         {
-          label: { zh: "Inter", en: "Inter" },
+          label: { zh: "Inter", en: "Inter", "zh-HK": "Inter", "zh-TW": "Inter" },
           value: "Inter, -apple-system, 'PingFang SC', sans-serif"
         }
       ]),
       code: Object.freeze([
-        { label: { zh: "SF Mono", en: "SF Mono" }, value: "'SF Mono', Menlo, monospace" },
-        { label: { zh: "Menlo", en: "Menlo" }, value: "Menlo, monospace" },
         {
-          label: { zh: "JetBrains Mono", en: "JetBrains Mono" },
+          label: { zh: "SF Mono", en: "SF Mono", "zh-HK": "SF Mono", "zh-TW": "SF Mono" },
+          value: "'SF Mono', Menlo, monospace"
+        },
+        {
+          label: { zh: "Menlo", en: "Menlo", "zh-HK": "Menlo", "zh-TW": "Menlo" },
+          value: "Menlo, monospace"
+        },
+        {
+          label: {
+            zh: "JetBrains Mono",
+            en: "JetBrains Mono",
+            "zh-HK": "JetBrains Mono",
+            "zh-TW": "JetBrains Mono"
+          },
           value: "'JetBrains Mono', 'SF Mono', monospace"
         },
-        { label: { zh: "Fira Code", en: "Fira Code" }, value: "'Fira Code', 'SF Mono', monospace" }
+        {
+          label: {
+            zh: "Fira Code",
+            en: "Fira Code",
+            "zh-HK": "Fira Code",
+            "zh-TW": "Fira Code"
+          },
+          value: "'Fira Code', 'SF Mono', monospace"
+        }
       ])
     });
     var TYPOGRAPHY_PRESETS = Object.freeze([
@@ -3824,7 +3931,8 @@ window.__ModuleLoader__.load({
         grabber: normalizeBoolean(source.grabber, true),
         ts: normalizeBoolean(source.ts, APPEARANCE_DEFAULTS.ts),
         digest: normalizeBoolean(source.digest, APPEARANCE_DEFAULTS.digest),
-        previewOpen: normalizeBoolean(source.previewOpen, APPEARANCE_DEFAULTS.previewOpen)
+        previewOpen: normalizeBoolean(source.previewOpen, APPEARANCE_DEFAULTS.previewOpen),
+        uiLang: normalizeEnum(source.uiLang, LANG_IDS, "uiLang")
       });
     }
     __name(normalizeAppearance, "normalizeAppearance");
@@ -4412,8 +4520,8 @@ window.__ModuleLoader__.load({
       paper: {
         hue: BASE_HUE,
         chroma: 1,
-        label: { zh: "\u7EB8\u5F20", en: "Paper" },
-        hint: { zh: "\u4F4E\u84DD\u5149", en: "Low blue light" }
+        label: { zh: "\u7EB8\u5F20", en: "Paper", "zh-HK": "\u7D19\u5F35", "zh-TW": "\u7D19\u5F35" },
+        hint: { zh: "\u4F4E\u84DD\u5149", en: "Low blue light", "zh-HK": "\u4F4E\u85CD\u5149", "zh-TW": "\u4F4E\u85CD\u5149" }
       },
       /**
        * 护眼向补充档（与设置页原型 8 档对齐）。
@@ -4424,59 +4532,84 @@ window.__ModuleLoader__.load({
       sepia: {
         hue: 40,
         chroma: 1.35,
-        label: { zh: "\u7425\u73C0\u7EB8", en: "Sepia" },
-        hint: { zh: "\u6700\u6696", en: "Warmest" }
+        label: { zh: "\u7425\u73C0\u7EB8", en: "Sepia", "zh-HK": "\u7425\u73C0\u7D19", "zh-TW": "\u7425\u73C0\u7D19" },
+        hint: { zh: "\u6700\u6696", en: "Warmest", "zh-HK": "\u6700\u6696", "zh-TW": "\u6700\u6696" }
       },
       /* 键序即设置页卡片排布（PALETTE_IDS 与之一致）：绿系两档紧跟暖系两档，
          再接冷蓝/中性，最后是「跟随 DSH」的原生档。 */
       sage: {
         hue: 150,
         chroma: 1.2,
-        label: { zh: "\u82D4\u7EFF", en: "Sage" },
-        hint: { zh: "\u62A4\u773C\u7EFF", en: "Eye-ease" }
+        label: { zh: "\u82D4\u7EFF", en: "Sage", "zh-HK": "\u82D4\u7DA0", "zh-TW": "\u82D4\u7DA0" },
+        hint: { zh: "\u62A4\u773C\u7EFF", en: "Eye-ease", "zh-HK": "\u8B77\u773C\u7DA0", "zh-TW": "\u8B77\u773C\u7DA0" }
       },
       mint: {
         hue: 170,
         chroma: 1.15,
-        label: { zh: "\u8584\u8377", en: "Mint" },
-        hint: { zh: "\u6E05\u65B0", en: "Fresh" }
+        label: { zh: "\u8584\u8377", en: "Mint", "zh-HK": "\u8584\u8377", "zh-TW": "\u8584\u8377" },
+        hint: { zh: "\u6E05\u65B0", en: "Fresh", "zh-HK": "\u6E05\u65B0", "zh-TW": "\u6E05\u65B0" }
       },
       slate: {
         hue: 250,
         chroma: 1.6,
-        label: { zh: "\u9752\u7070", en: "Slate" },
-        hint: { zh: "\u8212\u538B", en: "Calming" }
+        label: { zh: "\u9752\u7070", en: "Slate", "zh-HK": "\u9752\u7070", "zh-TW": "\u9752\u7070" },
+        hint: { zh: "\u8212\u538B", en: "Calming", "zh-HK": "\u8212\u58D3", "zh-TW": "\u8212\u58D3" }
       },
       graphite: {
         hue: BASE_HUE,
         chroma: 0.08,
-        label: { zh: "\u77F3\u58A8", en: "Graphite" },
-        hint: { zh: "\u4F4E\u5BF9\u6BD4", en: "Low contrast" }
+        label: { zh: "\u77F3\u58A8", en: "Graphite", "zh-HK": "\u77F3\u58A8", "zh-TW": "\u77F3\u58A8" },
+        hint: { zh: "\u4F4E\u5BF9\u6BD4", en: "Low contrast", "zh-HK": "\u4F4E\u5C0D\u6BD4", "zh-TW": "\u4F4E\u5C0D\u6BD4" }
       },
       indigo: {
         hue: 274,
         chroma: 1.3,
-        label: { zh: "\u975B\u84DD", en: "Indigo" },
-        hint: { zh: "\u6DF1\u8272\u53CB\u597D", en: "Dark-friendly" }
+        label: { zh: "\u975B\u84DD", en: "Indigo", "zh-HK": "\u975B\u85CD", "zh-TW": "\u975B\u85CD" },
+        hint: { zh: "\u6DF1\u8272\u53CB\u597D", en: "Dark-friendly", "zh-HK": "\u6DF1\u8272\u53CB\u597D", "zh-TW": "\u6DF1\u8272\u53CB\u597D" }
       },
       native: {
         hue: null,
         chroma: null,
-        label: { zh: "\u539F\u751F", en: "Native" },
-        hint: { zh: "\u8DDF\u968F DSH", en: "Follows DSH" }
+        label: { zh: "\u539F\u751F", en: "Native", "zh-HK": "\u539F\u751F", "zh-TW": "\u539F\u751F" },
+        hint: { zh: "\u8DDF\u968F DSH", en: "Follows DSH", "zh-HK": "\u8DDF\u96A8 DSH", "zh-TW": "\u8DDF\u96A8 DSH" }
       }
     };
     var ACCENTS = {
-      coral: { h: 33.5, chroma: 1, dL: 0, label: { zh: "\u73CA\u745A", en: "Coral" } },
-      indigo: { h: 268, chroma: 1, dL: -0.02, label: { zh: "\u975B\u84DD", en: "Indigo" } },
-      teal: { h: 196, chroma: 0.92, dL: -0.03, label: { zh: "\u9752\u7EFF", en: "Teal" } },
-      amber: { h: 62, chroma: 1, dL: -0.02, label: { zh: "\u7425\u73C0", en: "Amber" } },
+      coral: {
+        h: 33.5,
+        chroma: 1,
+        dL: 0,
+        label: { zh: "\u73CA\u745A", en: "Coral", "zh-HK": "\u73CA\u745A", "zh-TW": "\u73CA\u745A" }
+      },
+      indigo: {
+        h: 268,
+        chroma: 1,
+        dL: -0.02,
+        label: { zh: "\u975B\u84DD", en: "Indigo", "zh-HK": "\u975B\u85CD", "zh-TW": "\u975B\u85CD" }
+      },
+      teal: {
+        h: 196,
+        chroma: 0.92,
+        dL: -0.03,
+        label: { zh: "\u9752\u7EFF", en: "Teal", "zh-HK": "\u9752\u7DA0", "zh-TW": "\u9752\u7DA0" }
+      },
+      amber: {
+        h: 62,
+        chroma: 1,
+        dL: -0.02,
+        label: { zh: "\u7425\u73C0", en: "Amber", "zh-HK": "\u7425\u73C0", "zh-TW": "\u7425\u73C0" }
+      },
       /**
        * 「自定义」档不是固定色相：h/chroma/dL 三项在 resolveAccent() 里由用户 hex
        * 的 OKLCH 反推，这里的数值只是缺值时的兜底（等于珊瑚）。label 必须存在——
        * AccentPicker 会逐档读 label 渲染芯片，缺了就在渲染期抛错、整页白屏。
        */
-      custom: { h: 33.5, chroma: 1, dL: 0, label: { zh: "\u81EA\u5B9A\u4E49", en: "Custom" } }
+      custom: {
+        h: 33.5,
+        chroma: 1,
+        dL: 0,
+        label: { zh: "\u81EA\u5B9A\u4E49", en: "Custom", "zh-HK": "\u81EA\u5B9A\u7FA9", "zh-TW": "\u81EA\u5B9A\u7FA9" }
+      }
     };
     var ACCENT_TOKENS = /* @__PURE__ */ new Set([
       "--dsw-alias-state-business-primary",
@@ -4888,6 +5021,9 @@ window.__ModuleLoader__.load({
         flyoutDotsHint: "\u8FD0\u884C\u4E2D\u8109\u51B2\u3001\u7ED3\u675F\u672A\u8BFB\u53D8\u7EFF\u70B9\u3002",
         grabberLabel: "\u8F93\u5165\u6846\u6293\u624B",
         grabberHint: "\u663E\u793A\u53EF\u62D6\u52A8\u7684\u8F93\u5165\u6846\u4E0A\u6CBF\u6293\u624B\u3002",
+        langTitle: "\u754C\u9762\u8BED\u8A00",
+        langDesc: "\u8986\u76D6\u63D2\u4EF6\u754C\u9762\u8BED\u8A00\uFF1B\u300C\u8DDF\u968F\u5BBF\u4E3B\u300D\u65F6\u8DDF\u968F DSH \u7684\u8BED\u8A00\u8BBE\u7F6E\u3002",
+        langFollowHost: "\u8DDF\u968F\u5BBF\u4E3B",
         dataExport: "\u5BFC\u51FA\u4E3A JSON",
         dataImport: "\u4ECE JSON \u5BFC\u5165",
         dataImportHint: "\u628A\u5F53\u524D\u5916\u89C2\u5BFC\u51FA\u4E3A JSON\uFF0C\u6216\u4ECE JSON \u6062\u590D\uFF08\u8986\u76D6\u5F53\u524D\u8BBE\u7F6E\uFF09\u3002",
@@ -5074,6 +5210,9 @@ window.__ModuleLoader__.load({
         flyoutDotsHint: "Pulse while running, green dot for finished-unread.",
         grabberLabel: "Composer grabber",
         grabberHint: "Shows the draggable handle on the composer's top edge.",
+        langTitle: "Interface language",
+        langDesc: `Override the plugin UI language; "Follow host" follows DSH's language setting.`,
+        langFollowHost: "Follow host",
         dataExport: "Export as JSON",
         dataImport: "Import from JSON",
         dataImportHint: "Export the current appearance as JSON, or restore from JSON (overwrites current settings).",
@@ -5086,6 +5225,388 @@ window.__ModuleLoader__.load({
         optionOff: "Off",
         widthLockedNote: "Fixed width modes ignore the host width drag handles.",
         summary: "Appearance: color, typography and interface preferences"
+      },
+      /* 繁中（港澳用字）。键序与 zh 词典一致，便于对照审查；键集由测试锁定。
+         与 zh-TW 的差异仅限既有地区词（設置/設定、重置/重設），其余用字一致。 */
+      "zh-HK": {
+        nav: "Codex \u98A8\u683C",
+        entry: "\u5916\u89C0\u8A2D\u7F6E",
+        title: "Codex \u98A8\u683C\u5916\u89C0",
+        intro: "\u914D\u8272\u3001\u6392\u7248\u8207\u4ECB\u9762\u504F\u597D\u96C6\u4E2D\u5728\u9019\u88E1\uFF1B\u6539\u52D5\u5373\u6642\u751F\u6548\uFF0C\u53EA\u4FDD\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\u4E0A\u3002",
+        logoTitle: "\u5074\u6B04 Logo",
+        logoDesc: "\u66FF\u63DB\u5DE6\u4E0A\u89D2\u5716\u6A19\uFF1B\u652F\u63F4 PNG / JPG / SVG / WebP\u3002",
+        logoChoose: "\u4E0A\u50B3\u2026",
+        logoDrop: "\u62D6\u5165\u5716\u7247\uFF0C\u6216\u9EDE\u64CA\u9078\u64C7",
+        logoDropHint: "PNG / JPG / SVG / WebP\uFF0C\u4E0D\u8D85\u904E 2MB",
+        logoReset: "\u91CD\u7F6E",
+        logoAria: "\u4E0A\u50B3\u5074\u6B04\u6A19\u8A8C",
+        logoCurrent: "\u7576\u524D\uFF1A{name}",
+        logoDefault: "\u4F7F\u7528\u9ED8\u8A8D\u6A19\u8A8C",
+        logoUploading: "\u6B63\u5728\u8655\u7406\u5716\u7247\u2026",
+        logoErrorType: "\u4E0D\u652F\u63F4\u7684\u5716\u7247\u683C\u5F0F\uFF0C\u8ACB\u9078\u64C7 PNG / JPG / SVG / WebP\u3002",
+        logoErrorSize: "\u5716\u7247\u592A\u5927\uFF08\u4E0A\u9650 2MB\uFF09\uFF0C\u8ACB\u58D3\u7E2E\u5F8C\u518D\u8A66\u3002",
+        logoErrorRead: "\u5716\u7247\u8B80\u53D6\u5931\u6557\uFF0C\u8ACB\u63DB\u4E00\u5F35\u518D\u8A66\u3002",
+        logoErrorLarge: "\u5716\u7247\u8655\u7406\u7D50\u679C\u904E\u5927\uFF0C\u8ACB\u4F7F\u7528\u66F4\u7C21\u55AE\u7684\u5716\u5F62\u3002",
+        fontTitle: "\u5B57\u9AD4",
+        fontDesc: "\u7559\u7A7A\u8868\u793A\u8DDF\u96A8\u5BBF\u4E3B\u9ED8\u8A8D\uFF1B\u53EF\u5BEB\u591A\u500B\u5B57\u9AD4\u540D\uFF0C\u7528\u9017\u865F\u5206\u9694\uFF08\u897F\u6587\u5728\u524D\u3001\u4E2D\u6587\u5728\u5F8C\uFF09\u3002",
+        textFontLabel: "\u6B63\u6587\u5B57\u9AD4",
+        textFontHint: "\u7559\u7A7A\u8868\u793A\u8DDF\u96A8\u5BBF\u4E3B\u9ED8\u8A8D\uFF1B\u53EF\u5BEB\u591A\u500B\u5B57\u9AD4\u540D\uFF0C\u7528\u9017\u865F\u5206\u9694\u3002",
+        codeFontLabel: "\u4EE3\u78BC\u5B57\u9AD4",
+        codeFontHint: "\u7B49\u5BEC\u5B57\u9AD4\uFF0C\u53EF\u81EA\u7531\u586B\u5BEB\u5B57\u9AD4\u540D\u3002",
+        fontPlaceholder: "\u8DDF\u96A8\u5BBF\u4E3B",
+        sizeTextLabel: "\u6B63\u6587\u5B57\u865F",
+        sizeTextHint: "\u76F4\u63A5\u8F38\u5165\u50CF\u7D20\u503C\uFF0C\u56DE\u8ECA\u751F\u6548\u3002",
+        sizeCodeLabel: "\u4EE3\u78BC\u5B57\u865F",
+        sizeCodeHint: "\u76F4\u63A5\u8F38\u5165\u50CF\u7D20\u503C\u3002",
+        sizeDefault: "\u8DDF\u96A8\u5BBF\u4E3B\uFF08{px}px\uFF09",
+        sizeValue: "{px}px",
+        typePresetTitle: "\u95B1\u8B80\u9810\u8A2D",
+        typePresetDesc: "\u4E00\u6B21\u8ABF\u597D\u6B63\u6587\u5B57\u865F\u3001\u884C\u8DDD\u8207\u5217\u5BEC\u3002\u5B57\u9AD4\u8207\u8CC7\u8A0A\u5BC6\u5EA6\u4E0D\u53D7\u5F71\u97FF\uFF0C\u53EF\u96A8\u6642\u5728\u4E0B\u9762\u5FAE\u8ABF\u3002",
+        typePresetStandard: "\u6A19\u6E96",
+        typePresetStandardSpec: "\u8DDF\u96A8\u5BBF\u4E3B \xB7 14px",
+        typePresetStandardSub: "\u5B8C\u5168\u8DDF\u96A8\u5BBF\u4E3B\uFF0C\u4E0D\u505A\u4EFB\u4F55\u8986\u84CB",
+        typePresetComfort: "\u8212\u9069\u95B1\u8B80",
+        typePresetComfortSpec: "15px \xB7 \u884C\u9AD8 1.7 \xB7 \u7A84 760",
+        typePresetComfortSub: "\u66F4\u9B06\u7684\u884C\u8DDD\uFF0C\u9577\u6587\u7A84\u5217\u66F4\u597D\u8B80",
+        typePresetCompact: "\u7DCA\u6E4A",
+        typePresetCompactSpec: "13px \xB7 \u884C\u9AD8 1.45 \xB7 \u5BEC 920",
+        typePresetCompactSub: "\u5C0F\u5B57\u865F\u5BEC\u5217\uFF0C\u8CC7\u8A0A\u5BC6\u5EA6\u512A\u5148",
+        typePresetLarge: "\u5927\u5B57\u865F",
+        typePresetLargeSpec: "17px \xB7 \u884C\u9AD8 1.7 \xB7 \u5BEC 920",
+        typePresetLargeSub: "\u5927\u5B57\u865F\u5BEC\u5217\uFF0C\u6295\u5F71\u4E5F\u6E05\u695A",
+        typePresetDefaultTag: "\u9ED8\u8A8D",
+        typeStateTitle: "\u7576\u524D",
+        typeStateSize: "\u5B57\u865F",
+        typeStateLineHeight: "\u884C\u9AD8",
+        typeStateWidth: "\u5217\u5BEC",
+        typeStateFont: "\u5B57\u9AD4",
+        typeStateFontHost: "\u8DDF\u96A8\u5BBF\u4E3B",
+        typeStateFontCustom: "\u81EA\u5B9A\u7FA9",
+        typeCustom: "\u81EA\u5B9A\u7FA9",
+        typeCustomHint: "\u7576\u524D\u7D44\u5408\u4E0D\u5728\u9810\u8A2D\u5167",
+        typeTuned: "\u5DF2\u5FAE\u8ABF",
+        typeAdvanced: "\u9AD8\u7D1A\u5FAE\u8ABF",
+        typeAdvancedDesc: "\u5B57\u9AD4 \xB7 \u5B57\u865F \xB7 \u5217\u5BEC \xB7 \u884C\u8DDD \xB7 \u8CC7\u8A0A\u5BC6\u5EA6",
+        typeLiveLabel: "\u7576\u524D\u6548\u679C",
+        typeLiveText: "\u6211\u5011\u56DE\u5230\u525B\u624D\u90A3\u500B\u554F\u984C\uFF1A\u70BA\u4EC0\u9EBC\u4E0A\u4E0B\u6587\u8996\u7A97\u6703\u8D8A\u7528\u8D8A\u8CB4\uFF1F\u6BCF\u4E00\u8F2A\u90FD\u8981\u91CD\u8B80\u6574\u6BB5\u6B77\u53F2\u3002\n\u4E0A\u4E0B\u6587\u8D8A\u8CB4\uFF0C\u8D8A\u8A72\u628A\u300C\u8A72\u8A18\u4F4F\u7684\u300D\u58D3\u6210\u7D50\u69CB\u5316\u7684\u6771\u897F\u2014\u2014\u6BD4\u5982\u4E00\u4EFD\u53EF\u5FA9\u7528\u7684\u6700\u5C0F\u5DE5\u4F5C\u96C6\u3002",
+        typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
+        lineHeightLabel: "\u884C\u8DDD",
+        lineHeightHint: "\u6B63\u6587\u5B57\u7B26\u884C\u9AD8\u3002",
+        lineHeightCompact: "\u7DCA\u6E4A",
+        lineHeightStandard: "\u6A19\u6E96",
+        lineHeightRelaxed: "\u8212\u5C55",
+        widthSegAuto: "\u9069\u61C9",
+        widthSegNarrow: "760",
+        widthSegWide: "920",
+        fontFollow: "\u8DDF\u96A8\u5BBF\u4E3B\uFF08\u9ED8\u8A8D\uFF09",
+        fontCustom: "\u81EA\u5B9A\u7FA9\u2026",
+        fontCustomPlaceholder: '\u5B57\u9AD4\u540D\uFF0C\u5982 "Inter, -apple-system, sans-serif"',
+        fontCustomHint: "\u56DE\u8ECA\u4FDD\u5B58\uFF1B\u7559\u7A7A\u56DE\u5230\u8DDF\u96A8\u5BBF\u4E3B\u3002",
+        sizeFollow: "\u8DDF\u96A8\u5BBF\u4E3B",
+        sizeStepDown: "\u8ABF\u5C0F",
+        sizeStepUp: "\u8ABF\u5927",
+        reset: "\u6062\u5FA9\u9ED8\u8A8D",
+        previewTitle: "\u9810\u89BD",
+        previewText: "\u6B63\u6587\u793A\u4F8B \xB7 The quick brown fox jumps over 0123456789",
+        previewCode: "const answer = 42 // \u4EE3\u78BC\u793A\u4F8B",
+        footerReset: "\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
+        footerNote: "\u53EA\u5F71\u97FF\u672C\u6A5F\u4ECB\u9762\uFF1B\u63D2\u4EF6\u88AB\u505C\u7528\u6216\u6E05\u9664\u5F8C\u7ACB\u5373\u6062\u5FA9\u5BBF\u4E3B\u5916\u89C0\u3002",
+        storageError: "\u8A2D\u7F6E\u7121\u6CD5\u5BEB\u5165\u672C\u6A5F\u5132\u5B58\uFF08\u53EF\u80FD\u662F\u96B1\u79C1\u6A21\u5F0F\u6216\u7A7A\u9593\u4E0D\u8DB3\uFF09\uFF0C\u672C\u6B21\u6539\u52D5\u50C5\u5728\u7576\u524D\u9801\u9762\u751F\u6548\u3002",
+        navColor: "\u914D\u8272",
+        navType: "\u6392\u7248",
+        navInterface: "\u4ECB\u9762",
+        navData: "\u8CC7\u6599",
+        sectionColorTitle: "\u914D\u8272",
+        sectionColorDesc: "\u53EA\u6539\u8868\u9762\u8207\u4E2D\u6027\u6587\u5B57\uFF0C\u8A9E\u7FA9\u8272\uFF08\u932F\u8AA4 / \u6210\u529F / \u8B66\u544A\uFF09\u4FDD\u6301\u4E0D\u52D5\uFF1B\u660E\u6697\u7531 DSH \u7D71\u4E00\u6C7A\u5B9A\u3002",
+        sectionTypeTitle: "\u6392\u7248",
+        sectionTypeDesc: "\u5148\u9078\u4E00\u5957\u95B1\u8B80\u9810\u8A2D\uFF0C\u7D30\u7BC0\u6536\u9032\u4E0B\u65B9\u300C\u9AD8\u7D1A\u5FAE\u8ABF\u300D\u3002",
+        sectionInterfaceTitle: "\u4ECB\u9762",
+        sectionInterfaceDesc: "\u5074\u6B04\u6A19\u8B58\u3001\u5713\u89D2\u3001\u52D5\u6548\u8207\u7D30\u7BC0\u958B\u95DC\u3002",
+        sectionDataTitle: "\u8CC7\u6599",
+        sectionDataDesc: "\u5099\u4EFD\u3001\u9077\u79FB\u5916\u89C0\u914D\u7F6E\uFF1B\u5371\u96AA\u64CD\u4F5C\u55AE\u7368\u6B78\u5340\u3002",
+        previewTitleLive: "\u5373\u6642\u9810\u89BD",
+        previewSubtitle: "\u4E0B\u9762\u7684\u6A23\u5F35\u6703\u96A8\u8A2D\u7F6E\u7ACB\u5373\u8B8A\u5316",
+        previewCollapse: "\u6536\u8D77\u9810\u89BD",
+        previewExpand: "\u5C55\u958B\u9810\u89BD",
+        previewSidebar: "\u65B0\u6703\u8A71",
+        previewUser: "\u628A\u9019\u500B\u9801\u9762\u63DB\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7DCA\u6E4A\u4E00\u9EDE",
+        previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u61C9\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u85CD\u5F37\u8ABF\u3001\u7DCA\u6E4A\u5BC6\u5EA6\u3002",
+        previewNow: "\u525B\u525B",
+        previewDigest: "\u601D\u8003 / \u5DE5\u5177\u6458\u8981 \xB7 4 \u6B65",
+        modifiedCount: "\u5DF2\u6539 {count} \u9805",
+        unchanged: "\u672A\u6539\u52D5",
+        followThemeNote: "\u660E\u6697\u8DDF\u96A8 DSH \u5916\u89C0",
+        dataBlockTitle: "\u532F\u5165 / \u532F\u51FA",
+        resetAllLabel: "\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
+        resetAllHint: "\u628A\u672C\u9801\u6240\u6709\u5916\u89C0\u8A2D\u7F6E\uFF08\u542B\u81EA\u5B9A\u7FA9\u6A19\u8A8C\uFF09\u4E00\u6B21\u6027\u6E05\u7A7A\uFF0C\u56DE\u5230\u63D2\u4EF6\u525B\u5B89\u88DD\u6642\u7684\u6A23\u5B50\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u92B7\u3002",
+        resetAllConfirm: "\u518D\u9EDE\u4E00\u6B21\u78BA\u8A8D",
+        resetAllDone: "\u5DF2\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
+        tsLabel: "\u986F\u793A\u6642\u9593\u6233",
+        tsHint: "\u6BCF\u689D\u8A0A\u606F\u65C1\u5E38\u986F\u793A\u767C\u9001\u6642\u9593\uFF08\u9ED8\u8A8D\u61F8\u505C\u624D\u986F\uFF09\u3002",
+        digestLabel: "\u904E\u7A0B\u6458\u8981\u5E38\u986F",
+        digestHint: "\u6298\u758A\u7684\u300C\u601D\u8003 / \u5DE5\u5177\u300D\u6458\u8981\u6A19\u984C\u884C\u9ED8\u8A8D\u5C55\u958B\u53EF\u898B\u3002",
+        sectionReset: "\u672C\u5340\u6062\u5FA9\u9ED8\u8A8D",
+        paletteLabel: "\u9801\u9762\u8272\u5F69",
+        paletteDesc: "8 \u6A94\u914D\u8272\uFF0C\u6BCF\u6A94\u6DFA\u6DF1\u5404\u4E00\u7D44\uFF0C\u6DF1\u8272\u4E0B\u81EA\u52D5\u964D\u5230\u4F4E\u4EAE\u5EA6\u3002",
+        paletteNative: "\u539F\u751F",
+        accentLabel: "\u5F37\u8ABF\u8272",
+        accentDesc: "\u4F5C\u7528\u65BC\u6309\u9215\u3001\u9023\u7D50\u8207\u9078\u53D6\u72C0\u614B\u3002",
+        accentCustomLabel: "\u81EA\u5B9A\u7FA9\u5F37\u8ABF\u8272",
+        accentCustomHint: "\u5728\u53F3\u5074\u586B\u5165\u5341\u516D\u9032\u4F4D\u8272\u503C\u5373\u81EA\u52D5\u5207\u5230\u300C\u81EA\u5B9A\u7FA9\u300D\u3002",
+        accentCustomDisabledHint: "\u539F\u751F\u6A21\u5F0F\u4E0B\u4E0D\u8986\u84CB\u5BBF\u4E3B\u5F37\u8ABF\u8272\uFF0C\u6B64\u63A7\u5236\u9805\u66AB\u4E0D\u53EF\u7528\u3002",
+        accentCustomPick: "\u53D6\u8272",
+        accentCustomPlaceholder: "\u81EA\u52D5",
+        accentCustomInvalid: "\u53EA\u63A5\u53D7 #RGB \u6216 #RRGGBB \u5F62\u5F0F\uFF0C\u672A\u5BEB\u5165\u8A2D\u7F6E\u3002",
+        tempLabel: "\u80CC\u666F\u8272\u6EAB",
+        tempHint: "\u5411\u51B7 / \u6696\u65B9\u5411\u5FAE\u8ABF\u4E2D\u6027\u8868\u9762\u3002",
+        tempCool: "\u51B7",
+        tempWarm: "\u6696",
+        tempCoolLevel: "\u504F\u51B7",
+        tempNeutralLevel: "\u4E2D\u6027",
+        tempWarmLevel: "\u504F\u6696",
+        contrastLabel: "\u5C0D\u6BD4\u5EA6",
+        contrastStandard: "\u6A19\u6E96\uFF08AA\uFF09",
+        contrastEnhanced: "\u589E\u5F37",
+        contrastHint: "\u589E\u5F37\u6A94\u62C9\u958B\u6587\u5B57\u8207\u908A\u7DDA\u4EAE\u5EA6\u5DEE\u3002",
+        layeredLabel: "\u5074\u6B04\u5C64\u6B21",
+        layeredHint: "\u5074\u6B04\u80CC\u666F\u76F8\u5C0D\u4E3B\u5340\u7684\u5C64\u6B21\u6DF1\u6DFA\u3002",
+        layeredLevel1: "\u55AE\u5C64",
+        layeredLevel2: "\u5FAE\u5C64",
+        layeredLevel3: "\u5206\u660E",
+        railLabel: "\u5074\u6B04\u5BEC\u5EA6",
+        railHint: "\u5716\u6A19\u8ECC\u7684\u5C55\u958B\u5BEC\u5EA6\u3002",
+        railCompact: "\u7DCA\u6E4A",
+        railStandard: "\u6A19\u6E96",
+        railWide: "\u5BEC\u9B06",
+        nativeLimitedHint: "\u539F\u751F\u6A21\u5F0F\u95DC\u9589\u672C\u63D2\u4EF6\u914D\u8272\u5C64\uFF1A\u5F37\u8ABF\u8272\u8207\u5C0D\u6BD4\u5EA6\u589E\u5F37\u4E0D\u518D\u751F\u6548\uFF0C\u5916\u89C0\u5B8C\u5168\u8DDF\u96A8\u5BBF\u4E3B\u3002",
+        densityLabel: "\u8CC7\u8A0A\u5BC6\u5EA6",
+        densityComfortable: "\u8212\u5C55",
+        densityCompact: "\u7DCA\u6E4A",
+        densityHint: "\u5217\u8868\u884C\u9AD8\u8207\u7559\u767D\u9B06\u7DCA\u3002",
+        widthLabel: "\u5167\u5BB9\u5217\u5BEC",
+        widthAuto: "\u9069\u61C9\u8996\u7A97",
+        widthNarrow: "\u7A84\uFF08760px\uFF09",
+        widthWide: "\u5BEC\uFF08920px\uFF09",
+        widthHint: "\u56FA\u5B9A\u6A94\u6703\u9396\u4F4F\u6B63\u6587\u5217\u5BEC\u3002",
+        radiusLabel: "\u5713\u89D2\u6A94\u4F4D",
+        radiusStandard: "\u6A19\u6E96",
+        radiusSharp: "\u786C\u6717",
+        radiusSoft: "\u67D4\u548C",
+        radiusHint: "\u5361\u7247\u8207\u63A7\u5236\u9805\u7684\u5713\u89D2\u98A8\u683C\u3002",
+        motionLabel: "\u52D5\u6548",
+        motionFull: "\u6A19\u6E96",
+        motionReduced: "\u6E1B\u5F31",
+        motionHint: "\u6E1B\u5F31\u6A94\u5C0D\u9F4A\u7CFB\u7D71\u300C\u6E1B\u5C11\u52D5\u614B\u6548\u679C\u300D\u3002",
+        flyoutDotsLabel: "\u6703\u8A71\u6D6E\u5C64\u72C0\u614B\u9EDE",
+        flyoutDotsHint: "\u904B\u884C\u4E2D\u8108\u885D\u3001\u7D50\u675F\u672A\u8B80\u8B8A\u7DA0\u9EDE\u3002",
+        grabberLabel: "\u8F38\u5165\u6846\u6293\u624B",
+        grabberHint: "\u986F\u793A\u53EF\u62D6\u52D5\u7684\u8F38\u5165\u6846\u4E0A\u6CBF\u6293\u624B\u3002",
+        langTitle: "\u4ECB\u9762\u8A9E\u8A00",
+        langDesc: "\u8986\u84CB\u63D2\u4EF6\u4ECB\u9762\u8A9E\u8A00\uFF1B\u300C\u8DDF\u96A8\u5BBF\u4E3B\u300D\u6642\u8DDF\u96A8 DSH \u7684\u8A9E\u8A00\u8A2D\u7F6E\u3002",
+        langFollowHost: "\u8DDF\u96A8\u5BBF\u4E3B",
+        dataExport: "\u532F\u51FA\u70BA JSON",
+        dataImport: "\u5F9E JSON \u532F\u5165",
+        dataImportHint: "\u628A\u7576\u524D\u5916\u89C0\u532F\u51FA\u70BA JSON\uFF0C\u6216\u5F9E JSON \u6062\u5FA9\uFF08\u8986\u84CB\u7576\u524D\u8A2D\u7F6E\uFF09\u3002",
+        dataFootNote: "\u6062\u5FA9\u5C07\u6E05\u9664\u672C\u6A5F\u5132\u5B58\u7684\u5168\u90E8\u5916\u89C0\u6539\u52D5\u3002",
+        importOk: "\u914D\u7F6E\u5DF2\u532F\u5165",
+        importErrorParse: "\u6587\u4EF6\u4E0D\u662F\u5408\u6CD5\u7684 JSON",
+        importErrorShape: "\u6587\u4EF6\u7D50\u69CB\u4E0D\u7B26\u5408\u5916\u89C0\u914D\u7F6E",
+        exportDone: "\u5DF2\u532F\u51FA",
+        optionOn: "\u958B",
+        optionOff: "\u95DC",
+        widthLockedNote: "\u56FA\u5B9A\u5BEC\u5EA6\u6A94\u4E0B\uFF0C\u5BBF\u4E3B\u7684\u5BEC\u5EA6\u62D6\u52D5\u624B\u67C4\u4E0D\u518D\u751F\u6548\u3002",
+        summary: "\u5916\u89C0\uFF1A\u914D\u8272\u3001\u6392\u7248\u8207\u4ECB\u9762\u504F\u597D"
+      },
+      /* 繁中（台灣用字）。由 zh-HK 词典做地区词替换生成（設定→設定、重設→重設），
+         键集/键序与 zh-HK 一致，便于对照审查；其余繁中用字与 zh-HK 一致。 */
+      "zh-TW": {
+        nav: "Codex \u98A8\u683C",
+        entry: "\u5916\u89C0\u8A2D\u5B9A",
+        title: "Codex \u98A8\u683C\u5916\u89C0",
+        intro: "\u914D\u8272\u3001\u6392\u7248\u8207\u4ECB\u9762\u504F\u597D\u96C6\u4E2D\u5728\u9019\u88E1\uFF1B\u6539\u52D5\u5373\u6642\u751F\u6548\uFF0C\u53EA\u4FDD\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\u4E0A\u3002",
+        logoTitle: "\u5074\u6B04 Logo",
+        logoDesc: "\u66FF\u63DB\u5DE6\u4E0A\u89D2\u5716\u6A19\uFF1B\u652F\u63F4 PNG / JPG / SVG / WebP\u3002",
+        logoChoose: "\u4E0A\u50B3\u2026",
+        logoDrop: "\u62D6\u5165\u5716\u7247\uFF0C\u6216\u9EDE\u64CA\u9078\u64C7",
+        logoDropHint: "PNG / JPG / SVG / WebP\uFF0C\u4E0D\u8D85\u904E 2MB",
+        logoReset: "\u91CD\u8A2D",
+        logoAria: "\u4E0A\u50B3\u5074\u6B04\u6A19\u8A8C",
+        logoCurrent: "\u7576\u524D\uFF1A{name}",
+        logoDefault: "\u4F7F\u7528\u9ED8\u8A8D\u6A19\u8A8C",
+        logoUploading: "\u6B63\u5728\u8655\u7406\u5716\u7247\u2026",
+        logoErrorType: "\u4E0D\u652F\u63F4\u7684\u5716\u7247\u683C\u5F0F\uFF0C\u8ACB\u9078\u64C7 PNG / JPG / SVG / WebP\u3002",
+        logoErrorSize: "\u5716\u7247\u592A\u5927\uFF08\u4E0A\u9650 2MB\uFF09\uFF0C\u8ACB\u58D3\u7E2E\u5F8C\u518D\u8A66\u3002",
+        logoErrorRead: "\u5716\u7247\u8B80\u53D6\u5931\u6557\uFF0C\u8ACB\u63DB\u4E00\u5F35\u518D\u8A66\u3002",
+        logoErrorLarge: "\u5716\u7247\u8655\u7406\u7D50\u679C\u904E\u5927\uFF0C\u8ACB\u4F7F\u7528\u66F4\u7C21\u55AE\u7684\u5716\u5F62\u3002",
+        fontTitle: "\u5B57\u9AD4",
+        fontDesc: "\u7559\u7A7A\u8868\u793A\u8DDF\u96A8\u5BBF\u4E3B\u9ED8\u8A8D\uFF1B\u53EF\u5BEB\u591A\u500B\u5B57\u9AD4\u540D\uFF0C\u7528\u9017\u865F\u5206\u9694\uFF08\u897F\u6587\u5728\u524D\u3001\u4E2D\u6587\u5728\u5F8C\uFF09\u3002",
+        textFontLabel: "\u6B63\u6587\u5B57\u9AD4",
+        textFontHint: "\u7559\u7A7A\u8868\u793A\u8DDF\u96A8\u5BBF\u4E3B\u9ED8\u8A8D\uFF1B\u53EF\u5BEB\u591A\u500B\u5B57\u9AD4\u540D\uFF0C\u7528\u9017\u865F\u5206\u9694\u3002",
+        codeFontLabel: "\u4EE3\u78BC\u5B57\u9AD4",
+        codeFontHint: "\u7B49\u5BEC\u5B57\u9AD4\uFF0C\u53EF\u81EA\u7531\u586B\u5BEB\u5B57\u9AD4\u540D\u3002",
+        fontPlaceholder: "\u8DDF\u96A8\u5BBF\u4E3B",
+        sizeTextLabel: "\u6B63\u6587\u5B57\u865F",
+        sizeTextHint: "\u76F4\u63A5\u8F38\u5165\u50CF\u7D20\u503C\uFF0C\u56DE\u8ECA\u751F\u6548\u3002",
+        sizeCodeLabel: "\u4EE3\u78BC\u5B57\u865F",
+        sizeCodeHint: "\u76F4\u63A5\u8F38\u5165\u50CF\u7D20\u503C\u3002",
+        sizeDefault: "\u8DDF\u96A8\u5BBF\u4E3B\uFF08{px}px\uFF09",
+        sizeValue: "{px}px",
+        typePresetTitle: "\u95B1\u8B80\u9810\u8A2D",
+        typePresetDesc: "\u4E00\u6B21\u8ABF\u597D\u6B63\u6587\u5B57\u865F\u3001\u884C\u8DDD\u8207\u5217\u5BEC\u3002\u5B57\u9AD4\u8207\u8CC7\u8A0A\u5BC6\u5EA6\u4E0D\u53D7\u5F71\u97FF\uFF0C\u53EF\u96A8\u6642\u5728\u4E0B\u9762\u5FAE\u8ABF\u3002",
+        typePresetStandard: "\u6A19\u6E96",
+        typePresetStandardSpec: "\u8DDF\u96A8\u5BBF\u4E3B \xB7 14px",
+        typePresetStandardSub: "\u5B8C\u5168\u8DDF\u96A8\u5BBF\u4E3B\uFF0C\u4E0D\u505A\u4EFB\u4F55\u8986\u84CB",
+        typePresetComfort: "\u8212\u9069\u95B1\u8B80",
+        typePresetComfortSpec: "15px \xB7 \u884C\u9AD8 1.7 \xB7 \u7A84 760",
+        typePresetComfortSub: "\u66F4\u9B06\u7684\u884C\u8DDD\uFF0C\u9577\u6587\u7A84\u5217\u66F4\u597D\u8B80",
+        typePresetCompact: "\u7DCA\u6E4A",
+        typePresetCompactSpec: "13px \xB7 \u884C\u9AD8 1.45 \xB7 \u5BEC 920",
+        typePresetCompactSub: "\u5C0F\u5B57\u865F\u5BEC\u5217\uFF0C\u8CC7\u8A0A\u5BC6\u5EA6\u512A\u5148",
+        typePresetLarge: "\u5927\u5B57\u865F",
+        typePresetLargeSpec: "17px \xB7 \u884C\u9AD8 1.7 \xB7 \u5BEC 920",
+        typePresetLargeSub: "\u5927\u5B57\u865F\u5BEC\u5217\uFF0C\u6295\u5F71\u4E5F\u6E05\u695A",
+        typePresetDefaultTag: "\u9ED8\u8A8D",
+        typeStateTitle: "\u7576\u524D",
+        typeStateSize: "\u5B57\u865F",
+        typeStateLineHeight: "\u884C\u9AD8",
+        typeStateWidth: "\u5217\u5BEC",
+        typeStateFont: "\u5B57\u9AD4",
+        typeStateFontHost: "\u8DDF\u96A8\u5BBF\u4E3B",
+        typeStateFontCustom: "\u81EA\u5B9A\u7FA9",
+        typeCustom: "\u81EA\u5B9A\u7FA9",
+        typeCustomHint: "\u7576\u524D\u7D44\u5408\u4E0D\u5728\u9810\u8A2D\u5167",
+        typeTuned: "\u5DF2\u5FAE\u8ABF",
+        typeAdvanced: "\u9AD8\u7D1A\u5FAE\u8ABF",
+        typeAdvancedDesc: "\u5B57\u9AD4 \xB7 \u5B57\u865F \xB7 \u5217\u5BEC \xB7 \u884C\u8DDD \xB7 \u8CC7\u8A0A\u5BC6\u5EA6",
+        typeLiveLabel: "\u7576\u524D\u6548\u679C",
+        typeLiveText: "\u6211\u5011\u56DE\u5230\u525B\u624D\u90A3\u500B\u554F\u984C\uFF1A\u70BA\u4EC0\u9EBC\u4E0A\u4E0B\u6587\u8996\u7A97\u6703\u8D8A\u7528\u8D8A\u8CB4\uFF1F\u6BCF\u4E00\u8F2A\u90FD\u8981\u91CD\u8B80\u6574\u6BB5\u6B77\u53F2\u3002\n\u4E0A\u4E0B\u6587\u8D8A\u8CB4\uFF0C\u8D8A\u8A72\u628A\u300C\u8A72\u8A18\u4F4F\u7684\u300D\u58D3\u6210\u7D50\u69CB\u5316\u7684\u6771\u897F\u2014\u2014\u6BD4\u5982\u4E00\u4EFD\u53EF\u5FA9\u7528\u7684\u6700\u5C0F\u5DE5\u4F5C\u96C6\u3002",
+        typeLiveCode: "const ledger = new ContextLedger({ budget: 128_000 })",
+        lineHeightLabel: "\u884C\u8DDD",
+        lineHeightHint: "\u6B63\u6587\u5B57\u7B26\u884C\u9AD8\u3002",
+        lineHeightCompact: "\u7DCA\u6E4A",
+        lineHeightStandard: "\u6A19\u6E96",
+        lineHeightRelaxed: "\u8212\u5C55",
+        widthSegAuto: "\u9069\u61C9",
+        widthSegNarrow: "760",
+        widthSegWide: "920",
+        fontFollow: "\u8DDF\u96A8\u5BBF\u4E3B\uFF08\u9ED8\u8A8D\uFF09",
+        fontCustom: "\u81EA\u5B9A\u7FA9\u2026",
+        fontCustomPlaceholder: '\u5B57\u9AD4\u540D\uFF0C\u5982 "Inter, -apple-system, sans-serif"',
+        fontCustomHint: "\u56DE\u8ECA\u4FDD\u5B58\uFF1B\u7559\u7A7A\u56DE\u5230\u8DDF\u96A8\u5BBF\u4E3B\u3002",
+        sizeFollow: "\u8DDF\u96A8\u5BBF\u4E3B",
+        sizeStepDown: "\u8ABF\u5C0F",
+        sizeStepUp: "\u8ABF\u5927",
+        reset: "\u6062\u5FA9\u9ED8\u8A8D",
+        previewTitle: "\u9810\u89BD",
+        previewText: "\u6B63\u6587\u793A\u4F8B \xB7 The quick brown fox jumps over 0123456789",
+        previewCode: "const answer = 42 // \u4EE3\u78BC\u793A\u4F8B",
+        footerReset: "\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
+        footerNote: "\u53EA\u5F71\u97FF\u672C\u6A5F\u4ECB\u9762\uFF1B\u63D2\u4EF6\u88AB\u505C\u7528\u6216\u6E05\u9664\u5F8C\u7ACB\u5373\u6062\u5FA9\u5BBF\u4E3B\u5916\u89C0\u3002",
+        storageError: "\u8A2D\u5B9A\u7121\u6CD5\u5BEB\u5165\u672C\u6A5F\u5132\u5B58\uFF08\u53EF\u80FD\u662F\u96B1\u79C1\u6A21\u5F0F\u6216\u7A7A\u9593\u4E0D\u8DB3\uFF09\uFF0C\u672C\u6B21\u6539\u52D5\u50C5\u5728\u7576\u524D\u9801\u9762\u751F\u6548\u3002",
+        navColor: "\u914D\u8272",
+        navType: "\u6392\u7248",
+        navInterface: "\u4ECB\u9762",
+        navData: "\u8CC7\u6599",
+        sectionColorTitle: "\u914D\u8272",
+        sectionColorDesc: "\u53EA\u6539\u8868\u9762\u8207\u4E2D\u6027\u6587\u5B57\uFF0C\u8A9E\u7FA9\u8272\uFF08\u932F\u8AA4 / \u6210\u529F / \u8B66\u544A\uFF09\u4FDD\u6301\u4E0D\u52D5\uFF1B\u660E\u6697\u7531 DSH \u7D71\u4E00\u6C7A\u5B9A\u3002",
+        sectionTypeTitle: "\u6392\u7248",
+        sectionTypeDesc: "\u5148\u9078\u4E00\u5957\u95B1\u8B80\u9810\u8A2D\uFF0C\u7D30\u7BC0\u6536\u9032\u4E0B\u65B9\u300C\u9AD8\u7D1A\u5FAE\u8ABF\u300D\u3002",
+        sectionInterfaceTitle: "\u4ECB\u9762",
+        sectionInterfaceDesc: "\u5074\u6B04\u6A19\u8B58\u3001\u5713\u89D2\u3001\u52D5\u6548\u8207\u7D30\u7BC0\u958B\u95DC\u3002",
+        sectionDataTitle: "\u8CC7\u6599",
+        sectionDataDesc: "\u5099\u4EFD\u3001\u9077\u79FB\u5916\u89C0\u914D\u7F6E\uFF1B\u5371\u96AA\u64CD\u4F5C\u55AE\u7368\u6B78\u5340\u3002",
+        previewTitleLive: "\u5373\u6642\u9810\u89BD",
+        previewSubtitle: "\u4E0B\u9762\u7684\u6A23\u5F35\u6703\u96A8\u8A2D\u5B9A\u7ACB\u5373\u8B8A\u5316",
+        previewCollapse: "\u6536\u8D77\u9810\u89BD",
+        previewExpand: "\u5C55\u958B\u9810\u89BD",
+        previewSidebar: "\u65B0\u6703\u8A71",
+        previewUser: "\u628A\u9019\u500B\u9801\u9762\u63DB\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7DCA\u6E4A\u4E00\u9EDE",
+        previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u61C9\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u85CD\u5F37\u8ABF\u3001\u7DCA\u6E4A\u5BC6\u5EA6\u3002",
+        previewNow: "\u525B\u525B",
+        previewDigest: "\u601D\u8003 / \u5DE5\u5177\u6458\u8981 \xB7 4 \u6B65",
+        modifiedCount: "\u5DF2\u6539 {count} \u9805",
+        unchanged: "\u672A\u6539\u52D5",
+        followThemeNote: "\u660E\u6697\u8DDF\u96A8 DSH \u5916\u89C0",
+        dataBlockTitle: "\u532F\u5165 / \u532F\u51FA",
+        resetAllLabel: "\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
+        resetAllHint: "\u628A\u672C\u9801\u6240\u6709\u5916\u89C0\u8A2D\u5B9A\uFF08\u542B\u81EA\u5B9A\u7FA9\u6A19\u8A8C\uFF09\u4E00\u6B21\u6027\u6E05\u7A7A\uFF0C\u56DE\u5230\u63D2\u4EF6\u525B\u5B89\u88DD\u6642\u7684\u6A23\u5B50\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u92B7\u3002",
+        resetAllConfirm: "\u518D\u9EDE\u4E00\u6B21\u78BA\u8A8D",
+        resetAllDone: "\u5DF2\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
+        tsLabel: "\u986F\u793A\u6642\u9593\u6233",
+        tsHint: "\u6BCF\u689D\u8A0A\u606F\u65C1\u5E38\u986F\u793A\u767C\u9001\u6642\u9593\uFF08\u9ED8\u8A8D\u61F8\u505C\u624D\u986F\uFF09\u3002",
+        digestLabel: "\u904E\u7A0B\u6458\u8981\u5E38\u986F",
+        digestHint: "\u6298\u758A\u7684\u300C\u601D\u8003 / \u5DE5\u5177\u300D\u6458\u8981\u6A19\u984C\u884C\u9ED8\u8A8D\u5C55\u958B\u53EF\u898B\u3002",
+        sectionReset: "\u672C\u5340\u6062\u5FA9\u9ED8\u8A8D",
+        paletteLabel: "\u9801\u9762\u8272\u5F69",
+        paletteDesc: "8 \u6A94\u914D\u8272\uFF0C\u6BCF\u6A94\u6DFA\u6DF1\u5404\u4E00\u7D44\uFF0C\u6DF1\u8272\u4E0B\u81EA\u52D5\u964D\u5230\u4F4E\u4EAE\u5EA6\u3002",
+        paletteNative: "\u539F\u751F",
+        accentLabel: "\u5F37\u8ABF\u8272",
+        accentDesc: "\u4F5C\u7528\u65BC\u6309\u9215\u3001\u9023\u7D50\u8207\u9078\u53D6\u72C0\u614B\u3002",
+        accentCustomLabel: "\u81EA\u5B9A\u7FA9\u5F37\u8ABF\u8272",
+        accentCustomHint: "\u5728\u53F3\u5074\u586B\u5165\u5341\u516D\u9032\u4F4D\u8272\u503C\u5373\u81EA\u52D5\u5207\u5230\u300C\u81EA\u5B9A\u7FA9\u300D\u3002",
+        accentCustomDisabledHint: "\u539F\u751F\u6A21\u5F0F\u4E0B\u4E0D\u8986\u84CB\u5BBF\u4E3B\u5F37\u8ABF\u8272\uFF0C\u6B64\u63A7\u5236\u9805\u66AB\u4E0D\u53EF\u7528\u3002",
+        accentCustomPick: "\u53D6\u8272",
+        accentCustomPlaceholder: "\u81EA\u52D5",
+        accentCustomInvalid: "\u53EA\u63A5\u53D7 #RGB \u6216 #RRGGBB \u5F62\u5F0F\uFF0C\u672A\u5BEB\u5165\u8A2D\u5B9A\u3002",
+        tempLabel: "\u80CC\u666F\u8272\u6EAB",
+        tempHint: "\u5411\u51B7 / \u6696\u65B9\u5411\u5FAE\u8ABF\u4E2D\u6027\u8868\u9762\u3002",
+        tempCool: "\u51B7",
+        tempWarm: "\u6696",
+        tempCoolLevel: "\u504F\u51B7",
+        tempNeutralLevel: "\u4E2D\u6027",
+        tempWarmLevel: "\u504F\u6696",
+        contrastLabel: "\u5C0D\u6BD4\u5EA6",
+        contrastStandard: "\u6A19\u6E96\uFF08AA\uFF09",
+        contrastEnhanced: "\u589E\u5F37",
+        contrastHint: "\u589E\u5F37\u6A94\u62C9\u958B\u6587\u5B57\u8207\u908A\u7DDA\u4EAE\u5EA6\u5DEE\u3002",
+        layeredLabel: "\u5074\u6B04\u5C64\u6B21",
+        layeredHint: "\u5074\u6B04\u80CC\u666F\u76F8\u5C0D\u4E3B\u5340\u7684\u5C64\u6B21\u6DF1\u6DFA\u3002",
+        layeredLevel1: "\u55AE\u5C64",
+        layeredLevel2: "\u5FAE\u5C64",
+        layeredLevel3: "\u5206\u660E",
+        railLabel: "\u5074\u6B04\u5BEC\u5EA6",
+        railHint: "\u5716\u6A19\u8ECC\u7684\u5C55\u958B\u5BEC\u5EA6\u3002",
+        railCompact: "\u7DCA\u6E4A",
+        railStandard: "\u6A19\u6E96",
+        railWide: "\u5BEC\u9B06",
+        nativeLimitedHint: "\u539F\u751F\u6A21\u5F0F\u95DC\u9589\u672C\u63D2\u4EF6\u914D\u8272\u5C64\uFF1A\u5F37\u8ABF\u8272\u8207\u5C0D\u6BD4\u5EA6\u589E\u5F37\u4E0D\u518D\u751F\u6548\uFF0C\u5916\u89C0\u5B8C\u5168\u8DDF\u96A8\u5BBF\u4E3B\u3002",
+        densityLabel: "\u8CC7\u8A0A\u5BC6\u5EA6",
+        densityComfortable: "\u8212\u5C55",
+        densityCompact: "\u7DCA\u6E4A",
+        densityHint: "\u5217\u8868\u884C\u9AD8\u8207\u7559\u767D\u9B06\u7DCA\u3002",
+        widthLabel: "\u5167\u5BB9\u5217\u5BEC",
+        widthAuto: "\u9069\u61C9\u8996\u7A97",
+        widthNarrow: "\u7A84\uFF08760px\uFF09",
+        widthWide: "\u5BEC\uFF08920px\uFF09",
+        widthHint: "\u56FA\u5B9A\u6A94\u6703\u9396\u4F4F\u6B63\u6587\u5217\u5BEC\u3002",
+        radiusLabel: "\u5713\u89D2\u6A94\u4F4D",
+        radiusStandard: "\u6A19\u6E96",
+        radiusSharp: "\u786C\u6717",
+        radiusSoft: "\u67D4\u548C",
+        radiusHint: "\u5361\u7247\u8207\u63A7\u5236\u9805\u7684\u5713\u89D2\u98A8\u683C\u3002",
+        motionLabel: "\u52D5\u6548",
+        motionFull: "\u6A19\u6E96",
+        motionReduced: "\u6E1B\u5F31",
+        motionHint: "\u6E1B\u5F31\u6A94\u5C0D\u9F4A\u7CFB\u7D71\u300C\u6E1B\u5C11\u52D5\u614B\u6548\u679C\u300D\u3002",
+        flyoutDotsLabel: "\u6703\u8A71\u6D6E\u5C64\u72C0\u614B\u9EDE",
+        flyoutDotsHint: "\u904B\u884C\u4E2D\u8108\u885D\u3001\u7D50\u675F\u672A\u8B80\u8B8A\u7DA0\u9EDE\u3002",
+        grabberLabel: "\u8F38\u5165\u6846\u6293\u624B",
+        grabberHint: "\u986F\u793A\u53EF\u62D6\u52D5\u7684\u8F38\u5165\u6846\u4E0A\u6CBF\u6293\u624B\u3002",
+        langTitle: "\u4ECB\u9762\u8A9E\u8A00",
+        langDesc: "\u8986\u84CB\u63D2\u4EF6\u4ECB\u9762\u8A9E\u8A00\uFF1B\u300C\u8DDF\u96A8\u5BBF\u4E3B\u300D\u6642\u8DDF\u96A8 DSH \u7684\u8A9E\u8A00\u8A2D\u5B9A\u3002",
+        langFollowHost: "\u8DDF\u96A8\u5BBF\u4E3B",
+        dataExport: "\u532F\u51FA\u70BA JSON",
+        dataImport: "\u5F9E JSON \u532F\u5165",
+        dataImportHint: "\u628A\u7576\u524D\u5916\u89C0\u532F\u51FA\u70BA JSON\uFF0C\u6216\u5F9E JSON \u6062\u5FA9\uFF08\u8986\u84CB\u7576\u524D\u8A2D\u5B9A\uFF09\u3002",
+        dataFootNote: "\u6062\u5FA9\u5C07\u6E05\u9664\u672C\u6A5F\u5132\u5B58\u7684\u5168\u90E8\u5916\u89C0\u6539\u52D5\u3002",
+        importOk: "\u914D\u7F6E\u5DF2\u532F\u5165",
+        importErrorParse: "\u6587\u4EF6\u4E0D\u662F\u5408\u6CD5\u7684 JSON",
+        importErrorShape: "\u6587\u4EF6\u7D50\u69CB\u4E0D\u7B26\u5408\u5916\u89C0\u914D\u7F6E",
+        exportDone: "\u5DF2\u532F\u51FA",
+        optionOn: "\u958B",
+        optionOff: "\u95DC",
+        widthLockedNote: "\u56FA\u5B9A\u5BEC\u5EA6\u6A94\u4E0B\uFF0C\u5BBF\u4E3B\u7684\u5BEC\u5EA6\u62D6\u52D5\u624B\u67C4\u4E0D\u518D\u751F\u6548\u3002",
+        summary: "\u5916\u89C0\uFF1A\u914D\u8272\u3001\u6392\u7248\u8207\u4ECB\u9762\u504F\u597D"
       }
     };
     function makeTranslate2(locale) {
@@ -5239,7 +5760,7 @@ window.__ModuleLoader__.load({
         titleKey: "sectionInterfaceTitle",
         descKey: "sectionInterfaceDesc",
         preview: true,
-        fields: ["logo", "rail", "radius", "motion", "flyoutDots", "grabber"]
+        fields: ["uiLang", "logo", "rail", "radius", "motion", "flyoutDots", "grabber"]
       },
       {
         id: "data",
@@ -5813,7 +6334,7 @@ window.__ModuleLoader__.load({
       }
       __name(PalettePicker, "PalettePicker");
       function localeKey2() {
-        return localeKey(detectLocale(locale));
+        return resolveKey(detectLocale(locale));
       }
       __name(localeKey2, "localeKey");
       function AccentPicker() {
@@ -5983,6 +6504,33 @@ window.__ModuleLoader__.load({
         );
       }
       __name(PreviewCard, "PreviewCard");
+      function LangRow() {
+        const snapshot = useAppearanceSnapshot();
+        const langOptions = LANG_OPTIONS.map(
+          (option) => h(
+            "option",
+            { key: option.id, value: option.id },
+            "labelKey" in option ? t(option.labelKey) : option.label
+          )
+        );
+        return h(
+          SettingsRow,
+          { label: t("langTitle"), hint: t("langDesc") },
+          h(
+            "select",
+            {
+              className: "cx-settings-select",
+              value: snapshot.values.uiLang,
+              "aria-label": t("langTitle"),
+              onChange: /* @__PURE__ */ __name((event) => {
+                store.update({ uiLang: event.currentTarget.value });
+              }, "onChange")
+            },
+            ...langOptions
+          )
+        );
+      }
+      __name(LangRow, "LangRow");
       function LogoCard() {
         const snapshot = useAppearanceSnapshot();
         const logo = snapshot.values.logo;
@@ -6358,6 +6906,7 @@ window.__ModuleLoader__.load({
         const uiSection = h(
           SectionCard,
           { key: "ui", section: SECTIONS[2], dirty: dirtyOf(SECTIONS[2]) },
+          h(LangRow),
           h(LogoCard),
           h(Segmented, {
             label: t("railLabel"),
@@ -6656,6 +7205,9 @@ window.__ModuleLoader__.load({
       const chrome = installUiAttributes(store.getSnapshot().values);
       disposers.push(() => chrome.dispose());
       disposers.push(store.subscribe(() => chrome.set(store.getSnapshot().values)));
+      const syncLocale = /* @__PURE__ */ __name(() => setLocaleOverride(store.getSnapshot().values.uiLang), "syncLocale");
+      syncLocale();
+      disposers.push(store.subscribe(syncLocale));
       disposers.push(insertStylesheet(appearancePanelCss()));
       const ui = createAppearanceUi(import_react.default, { store, t, locale });
       if (slots !== void 0 && slots !== null && typeof slots.inject === "function" && typeof slots.register === "function") {

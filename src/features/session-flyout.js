@@ -41,7 +41,7 @@
  *  - 关闭即解绑订阅/观察器，卸载（dispose）后宿主行为原样恢复。
  * ========================================================================== */
 
-import { localeKey } from "../i18n.js";
+import { resolveKey } from "../i18n.js";
 import { SIDEBAR as S, CONVERSATION as C, OWN, OWN_ATTRS } from "../dom-contract.js";
 import { FLYOUT } from "../styles/session-flyout.js";
 
@@ -266,9 +266,10 @@ export function scrollMovesAnchor(target, button) {
 }
 
 /**
- * 浮层文案词典（zh/en）。词典键归一统一走 i18n.js localeKey。
- * 相对时间保留紧凑格式（"5 分钟前" / "5m ago"）：浮层行空间有限，
- * Intl.RelativeTimeFormat 的完整形式过长。
+ * 浮层文案词典（四语：简中 / 英 / 繁港 / 繁台）。词典键归一与用户语言
+ * 覆盖统一走 i18n.js resolveKey（宿主 locale 服务无繁中，由插件「界面
+ * 语言」设置补齐）。相对时间保留紧凑格式（"5 分钟前" / "5m ago"）：
+ * 浮层行空间有限，Intl.RelativeTimeFormat 的完整形式过长。
  */
 export const FLYOUT_COPY = Object.freeze({
   zh: Object.freeze({
@@ -297,6 +298,34 @@ export const FLYOUT_COPY = Object.freeze({
     days: (n) => n + "d ago",
     date: (d) => d.toISOString().slice(0, 10),
   }),
+  /* 繁中（港澳用字）。键集与 zh/en 一致，由测试锁定。 */
+  "zh-HK": Object.freeze({
+    title: "最近會話",
+    all: "全部會話",
+    empty: "暫無最近會話",
+    ungrouped: "未分組",
+    running: "運行中",
+    completed: "運行結束，未打開",
+    justNow: "剛剛",
+    minutes: (n) => n + " 分鐘前",
+    hours: (n) => n + " 小時前",
+    days: (n) => n + " 天前",
+    date: (d) => d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日",
+  }),
+  /* 繁中（台灣用字）。与 zh-HK 仅「打開/開啟」一处地区词差异。 */
+  "zh-TW": Object.freeze({
+    title: "最近會話",
+    all: "全部會話",
+    empty: "暫無最近會話",
+    ungrouped: "未分組",
+    running: "運行中",
+    completed: "運行結束，未開啟",
+    justNow: "剛剛",
+    minutes: (n) => n + " 分鐘前",
+    hours: (n) => n + " 小時前",
+    days: (n) => n + " 天前",
+    date: (d) => d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日",
+  }),
 });
 
 /**
@@ -305,7 +334,7 @@ export const FLYOUT_COPY = Object.freeze({
  * @returns {{ title: string, all: string, empty: string, ungrouped: string, running: string, completed: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
  */
 function copyFor(lang) {
-  return FLYOUT_COPY[localeKey(lang)] || FLYOUT_COPY.zh;
+  return FLYOUT_COPY[resolveKey(lang)] || FLYOUT_COPY.zh;
 }
 
 /**

@@ -17,6 +17,7 @@ import React from "react";
 import { SIDEBAR, SOURCE } from "../dom-contract.js";
 import { appearancePanelCss } from "../styles/appearance-panel.js";
 import { insertStylesheet } from "../stylesheet.js";
+import { setLocaleOverride } from "../i18n.js";
 import { createAppearanceStore, safeStorage } from "./model.js";
 import { installAppearanceLayer, installUiAttributes } from "./apply.js";
 import { installThemeTokens } from "./theme.js";
@@ -157,6 +158,13 @@ export function installAppearance(ctx) {
   const chrome = installUiAttributes(store.getSnapshot().values);
   disposers.push(() => chrome.dispose());
   disposers.push(store.subscribe(() => chrome.set(store.getSnapshot().values)));
+
+  /* 界面语言覆盖：store 的 uiLang 写入 i18n 覆盖注册表（空串 = 跟随宿主）。
+   * 词典消费方经 resolveKey 现取，切换语言即时生效，无需重绘；安装期先同步
+   * 一次，保证首屏渲染即用用户已选语言。 */
+  const syncLocale = () => setLocaleOverride(store.getSnapshot().values.uiLang);
+  syncLocale();
+  disposers.push(store.subscribe(syncLocale));
 
   disposers.push(insertStylesheet(appearancePanelCss()));
 
