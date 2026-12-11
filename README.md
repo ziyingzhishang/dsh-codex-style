@@ -1,3 +1,5 @@
+English | [中文](./README.md)
+
 # dsh-codex-style · 给 DeepSeek Harness 换上 Codex 风格外观
 
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
@@ -159,7 +161,7 @@ npm install
 npm run build       # esbuild 打包 src/ → client.js
 npm run check       # 只校验产物是否与源码同步（CI 用）
 npm run typecheck   # tsc -p jsconfig.json（checkJs，无 emit）
-npm test            # typecheck + smoke + 单测 + 嵌套等价性校验
+npm test            # typecheck + smoke + 单测 + i18n 门禁 + 嵌套等价性校验
 npm run audit:host  # 体检上游 DOM 契约（宿主要素/变量是否仍存在）
 ```
 
@@ -178,6 +180,7 @@ pnpm add link:/绝对路径/dsh-codex-style
 src/
   entry.js               客户端入口
   dom-contract.js        与宿主 DOM 的契约（选择器 / 结构签名 / 自绘变量注册）
+  i18n.js                统一文案核心（检测链 / 词典键归一 / 翻译工厂）
   stylesheet.js          样式装配
   styles/                各域样式：rail / sidebar-levels / composer / session-flyout /
                          panel-switch / conversation-card / appearance-panel / fonts / preferences
@@ -189,11 +192,12 @@ scripts/
   build.mjs              esbuild 打包
   audit-host-contract.mjs 上游契约体检
   check-nesting-equivalence.mjs  嵌套结构签名等价性校验
+  check-i18n.mjs          词典外硬编码文案门禁（含自校验）
 test/
   smoke.mjs              产物与契约冒烟（含层叠契约断言）
   unit/                  单测（composer-resize / panel-switch / session-flyout /
                          appearance-settings / settings-tabs / settings-layout-contain /
-                         preview-binding / palette）
+                         preview-binding / palette / i18n）
   nesting-baseline.json  嵌套基线
 bench/                   卡顿基准（HTML + 结果记录）
 docs/                    架构说明、发布清单、效果图（assets/）与验证取证件（verify/）
@@ -213,7 +217,7 @@ DSH 升级会重构侧栏 DOM：类名哈希按文件路径稳定，但嵌套结
 
 ## 版本与发布
 
-- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；当前 **1.15.4**；
+- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；当前 **1.15.5**；
 - 发布为稳定版（不带 `-rc` 等预发布后缀），DSH 的「更新」只提供非预发布的最新版本；
 - `cordis.patch.yml` 中的插件行 `name` 必须等于 `package.json` 的 `name`（安装后组合包按它解析模块），`npm test` 会校验两者一致；
 - 每个版本的改动记录在 [CHANGELOG.md](./CHANGELOG.md)。
