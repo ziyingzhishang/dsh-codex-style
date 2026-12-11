@@ -37,7 +37,7 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "typecheck": "tsc -p jsconfig.json",
-    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node test/unit/session-flyout.test.mjs && node test/unit/appearance-settings.test.mjs && node test/unit/settings-tabs.test.mjs && node test/unit/settings-layout-contain.test.mjs && node test/unit/preview-binding.test.mjs && node test/unit/palette.test.mjs && node scripts/check-nesting-equivalence.mjs",
+    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node test/unit/session-flyout.test.mjs && node test/unit/appearance-settings.test.mjs && node test/unit/settings-tabs.test.mjs && node test/unit/settings-layout-contain.test.mjs && node test/unit/preview-binding.test.mjs && node test/unit/palette.test.mjs && node test/unit/i18n.test.mjs && node scripts/check-i18n.mjs && node scripts/check-nesting-equivalence.mjs",
     "audit:host": "node scripts/audit-host-contract.mjs",
     "prepublishOnly": "npm run build && npm run test",
     "pack:check": "npm run build && npm pack --dry-run",
