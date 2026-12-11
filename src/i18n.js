@@ -6,7 +6,8 @@
  *   语言"都必须现取，不做安装期快照。
  * - localeKey：把 locale id 归一为词典键（en/zh/zh-HK/zh-TW），词典注册表
  *   按此取数。宿主 locale 服务只有 8 种语言（无繁中），繁中由本插件的
- *   「界面语言」设置项覆盖（见下方覆盖注册表）。
+ *   「界面语言」设置项覆盖（见下方覆盖注册表）。未知 locale 回落 en，
+ *   与宿主 dsh-client-locale 的残余回落哲学一致（FALLBACK_LOCALE='en'）。
  * - 覆盖注册表：设置页 store 的 uiLang 经 setLocaleOverride 写入；空串 =
  *   跟随宿主。resolveKey 是「宿主 locale + 用户覆盖」的唯一合流点，
  *   所有词典消费方（copy.js / session-flyout.js / ui.js）必须走它。
@@ -44,15 +45,19 @@ export function detectLocale(locale) {
  *   en*                → en
  *   zh* + hk           → zh-HK（繁体·港澳用字）
  *   zh* + tw/hant/mo   → zh-TW（繁体·台港以外繁体）
- *   其余 zh* 与未知    → zh（简体；未知 locale 的既有回落行为不变）
+ *   其余 zh*              → zh（简体）
+ *   未知 locale / 非字符串 → en（与宿主残余回落一致：宿主对未覆盖语言一律
+ *                            回落英文，见 dsh-client-locale FALLBACK_LOCALE；
+ *                            宿主设为 ja/de 等未覆盖语言的用户应拿到英文，
+ *                            而非简体中文）
  * @param {unknown} active 当前 locale id（如 zh-CN / zh-Hant-TW / en）。
  * @returns {"zh"|"en"|"zh-HK"|"zh-TW"} 词典键。
  */
 export function localeKey(active) {
-  if (typeof active !== "string") return "zh";
+  if (typeof active !== "string") return "en";
   const id = active.toLowerCase().replace(/_/g, "-");
   if (/^en\b/.test(id)) return "en";
-  if (!/^zh\b/.test(id)) return "zh";
+  if (!/^zh\b/.test(id)) return "en";
   if (id.includes("hk")) return "zh-HK";
   if (id.includes("tw") || id.includes("hant") || id.includes("mo")) return "zh-TW";
   return "zh";

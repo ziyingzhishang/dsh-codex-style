@@ -44,9 +44,11 @@ eq(localeKey("zh-HK"), "zh-HK", "localeKey zh-HK");
 eq(localeKey("zh-Hant"), "zh-TW", "localeKey zh-Hant → zh-TW");
 eq(localeKey("zh-TW"), "zh-TW", "localeKey zh-TW");
 eq(localeKey("zh-MO"), "zh-TW", "localeKey zh-MO → zh-TW（繁体归 zh-TW）");
-eq(localeKey("fr"), "zh", "localeKey unknown locale falls back to zh");
-eq(localeKey(undefined), "zh", "localeKey undefined falls back to zh");
-eq(localeKey(42), "zh", "localeKey non-string falls back to zh");
+eq(localeKey("fr"), "en", "localeKey unknown locale falls back to en（宿主残余回落哲学）");
+eq(localeKey("ja"), "en", "localeKey ja falls back to en");
+eq(localeKey("de"), "en", "localeKey de falls back to en");
+eq(localeKey(undefined), "en", "localeKey undefined falls back to en");
+eq(localeKey(42), "en", "localeKey non-string falls back to en");
 
 // ---------- 2. detectLocale 检测链 ----------
 eq(
