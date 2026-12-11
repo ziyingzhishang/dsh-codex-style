@@ -40,6 +40,8 @@
  *    的 items，均为宿主公开快照字段），无子树扫描；
  *  - 关闭即解绑订阅/观察器，卸载（dispose）后宿主行为原样恢复。
  * ========================================================================== */
+
+import { localeKey } from "../i18n.js";
 import { SIDEBAR as S, CONVERSATION as C, OWN, OWN_ATTRS } from "../dom-contract.js";
 import { FLYOUT } from "../styles/session-flyout.js";
 
@@ -264,28 +266,25 @@ export function scrollMovesAnchor(target, button) {
 }
 
 /**
- * 文案表（跟随文档语言）。
- * @param {string} lang documentElement.lang。
- * @returns {{ title: string, all: string, empty: string, ungrouped: string, running: string, completed: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
+ * 浮层文案词典（zh/en）。词典键归一统一走 i18n.js localeKey。
+ * 相对时间保留紧凑格式（"5 分钟前" / "5m ago"）：浮层行空间有限，
+ * Intl.RelativeTimeFormat 的完整形式过长。
  */
-function copyFor(lang) {
-  const isZh = typeof lang === "string" && lang.toLowerCase().indexOf("zh") === 0;
-  if (isZh) {
-    return {
-      title: "最近会话",
-      all: "全部会话",
-      empty: "暂无最近会话",
-      ungrouped: "未分组",
-      running: "运行中",
-      completed: "运行结束，未打开",
-      justNow: "刚刚",
-      minutes: (n) => n + " 分钟前",
-      hours: (n) => n + " 小时前",
-      days: (n) => n + " 天前",
-      date: (d) => d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日",
-    };
-  }
-  return {
+export const FLYOUT_COPY = Object.freeze({
+  zh: Object.freeze({
+    title: "最近会话",
+    all: "全部会话",
+    empty: "暂无最近会话",
+    ungrouped: "未分组",
+    running: "运行中",
+    completed: "运行结束，未打开",
+    justNow: "刚刚",
+    minutes: (n) => n + " 分钟前",
+    hours: (n) => n + " 小时前",
+    days: (n) => n + " 天前",
+    date: (d) => d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日",
+  }),
+  en: Object.freeze({
     title: "Recent sessions",
     all: "All sessions",
     empty: "No recent sessions",
@@ -297,7 +296,16 @@ function copyFor(lang) {
     hours: (n) => n + "h ago",
     days: (n) => n + "d ago",
     date: (d) => d.toISOString().slice(0, 10),
-  };
+  }),
+});
+
+/**
+ * 文案表（跟随文档语言）；浮层每次打开时现取，不在安装期固化。
+ * @param {string} lang documentElement.lang。
+ * @returns {{ title: string, all: string, empty: string, ungrouped: string, running: string, completed: string, justNow: string, minutes: (n: number) => string, hours: (n: number) => string, days: (n: number) => string, date: (d: Date) => string }} 文案。
+ */
+function copyFor(lang) {
+  return FLYOUT_COPY[localeKey(lang)] || FLYOUT_COPY.zh;
 }
 
 /**

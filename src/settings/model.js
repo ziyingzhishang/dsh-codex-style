@@ -156,37 +156,36 @@ export const SIZE_SPECS = Object.freeze({
 
 /**
  * 字体快捷选项（排版页下拉用；不是白名单，用户仍可在「自定义…」里写任意字体栈）。
- * label 为中文、en 为英文，随宿主 locale 切换。
+ * label 为 { zh, en } 双语标签，随宿主 locale 切换（形态与 theme/palette.js 对齐）。
  */
 export const FONT_PRESETS = Object.freeze({
   text: Object.freeze([
     {
-      label: "系统无衬线",
-      en: "System sans",
+      label: { zh: "系统无衬线", en: "System sans" },
       value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif",
     },
-    { label: "苹方", en: "PingFang", value: "'PingFang SC', -apple-system, sans-serif" },
+    { label: { zh: "苹方", en: "PingFang" }, value: "'PingFang SC', -apple-system, sans-serif" },
     {
-      label: "系统衬线",
-      en: "System serif",
+      label: { zh: "系统衬线", en: "System serif" },
       value: "'Songti SC', 'Noto Serif SC', Georgia, serif",
     },
     {
-      label: "思源黑体",
-      en: "Source Han Sans",
+      label: { zh: "思源黑体", en: "Source Han Sans" },
       value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif",
     },
-    { label: "Inter", en: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" },
+    {
+      label: { zh: "Inter", en: "Inter" },
+      value: "Inter, -apple-system, 'PingFang SC', sans-serif",
+    },
   ]),
   code: Object.freeze([
-    { label: "SF Mono", en: "SF Mono", value: "'SF Mono', Menlo, monospace" },
-    { label: "Menlo", en: "Menlo", value: "Menlo, monospace" },
+    { label: { zh: "SF Mono", en: "SF Mono" }, value: "'SF Mono', Menlo, monospace" },
+    { label: { zh: "Menlo", en: "Menlo" }, value: "Menlo, monospace" },
     {
-      label: "JetBrains Mono",
-      en: "JetBrains Mono",
+      label: { zh: "JetBrains Mono", en: "JetBrains Mono" },
       value: "'JetBrains Mono', 'SF Mono', monospace",
     },
-    { label: "Fira Code", en: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" },
+    { label: { zh: "Fira Code", en: "Fira Code" }, value: "'Fira Code', 'SF Mono', monospace" },
   ]),
 });
 

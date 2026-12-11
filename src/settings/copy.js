@@ -1,8 +1,11 @@
 /* ==========================================================================
- * 外观设置文案（中/英）。文案不依赖 locale 注册：宿主 locale 服务在插件
- * 安装之后才写好 lang（同一策略见 features/session-flyout.js），因此这里
- * 按当前 locale 快照/文档 lang 现取，任何时刻切换语言都能读到新词典。
+ * 外观设置文案（中/英）。检测链与翻译工厂统一在 src/i18n.js；本模块只
+ * 持有设置页词典。文案不依赖 locale 注册：宿主 locale 服务在插件安装之后
+ * 才写好 lang，因此按当前 locale 快照/文档 lang 现取，任何时刻切换语言
+ * 都能读到新词典。
  * ========================================================================== */
+
+import { localeKey, makeTranslate as translateFrom } from "../i18n.js";
 
 /** @type {Record<string, Record<string, string>>} */
 export const COPY = {
@@ -397,40 +400,17 @@ export const COPY = {
 };
 
 /**
- * 从 locale 快照/文档 lang 归一为词典键。
+ * 把 locale 快照/文档 lang 归一为词典键（实现统一在 i18n.js）。
  * @param {unknown} active 当前 locale id（如 zh-CN / en）。
  * @returns {"zh"|"en"} 词典键。
  */
-export function copyKey(active) {
-  return typeof active === "string" && /^en\b/i.test(active) ? "en" : "zh";
-}
+export const copyKey = localeKey;
 
 /**
- * 生成带插值的翻译函数；每次调用现取当前 locale，不在安装期固化。
+ * 生成带插值的翻译函数（词典注册表为本模块 COPY；检测链统一在 i18n.js）。
  * @param {any} locale 宿主 locale 服务（可缺失）。
  * @returns {(key: string, params?: Record<string, string | number>) => string} 翻译函数。
  */
 export function makeTranslate(locale) {
-  /** @returns {string} 当前 locale id（未知时回落到文档 lang / zh-CN）。 */
-  const current = () => {
-    try {
-      const snapshot =
-        typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : locale?.getLocale?.();
-      if (typeof snapshot?.active === "string" && snapshot.active) return snapshot.active;
-    } catch (_error) {
-      /* locale 服务不可用时回落到文档 lang */
-    }
-    if (typeof document !== "undefined" && typeof document.documentElement?.lang === "string") {
-      return document.documentElement.lang;
-    }
-    return "zh-CN";
-  };
-  return (key, params) => {
-    const dict = COPY[copyKey(current())] || COPY.zh;
-    const template = dict[key] ?? COPY.zh[key] ?? key;
-    if (!params) return template;
-    return template.replace(/\{(\w+)\}/g, (match, name) =>
-      name in params ? String(params[name]) : match
-    );
-  };
+  return translateFrom(locale, COPY);
 }

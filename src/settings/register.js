@@ -273,7 +273,7 @@ export function installAppearance(ctx) {
     }
     if (errors.length > 0) {
       throw new Error(
-        "codex-style: appearance dispose 链有 " + errors.length + " 个 disposer 抛错",
+        "codex-style: " + errors.length + " disposer(s) threw during the appearance dispose chain",
         { cause: errors }
       );
     }

@@ -1,7 +1,7 @@
 /* ==========================================================================
  * @ziyingzhishang/dsh-codex-style@1.15.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"10cc1fb9e396062f523acc82790ab290acc91266114fb1cdbe3980f69d236fcc","src/entry.js":"910b49dd68550c2cab351a672acef0115293768c4db938699957cbdb54a1c333","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"4f5f6b7eb9e840ca2879e25cf6ee5d685102e190bf52ad2eaa121ad40eb74ffc","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"2b66f26e430a39a816f237043b10735ffa22e723a78a01fd8ccd813e7f5083a4","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"8e6d8ee6f83d93290d63900c72e72f42e8c4992172297f6448847732b72e9d9f","src/settings/register.js":"7f6f4fa4c375a73e48c6e9e5e340105aead3ed642f33645c2af839c3e7b13370","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"9062f04724bf9d92ddc803f2ca72481e980ffad711f94fb765d25e990a76ccab","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"8dd0b0d42b3e4a37957650c4b65cdebdabbb8e2873b313acd82d6831461f13d6","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"c3775e97c89fc5f207bdaa7b7f314e2959fb31404a70fe794add5b259a6c3501","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"10cc1fb9e396062f523acc82790ab290acc91266114fb1cdbe3980f69d236fcc","src/entry.js":"e3d51837c0040fdd4e936ac11923fc7d58374a569df83a22177ab2ecf7692bf4","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"76798d386fb2265da599a56b5929c634abafaa781ebca2f70edf24e021e6e15c","src/i18n.js":"88b84a2cff5a43e286915d4cd0674928a3d44df601c6e03991d571464f0aea1c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"52e11a6a8807dd5bb536321739cb130416bd23310d74feafdb6970baddaf26e9","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"87a82335507cb1bdd435a59773924f509e3ec4aaa0c4b99f2ae8471fefad5785","src/settings/register.js":"c3f99cf4b6f97859bd7013eb9205225a5f027a1e115a3747d2db4ccf1a112265","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"71053c1d582530e013fbe170aa921d3adacab99f857d483df88864467c537f20","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"8dd0b0d42b3e4a37957650c4b65cdebdabbb8e2873b313acd82d6831461f13d6","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"c3775e97c89fc5f207bdaa7b7f314e2959fb31404a70fe794add5b259a6c3501","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -1274,6 +1274,37 @@ window.__ModuleLoader__.load({
     }
     __name(installPanelSwitchGuard, "installPanelSwitchGuard");
 
+    // src/i18n.js
+    function detectLocale(locale) {
+      try {
+        const snapshot = typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : locale?.getLocale?.();
+        if (typeof snapshot?.active === "string" && snapshot.active) return snapshot.active;
+      } catch (_error) {
+      }
+      if (typeof document !== "undefined" && typeof document.documentElement?.lang === "string") {
+        return document.documentElement.lang;
+      }
+      return "zh-CN";
+    }
+    __name(detectLocale, "detectLocale");
+    function localeKey(active) {
+      return typeof active === "string" && /^en\b/i.test(active) ? "en" : "zh";
+    }
+    __name(localeKey, "localeKey");
+    function makeTranslate(locale, dictionaries, fallbackKey = "zh") {
+      const fallback = dictionaries[fallbackKey] || {};
+      return (key, params) => {
+        const dict = dictionaries[localeKey(detectLocale(locale))] || fallback;
+        const template = dict[key] ?? fallback[key] ?? key;
+        if (!params) return template;
+        return template.replace(
+          /\{(\w+)\}/g,
+          (match, name) => name in params ? String(params[name]) : match
+        );
+      };
+    }
+    __name(makeTranslate, "makeTranslate");
+
     // src/features/session-flyout.js
     var OPEN_DELAY_MS = 320;
     var FOCUS_OPEN_DELAY_MS = 120;
@@ -1402,24 +1433,21 @@ window.__ModuleLoader__.load({
       }
     }
     __name(scrollMovesAnchor, "scrollMovesAnchor");
-    function copyFor(lang) {
-      const isZh = typeof lang === "string" && lang.toLowerCase().indexOf("zh") === 0;
-      if (isZh) {
-        return {
-          title: "\u6700\u8FD1\u4F1A\u8BDD",
-          all: "\u5168\u90E8\u4F1A\u8BDD",
-          empty: "\u6682\u65E0\u6700\u8FD1\u4F1A\u8BDD",
-          ungrouped: "\u672A\u5206\u7EC4",
-          running: "\u8FD0\u884C\u4E2D",
-          completed: "\u8FD0\u884C\u7ED3\u675F\uFF0C\u672A\u6253\u5F00",
-          justNow: "\u521A\u521A",
-          minutes: /* @__PURE__ */ __name((n) => n + " \u5206\u949F\u524D", "minutes"),
-          hours: /* @__PURE__ */ __name((n) => n + " \u5C0F\u65F6\u524D", "hours"),
-          days: /* @__PURE__ */ __name((n) => n + " \u5929\u524D", "days"),
-          date: /* @__PURE__ */ __name((d) => d.getFullYear() + " \u5E74 " + (d.getMonth() + 1) + " \u6708 " + d.getDate() + " \u65E5", "date")
-        };
-      }
-      return {
+    var FLYOUT_COPY = Object.freeze({
+      zh: Object.freeze({
+        title: "\u6700\u8FD1\u4F1A\u8BDD",
+        all: "\u5168\u90E8\u4F1A\u8BDD",
+        empty: "\u6682\u65E0\u6700\u8FD1\u4F1A\u8BDD",
+        ungrouped: "\u672A\u5206\u7EC4",
+        running: "\u8FD0\u884C\u4E2D",
+        completed: "\u8FD0\u884C\u7ED3\u675F\uFF0C\u672A\u6253\u5F00",
+        justNow: "\u521A\u521A",
+        minutes: /* @__PURE__ */ __name((n) => n + " \u5206\u949F\u524D", "minutes"),
+        hours: /* @__PURE__ */ __name((n) => n + " \u5C0F\u65F6\u524D", "hours"),
+        days: /* @__PURE__ */ __name((n) => n + " \u5929\u524D", "days"),
+        date: /* @__PURE__ */ __name((d) => d.getFullYear() + " \u5E74 " + (d.getMonth() + 1) + " \u6708 " + d.getDate() + " \u65E5", "date")
+      }),
+      en: Object.freeze({
         title: "Recent sessions",
         all: "All sessions",
         empty: "No recent sessions",
@@ -1431,7 +1459,10 @@ window.__ModuleLoader__.load({
         hours: /* @__PURE__ */ __name((n) => n + "h ago", "hours"),
         days: /* @__PURE__ */ __name((n) => n + "d ago", "days"),
         date: /* @__PURE__ */ __name((d) => d.toISOString().slice(0, 10), "date")
-      };
+      })
+    });
+    function copyFor(lang) {
+      return FLYOUT_COPY[localeKey(lang)] || FLYOUT_COPY.zh;
     }
     __name(copyFor, "copyFor");
     function installSessionFlyout(ctx) {
@@ -3686,32 +3717,31 @@ window.__ModuleLoader__.load({
     var FONT_PRESETS = Object.freeze({
       text: Object.freeze([
         {
-          label: "\u7CFB\u7EDF\u65E0\u886C\u7EBF",
-          en: "System sans",
+          label: { zh: "\u7CFB\u7EDF\u65E0\u886C\u7EBF", en: "System sans" },
           value: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
         },
-        { label: "\u82F9\u65B9", en: "PingFang", value: "'PingFang SC', -apple-system, sans-serif" },
+        { label: { zh: "\u82F9\u65B9", en: "PingFang" }, value: "'PingFang SC', -apple-system, sans-serif" },
         {
-          label: "\u7CFB\u7EDF\u886C\u7EBF",
-          en: "System serif",
+          label: { zh: "\u7CFB\u7EDF\u886C\u7EBF", en: "System serif" },
           value: "'Songti SC', 'Noto Serif SC', Georgia, serif"
         },
         {
-          label: "\u601D\u6E90\u9ED1\u4F53",
-          en: "Source Han Sans",
+          label: { zh: "\u601D\u6E90\u9ED1\u4F53", en: "Source Han Sans" },
           value: "'Source Han Sans SC', 'Noto Sans SC', -apple-system, sans-serif"
         },
-        { label: "Inter", en: "Inter", value: "Inter, -apple-system, 'PingFang SC', sans-serif" }
+        {
+          label: { zh: "Inter", en: "Inter" },
+          value: "Inter, -apple-system, 'PingFang SC', sans-serif"
+        }
       ]),
       code: Object.freeze([
-        { label: "SF Mono", en: "SF Mono", value: "'SF Mono', Menlo, monospace" },
-        { label: "Menlo", en: "Menlo", value: "Menlo, monospace" },
+        { label: { zh: "SF Mono", en: "SF Mono" }, value: "'SF Mono', Menlo, monospace" },
+        { label: { zh: "Menlo", en: "Menlo" }, value: "Menlo, monospace" },
         {
-          label: "JetBrains Mono",
-          en: "JetBrains Mono",
+          label: { zh: "JetBrains Mono", en: "JetBrains Mono" },
           value: "'JetBrains Mono', 'SF Mono', monospace"
         },
-        { label: "Fira Code", en: "Fira Code", value: "'Fira Code', 'SF Mono', monospace" }
+        { label: { zh: "Fira Code", en: "Fira Code" }, value: "'Fira Code', 'SF Mono', monospace" }
       ])
     });
     var TYPOGRAPHY_PRESETS = Object.freeze([
@@ -5058,33 +5088,10 @@ window.__ModuleLoader__.load({
         summary: "Appearance: color, typography and interface preferences"
       }
     };
-    function copyKey(active) {
-      return typeof active === "string" && /^en\b/i.test(active) ? "en" : "zh";
+    function makeTranslate2(locale) {
+      return makeTranslate(locale, COPY);
     }
-    __name(copyKey, "copyKey");
-    function makeTranslate(locale) {
-      const current = /* @__PURE__ */ __name(() => {
-        try {
-          const snapshot = typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : locale?.getLocale?.();
-          if (typeof snapshot?.active === "string" && snapshot.active) return snapshot.active;
-        } catch (_error) {
-        }
-        if (typeof document !== "undefined" && typeof document.documentElement?.lang === "string") {
-          return document.documentElement.lang;
-        }
-        return "zh-CN";
-      }, "current");
-      return (key, params) => {
-        const dict = COPY[copyKey(current())] || COPY.zh;
-        const template = dict[key] ?? COPY.zh[key] ?? key;
-        if (!params) return template;
-        return template.replace(
-          /\{(\w+)\}/g,
-          (match, name) => name in params ? String(params[name]) : match
-        );
-      };
-    }
-    __name(makeTranslate, "makeTranslate");
+    __name(makeTranslate2, "makeTranslate");
 
     // src/settings/tabs.js
     var STEP_KEYS = Object.freeze({
@@ -5390,7 +5397,7 @@ window.__ModuleLoader__.load({
               (preset) => h(
                 "option",
                 { key: preset.value, value: preset.value },
-                localeKey() === "en" ? preset.en : preset.label
+                preset.label[localeKey2()] || preset.label.zh
               )
             ),
             h("option", { value: "__custom" }, t("fontCustom"))
@@ -5493,7 +5500,7 @@ window.__ModuleLoader__.load({
         });
         const sizeText = values.textSize === null ? String(SIZE_SPECS.text.fallback) + "px" : String(values.textSize) + "px";
         const fontPreset = FONT_PRESETS.text.find((preset) => preset.value === values.textFont);
-        const fontText = values.textFont === "" || values.textFont === null ? t("sizeFollow") : fontPreset ? localeKey() === "en" ? fontPreset.en : fontPreset.label : values.textFont;
+        const fontText = values.textFont === "" || values.textFont === null ? t("sizeFollow") : fontPreset ? fontPreset.label[localeKey2()] || fontPreset.label.zh : values.textFont;
         const summary = presetId === null ? t("typeCustomHint") : [fontText, sizeText, widthText(values.width), lineHeightText(values.lineHeight)].join(
           " \xB7 "
         );
@@ -5738,7 +5745,7 @@ window.__ModuleLoader__.load({
               type: "button",
               role: "radio",
               "aria-checked": values.palette === id ? "true" : "false",
-              "aria-label": palette.label[localeKey()] || palette.label.zh,
+              "aria-label": palette.label[localeKey2()] || palette.label.zh,
               className: "cx-settings-palette" + (values.palette === id ? " is-on" : ""),
               onClick: /* @__PURE__ */ __name(() => store.update({ palette: id }), "onClick")
             },
@@ -5764,12 +5771,12 @@ window.__ModuleLoader__.load({
               h(
                 "span",
                 { className: "cx-settings-palette-label" },
-                palette.label[localeKey()] || palette.label.zh
+                palette.label[localeKey2()] || palette.label.zh
               ),
               h(
                 "span",
                 { className: "cx-settings-palette-hint" },
-                palette.hint[localeKey()] || palette.hint.zh
+                palette.hint[localeKey2()] || palette.hint.zh
               )
             ),
             h(
@@ -5805,16 +5812,10 @@ window.__ModuleLoader__.load({
         );
       }
       __name(PalettePicker, "PalettePicker");
-      function localeKey() {
-        try {
-          const snapshot = typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : null;
-          const active = typeof snapshot?.active === "string" ? snapshot.active : "";
-          return /^en\b/i.test(active) ? "en" : "zh";
-        } catch (_error) {
-          return "zh";
-        }
+      function localeKey2() {
+        return localeKey(detectLocale(locale));
       }
-      __name(localeKey, "localeKey");
+      __name(localeKey2, "localeKey");
       function AccentPicker() {
         const snapshot = useAppearanceSnapshot();
         const values = snapshot.values;
@@ -5862,8 +5863,8 @@ window.__ModuleLoader__.load({
             className: "cx-settings-accent" + (id === "custom" ? " is-custom" : "") + (values.accent === id && !disabled ? " is-on" : ""),
             /* 圆形色点不写字（原型 .swatch）：名字进 title/aria-label，选中态靠外环表达。 */
             style: id === "custom" ? void 0 : { "--cx-accent-dot": dot },
-            title: accent.label[localeKey()] || accent.label.zh,
-            "aria-label": accent.label[localeKey()] || accent.label.zh,
+            title: accent.label[localeKey2()] || accent.label.zh,
+            "aria-label": accent.label[localeKey2()] || accent.label.zh,
             onClick: /* @__PURE__ */ __name(() => store.update({ accent: id }), "onClick")
           });
         });
@@ -6645,7 +6646,7 @@ window.__ModuleLoader__.load({
     function installAppearance(ctx) {
       const store = createAppearanceStore({ storage: safeStorage() });
       const locale = serviceOf(ctx, "locale");
-      const t = makeTranslate(locale);
+      const t = makeTranslate2(locale);
       const slots = serviceOf(ctx, "slots");
       const disposers = [];
       disposers.push(installThemeTokens(ctx, store));
@@ -6754,7 +6755,7 @@ window.__ModuleLoader__.load({
         }
         if (errors.length > 0) {
           throw new Error(
-            "codex-style: appearance dispose \u94FE\u6709 " + errors.length + " \u4E2A disposer \u629B\u9519",
+            "codex-style: " + errors.length + " disposer(s) threw during the appearance dispose chain",
             { cause: errors }
           );
         }
@@ -6828,7 +6829,7 @@ window.__ModuleLoader__.load({
       }
       if (errors.length) {
         throw new Error(
-          "codex-style: dispose \u94FE\u6709 " + errors.length + " \u4E2A disposer \u629B\u9519\uFF08\u5176\u4F59\u5747\u5DF2\u91CA\u653E\uFF09",
+          "codex-style: " + errors.length + " disposer(s) threw during the dispose chain (the rest were released)",
           { cause: errors }
         );
       }

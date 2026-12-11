@@ -14,6 +14,7 @@
  *
  * 这里不做任何宿主 DOM 读取/改写：入口、标志、设置页都通过公开 Slot 挂载。
  * ========================================================================== */
+import { detectLocale, localeKey as pickDictKey } from "../i18n.js";
 import { OWN } from "../dom-contract.js";
 import {
   ACCENT_IDS,
@@ -266,7 +267,7 @@ export function createAppearanceUi(React, options) {
           h(
             "option",
             { key: preset.value, value: preset.value },
-            localeKey() === "en" ? preset.en : preset.label
+            preset.label[localeKey()] || preset.label.zh
           )
         ),
         h("option", { value: "__custom" }, t("fontCustom"))
@@ -407,9 +408,7 @@ export function createAppearanceUi(React, options) {
       values.textFont === "" || values.textFont === null
         ? t("sizeFollow")
         : fontPreset
-          ? localeKey() === "en"
-            ? fontPreset.en
-            : fontPreset.label
+          ? fontPreset.label[localeKey()] || fontPreset.label.zh
           : values.textFont;
     const summary =
       presetId === null
@@ -764,15 +763,9 @@ export function createAppearanceUi(React, options) {
     );
   }
 
-  /** 当前 locale 的词典键（色板标签取中文/英文）。 */
+  /** 当前 locale 的词典键（检测链统一在 i18n.js：locale 服务 → 文档 lang → zh）。 */
   function localeKey() {
-    try {
-      const snapshot = typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : null;
-      const active = typeof snapshot?.active === "string" ? snapshot.active : "";
-      return /^en\b/i.test(active) ? "en" : "zh";
-    } catch (_error) {
-      return "zh";
-    }
+    return pickDictKey(detectLocale(locale));
   }
 
   /**

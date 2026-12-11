@@ -99,7 +99,9 @@ function disposeAll(disposers) {
   }
   if (errors.length) {
     throw new Error(
-      "codex-style: dispose 链有 " + errors.length + " 个 disposer 抛错（其余均已释放）",
+      "codex-style: " +
+        errors.length +
+        " disposer(s) threw during the dispose chain (the rest were released)",
       { cause: errors }
     );
   }
