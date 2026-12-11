@@ -7,7 +7,7 @@
  * 地区词（設置/設定、重置/重設），其余繁中用字一致。
  * ========================================================================== */
 
-import { localeKey, makeTranslate as translateFrom } from "../i18n.js";
+import { makeTranslate as translateFrom } from "../i18n.js";
 
 /** @type {Record<string, Record<string, string>>} */
 export const COPY = {
@@ -798,14 +798,6 @@ export const COPY = {
     summary: "外觀：配色、排版與介面偏好",
   },
 };
-
-/**
- * 把 locale 快照/文档 lang 归一为词典键（实现统一在 i18n.js；四语：
- * en / zh / zh-HK / zh-TW，繁中由插件「界面语言」覆盖补齐）。
- * @param {unknown} active 当前 locale id（如 zh-CN / zh-Hant-TW / en）。
- * @returns {"zh"|"en"|"zh-HK"|"zh-TW"} 词典键。
- */
-export const copyKey = localeKey;
 
 /**
  * 生成带插值的翻译函数（词典注册表为本模块 COPY；检测链统一在 i18n.js）。

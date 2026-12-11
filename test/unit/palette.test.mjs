@@ -250,6 +250,7 @@ check(
     contrast: "enhanced",
     flyoutDots: false,
     grabber: false,
+    uiLang: "zh-HK",
   });
   const text = serializeAppearance(custom);
   const parsed = parseAppearanceImport(text);

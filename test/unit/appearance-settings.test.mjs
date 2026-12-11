@@ -24,7 +24,7 @@ import {
   typographyPresetPatch,
 } from "../../src/settings/model.js";
 import { validateLogoFile, LOGO_ERRORS } from "../../src/settings/files.js";
-import { COPY, copyKey, makeTranslate } from "../../src/settings/copy.js";
+import { COPY, makeTranslate } from "../../src/settings/copy.js";
 
 let failures = 0;
 const check = (label, condition, detail = "") => {
@@ -127,6 +127,14 @@ check(
       !("unknown" in value)
     );
   })()
+);
+check(
+  "normalizeAppearance normalizes uiLang (valid kept, invalid/missing → follow-host)",
+  normalizeAppearance({}).uiLang === "" &&
+    normalizeAppearance({ uiLang: "zh-HK" }).uiLang === "zh-HK" &&
+    normalizeAppearance({ uiLang: "zh-TW" }).uiLang === "zh-TW" &&
+    normalizeAppearance({ uiLang: "fr-FR" }).uiLang === "" &&
+    normalizeAppearance({ uiLang: 42 }).uiLang === ""
 );
 
 // ---------- 覆盖层 CSS ----------
@@ -289,13 +297,6 @@ check(
 );
 
 // ---------- 文案 ----------
-check(
-  "copyKey maps en variants and defaults to zh",
-  copyKey("en") === "en" &&
-    copyKey("en-US") === "en" &&
-    copyKey("zh-CN") === "zh" &&
-    copyKey(undefined) === "zh"
-);
 check(
   "translate interpolates params",
   makeTranslate(undefined)("sizeValue", { px: 16 }) === "16px"
