@@ -26,6 +26,7 @@ import { installComposerResize } from "./features/composer-resize.js";
 import { installPanelSwitchGuard } from "./features/panel-switch.js";
 import { installSessionFlyout } from "./features/session-flyout.js";
 import { installAppearance } from "./settings/register.js";
+import { installHostLanguages } from "./host-languages.js";
 
 /**
  * 资源注册表（单处维护：effect 标签由本表自动拼接，新增资源只改这里）。
@@ -80,6 +81,12 @@ const INSTALLABLES = [
     // 宿主服务缺失时逐项跳过（fail-open），样式表仍挂载。
     label: "appearance settings",
     install: (ctx) => installAppearance(ctx),
+  },
+  {
+    // 宿主语言目录注册：繁中（zh-HK / zh-TW）经 locale.addLanguage 进入宿主
+    // General 语言选择器；插件禁用时经销毁链自动注销（服务缺失 fail-open）。
+    label: "host languages",
+    install: (ctx) => installHostLanguages(ctx),
   },
 ];
 

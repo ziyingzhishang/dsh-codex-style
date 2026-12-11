@@ -1,7 +1,7 @@
 /* ==========================================================================
  * @ziyingzhishang/dsh-codex-style@1.15.5 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"10cc1fb9e396062f523acc82790ab290acc91266114fb1cdbe3980f69d236fcc","src/entry.js":"e3d51837c0040fdd4e936ac11923fc7d58374a569df83a22177ab2ecf7692bf4","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"c70bd98799917e4f3eb7a79aa8a3e027fa9e78129a3be64ad1af83c24e2d2331","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"8575efa123b2f4ce964276398d6312f6f3ac4e0a7e2b3e6101c139f7927f1c2b","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"d5397969d465e86380b7dd284edfe42af777a2e4a143306f6dcf82b57eb1f956","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"8dd0b0d42b3e4a37957650c4b65cdebdabbb8e2873b313acd82d6831461f13d6","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"10cc1fb9e396062f523acc82790ab290acc91266114fb1cdbe3980f69d236fcc","src/entry.js":"85abca844ed0be708c1d25dd73ed5ea1699ea04a7f9216d0de00a20addfa116e","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"c70bd98799917e4f3eb7a79aa8a3e027fa9e78129a3be64ad1af83c24e2d2331","src/host-languages.js":"536b1bf59fc3670ee0f2bf30b658846cb365e31197ee726953e4260b758ceb9e","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"8575efa123b2f4ce964276398d6312f6f3ac4e0a7e2b3e6101c139f7927f1c2b","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"19d872dbaacbe4579f3fdad1ad87dc353f67237acce9a297f02cb367b6d1964a","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"8dd0b0d42b3e4a37957650c4b65cdebdabbb8e2873b313acd82d6831461f13d6","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -3764,8 +3764,8 @@ window.__ModuleLoader__.load({
       Object.freeze({ id: "", labelKey: "langFollowHost" }),
       Object.freeze({ id: "en", label: "English" }),
       Object.freeze({ id: "zh", label: "\u7B80\u4F53\u4E2D\u6587" }),
-      Object.freeze({ id: "zh-HK", label: "\u7E41\u4F53\u4E2D\u6587\uFF08\u9999\u6E2F\uFF09" }),
-      Object.freeze({ id: "zh-TW", label: "\u7E41\u4F53\u4E2D\u6587\uFF08\u53F0\u7063\uFF09" })
+      Object.freeze({ id: "zh-HK", label: "\u7E41\u9AD4\u4E2D\u6587\uFF08\u6E2F\u6FB3\uFF09" }),
+      Object.freeze({ id: "zh-TW", label: "\u7E41\u9AD4\u4E2D\u6587\uFF08\u53F0\u7063\uFF09" })
     ]);
     var WIDTH_SPECS = Object.freeze({ auto: null, narrow: 760, wide: 920 });
     var RAIL_SPECS = Object.freeze({ compact: 48, standard: 56, wide: 64 });
@@ -7315,6 +7315,77 @@ window.__ModuleLoader__.load({
     }
     __name(installAppearance, "installAppearance");
 
+    // src/host-languages.js
+    var HOST_LANGUAGES = Object.freeze(
+      LANG_OPTIONS.filter((option) => option.id.startsWith("zh-")).map(
+        (option) => Object.freeze({
+          id: option.id,
+          // 与 ui.js 同款 `in` 收窄；labelKey 形态（跟随宿主）已被 id 过滤排除，
+          // 此分支运行时不可达，空串仅作类型兜底。
+          label: "label" in option ? option.label : "",
+          fallback: "zh"
+        })
+      )
+    );
+    function localeServiceOf(ctx) {
+      if (ctx === void 0 || ctx === null || typeof ctx.get !== "function") return void 0;
+      try {
+        return ctx.get("locale", false);
+      } catch (_error) {
+        return void 0;
+      }
+    }
+    __name(localeServiceOf, "localeServiceOf");
+    function registeredIds(locale) {
+      try {
+        const snapshot = typeof locale.getSnapshot === "function" ? locale.getSnapshot() : void 0;
+        const locales = snapshot?.locales;
+        if (!Array.isArray(locales)) return /* @__PURE__ */ new Set();
+        return new Set(
+          locales.filter((entry) => entry !== null && typeof entry === "object").map((entry) => entry.id).filter((id) => typeof id === "string")
+        );
+      } catch (_error) {
+        return /* @__PURE__ */ new Set();
+      }
+    }
+    __name(registeredIds, "registeredIds");
+    function installHostLanguages(ctx) {
+      const locale = localeServiceOf(ctx);
+      if (locale === void 0 || typeof locale.addLanguage !== "function") return void 0;
+      const existing = registeredIds(locale);
+      const undos = [];
+      for (const language of HOST_LANGUAGES) {
+        if (existing.has(language.id)) continue;
+        try {
+          const undo = locale.addLanguage({
+            id: language.id,
+            label: language.label,
+            fallback: language.fallback
+          });
+          if (typeof undo === "function") undos.push(undo);
+        } catch (_error) {
+        }
+      }
+      if (undos.length === 0) return void 0;
+      return function() {
+        const errors = [];
+        for (const undo of undos) {
+          try {
+            undo();
+          } catch (error) {
+            errors.push(error);
+          }
+        }
+        if (errors.length > 0) {
+          throw new Error(
+            `codex-style: ${errors.length} host-language undo(s) threw during dispose (the rest were released)`,
+            { cause: errors }
+          );
+        }
+      };
+    }
+    __name(installHostLanguages, "installHostLanguages");
+
     // src/entry.js
     var INSTALLABLES = [
       { label: "font stack fix", install: /* @__PURE__ */ __name(() => insertStylesheet(fontCss()), "install") },
@@ -7365,6 +7436,12 @@ window.__ModuleLoader__.load({
         // 宿主服务缺失时逐项跳过（fail-open），样式表仍挂载。
         label: "appearance settings",
         install: /* @__PURE__ */ __name((ctx) => installAppearance(ctx), "install")
+      },
+      {
+        // 宿主语言目录注册：繁中（zh-HK / zh-TW）经 locale.addLanguage 进入宿主
+        // General 语言选择器；插件禁用时经销毁链自动注销（服务缺失 fail-open）。
+        label: "host languages",
+        install: /* @__PURE__ */ __name((ctx) => installHostLanguages(ctx), "install")
       }
     ];
     var EFFECT_LABEL = "codex-style: " + INSTALLABLES.map((x) => x.label).join(" + ");

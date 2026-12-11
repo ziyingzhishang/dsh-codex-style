@@ -95,7 +95,7 @@ You can reinstall at any time the same way as **Install**; **appearance settings
 
 ### Interface
 
-- **Interface language**: override the plugin UI language (Follow host / English / Simplified Chinese / Traditional Chinese (HK) / Traditional Chinese (TW)) — the host locale service has no Traditional Chinese, so this setting fills the gap; it applies instantly, no refresh needed
+- **Interface language**: override the plugin UI language (Follow host / English / Simplified Chinese / Traditional Chinese (HK) / Traditional Chinese (TW)); Traditional Chinese is also registered natively into the host locale catalog — it shows up in the host's General language selector and is unregistered automatically when the plugin is disabled. The override applies instantly, no refresh needed
 - Custom sidebar logo (PNG / JPG / SVG / WebP, ≤2MB, drag & drop supported)
 - Sidebar width (compact / standard / roomy), corner radius (standard / crisp / soft), motion (standard / reduced)
 - Session flyout status dots toggle (pulsing while running, green dot when finished-unread) and composer grab handle toggle

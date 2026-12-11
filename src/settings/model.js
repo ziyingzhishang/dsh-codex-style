@@ -139,8 +139,8 @@ export const LANG_OPTIONS = Object.freeze([
   Object.freeze({ id: "", labelKey: "langFollowHost" }),
   Object.freeze({ id: "en", label: "English" }),
   Object.freeze({ id: "zh", label: "\u7b80\u4f53\u4e2d\u6587" }),
-  Object.freeze({ id: "zh-HK", label: "\u7e41\u4f53\u4e2d\u6587\uff08\u9999\u6e2f\uff09" }),
-  Object.freeze({ id: "zh-TW", label: "\u7e41\u4f53\u4e2d\u6587\uff08\u53f0\u7063\uff09" }),
+  Object.freeze({ id: "zh-HK", label: "\u7e41\u9ad4\u4e2d\u6587\uff08\u6e2f\u6fb3\uff09" }),
+  Object.freeze({ id: "zh-TW", label: "\u7e41\u9ad4\u4e2d\u6587\uff08\u53f0\u7063\uff09" }),
 ]);
 
 /**
