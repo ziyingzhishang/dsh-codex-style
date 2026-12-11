@@ -95,6 +95,7 @@ You can reinstall at any time the same way as **Install**; **appearance settings
 
 ### Interface
 
+- **Interface language**: override the plugin UI language (Follow host / English / Simplified Chinese / Traditional Chinese (HK) / Traditional Chinese (TW)) — the host locale service has no Traditional Chinese, so this setting fills the gap; it applies instantly, no refresh needed
 - Custom sidebar logo (PNG / JPG / SVG / WebP, ≤2MB, drag & drop supported)
 - Sidebar width (compact / standard / roomy), corner radius (standard / crisp / soft), motion (standard / reduced)
 - Session flyout status dots toggle (pulsing while running, green dot when finished-unread) and composer grab handle toggle
@@ -182,7 +183,7 @@ src/
   dom-contract.js        contract with the host DOM (selectors / structural signatures /
                          self-drawn variable registration)
   i18n.js                unified copy core (locale detection chain / dictionary keys /
-                         translate factory)
+                         user language override / translate factory)
   stylesheet.js          stylesheet assembly
   styles/                per-domain styles: rail / sidebar-levels / composer / session-flyout /
                          panel-switch / conversation-card / appearance-panel / fonts / preferences

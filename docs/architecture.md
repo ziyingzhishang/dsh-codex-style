@@ -111,13 +111,13 @@ const gate = panel + ":has(" + childA + " " + childB + ")"; // 唯一签名声�
 **新增一个外观设置项**
 
 1. `settings/model.js`：加默认值与校验（`APPEARANCE_DEFAULTS` / 归一化）；
-2. `settings/copy.js`：中英文文案（`locale` 风格，键按分区命名）；
+2. `settings/copy.js`：四语文案（zh / en / zh-HK / zh-TW，键按分区命名）；取键统一走 `i18n.js` 的 `resolveKey` 合流点（用户「界面语言」覆盖优先于宿主 locale）；
 3. `settings/ui.js`：控件（同时挂到对应 tab）；
 4. `settings/apply.js`：写到 `<html>` / `body` 的数据属性或 CSS 变量；
 5. `dom-contract.js`：`OWN_VARS` 注册新变量（若是自绘变量）；
 6. `styles/*.js`：消费端写 `var(--cx-xxx, 原生值)`，**默认值必须等于未启用时**；
 7. 若要影响样张：`model.js` 的 `previewStyle()` + `appearance-panel.js` 消费 + `preview-binding.test.mjs`；
-8. `npm test`（443 项级别断言全绿）→ 更新 CHANGELOG / README。
+8. `npm test`（490+ 项断言全绿）→ 更新 CHANGELOG / README。
 
 **新增一个布局域**
 

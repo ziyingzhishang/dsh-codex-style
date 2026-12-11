@@ -95,6 +95,7 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 
 ### 界面
 
+- **界面语言**：覆盖插件界面语言（跟随宿主 / English / 简体中文 / 繁体中文（港澳）/ 繁体中文（台湾））——宿主语言服务没有繁体中文，由这一项补齐；切完立即生效，不用刷新
 - 自定义侧栏 Logo（PNG / JPG / SVG / WebP，≤2MB，可拖入）
 - 侧栏宽度（紧凑 / 标准 / 宽松）、圆角档位（标准 / 硬朗 / 柔和）、动效（标准 / 减弱）
 - 会话浮层状态点开关（运行中脉冲、结束未读变绿点）、输入框抓手开关
@@ -180,7 +181,7 @@ pnpm add link:/绝对路径/dsh-codex-style
 src/
   entry.js               客户端入口
   dom-contract.js        与宿主 DOM 的契约（选择器 / 结构签名 / 自绘变量注册）
-  i18n.js                统一文案核心（检测链 / 词典键归一 / 翻译工厂）
+  i18n.js                统一文案核心（检测链 / 词典键归一 / 用户语言覆盖 / 翻译工厂）
   stylesheet.js          样式装配
   styles/                各域样式：rail / sidebar-levels / composer / session-flyout /
                          panel-switch / conversation-card / appearance-panel / fonts / preferences
