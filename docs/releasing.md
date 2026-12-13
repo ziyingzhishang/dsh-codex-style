@@ -29,6 +29,8 @@ npm run audit:host     # 上游 DOM 契约是否仍对齐当前安装的 DSH
 npm pack --dry-run     # 核对 tarball 清单：不应出现源码 / 测试 / bench / artifacts
 ```
 
+`npm run audit:host` 现在还会输出**宿主新增类名清单**（宿主有、契约表无）：DSH 升级后逐项过目——`panelList` / `panelRow` / `panelEntry` 结构内新增的 flow 内节点（如 0.3.0 的 `panelTrailing`）会把图标轨顶错位；发现后先补中和规则与契约条目，再发布。
+
 `npm publish` 会自动执行 `prepublishOnly`（= build + test），但仍建议先手动跑一遍 —— 失败能省掉一次「版本号已被占用」的返工。
 
 tarball 里应当只有 10 个文件：

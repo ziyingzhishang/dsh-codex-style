@@ -406,6 +406,13 @@ export function railCss() {
       S.panelRow +
       '[aria-current="page"])) { background-color: var(--dsw-alias-interactive-bg-hover); }',
     "  & " + S.panelTitle + " { display: none; }",
+    // 0.3.0 新增：panelRow 恒带 flow 内第三子项 panelTrailing（宿主 CSS
+    // margin-left:auto + flex:none）。auto margin 在 justify-content:center
+    // 生效前先吃掉全部自由空间 → 图标被推到行左缘；无 trailing 的入口
+    // （more 启动器）不受影响，于是同一轨内中心线参差（2026-12-13 真机截图
+    // 取证：4 入口 3 个贴 x=0，more 启动器与鲸鱼居中）。轨契约 = 纯图标芯片，
+    // trailing 槽两态一律不渲染，居中链恢复 justify-content:center。
+    "  & " + S.panelTrailing + " { display: none; }",
     // unpin 命中盒 24×24（WCAG 2.5.8 最小指针目标），图标仍 12px
     "  & " + S.panelUnpin + " { top: -4px; right: -4px; width: 24px; height: 24px; }",
     "  & " +

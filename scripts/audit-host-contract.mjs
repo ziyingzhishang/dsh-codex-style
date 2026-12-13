@@ -13,6 +13,13 @@
  *   默认 asar：/Applications/DeepSeek Harness.app/Contents/Resources/app.asar
  *   退出码：0 = 全部命中；1 = 有死选择器（打印清单）
  *
+ * 双向体检（2026-12-13 教训）：v1.15.5 的签名门控在 0.3.0 下**全部命中**
+ *   （类名、嵌套链都在），但宿主在 panelRow 内新增了 flow 内子节点
+ *   panelTrailing（margin-left:auto），把图标轨芯片的居中顶掉——单向
+ *   「契约⊆宿主」体检对此完全失明。故本工具同时输出**宿主新增类名清单**
+ *   （宿主有、契约表无）：升级后逐项过目，panelList/panelRow/panelEntry
+ *   结构内的 flow 内新节点是高危类（发现即先补中和规则 + 契约条目）。
+ *
  * 只读：绝不对 asar 做任何写入；不做缓存，单次扫描约 1~2s。
  */
 import { closeSync, openSync, readFileSync, readSync } from "node:fs";
@@ -98,6 +105,28 @@ for (const cls of classes) {
 const attrRe = (a) => new RegExp(`[\\s{,'"(]${a}[\\s=,}:;"')]`);
 const missingAttrs = attrs.filter((a) => !attrRe(a).test(blob));
 
+// 反向体检：按哈希前缀分组，找「宿主有、契约表无」的类名（信息性，不计退出码）。
+// 前缀 = 最后一个下划线之前（_77Pn0W_triggerRow 这类自带下划线前缀也适用）。
+const esc = (s) => s.replace(/[-]/g, "\\-");
+const contractByPrefix = new Map();
+for (const cls of classes) {
+  const cut = cls.lastIndexOf("_");
+  if (cut <= 0) continue;
+  const prefix = cls.slice(0, cut);
+  if (!contractByPrefix.has(prefix)) contractByPrefix.set(prefix, new Set());
+  contractByPrefix.get(prefix).add(cls.slice(cut + 1));
+}
+const newInHost = [];
+for (const [prefix, suffixes] of contractByPrefix) {
+  const re = new RegExp(`(^|[^\\w-])${esc(prefix)}_([A-Za-z][\\w-]*)`, "g");
+  const seen = new Set();
+  for (const m of blob.matchAll(re)) seen.add(m[2]);
+  for (const suffix of seen) {
+    if (!suffixes.has(suffix)) newInHost.push(`${prefix}_${suffix}`);
+  }
+}
+newInHost.sort();
+
 const scanned = (assets.reduce((n, a) => n + a.text.length, 0) / 1e6).toFixed(1);
 console.log(`asar: ${asarPath}`);
 console.log(`资产: ${assets.length} 个 / ${scanned} MB`);
@@ -114,6 +143,14 @@ if (missing.length) {
 if (missingAttrs.length) {
   console.log("\n缺失属性锚点（可能是动态属性或宿主改名）：");
   for (const m of missingAttrs) console.log("  [" + m + "]");
+}
+if (newInHost.length) {
+  console.log(
+    "\n宿主新增类名（契约表未收录，逐项过目；panelList/panelRow/panelEntry 内的 flow 内新节点为高危）："
+  );
+  for (const m of newInHost) console.log("  ." + m);
+} else {
+  console.log("\n宿主新增类名: 无");
 }
 const ok = missing.length === 0 && missingAttrs.length === 0;
 console.log(ok ? "\nOK: 契约表与已安装 DSH 完全对齐" : "\nFAIL: 契约与已安装 DSH 不一致");

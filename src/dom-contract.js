@@ -49,6 +49,9 @@ export const SIDEBAR = Object.freeze({
   panelEntryActive: ".kB3qhq_panelEntryActive",
   panelRow: ".kB3qhq_panelRow",
   panelTitle: ".kB3qhq_panelTitle",
+  /** 0.3.0 新增：panelRow 恒渲染的 flow 内尾槽（宿主给 margin-left:auto + flex:none）。
+   *  auto margin 会先于 justify-content 吃掉全部自由空间，图标轨必须中和（见 styles/rail.js）。 */
+  panelTrailing: ".kB3qhq_panelTrailing",
   panelUnpin: ".kB3qhq_panelUnpin",
   panelGlyph: ".kB3qhq_panelGlyph",
   moreAnchor: ".kB3qhq_moreAnchor",
