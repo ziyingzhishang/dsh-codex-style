@@ -8,6 +8,18 @@
 > 1.14.0 之前的版本是本地迭代，未发布到 npm；此处补记主要节点，便于对照 git 历史。
 > 每个版本的用户侧升级方式都一样：在 DSH 插件页点「更新」（见 README「更新」一节）。
 
+## [1.15.6] — 2026-12-13
+
+### Fixed
+
+- **DSH 0.3.0 下侧栏图标轨错位**：0.3.0 在 `panelRow` 内恒渲染 flow 内尾槽 `panelTrailing`（宿主 CSS `margin-left:auto` + `flex:none`），auto margin 在 `justify-content:center` 生效前先吃掉全部自由空间，把图标推到行左缘——轨内 4 个入口 3 个贴左、more 启动器与鲸鱼居中，中心线参差。轨样式现对该槽显式 `display:none`（两态纯图标芯片契约），居中链恢复。
+- 契约表 `src/dom-contract.js` 收录 `panelTrailing`（单一变更面纪律：宿主结构升级只改一处）。
+
+### Added
+
+- `scripts/audit-host-contract.mjs` 增加**反向清单**：输出「宿主有、契约表无」的新增类名。升级 DSH 后逐项过目；`panelList`/`panelRow`/`panelEntry` 结构内的 flow 内新节点（如 0.3.0 的 `panelTrailing`）为高危类——本次错位正是单向体检失明漏掉的。
+- 回归锁 `test/unit/rail-trailing.test.mjs`：锁住 panelTrailing 中和规则在位，且芯片几何 / 行居中 / 标题隐藏规则未被「修错位」弄丢。
+
 ## [1.15.5] — 2026-12-09
 
 ### Changed（文档与素材）
@@ -107,6 +119,8 @@
 | 1.11.3 | 会话正文滚动不再抽走最近会话浮层                       |
 | 1.11.2 | 左下入口改为纯图标，与 sidebar 图标交互对齐            |
 
+[1.15.6]: https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style/v/1.15.6
+[1.15.5]: https://github.com/ziyingzhishang/dsh-codex-style/releases/tag/v1.15.5
 [1.15.4]: https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style/v/1.15.4
 [1.15.3]: https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style/v/1.15.3
 [1.15.2]: https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style/v/1.15.2
