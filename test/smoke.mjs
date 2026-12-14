@@ -166,6 +166,22 @@ const exportsObj = captured.factory((spec) => {
 if (Array.isArray(exportsObj.inject) && exportsObj.inject.includes("theme"))
   ok("exports.inject includes theme");
 else fail("exports.inject: " + JSON.stringify(exportsObj.inject));
+// 回归锁（2026-12-14）：uiSession.sessionStatus 是宿主登记的「点号属性」，
+// 不写进 inject 就会在读那一刻抛 `cannot get property ... without inject`，
+// 而浮层 open() 的绘画排在挂载之后被异常打断 ⇒「最近会话」静默不弹。
+if (
+  Array.isArray(exportsObj.inject) &&
+  exportsObj.inject.includes("uiSession") &&
+  exportsObj.inject.includes("uiSession.sessionStatus")
+)
+  ok(
+    "exports.inject declares uiSession + uiSession.sessionStatus (dotted member must be injected)"
+  );
+else
+  fail(
+    "exports.inject missing dotted uiSession.sessionStatus (flyout opens would throw without inject): " +
+      JSON.stringify(exportsObj.inject)
+  );
 if (typeof exportsObj.apply === "function") ok("exports.apply is function");
 else fail("exports.apply missing");
 
