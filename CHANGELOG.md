@@ -8,6 +8,20 @@
 > 1.14.0 之前的版本是本地迭代，未发布到 npm；此处补记主要节点，便于对照 git 历史。
 > 每个版本的用户侧升级方式都一样：在 DSH 插件页点「更新」（见 README「更新」一节）。
 
+## [1.15.7] — 2026-12-14
+
+### Fixed
+
+- **0.3.0 折叠态图标轨纵向节奏**：轨内芯片统一「36 高 + 4 间距」⇒ 相邻中心恒差 40px。此前行容器带 `margin: 4px auto 8px`、面板列表又有 8px `padding-top`，实测中心落在 72/116/168/208…（间隙 8/16/4/4）——这就是「图标纵向没对齐」的量化来源。现清零 margin、`padding-top` 收 4，节奏回到 40 步进；两态位移常量 `--cx-rail-delta` 由推算值 42 改为**探针实测** 30（收起 `firstRowY` 134 − 宽态 104）。
+- **折叠开关水平居中**：收起态开关原写死 `right: 8px`，只在 56px 轨宽时与居中芯片同列；轨宽收到 48px 后鲸鱼被顶到 `x=0`（其余芯片 `x=4`）。改为 `calc((var(--cx-rail-w) - 40px) / 2)`，56→8、48→4 自动跟随。
+- **底盘芯片在 0.3.0 下失配**：宿主把设置按钮挪进独立的 `settingsArea`（slot `sidebar.settings`）且不再复用 `.iconButton`，原 `.footArea .iconButton` 整条规则失配。改为按实测签名选中 `footerActions > .cx-appearance-entry` 与 `settingsArea > .hjANda_trigger` 两枚按钮，统一 40×36 居中（泛匹配会误伤将来新增的别类按钮，故收窄）。
+- **「最近会话」悬浮浮层不显示**：DSH 0.3.0 把 `uiSession.sessionStatus` 登记为 Cordis Context 的「点号属性」，插件未在 `inject` 声明就读取会直接抛 `cannot get property "uiSession.sessionStatus" without inject`；而 `open()` 里 `paint()` 排在 `appendChild` **之前**，异常冒泡后浮层永远停在未挂载态（探针实测 `opens=3 / mounted=0`）。现 `inject` 补 `'uiSession'` 与 `'uiSession.sessionStatus'`（与宿主内置 `dsh-client-ui-subagent` 同款），成员读取统一走 `prop()` 兜底，`open()` 改为**先挂载再绘制**并把异常记进 `FLYOUT_DIAG.lastError`——同类故障今后只降级、不再静默白屏。
+
+### Added
+
+- **升级现场自检探针**（`src/features/selfcheck.js`，**默认关闭**）：写 `html[data-cx-selfcheck]`（JSON）并在控制台 `console.info` 打印。内容含两态几何台账（`firstRowY` / `topStripH` / `deltaShouldBe`）、底部区域类清单、悬浮浮层全链路计数（`pointerEvents → pointerHits → scheduled → opens → blocked/mounted/lastError`）与服务成员可用性（`openSession` / `list.getSnapshot` / `toggleSidebar`）。本次浮层定因即由它一次取数完成。因它会自驱动一次合成悬停（浮层短暂弹出），所以不默认开启：需要时在 DevTools 里 `localStorage.setItem("dsh-codex-style:selfcheck","1")` 后刷新，关闭用 `removeItem`（也可用一次性 `#cx-selfcheck`）。
+- `src/dom-contract.js` 的 `OWN_ATTRS` 收录 `data-cx-selfcheck`。
+
 ## [1.15.6] — 2026-12-13
 
 ### Fixed

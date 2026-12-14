@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @ziyingzhishang/dsh-codex-style@1.15.6 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.15.7 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"2623fcc0758a6abca1bbee9f03fd96f9a70a99d4c8ded504dd18a4b32d9afa24","src/entry.js":"85abca844ed0be708c1d25dd73ed5ea1699ea04a7f9216d0de00a20addfa116e","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/session-flyout.js":"c70bd98799917e4f3eb7a79aa8a3e027fa9e78129a3be64ad1af83c24e2d2331","src/host-languages.js":"536b1bf59fc3670ee0f2bf30b658846cb365e31197ee726953e4260b758ceb9e","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"8575efa123b2f4ce964276398d6312f6f3ac4e0a7e2b3e6101c139f7927f1c2b","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"19d872dbaacbe4579f3fdad1ad87dc353f67237acce9a297f02cb367b6d1964a","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"68db7353f5c620d99f832bb015cf28a0f35b77797fa752b7d45aa1187fdd6b6b","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"6fc16bd2fa897e57ffae69d0908fc03edb929f42e9a525e12b4b5a07bb141d0a","src/entry.js":"9e8623374ed03a5b67d6dc727057b291a98efda73cfbfe5252b8b39ee2bbfd56","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/selfcheck.js":"aa4027cda19d5334cdc531edb75be74acc2d4f3dc47ddf4b7aff721782dd015e","src/features/session-flyout.js":"ee9c19e943fe668bbb84abe58ddcb3fe351decb257bba1d6b0fcc8cff131fca4","src/host-languages.js":"536b1bf59fc3670ee0f2bf30b658846cb365e31197ee726953e4260b758ceb9e","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"8575efa123b2f4ce964276398d6312f6f3ac4e0a7e2b3e6101c139f7927f1c2b","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"19d872dbaacbe4579f3fdad1ad87dc353f67237acce9a297f02cb367b6d1964a","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"3b73c082b81a11f01624b5ac7ec5d7ac37b97472f7d040e3eee686cb95eea332","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"0e84cd6574581b9fca851e7a14dd173f0e12b00334940186e2872b20864c92ba","src/styles/rail.js":"b33ac34f988b849b25f54c74baf0ede69597a7bca888c7fffb2d65c2252ea951","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -257,7 +257,9 @@ window.__ModuleLoader__.load({
       /** 推理/工具摘要行常显（on 档取消「仅流式中显示」）。 */
       digest: "data-cx-digest",
       /** 浮层是否打开（行为 JS 自己写自己读，用于 Tooltip 撤除互斥）。 */
-      flyout: "data-cx-flyout"
+      flyout: "data-cx-flyout",
+      /** 宿主升级后的现场自检快照（JSON；自检探针写，排障时读）。 */
+      selfcheck: "data-cx-selfcheck"
     });
     var PREF_ATTRS = Object.freeze({
       density: OWN_ATTRS.density,
@@ -305,19 +307,19 @@ window.__ModuleLoader__.load({
       return [
         "/* ===== @ziyingzhishang/dsh-codex-style \xB7 Codex \u5F0F\u56FE\u6807\u8F68\uFF08\u5355\u95E8\u63A7\u7ED3\u6784\u7B7E\u540D\u81EA\u68C0\uFF0C\u5931\u914D\u81EA\u52A8\u6574\u4F53\u56DE\u9000\uFF09 ===== */",
         // 轨内容纵向接力关键帧（单行形式：嵌套展开器按整行跳过 @keyframes）
-        "@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 42px)); } }",
-        "@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 42px)); } }",
+        "@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 30px)); } }",
+        "@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 30px)); } }",
         "@keyframes cx-rail-chip-in { from { opacity: 0; } }",
-        "@keyframes cx-rail-chip-out { from { opacity: 0; transform: translateY(var(--cx-rail-delta, 42px)); } }",
+        "@keyframes cx-rail-chip-out { from { opacity: 0; transform: translateY(var(--cx-rail-delta, 30px)); } }",
         "@supports selector(:has(*)) and selector(&) {",
         "@media (min-width: 768px) {",
         gate2 + " {",
         // ---- root 两列网格 ----
-        // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（42px，推导见下方收起块）
+        // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（30px，推导见下方收起块）
         // position: relative：折叠开关（absolute）的包含块。用 root 而不是 topStrip，
         // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
         // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
-        "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
+        "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 30px;",
         "  & > * { grid-column: 2; }",
         "  & > " + SIDEBAR.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
         // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
@@ -374,10 +376,16 @@ window.__ModuleLoader__.load({
         //      settle 换布局时图标已在轨位 → 布局切换天然不可见；新会话芯片在
         //      settle 淡入（120ms），此时图标已让出它的位置，不会互相穿越；
         //   3) 中和宿主 .railIn 的 translateX(49px) 滑入（没动过的东西不该再飞一次）；
-        //   4) 展开方向对称（宽态 cx-rail-rise：+42px → 0，从收起位滑回）。
-        // 42px 推导（两态布局常量，--cx-rail-delta）：收起 6 + 88（顶带 48 让位 +
-        // 36 芯片 + 4）+ 48（新会话行）= 142 起排；宽态 6 + 46（宿主顶带 52px − 6px
-        // 上负边距）+ 48（行 2）= 100 起排 ⇒ 差 42px。
+        //   4) 展开方向对称（宽态 cx-rail-rise：+30px → 0，从收起位滑回）。
+        // 30px 推导（两态布局常量，--cx-rail-delta，**两态均取探针实测**）：
+        //   收起 firstRowY = 134（6 padding + 88 顶带 + 36 新会话行 + 4 面板 padding）
+        //   宽态 firstRowY = 104（探针 states.wide 实测；顶带 52 + 行 2 起排 52）
+        //   ⇒ δ = 134 − 104 = 30px，与探针 states.deltaShouldBe 逐 px 一致。
+        // 2026-12-14 节奏归正后由 42 改为 30：旧 142 起排含 newSessionRow 的 4+8
+        // margin 与 panelList 的 8px padding-top（36+4+8+8），现在 margin 清零、
+        // padding-top 收 4 ⇒ 起点提前 8px；宽态实测 104 而非按 0.2.x 推算的 100
+        // （顶带 52 而非 46），两者相抵后为 30 而非 34——这正是「照旧公式推算」
+        // 会偏 4px 的地方，改用探针实测值锚定。
         //
         // 2026-11-28 顶带让位修正（用户反馈：折叠开关与 Logo 穿透红绿灯档）。
         // 窗体顶带事实（lib/main.js trafficLightPosition {x:16,y:18} + AppFrame
@@ -411,14 +419,25 @@ window.__ModuleLoader__.load({
         // 否则顶带塌成 0 会把轨顶后续行顶上来）。全屏（clearance→0）自动退化为 40px。
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " { margin: 0; height: calc(var(" + VARS.frameTopClearance + ", 48px) + 40px); padding: 0; }",
         // 芯片几何（收起稳态 + 收起过渡期共用：settle 换轨时零位移，见上方运动学注释）
-        "  &:has(> " + SIDEBAR.topStrip + "):is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
+        // 水平居中（2026-12-14，0.3.0 实测纠偏）：此前写死 right: 8px，只在轨宽 56
+        // 时与 margin:auto 的 40 宽芯片同列（8 = (56-40)/2）；轨宽收到 48 后芯片被
+        // 顶到 x=0，其余芯片在 x=4 ⇒ 鲸鱼比整列左偏 4px。改按轨宽公式居中，
+        // 56→8、48→4 自动跟随。
+        "  &:has(> " + SIDEBAR.topStrip + "):is(" + SIDEBAR.collapsed + ", " + SIDEBAR.fading + ") > " + SIDEBAR.topStrip + " > " + SIDEBAR.toggle + " { top: calc(6px + var(" + VARS.frameTopClearance + ", 48px)); right: calc((var(--cx-rail-w, 56px) - 40px) / 2); width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.panelIcon + " { display: none; }",
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.topStrip + " " + SIDEBAR.railMark + " { display: inline-flex; }",
         // 鲸鱼像素接力：宽态鲸在 logoRow（y60..84），终态顶带芯片同像素 → 换手不可见
         "  &:has(> " + SIDEBAR.topStrip + ")" + SIDEBAR.collapsed + " > " + SIDEBAR.logoRow + " { display: none; }",
         // 新会话芯片：行容器入轨（按钮不是 root 直接子项，定位挂行容器），
         // 按钮收 40×36 图标芯片（此前规则挂按钮上是死选择器，芯片溢出到会话区）
-        "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.newSessionRow + " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
+        //
+        // 纵向节奏（2026-12-14，0.3.0 实测纠偏）：轨内芯片统一「36 高 + 4 间距」
+        // ⇒ 相邻芯片中心恒差 40px。此前行容器带 4/8 margin、panelList 又有 8px
+        // padding-top，实测节奏成了 8/16/4/4（中心 72/116/168/208…），第 2 个间
+        // 隙翻倍、其余 44/52 参差——这就是「图标纵向没对齐」的量化来源。
+        // 现在 margin 全清、面板列表 padding-top 收 4，节奏回到 40 步进。
+        "  &" + SIDEBAR.collapsed + " > " + SIDEBAR.newSessionRow + " { margin: 0 auto; justify-content: center; align-items: center; gap: 4px; }",
+        "  &" + SIDEBAR.collapsed + " " + SIDEBAR.panelList + " { padding-top: 4px; padding-bottom: 4px; }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " { width: 40px; height: 36px; margin: 0; padding: 0; gap: 0; border-radius: var(--dsw-radius-md, 12px); }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSession + " svg { width: var(--cx-icon); height: var(--cx-icon); flex: none; }",
         "  &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionLabel + ", &" + SIDEBAR.collapsed + " " + SIDEBAR.newSessionShortcut + " { display: none; }",
@@ -521,6 +540,16 @@ window.__ModuleLoader__.load({
         "  & > " + SIDEBAR.footArea + " { grid-column: 1; grid-row: 4; width: var(--cx-rail-w, 56px); flex-direction: column; align-items: center; gap: 4px; }",
         "  & > " + SIDEBAR.footArea + " > " + SIDEBAR.footerActions + " { flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 0; padding: 0; display: flex; }",
         "  & > " + SIDEBAR.footArea + " > " + SIDEBAR.settingsArea + " { width: var(--cx-rail-w, 56px); flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
+        // 底盘芯片（2026-12-14，0.3.0 结构变更 + 探针实测签名）：宿主把设置按钮
+        // 挪进独立 settingsArea（slot sidebar.settings），不再复用 SidebarRoot 的
+        // .iconButton ⇒「.footArea .iconButton」整条规则失配。底座实测只有两枚
+        // button，类名即签名，不再用泛匹配（泛匹配会误伤将来新增的别类按钮）：
+        //   footerActions > button.cx-appearance-entry（插件注入的外观入口）
+        //   settingsArea  > button.hjANda_trigger     （宿主账户/设置触发器）
+        // 图标尺寸仍由上方 `footArea svg` 统一 24px。
+        "  & > " + SIDEBAR.footArea + " button:is(." + OWN.settingsEntry + ", " + ACCOUNT.trigger + // 不写 margin：账户触发器由下方 `& .hjANda_trigger { margin: 0 auto }`
+        // 负责轨内水平居中（本规则若写 margin: 0 会以更高特异性压掉居中）。
+        ") { width: 40px; height: 36px; padding: 0; gap: 0; border: none; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; flex: none; }",
         // Cordis 插件面板按钮（sidebar.footer.action 占位）：仿其折叠导轨形态，收为图标芯片
         "  & " + CORDIS.layer + " { width: 100%; display: flex; justify-content: center; }",
         "  & " + CORDIS.footerButtons + " { flex-direction: column; align-items: center; gap: 4px; }",
@@ -1526,6 +1555,41 @@ window.__ModuleLoader__.load({
       return FLYOUT_COPY[resolveKey(lang)] || FLYOUT_COPY.zh;
     }
     __name(copyFor, "copyFor");
+    var FLYOUT_DIAG = {
+      /** 收到 pointerover 的次数。 */
+      pointerEvents: 0,
+      /** pointerover 命中触发按钮（newSession 芯片）的次数。 */
+      pointerHits: 0,
+      /** 命中但 isRailMode 判否的次数。 */
+      railModeRejects: 0,
+      /** scheduleOpen 排期的打开意图数。 */
+      scheduled: 0,
+      /** 真正执行 open() 的次数。 */
+      opens: 0,
+      /** open() 里提前 return 的原因（最近一次）：null 表示未受阻。 */
+      blocked: (
+        /** @type {string | null} */
+        null
+      ),
+      /** 成功挂载到 body 的次数。 */
+      mounted: 0,
+      /** 打开链路抛出的最近一次异常文案（含 paint/appendChild 阶段）。 */
+      lastError: (
+        /** @type {string | null} */
+        null
+      ),
+      /** 清空诊断计数（探针在自驱动悬停前调用，保证读数对应当次动作）。 */
+      reset() {
+        FLYOUT_DIAG.pointerEvents = 0;
+        FLYOUT_DIAG.pointerHits = 0;
+        FLYOUT_DIAG.railModeRejects = 0;
+        FLYOUT_DIAG.scheduled = 0;
+        FLYOUT_DIAG.opens = 0;
+        FLYOUT_DIAG.blocked = null;
+        FLYOUT_DIAG.mounted = 0;
+        FLYOUT_DIAG.lastError = null;
+      }
+    };
     function installSessionFlyout(ctx) {
       const doc = typeof document === "undefined" ? void 0 : document;
       const canRun = doc !== void 0 && typeof doc.querySelector === "function" && typeof doc.addEventListener === "function" && typeof window !== "undefined" && typeof window.addEventListener === "function";
@@ -1543,6 +1607,14 @@ window.__ModuleLoader__.load({
           return void 0;
         }
       }, "service");
+      const prop = /* @__PURE__ */ __name((owner, key) => {
+        if (owner === void 0 || owner === null) return void 0;
+        try {
+          return owner[key];
+        } catch (error) {
+          return void 0;
+        }
+      }, "prop");
       let copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
       const cancelOpen = /* @__PURE__ */ __name(() => {
         if (openTimer !== null) {
@@ -1569,7 +1641,7 @@ window.__ModuleLoader__.load({
       const statusesSnapshot = /* @__PURE__ */ __name(() => {
         const uiSession = service("uiSession");
         if (uiSession === void 0 || uiSession === null) return void 0;
-        const source = uiSession.sessionStatus;
+        const source = prop(uiSession, "sessionStatus");
         if (source === void 0 || source === null || typeof source.getSnapshot !== "function")
           return void 0;
         try {
@@ -1585,10 +1657,10 @@ window.__ModuleLoader__.load({
       }, "currentSessionId");
       const activate = /* @__PURE__ */ __name((id) => {
         const uiWorkspace = service("uiWorkspace");
-        if (uiWorkspace === void 0 || uiWorkspace === null || typeof uiWorkspace.openSession !== "function")
-          return false;
+        const open2 = prop(uiWorkspace, "openSession");
+        if (typeof open2 !== "function") return false;
         try {
-          uiWorkspace.openSession(id);
+          open2(id);
           return true;
         } catch (error) {
           return false;
@@ -1681,7 +1753,7 @@ window.__ModuleLoader__.load({
         if (state === null || state.statusesBound === true) return;
         const uiSession = service("uiSession");
         if (uiSession === void 0 || uiSession === null) return;
-        const source = uiSession.sessionStatus;
+        const source = prop(uiSession, "sessionStatus");
         if (source === void 0 || source === null || typeof source.subscribe !== "function") return;
         try {
           const stop = source.subscribe(paint);
@@ -1699,10 +1771,10 @@ window.__ModuleLoader__.load({
           return;
         }
         const sessions = service("sessions");
-        const list = sessions === void 0 || sessions === null ? void 0 : sessions.list;
+        const list = prop(sessions, "list");
         const snapshot = list !== void 0 && list !== null && typeof list.getSnapshot === "function" ? list.getSnapshot() : void 0;
         const workspaces = service("workspaces");
-        const workspaceList = workspaces === void 0 || workspaces === null ? void 0 : workspaces.list;
+        const workspaceList = prop(workspaces, "list");
         const workspaceSnapshot = workspaceList !== void 0 && workspaceList !== null && typeof workspaceList.getSnapshot === "function" ? workspaceList.getSnapshot() : void 0;
         const archived = workspaceSnapshot !== void 0 && Array.isArray(workspaceSnapshot.archivedSessionIds) ? workspaceSnapshot.archivedSessionIds : [];
         const statuses = statusesSnapshot();
@@ -1740,7 +1812,11 @@ window.__ModuleLoader__.load({
         root.style.top = Math.round(top) + "px";
       }, "place");
       const open = /* @__PURE__ */ __name((button) => {
-        if (disposed) return;
+        FLYOUT_DIAG.opens += 1;
+        if (disposed) {
+          FLYOUT_DIAG.blocked = "disposed";
+          return;
+        }
         if (state !== null && state.button === button) {
           paint();
           return;
@@ -1748,10 +1824,14 @@ window.__ModuleLoader__.load({
         close();
         const sessions = service("sessions");
         const uiWorkspace = service("uiWorkspace");
-        const canNavigate = uiWorkspace !== void 0 && uiWorkspace !== null && typeof uiWorkspace.openSession === "function";
-        if (sessions === void 0 || sessions === null || !canNavigate) return;
+        const canNavigate = typeof prop(uiWorkspace, "openSession") === "function";
+        if (sessions === void 0 || sessions === null || !canNavigate) {
+          FLYOUT_DIAG.blocked = "missing:" + (sessions === void 0 || sessions === null ? "sessions" : "") + (!canNavigate ? (sessions === void 0 || sessions === null ? "+" : "") + "openSession" : "");
+          return;
+        }
+        FLYOUT_DIAG.blocked = null;
         const layout = service("layout");
-        const canExpand = layout !== void 0 && layout !== null && typeof layout.toggleSidebar === "function";
+        const canExpand = typeof prop(layout, "toggleSidebar") === "function";
         copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
         const shell = buildShell(canExpand);
         state = {
@@ -1765,17 +1845,24 @@ window.__ModuleLoader__.load({
         if (shell.all !== null) {
           shell.all.addEventListener("click", () => {
             close();
+            const toggle = prop(layout, "toggleSidebar");
+            if (typeof toggle !== "function") return;
             try {
-              layout.toggleSidebar();
+              toggle();
             } catch (error) {
             }
           });
         }
-        paint();
         doc.body.appendChild(shell.root);
+        FLYOUT_DIAG.mounted += 1;
         place(button, shell.root);
+        try {
+          paint();
+        } catch (error) {
+          FLYOUT_DIAG.lastError = String(error && error.message ? error.message : error);
+        }
         doc.body.classList.add(OWN.flyoutOpen);
-        const list = sessions.list;
+        const list = prop(sessions, "list");
         if (list !== void 0 && list !== null && typeof list.subscribe === "function") {
           try {
             const stop = list.subscribe(paint);
@@ -1811,11 +1898,17 @@ window.__ModuleLoader__.load({
       const scheduleOpen = /* @__PURE__ */ __name((button, delay) => {
         cancelOpen();
         cancelClose();
+        FLYOUT_DIAG.scheduled += 1;
         openTimer = window.setTimeout(
           () => {
             openTimer = null;
             if (disposed) return;
-            open(button);
+            try {
+              open(button);
+            } catch (error) {
+              FLYOUT_DIAG.lastError = String(error && error.message || error);
+              close();
+            }
           },
           delay === void 0 ? OPEN_DELAY_MS : delay
         );
@@ -1838,6 +1931,7 @@ window.__ModuleLoader__.load({
       }, "moveFocus");
       const onPointerOver = /* @__PURE__ */ __name((event) => {
         if (disposed) return;
+        FLYOUT_DIAG.pointerEvents += 1;
         const target = event.target;
         if (target === null || target === void 0 || typeof target.closest !== "function") return;
         if (state !== null && state.root.contains(target)) {
@@ -1845,7 +1939,12 @@ window.__ModuleLoader__.load({
           return;
         }
         const button = target.closest(SIDEBAR.newSession);
-        if (button === null || !isRailMode(button)) return;
+        if (button === null) return;
+        FLYOUT_DIAG.pointerHits += 1;
+        if (!isRailMode(button)) {
+          FLYOUT_DIAG.railModeRejects += 1;
+          return;
+        }
         cancelClose();
         if (state !== null && state.button === button) return;
         scheduleOpen(button);
@@ -1953,6 +2052,328 @@ window.__ModuleLoader__.load({
       };
     }
     __name(installSessionFlyout, "installSessionFlyout");
+
+    // src/features/selfcheck.js
+    var RAIL_MEDIA2 = "(min-width: 768px)";
+    var ATTR = OWN_ATTRS.selfcheck;
+    var RETRY_MS = 120;
+    var MAX_RETRIES = 25;
+    var DEBOUNCE_MS = 180;
+    var TAG = "[codex-style:selfcheck]";
+    function round(value) {
+      return Math.round(value * 10) / 10;
+    }
+    __name(round, "round");
+    function rectOf(el) {
+      if (el === null || el === void 0) return null;
+      const r = el.getBoundingClientRect();
+      return { x: round(r.x), y: round(r.y), w: round(r.width), h: round(r.height) };
+    }
+    __name(rectOf, "rectOf");
+    function brief(el) {
+      const cls = [...el.classList].slice(0, 2).join(".");
+      return el.tagName.toLowerCase() + (cls === "" ? "" : "." + cls);
+    }
+    __name(brief, "brief");
+    function classListOf(el) {
+      return [...el.classList].join(" ");
+    }
+    __name(classListOf, "classListOf");
+    function installSelfcheck(ctx) {
+      const doc = typeof document === "undefined" ? void 0 : document;
+      const win = typeof window === "undefined" ? void 0 : window;
+      if (doc === void 0 || win === void 0 || typeof doc.querySelector !== "function" || doc.documentElement === void 0 || doc.documentElement === null || typeof win.getComputedStyle !== "function") {
+        return function() {
+        };
+      }
+      const FLAG_KEY = "dsh-codex-style:selfcheck";
+      const enabled = /* @__PURE__ */ __name(() => {
+        try {
+          if (win.localStorage !== void 0 && win.localStorage !== null && win.localStorage.getItem(FLAG_KEY) === "1")
+            return true;
+        } catch (error) {
+        }
+        try {
+          return typeof win.location === "object" && win.location !== null && /cx-selfcheck/.test(String(win.location.hash || win.location.search || ""));
+        } catch (error) {
+          return false;
+        }
+      }, "enabled");
+      if (!enabled()) return function() {
+      };
+      let disposed = false;
+      let retries = 0;
+      let retryTimer = null;
+      let debounceTimer = null;
+      let lastJson = "";
+      let observer = null;
+      let hoverProbe = null;
+      let hoverTimer = null;
+      let hoverDone = false;
+      const stateHistory = {};
+      const service = /* @__PURE__ */ __name((name) => {
+        if (ctx === void 0 || ctx === null || typeof ctx.get !== "function") return void 0;
+        try {
+          return ctx.get(name, false);
+        } catch (error) {
+          return void 0;
+        }
+      }, "service");
+      const snapshot = /* @__PURE__ */ __name(() => {
+        const root = doc.querySelector(SIDEBAR.root);
+        const report = {
+          at: (/* @__PURE__ */ new Date()).toISOString(),
+          viewport: {
+            w: round(win.innerWidth),
+            h: round(win.innerHeight),
+            dpr: round(win.devicePixelRatio || 1)
+          },
+          rootFound: root !== null
+        };
+        if (root === null) return report;
+        const rootStyle = win.getComputedStyle(root);
+        report.root = {
+          rect: rectOf(root),
+          display: rootStyle.display,
+          flexDirection: rootStyle.flexDirection,
+          padding: rootStyle.padding,
+          width: rootStyle.width,
+          railWidthVar: rootStyle.getPropertyValue("--cx-rail-w").trim(),
+          railDeltaVar: rootStyle.getPropertyValue("--cx-rail-delta").trim()
+        };
+        report.children = [...root.children].map((node) => {
+          const style = win.getComputedStyle(node);
+          const r = rectOf(node);
+          return {
+            node: brief(node),
+            y: r === null ? null : r.y,
+            h: r === null ? null : r.h,
+            display: style.display,
+            position: style.position,
+            marginTop: style.marginTop,
+            marginBottom: style.marginBottom
+          };
+        });
+        const rows = root.querySelectorAll(SIDEBAR.panelList + " " + SIDEBAR.panelRow);
+        const firstRow = rows.length > 0 ? rows[0] : null;
+        const lastRow = rows.length > 0 ? rows[rows.length - 1] : null;
+        const chip = /* @__PURE__ */ __name((label, el) => {
+          if (el === null || el === void 0) return { label, missing: true };
+          const style = win.getComputedStyle(el);
+          return {
+            label,
+            node: brief(el),
+            rect: rectOf(el),
+            opacity: style.opacity,
+            visibility: style.visibility,
+            display: style.display
+          };
+        }, "chip");
+        report.chips = [
+          chip("logo", root.querySelector(SIDEBAR.topStrip + " " + SIDEBAR.iconButton)),
+          chip("toggle", root.querySelector(SIDEBAR.topStrip + " " + SIDEBAR.toggle)),
+          chip("newSession", root.querySelector(SIDEBAR.newSession)),
+          chip("firstRow", firstRow),
+          chip("lastRow", lastRow),
+          chip("more", root.querySelector(SIDEBAR.moreAnchor)),
+          chip("foot", root.querySelector(SIDEBAR.footArea + " " + SIDEBAR.iconButton))
+        ];
+        report.rowCount = rows.length;
+        if (firstRow !== null && lastRow !== null && rows.length > 1) {
+          const pitch = (rectOf(lastRow).y - rectOf(firstRow).y) / (rows.length - 1);
+          report.rowPitch = round(pitch);
+        }
+        const stateKey = root.classList.contains(SIDEBAR.collapsed.slice(1)) ? "collapsed" : "wide";
+        stateHistory[stateKey] = {
+          firstRowY: firstRow === null ? null : rectOf(firstRow).y,
+          newSessionRowY: (() => {
+            const row = root.querySelector(SIDEBAR.newSessionRow);
+            return row === null ? null : rectOf(row).y;
+          })(),
+          topStripH: (() => {
+            const strip = root.querySelector(SIDEBAR.topStrip);
+            return strip === null ? null : rectOf(strip).h;
+          })(),
+          railWidthVar: win.getComputedStyle(root).getPropertyValue("--cx-rail-w").trim(),
+          railDeltaVar: win.getComputedStyle(root).getPropertyValue("--cx-rail-delta").trim()
+        };
+        if (stateHistory.wide !== void 0 && stateHistory.collapsed !== void 0 && stateHistory.wide.firstRowY !== null && stateHistory.collapsed.firstRowY !== null) {
+          stateHistory.deltaShouldBe = round(
+            stateHistory.collapsed.firstRowY - stateHistory.wide.firstRowY
+          );
+        }
+        report.states = stateHistory;
+        const foot = root.querySelector(SIDEBAR.footArea);
+        report.foot = foot === null ? { missing: true } : {
+          children: [...foot.children].map((node) => ({
+            node: brief(node),
+            classes: classListOf(node),
+            rect: rectOf(node)
+          })),
+          buttons: [...foot.querySelectorAll("button")].map((node) => ({
+            classes: classListOf(node),
+            rect: rectOf(node)
+          }))
+        };
+        report.hover = hoverProbe;
+        report.railGate = {
+          collapsedClass: root.classList.contains(SIDEBAR.collapsed.slice(1)),
+          shortcutModal: root.hasAttribute(SIDEBAR.shortcutModal.slice(1, -1)),
+          windowsTitlebar: doc.documentElement.hasAttribute(SIDEBAR.windowsTitlebar.slice(1, -1)),
+          mediaMatch: typeof win.matchMedia === "function" ? win.matchMedia(RAIL_MEDIA2).matches : null
+        };
+        report.services = {};
+        for (const name of ["uiWorkspace", "sessions", "uiSession", "theme", "locale"]) {
+          report.services[name] = typeof service(name);
+        }
+        const shape = /* @__PURE__ */ __name((owner, key) => {
+          if (owner === void 0 || owner === null) return "owner-missing";
+          return typeof owner[key] === "function" ? "fn" : "not-fn";
+        }, "shape");
+        const uiWorkspaceService = service("uiWorkspace");
+        const sessionsService = service("sessions");
+        const layoutService = service("layout");
+        report.capabilities = {
+          uiWorkspace: uiWorkspaceService === void 0 || uiWorkspaceService === null ? "missing" : "present",
+          openSession: shape(uiWorkspaceService, "openSession"),
+          sessions: sessionsService === void 0 || sessionsService === null ? "missing" : "present",
+          sessionsList: shape(sessionsService, "list"),
+          sessionsGetSnapshot: shape(
+            sessionsService !== null && sessionsService !== void 0 ? sessionsService.list : null,
+            "getSnapshot"
+          ),
+          layout: layoutService === void 0 || layoutService === null ? "missing" : "present",
+          toggleSidebar: shape(layoutService, "toggleSidebar")
+        };
+        report.diag = {
+          pointerEvents: FLYOUT_DIAG.pointerEvents,
+          pointerHits: FLYOUT_DIAG.pointerHits,
+          railModeRejects: FLYOUT_DIAG.railModeRejects,
+          scheduled: FLYOUT_DIAG.scheduled,
+          opens: FLYOUT_DIAG.opens,
+          blocked: FLYOUT_DIAG.blocked,
+          mounted: FLYOUT_DIAG.mounted,
+          lastError: FLYOUT_DIAG.lastError
+        };
+        const fly = doc.body.querySelector(FLYOUT.root);
+        if (fly === null) {
+          report.flyout = { present: false };
+        } else {
+          const style = win.getComputedStyle(fly);
+          report.flyout = {
+            present: true,
+            rect: rectOf(fly),
+            position: style.position,
+            opacity: style.opacity,
+            visibility: style.visibility,
+            zIndex: style.zIndex
+          };
+        }
+        return report;
+      }, "snapshot");
+      const probeHover = /* @__PURE__ */ __name(() => {
+        if (hoverDone || disposed) return;
+        const root = doc.querySelector(SIDEBAR.root);
+        const trigger = root === null ? null : root.querySelector(SIDEBAR.newSession);
+        if (trigger === null) return;
+        hoverDone = true;
+        FLYOUT_DIAG.reset();
+        const fire = /* @__PURE__ */ __name((type) => {
+          try {
+            trigger.dispatchEvent(new win.PointerEvent(type, { bubbles: true, pointerType: "mouse" }));
+          } catch (error) {
+            return false;
+          }
+          return true;
+        }, "fire");
+        hoverProbe = { fired: fire("pointerover"), present: null };
+        hoverTimer = win.setTimeout(() => {
+          hoverTimer = null;
+          if (disposed) return;
+          const node = doc.body.querySelector(FLYOUT.root);
+          if (node === null) {
+            hoverProbe.present = false;
+          } else {
+            const style = win.getComputedStyle(node);
+            hoverProbe.present = true;
+            hoverProbe.rect = rectOf(node);
+            hoverProbe.rowCount = node.querySelectorAll(FLYOUT.row).length;
+            hoverProbe.display = style.display;
+            hoverProbe.opacity = style.opacity;
+            hoverProbe.visibility = style.visibility;
+          }
+          fire("pointerout");
+          publish("hover probe");
+        }, 420);
+      }, "probeHover");
+      const publish = /* @__PURE__ */ __name((reason) => {
+        if (disposed) return;
+        let json = "";
+        try {
+          const report = snapshot();
+          report.reason = reason;
+          json = JSON.stringify(report);
+          doc.documentElement.setAttribute(ATTR, json);
+          if (json === lastJson) return;
+          lastJson = json;
+          console.info(TAG + " " + reason, report);
+          if (Array.isArray(report.children)) console.table(report.children);
+        } catch (error) {
+          console.warn(TAG + " snapshot failed", error);
+          return;
+        }
+      }, "publish");
+      const scan = /* @__PURE__ */ __name((reason) => {
+        if (disposed) return;
+        if (doc.querySelector(SIDEBAR.root) !== null) {
+          publish(reason);
+          probeHover();
+          observe();
+          return;
+        }
+        if (retries >= MAX_RETRIES) {
+          publish(reason + " (root not found after " + MAX_RETRIES + " retries)");
+          return;
+        }
+        retries += 1;
+        retryTimer = win.setTimeout(() => scan(reason), RETRY_MS);
+      }, "scan");
+      const schedule = /* @__PURE__ */ __name((reason) => {
+        if (disposed) return;
+        if (debounceTimer !== null) win.clearTimeout(debounceTimer);
+        debounceTimer = win.setTimeout(() => {
+          debounceTimer = null;
+          publish(reason);
+        }, DEBOUNCE_MS);
+      }, "schedule");
+      const observe = /* @__PURE__ */ __name(() => {
+        if (disposed || observer !== null || typeof win.MutationObserver !== "function") return;
+        const root = doc.querySelector(SIDEBAR.root);
+        if (root === null) return;
+        observer = new win.MutationObserver(() => schedule("root class changed"));
+        observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+      }, "observe");
+      const onResize = /* @__PURE__ */ __name(() => schedule("viewport resized"), "onResize");
+      if (typeof win.addEventListener === "function") win.addEventListener("resize", onResize);
+      scan("mounted");
+      return function() {
+        if (disposed) return;
+        disposed = true;
+        if (retryTimer !== null) win.clearTimeout(retryTimer);
+        if (debounceTimer !== null) win.clearTimeout(debounceTimer);
+        if (hoverTimer !== null) win.clearTimeout(hoverTimer);
+        retryTimer = null;
+        debounceTimer = null;
+        hoverTimer = null;
+        if (observer !== null) {
+          observer.disconnect();
+          observer = null;
+        }
+        if (typeof win.removeEventListener === "function") win.removeEventListener("resize", onResize);
+        doc.documentElement.removeAttribute(ATTR);
+      };
+    }
+    __name(installSelfcheck, "installSelfcheck");
 
     // src/settings/register.js
     var import_react = __toESM(require("react"), 1);
@@ -7452,6 +7873,14 @@ window.__ModuleLoader__.load({
         // General 语言选择器；插件禁用时经销毁链自动注销（服务缺失 fail-open）。
         label: "host languages",
         install: /* @__PURE__ */ __name((ctx) => installHostLanguages(ctx), "install")
+      },
+      {
+        // 自检探针（Phase 0 取证）：把门控命中、root 直接子级实测几何、芯片
+        // rect/不透明度、服务解析结果与浮层现状写进 html[data-cx-selfcheck]
+        // 并打一条 console.info —— 宿主升级导致的「静默错位/静默不弹」一次
+        // 重启即可定位。纯读、零宿主写入、随插件卸载整体移除。
+        label: "selfcheck probe",
+        install: /* @__PURE__ */ __name((ctx) => installSelfcheck(ctx), "install")
       }
     ];
     var EFFECT_LABEL = "codex-style: " + INSTALLABLES.map((x) => x.label).join(" + ");
@@ -7495,7 +7924,10 @@ window.__ModuleLoader__.load({
     __name(installAll, "installAll");
     function createPlugin() {
       return {
-        inject: ["theme"],
+        // uiSession.sessionStatus 是宿主登记的「点号属性」：不在 inject 里声明，
+        // 读它会被 Cordis 直接拒绝（cannot get property ... without inject），
+        // 整条浮层打开链路随之失败。其余服务走 ctx.get 宽容读取，缺了只降级不拦装。
+        inject: ["theme", "uiSession", "uiSession.sessionStatus"],
         apply(ctx) {
           if (typeof ctx.effect !== "function") return;
           ctx.effect(function() {
