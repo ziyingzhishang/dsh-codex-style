@@ -1935,6 +1935,59 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (!src.includes("document.documentElement.classList"))
     ok("dragging class stays on card (no documentElement class churn)");
   else fail("documentElement.classList usage regressed (CR-2)");
+  // ---- 发布卫生：调试输出白名单（2026-12-15 用户要求：排障期日志不得进发布版）----
+  // 全仓 src/ 只允许两处 console：① selfcheck 探针（默认关闭，见其门控测试）
+  // ② appearance slot 注入失败（真实错误上报，非调试）。其余一律判定为残留。
+  {
+    const CONSOLE_ALLOWED = new Set(["src/features/selfcheck.js", "src/settings/register.js"]);
+    const walk = (dir) => {
+      const out = [];
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...walk(path));
+        else if (entry.name.endsWith(".js")) out.push(path);
+      }
+      return out.sort();
+    };
+    const offenders = [];
+    const chatter = [];
+    for (const file of walk(join(PKG_DIR, "src"))) {
+      const rel = file.slice(PKG_DIR.length + 1);
+      const lines = readFileSync(file, "utf8").split("\n");
+      lines.forEach((line, index) => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith("*") || trimmed.startsWith("//") || trimmed.startsWith("/*")) return; // 注释里的提及不算输出
+        if (/console\.(log|info|warn|error|debug|table|trace|dir)\s*\(/.test(line)) {
+          if (!CONSOLE_ALLOWED.has(rel)) offenders.push(`${rel}:${index + 1}`);
+          if (/console\.(log|debug|trace|dir)\s*\(/.test(line)) chatter.push(`${rel}:${index + 1}`);
+        }
+      });
+    }
+    if (offenders.length === 0)
+      ok("no debug console output outside the allowlist (2 files: gated probe + real error path)");
+    else fail("debug console output must not ship: " + offenders.join(", "));
+    if (chatter.length === 0)
+      ok("no console.log/debug/trace/dir anywhere in src (pure debug chatter)");
+    else fail("console.log/debug/trace/dir must not ship: " + chatter.join(", "));
+    // 发布包里不得出现源码/测试/产物目录（files 白名单反向核对）
+    const shippedFiles =
+      JSON.parse(readFileSync(join(PKG_DIR, "package.json"), "utf8")).files || [];
+    const leaked = shippedFiles.filter((entry) =>
+      /^(src|test|scripts|bench|artifacts|docs|node_modules)\b/.test(entry)
+    );
+    if (leaked.length === 0) ok("package files whitelist ships no src/test/scripts/artifacts");
+    else fail("package files must not include development directories: " + leaked.join(", "));
+    // 调试语句黑名单
+    const debugStatements = [];
+    for (const rel of ["index.js", "client.js"]) {
+      const body = readFileSync(join(PKG_DIR, rel), "utf8");
+      for (const pattern of [/\bdebugger\b/, /window\.alert\s*\(/, /globalThis\.__cx_debug/]) {
+        if (pattern.test(body)) debugStatements.push(`${rel}: ${pattern}`);
+      }
+    }
+    if (debugStatements.length === 0) ok("shipped JS carries no debugger / alert / debug globals");
+    else fail("debug statements found in shipped JS: " + debugStatements.join(", "));
+  }
   const passiveCount = count(/passive: true/g);
   const downLine = src.split("\n").find((l) => l.includes('addEventListener("pointerdown"'));
   if (passiveCount >= 5 && downLine && !downLine.includes("passive"))
