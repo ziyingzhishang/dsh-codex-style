@@ -846,9 +846,16 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       "display: flex; flex-direction: column",
       S.regionArea + " { display: none; }",
       S.scrollArea + " { grid-template-columns: var(--cx-rail-w, 56px) 0; }",
-      S.newSessionRow + " { margin: 4px auto 8px",
+      S.newSessionRow + " { margin: 0 auto",
+      S.panelList + " { padding-top: 4px; padding-bottom: 4px; }",
       S.newSession + " { width: 40px; height: 36px",
       S.newSessionLabel,
+      S.footArea +
+        " button:is(." +
+        OWN.settingsEntry +
+        ", " +
+        A.trigger +
+        ") { width: 40px; height: 36px",
     ]) {
       if (!css.includes(marker)) fail("rail collapsed variant missing marker: " + marker);
     }
@@ -901,21 +908,29 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (
       chipLine &&
       chipLine.includes("top: calc(6px + var(" + VARS.frameTopClearance + ", 48px))") &&
-      chipLine.includes("right: 8px") &&
+      chipLine.includes("right: calc((var(--cx-rail-w, 56px) - 40px) / 2)") &&
       chipLine.includes("width: 40px") &&
       chipLine.includes("height: 36px")
     ) {
       // 几何自检：芯片顶 6+48=54、中心 54+18=72（鲸鱼 24px 居中 → y60..84，换手不可见）
       const chipTop = 6 + 48,
         chipCenter = chipTop + 36 / 2;
-      if (chipCenter === 72)
+      // 水平自检（2026-12-14 修复）：right 必须按轨宽公式居中。轨宽 56 → 右缩 8、
+      // 芯片 x8..48（中心 28 = 56/2）；轨宽 48 → 右缩 4、芯片 x4..44（中心 24 =
+      // 48/2），与 margin:auto 的 40 宽对话行芯片同列。此前写死 right: 8px 在
+      // 48px 轨下把鲸鱼顶到 x=0，比整列左偏 4px。
+      const centered = (railW) => {
+        const inset = (railW - 40) / 2;
+        return inset + 20 === railW / 2;
+      };
+      if (chipCenter === 72 && centered(56) && centered(48))
         ok(
-          "collapsed chip geometry: top 54 / y-center 72 == whale band center (rail chip hand-off pixel-exact)"
+          "collapsed chip geometry: top 54 / y-center 72 (whale band) + x centered on rail width (56→x8, 48→x4)"
         );
       else fail("collapsed chip y-center drift: " + chipCenter);
     } else
       fail(
-        "collapsed chip geometry missing (top 6+clearance / right 8 / 40×36): " +
+        "collapsed chip geometry missing (top 6+clearance / rail-centered right / 40×36): " +
           String(chipLine).slice(0, 200)
       );
     if (chipLine && chipLine.includes("transform: none"))
@@ -935,7 +950,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       fail(
         "collapsed top strip height reservation missing: " + String(stripReserveLine).slice(0, 160)
       );
-    const rootRelLine = css.split("\n").find((l) => l.includes("--cx-rail-delta: 42px"));
+    const rootRelLine = css.split("\n").find((l) => l.includes("--cx-rail-delta:"));
     if (rootRelLine && rootRelLine.includes("position: relative"))
       ok(
         "rail root is the toggle containing block (topStrip box differs between states, so it must not anchor the chip)"
@@ -946,7 +961,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       ok("reduced motion: toggle transitions disabled");
     else fail("reduced motion does not disable the toggle transition");
     // 收起动画连续化契约（2026-11-28 用户反馈"图标先消失又滑入、跃变严重"）：
-    // 过渡期保持宽态布局、轨永久元素不淡出、工作区溶解；settle 用 42px 纵向接力
+    // 过渡期保持宽态布局、轨永久元素不淡出、工作区溶解；settle 用 δ 纵向接力
     // 替代宿主的 translateX(49px) 滑入；收起态底色过渡到会话窗体色
     if (
       css.includes("> " + S.scrollRegion + ", ") &&
@@ -962,13 +977,40 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (css.includes(S.railIn + " " + S.panelList) && css.includes("{ animation: none; }"))
       ok("host .railIn translateX(49px) slide-in neutralised (stationary rail must not fly in)");
     else fail("host railIn slide-in not neutralised");
+    // δ 不是魔数，必须等于两态首行起排差（2026-12-14 节奏归正后 42→30）：
+    //   收起 6(padding) + 88(顶带) + 36(新会话行) + 4(面板 padding) = 134
+    //   宽态 104（探针 states.wide.firstRowY 实测；顶带 52 + 行 2 起排 52）
+    const deltaMatch = css.match(/--cx-rail-delta:\s*(\d+)px/);
+    const deltaPx = deltaMatch ? Number(deltaMatch[1]) : Number.NaN;
+    const collapsedStart = 6 + 88 + 36 + 4;
+    const wideStart = 104;
     if (
       css.includes("cx-rail-settle") &&
       css.includes("cx-rail-rise") &&
-      css.includes("--cx-rail-delta: 42px")
+      css.includes("translateY(var(--cx-rail-delta") &&
+      deltaPx === collapsedStart - wideStart
     ) {
-      ok("rail longitudinal hand-off: 42px settle/rise keyframes with two-state layout derivation");
-    } else fail("rail settle/rise (42px) keyframes missing");
+      ok(
+        "rail longitudinal hand-off: δ=" +
+          deltaPx +
+          "px == collapsed " +
+          collapsedStart +
+          " − wide " +
+          wideStart +
+          " (settle/rise keyframes read the var, no magic number)"
+      );
+    } else
+      fail(
+        "rail settle/rise hand-off δ mismatch: css δ=" +
+          deltaPx +
+          " expected " +
+          (collapsedStart - wideStart) +
+          " (= " +
+          collapsedStart +
+          " − " +
+          wideStart +
+          ")"
+      );
     if (
       css.includes("background: var(--dsw-alias-bg-base)") &&
       css.includes("background-color var(--ds-transition-duration-slow)")
@@ -1775,13 +1817,23 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   // 收尾 2 处；getComputedStyle / offset* / scrollHeight 一律为 0（新增布局
   // 读必须先过性能走查再放行计数）。
   const count = (re) => (src.match(re) || []).length;
+  // 例外：自检探针（features/selfcheck.js）是**一次性测量工具**——挂载后 /
+  // 收起切态 / resize 去抖 180ms 各读一遍，不是逐帧路径；它的布局读按模块
+  // banner 从计数中剔除（下方另有「探针自身必须去抖、不挂 scroll」的正面断言）。
+  const srcHotPath = (() => {
+    const start = src.indexOf("// src/features/selfcheck.js");
+    if (start === -1) return src;
+    const next = src.indexOf("\n// src/", start + 10);
+    return src.slice(0, start) + (next === -1 ? "" : src.slice(next));
+  })();
+  const countHot = (re) => (srcHotPath.match(re) || []).length;
   const layoutCounts = {
-    getBoundingClientRect: count(/getBoundingClientRect/g),
-    clientHeight: count(/clientHeight/g),
-    getComputedStyle: count(/getComputedStyle/g),
-    offsetTop: count(/offsetTop/g),
-    offsetHeight: count(/offsetHeight/g),
-    scrollHeight: count(/scrollHeight/g),
+    getBoundingClientRect: countHot(/getBoundingClientRect/g),
+    clientHeight: countHot(/clientHeight/g),
+    getComputedStyle: countHot(/getComputedStyle/g),
+    offsetTop: countHot(/offsetTop/g),
+    offsetHeight: countHot(/offsetHeight/g),
+    scrollHeight: countHot(/scrollHeight/g),
   };
   // getBoundingClientRect 预算 2：① composer 探针 1 处；②最近会话浮层打开时
   // 锚点定位 1 处（仅用户悬停/焦点手势时触发，非逐帧）。
@@ -1802,6 +1854,21 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   }
   if (layoutBad === 0) ok("forced-layout API budgets held: " + JSON.stringify(layoutCounts));
   else fail(`${layoutBad} forced-layout API(s) over budget (per-event reflow risk)`);
+  // 探针被剔除出热路径预算的前提必须成立：去抖、不挂 scroll、结果落已登记属性。
+  {
+    const start = src.indexOf("// src/features/selfcheck.js");
+    const end = start === -1 ? -1 : src.indexOf("\n// src/", start + 10);
+    const probe = start === -1 ? "" : src.slice(start, end === -1 ? undefined : end);
+    const problems = [];
+    if (probe === "") problems.push("probe module missing from bundle");
+    if (probe !== "" && !probe.includes("DEBOUNCE_MS")) problems.push("not debounced");
+    if (probe.includes('addEventListener("scroll"')) problems.push("listens to scroll");
+    if (probe !== "" && !probe.includes("OWN_ATTRS.selfcheck"))
+      problems.push("result not written to the registered attribute");
+    if (problems.length === 0)
+      ok("selfcheck probe stays off the hot path (debounced, no scroll listener, registered attr)");
+    else fail("selfcheck probe contract broken: " + problems.join("; "));
+  }
   if (src.includes("ResizeObserver") && src.includes('addEventListener("scroll"'))
     ok("probe invalidation sources present (ResizeObserver + capture scroll)");
   else fail("probe invalidation sources missing (ResizeObserver / scroll)");

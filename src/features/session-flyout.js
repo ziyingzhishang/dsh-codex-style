@@ -338,6 +338,45 @@ function copyFor(lang) {
 }
 
 /**
+ * 浮层打开链路的现场诊断（模块级、跨安装共享，只读快照给 selfcheck 读）。
+ *
+ * 背景（2026-12-14）：0.3.0 上「悬停不弹」在外部只能观测到 present=false，
+ * 无法区分三种静默失效——① pointerover 没命中触发按钮 ② isRailMode 判否
+ * ③ open() 在数据/导航前置条件处提前 return ④ paint() 抛错导致 appendChild
+ * 从未执行（最阴的一种：state 已建、DOM 没有）。这里把每一步的落点记成
+ * 一个可枚举字符串，探针直接读，避免继续靠「再猜一轮」定位。
+ */
+export const FLYOUT_DIAG = {
+  /** 收到 pointerover 的次数。 */
+  pointerEvents: 0,
+  /** pointerover 命中触发按钮（newSession 芯片）的次数。 */
+  pointerHits: 0,
+  /** 命中但 isRailMode 判否的次数。 */
+  railModeRejects: 0,
+  /** scheduleOpen 排期的打开意图数。 */
+  scheduled: 0,
+  /** 真正执行 open() 的次数。 */
+  opens: 0,
+  /** open() 里提前 return 的原因（最近一次）：null 表示未受阻。 */
+  blocked: /** @type {string | null} */ (null),
+  /** 成功挂载到 body 的次数。 */
+  mounted: 0,
+  /** 打开链路抛出的最近一次异常文案（含 paint/appendChild 阶段）。 */
+  lastError: /** @type {string | null} */ (null),
+  /** 清空诊断计数（探针在自驱动悬停前调用，保证读数对应当次动作）。 */
+  reset() {
+    FLYOUT_DIAG.pointerEvents = 0;
+    FLYOUT_DIAG.pointerHits = 0;
+    FLYOUT_DIAG.railModeRejects = 0;
+    FLYOUT_DIAG.scheduled = 0;
+    FLYOUT_DIAG.opens = 0;
+    FLYOUT_DIAG.blocked = null;
+    FLYOUT_DIAG.mounted = 0;
+    FLYOUT_DIAG.lastError = null;
+  },
+};
+
+/**
  * 安装最近会话浮层。
  * @param {{ get?: (name: string, strict?: boolean) => any }} [ctx] 客户端根上下文（服务按需惰性解析）。
  * @returns {() => void} 销毁函数（幂等安全）。
@@ -369,6 +408,28 @@ export function installSessionFlyout(ctx) {
     if (ctx === undefined || ctx === null || typeof ctx.get !== "function") return undefined;
     try {
       return ctx.get(name, false);
+    } catch (error) {
+      return undefined;
+    }
+  };
+
+  /**
+   * 惰性读服务成员（读不到就当没有，绝不抛错）。
+   *
+   * 0.3.0 起宿主把部分服务成员登记为 Context 的「点号属性」
+   * （如 uiSession.sessionStatus），读它会走 Cordis 的 inject 守卫：
+   * 插件未在 inject 里声明该点号成员时直接抛
+   * "cannot get property \"uiSession.sessionStatus\" without inject"。
+   * 该守卫异常一旦冒泡就会打断整条打开链路（浮层不挂载），所以这里
+   * 统一收口：inject 声明是正解，成员读取仍兜一层，保证降级而不是白屏。
+   * @param {any} owner 服务实例。
+   * @param {string} key 成员名。
+   * @returns {any} 成员值或 undefined。
+   */
+  const prop = (owner, key) => {
+    if (owner === undefined || owner === null) return undefined;
+    try {
+      return owner[key];
     } catch (error) {
       return undefined;
     }
@@ -418,7 +479,7 @@ export function installSessionFlyout(ctx) {
   const statusesSnapshot = () => {
     const uiSession = service("uiSession");
     if (uiSession === undefined || uiSession === null) return undefined;
-    const source = uiSession.sessionStatus;
+    const source = prop(uiSession, "sessionStatus");
     if (source === undefined || source === null || typeof source.getSnapshot !== "function")
       return undefined;
     try {
@@ -438,14 +499,10 @@ export function installSessionFlyout(ctx) {
   /** 打开一个会话（宿主公开导航入口）。 */
   const activate = (id) => {
     const uiWorkspace = service("uiWorkspace");
-    if (
-      uiWorkspace === undefined ||
-      uiWorkspace === null ||
-      typeof uiWorkspace.openSession !== "function"
-    )
-      return false;
+    const open = prop(uiWorkspace, "openSession");
+    if (typeof open !== "function") return false;
     try {
-      uiWorkspace.openSession(id);
+      open(id);
       return true;
     } catch (error) {
       return false;
@@ -560,7 +617,7 @@ export function installSessionFlyout(ctx) {
     if (state === null || state.statusesBound === true) return;
     const uiSession = service("uiSession");
     if (uiSession === undefined || uiSession === null) return;
-    const source = uiSession.sessionStatus;
+    const source = prop(uiSession, "sessionStatus");
     if (source === undefined || source === null || typeof source.subscribe !== "function") return;
     try {
       const stop = source.subscribe(paint);
@@ -581,14 +638,13 @@ export function installSessionFlyout(ctx) {
       return;
     }
     const sessions = service("sessions");
-    const list = sessions === undefined || sessions === null ? undefined : sessions.list;
+    const list = prop(sessions, "list");
     const snapshot =
       list !== undefined && list !== null && typeof list.getSnapshot === "function"
         ? list.getSnapshot()
         : undefined;
     const workspaces = service("workspaces");
-    const workspaceList =
-      workspaces === undefined || workspaces === null ? undefined : workspaces.list;
+    const workspaceList = prop(workspaces, "list");
     const workspaceSnapshot =
       workspaceList !== undefined &&
       workspaceList !== null &&
@@ -640,7 +696,11 @@ export function installSessionFlyout(ctx) {
 
   /** 打开浮层（幂等：同按钮重复调用只重绘）。 */
   const open = (button) => {
-    if (disposed) return;
+    FLYOUT_DIAG.opens += 1;
+    if (disposed) {
+      FLYOUT_DIAG.blocked = "disposed";
+      return;
+    }
     if (state !== null && state.button === button) {
       paint();
       return;
@@ -648,15 +708,20 @@ export function installSessionFlyout(ctx) {
     close();
     const sessions = service("sessions");
     const uiWorkspace = service("uiWorkspace");
-    const canNavigate =
-      uiWorkspace !== undefined &&
-      uiWorkspace !== null &&
-      typeof uiWorkspace.openSession === "function";
+    const canNavigate = typeof prop(uiWorkspace, "openSession") === "function";
     // 数据或导航任一缺失都不弹：弹出来点不动比不弹更糟（fail-open）。
-    if (sessions === undefined || sessions === null || !canNavigate) return;
+    if (sessions === undefined || sessions === null || !canNavigate) {
+      FLYOUT_DIAG.blocked =
+        "missing:" +
+        (sessions === undefined || sessions === null ? "sessions" : "") +
+        (!canNavigate
+          ? (sessions === undefined || sessions === null ? "+" : "") + "openSession"
+          : "");
+      return;
+    }
+    FLYOUT_DIAG.blocked = null;
     const layout = service("layout");
-    const canExpand =
-      layout !== undefined && layout !== null && typeof layout.toggleSidebar === "function";
+    const canExpand = typeof prop(layout, "toggleSidebar") === "function";
     copy = copyFor(doc.documentElement ? doc.documentElement.lang : "");
     const shell = buildShell(canExpand);
     state = {
@@ -670,18 +735,27 @@ export function installSessionFlyout(ctx) {
     if (shell.all !== null) {
       shell.all.addEventListener("click", () => {
         close();
+        const toggle = prop(layout, "toggleSidebar");
+        if (typeof toggle !== "function") return;
         try {
-          layout.toggleSidebar();
+          toggle();
         } catch (error) {
           /* 展开失败不影响已完成的收起动作 */
         }
       });
     }
-    paint();
+    // 先挂载再绘制：绘制途中任何意外异常都不能让浮层停在「未挂载」状态
+    // （曾因 inject 守卫异常打断 paint()，导致 mounted 永远为 0）。
     doc.body.appendChild(shell.root);
+    FLYOUT_DIAG.mounted += 1;
     place(button, shell.root);
+    try {
+      paint();
+    } catch (error) {
+      FLYOUT_DIAG.lastError = String(error && error.message ? error.message : error);
+    }
     doc.body.classList.add(OWN.flyoutOpen);
-    const list = sessions.list;
+    const list = prop(sessions, "list");
     if (list !== undefined && list !== null && typeof list.subscribe === "function") {
       try {
         const stop = list.subscribe(paint);
@@ -727,11 +801,19 @@ export function installSessionFlyout(ctx) {
   const scheduleOpen = (button, delay) => {
     cancelOpen();
     cancelClose();
+    FLYOUT_DIAG.scheduled += 1;
     openTimer = window.setTimeout(
       () => {
         openTimer = null;
         if (disposed) return;
-        open(button);
+        // paint/appendChild 阶段抛错时，state 已建立但 DOM 从未落地——外部
+        // 只能看到 present=false。这里兜住并记录，close() 负责回滚半成品。
+        try {
+          open(button);
+        } catch (error) {
+          FLYOUT_DIAG.lastError = String((error && error.message) || error);
+          close();
+        }
       },
       delay === undefined ? OPEN_DELAY_MS : delay
     );
@@ -759,6 +841,7 @@ export function installSessionFlyout(ctx) {
 
   const onPointerOver = (event) => {
     if (disposed) return;
+    FLYOUT_DIAG.pointerEvents += 1;
     const target = event.target;
     if (target === null || target === undefined || typeof target.closest !== "function") return;
     if (state !== null && state.root.contains(target)) {
@@ -766,7 +849,12 @@ export function installSessionFlyout(ctx) {
       return;
     }
     const button = target.closest(S.newSession);
-    if (button === null || !isRailMode(button)) return;
+    if (button === null) return;
+    FLYOUT_DIAG.pointerHits += 1;
+    if (!isRailMode(button)) {
+      FLYOUT_DIAG.railModeRejects += 1;
+      return;
+    }
     cancelClose();
     if (state !== null && state.button === button) return;
     scheduleOpen(button);

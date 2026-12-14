@@ -323,6 +323,8 @@ export const OWN_ATTRS = Object.freeze({
   digest: "data-cx-digest",
   /** 浮层是否打开（行为 JS 自己写自己读，用于 Tooltip 撤除互斥）。 */
   flyout: "data-cx-flyout",
+  /** 宿主升级后的现场自检快照（JSON；自检探针写，排障时读）。 */
+  selfcheck: "data-cx-selfcheck",
 });
 
 /**

@@ -82,19 +82,19 @@ export function railCss() {
   return [
     "/* ===== @ziyingzhishang/dsh-codex-style \u00b7 Codex \u5f0f\u56fe\u6807\u8f68\uff08\u5355\u95e8\u63a7\u7ed3\u6784\u7b7e\u540d\u81ea\u68c0\uff0c\u5931\u914d\u81ea\u52a8\u6574\u4f53\u56de\u9000\uff09 ===== */",
     // 轨内容纵向接力关键帧（单行形式：嵌套展开器按整行跳过 @keyframes）
-    "@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 42px)); } }",
-    "@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 42px)); } }",
+    "@keyframes cx-rail-settle { to { transform: translateY(var(--cx-rail-delta, 30px)); } }",
+    "@keyframes cx-rail-rise { from { transform: translateY(var(--cx-rail-delta, 30px)); } }",
     "@keyframes cx-rail-chip-in { from { opacity: 0; } }",
-    "@keyframes cx-rail-chip-out { from { opacity: 0; transform: translateY(var(--cx-rail-delta, 42px)); } }",
+    "@keyframes cx-rail-chip-out { from { opacity: 0; transform: translateY(var(--cx-rail-delta, 30px)); } }",
     "@supports selector(:has(*)) and selector(&) {",
     "@media (min-width: 768px) {",
     gate + " {",
     // ---- root 两列网格 ----
-    // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（42px，推导见下方收起块）
+    // --cx-rail-delta：宽态↔收起态图标轨的纵向位移（30px，推导见下方收起块）
     // position: relative：折叠开关（absolute）的包含块。用 root 而不是 topStrip，
     // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
     // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
-    "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 42px;",
+    "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 30px;",
     "  & > * { grid-column: 2; }",
     "  & > " + S.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
     // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
@@ -169,10 +169,16 @@ export function railCss() {
     //      settle 换布局时图标已在轨位 → 布局切换天然不可见；新会话芯片在
     //      settle 淡入（120ms），此时图标已让出它的位置，不会互相穿越；
     //   3) 中和宿主 .railIn 的 translateX(49px) 滑入（没动过的东西不该再飞一次）；
-    //   4) 展开方向对称（宽态 cx-rail-rise：+42px → 0，从收起位滑回）。
-    // 42px 推导（两态布局常量，--cx-rail-delta）：收起 6 + 88（顶带 48 让位 +
-    // 36 芯片 + 4）+ 48（新会话行）= 142 起排；宽态 6 + 46（宿主顶带 52px − 6px
-    // 上负边距）+ 48（行 2）= 100 起排 ⇒ 差 42px。
+    //   4) 展开方向对称（宽态 cx-rail-rise：+30px → 0，从收起位滑回）。
+    // 30px 推导（两态布局常量，--cx-rail-delta，**两态均取探针实测**）：
+    //   收起 firstRowY = 134（6 padding + 88 顶带 + 36 新会话行 + 4 面板 padding）
+    //   宽态 firstRowY = 104（探针 states.wide 实测；顶带 52 + 行 2 起排 52）
+    //   ⇒ δ = 134 − 104 = 30px，与探针 states.deltaShouldBe 逐 px 一致。
+    // 2026-12-14 节奏归正后由 42 改为 30：旧 142 起排含 newSessionRow 的 4+8
+    // margin 与 panelList 的 8px padding-top（36+4+8+8），现在 margin 清零、
+    // padding-top 收 4 ⇒ 起点提前 8px；宽态实测 104 而非按 0.2.x 推算的 100
+    // （顶带 52 而非 46），两者相抵后为 30 而非 34——这正是「照旧公式推算」
+    // 会偏 4px 的地方，改用探针实测值锚定。
     //
     // 2026-11-28 顶带让位修正（用户反馈：折叠开关与 Logo 穿透红绿灯档）。
     // 窗体顶带事实（lib/main.js trafficLightPosition {x:16,y:18} + AppFrame
@@ -242,6 +248,10 @@ export function railCss() {
       VARS.frameTopClearance +
       ", 48px) + 40px); padding: 0; }",
     // 芯片几何（收起稳态 + 收起过渡期共用：settle 换轨时零位移，见上方运动学注释）
+    // 水平居中（2026-12-14，0.3.0 实测纠偏）：此前写死 right: 8px，只在轨宽 56
+    // 时与 margin:auto 的 40 宽芯片同列（8 = (56-40)/2）；轨宽收到 48 后芯片被
+    // 顶到 x=0，其余芯片在 x=4 ⇒ 鲸鱼比整列左偏 4px。改按轨宽公式居中，
+    // 56→8、48→4 自动跟随。
     "  &:has(> " +
       S.topStrip +
       "):is(" +
@@ -254,7 +264,7 @@ export function railCss() {
       S.toggle +
       " { top: calc(6px + var(" +
       VARS.frameTopClearance +
-      ", 48px)); right: 8px; width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
+      ", 48px)); right: calc((var(--cx-rail-w, 56px) - 40px) / 2); width: 40px; height: 36px; transform: none; border-radius: var(--dsw-radius-md, 12px); }",
     "  &:has(> " +
       S.topStrip +
       ")" +
@@ -277,11 +287,18 @@ export function railCss() {
     "  &:has(> " + S.topStrip + ")" + S.collapsed + " > " + S.logoRow + " { display: none; }",
     // 新会话芯片：行容器入轨（按钮不是 root 直接子项，定位挂行容器），
     // 按钮收 40×36 图标芯片（此前规则挂按钮上是死选择器，芯片溢出到会话区）
+    //
+    // 纵向节奏（2026-12-14，0.3.0 实测纠偏）：轨内芯片统一「36 高 + 4 间距」
+    // ⇒ 相邻芯片中心恒差 40px。此前行容器带 4/8 margin、panelList 又有 8px
+    // padding-top，实测节奏成了 8/16/4/4（中心 72/116/168/208…），第 2 个间
+    // 隙翻倍、其余 44/52 参差——这就是「图标纵向没对齐」的量化来源。
+    // 现在 margin 全清、面板列表 padding-top 收 4，节奏回到 40 步进。
     "  &" +
       S.collapsed +
       " > " +
       S.newSessionRow +
-      " { margin: 4px auto 8px; justify-content: center; align-items: center; gap: 4px; }",
+      " { margin: 0 auto; justify-content: center; align-items: center; gap: 4px; }",
+    "  &" + S.collapsed + " " + S.panelList + " { padding-top: 4px; padding-bottom: 4px; }",
     "  &" +
       S.collapsed +
       " " +
@@ -528,6 +545,22 @@ export function railCss() {
       " > " +
       S.settingsArea +
       " { width: var(--cx-rail-w, 56px); flex: none; display: flex; align-items: center; justify-content: center; overflow: visible; }",
+    // 底盘芯片（2026-12-14，0.3.0 结构变更 + 探针实测签名）：宿主把设置按钮
+    // 挪进独立 settingsArea（slot sidebar.settings），不再复用 SidebarRoot 的
+    // .iconButton ⇒「.footArea .iconButton」整条规则失配。底座实测只有两枚
+    // button，类名即签名，不再用泛匹配（泛匹配会误伤将来新增的别类按钮）：
+    //   footerActions > button.cx-appearance-entry（插件注入的外观入口）
+    //   settingsArea  > button.hjANda_trigger     （宿主账户/设置触发器）
+    // 图标尺寸仍由上方 `footArea svg` 统一 24px。
+    "  & > " +
+      S.footArea +
+      " button:is(." +
+      OWN.settingsEntry +
+      ", " +
+      A.trigger +
+      // 不写 margin：账户触发器由下方 `& .hjANda_trigger { margin: 0 auto }`
+      // 负责轨内水平居中（本规则若写 margin: 0 会以更高特异性压掉居中）。
+      ") { width: 40px; height: 36px; padding: 0; gap: 0; border: none; border-radius: var(--dsw-radius-md, 12px); display: flex; align-items: center; justify-content: center; flex: none; }",
     // Cordis 插件面板按钮（sidebar.footer.action 占位）：仿其折叠导轨形态，收为图标芯片
     "  & " + C.layer + " { width: 100%; display: flex; justify-content: center; }",
     "  & " + C.footerButtons + " { flex-direction: column; align-items: center; gap: 4px; }",

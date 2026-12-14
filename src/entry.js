@@ -25,6 +25,7 @@ import { messageExtrasCss } from "./styles/message-extras.js";
 import { installComposerResize } from "./features/composer-resize.js";
 import { installPanelSwitchGuard } from "./features/panel-switch.js";
 import { installSessionFlyout } from "./features/session-flyout.js";
+import { installSelfcheck } from "./features/selfcheck.js";
 import { installAppearance } from "./settings/register.js";
 import { installHostLanguages } from "./host-languages.js";
 
@@ -88,6 +89,14 @@ const INSTALLABLES = [
     label: "host languages",
     install: (ctx) => installHostLanguages(ctx),
   },
+  {
+    // 自检探针（Phase 0 取证）：把门控命中、root 直接子级实测几何、芯片
+    // rect/不透明度、服务解析结果与浮层现状写进 html[data-cx-selfcheck]
+    // 并打一条 console.info —— 宿主升级导致的「静默错位/静默不弹」一次
+    // 重启即可定位。纯读、零宿主写入、随插件卸载整体移除。
+    label: "selfcheck probe",
+    install: (ctx) => installSelfcheck(ctx),
+  },
 ];
 
 const EFFECT_LABEL = "codex-style: " + INSTALLABLES.map((x) => x.label).join(" + ");
@@ -138,7 +147,10 @@ function installAll(ctx) {
 /** 插件对象：{ inject, apply }（Client 模块契约）。 */
 export function createPlugin() {
   return {
-    inject: ["theme"],
+    // uiSession.sessionStatus 是宿主登记的「点号属性」：不在 inject 里声明，
+    // 读它会被 Cordis 直接拒绝（cannot get property ... without inject），
+    // 整条浮层打开链路随之失败。其余服务走 ctx.get 宽容读取，缺了只降级不拦装。
+    inject: ["theme", "uiSession", "uiSession.sessionStatus"],
     apply(ctx) {
       // fail-closed：DSH Client 契约必有 ctx.effect（smoke 按此契约测试）；
       // 缺失即不安装，绝不静默注册不可卸载的资源。

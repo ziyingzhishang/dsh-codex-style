@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dsh-codex-style · 架构总览</title>
+    <style>
+      :root {
+        --paper: #f7f3ec;
+        --card: #ffffff;
+        --hairline: rgba(120, 96, 60, 0.22);
+        --ink: #3a3226;
+        --ink-2: #7a6f5d;
+        --coral: #e0704f;
+        --coral-soft: #fbe9e2;
+        --sage: #7d9b76;
+        --sage-soft: #eaf1e7;
+        --blue: #6b87a8;
+        --blue-soft: #e8eef5;
+        --amber: #c99a3c;
+        --amber-soft: #f7efdc;
+        --red: #c25b4e;
+        --red-soft: #f9e7e3;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        padding: 40px 24px 64px;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .sub {
+        color: var(--ink-2);
+        margin: 6px 0 36px;
+        font-size: 14px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 48px 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      h2 .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--coral);
+      }
+
+      /* ---------- 架构图 ---------- */
+      .arch {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .layer {
+        background: var(--card);
+        border: 1px solid var(--hairline);
+        border-radius: 12px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 1px 2px rgba(90, 70, 40, 0.06);
+      }
+      .layer + .arrow {
+        text-align: center;
+        color: var(--ink-2);
+        font-size: 13px;
+        padding: 4px 0;
+      }
+      .layer .tag {
+        flex: 0 0 92px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 0;
+        border-radius: 8px;
+      }
+      .layer .files {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+      .layer .desc {
+        font-size: 14px;
+      }
+      .layer .desc b {
+        font-weight: 600;
+      }
+      .t-contract {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+      .t-token {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .t-layout {
+        background: var(--coral-soft);
+        color: var(--coral);
+      }
+      .t-feature {
+        background: var(--sage-soft);
+        color: var(--sage);
+      }
+      .t-settings {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+      .t-host {
+        background: #ece7dd;
+        color: var(--ink-2);
+      }
+
+      .side {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .guard {
+        border: 1px dashed var(--hairline);
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: rgba(255, 255, 255, 0.5);
+        font-size: 13.5px;
+      }
+      .guard b {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+      .guard .k {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12px;
+        color: var(--ink-2);
+      }
+
+      .flowline {
+        margin-top: 18px;
+        background: var(--card);
+        border: 1px solid var(--hairline);
+        border-radius: 12px;
+        padding: 16px 18px;
+        font-size: 13.5px;
+      }
+      .flowline code {
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 12.5px;
+        background: var(--paper);
+        padding: 1px 6px;
+        border-radius: 6px;
+      }
+
+      /* ---------- 问题 / 价值卡片 ---------- */
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--hairline);
+        border-radius: 12px;
+        padding: 16px 18px;
+        box-shadow: 0 1px 2px rgba(90, 70, 40, 0.06);
+      }
+      .card .no {
+        display: inline-flex;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .problem .no {
+        background: var(--red);
+      }
+      .value .no {
+        background: var(--sage);
+      }
+      .card h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .card p {
+        font-size: 13.5px;
+        color: var(--ink-2);
+      }
+      .card p b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .foot {
+        margin-top: 40px;
+        font-size: 12.5px;
+        color: var(--ink-2);
+        text-align: center;
+      }
+      @media (max-width: 720px) {
+        .cards,
+        .side {
+          grid-template-columns: 1fr;
+        }
+        .layer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .layer .tag {
+          flex: none;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>dsh-codex-style 架构总览</h1>
+      <div class="sub">
+        DeepSeek Harness 界面主题插件 · v1.15.5 · 只注入样式与外观设置，不改行为、不碰会话数据
+      </div>
+
+      <h2><span class="dot"></span>分层架构（依赖方向单向，禁止反向 import）</h2>
+      <div class="arch">
+        <div class="layer">
+          <span class="tag t-host">宿主 DSH</span>
+          <div>
+            <div class="desc">
+              <b>DeepSeek Harness Web 客户端</b> —— 类名按文件路径哈希，嵌套结构随升级变化
+            </div>
+            <div class="files">外部依赖，插件不控制</div>
+          </div>
+        </div>
+        <div class="arrow">▲ 结构签名门控：签名失配 → 布局层整体失效，自动回退原生</div>
+
+        <div class="layer">
+          <span class="tag t-contract">契约层</span>
+          <div>
+            <div class="desc">
+              <b>dom-contract.js</b> —— 宿主选择器 / 结构签名 / 变量注册 / localStorage 键名的<b
+                >唯一出处</b
+              >
+            </div>
+            <div class="files">Object.freeze 冻结 · 测试断言"选择器只写一次"</div>
+          </div>
+        </div>
+        <div class="arrow">▲</div>
+
+        <div class="layer">
+          <span class="tag t-token">Token 层</span>
+          <div>
+            <div class="desc">
+              <b>theme/ + theme-tokens.js</b> —— 8 调色板 × 强调色 × 对比度 → OKLCH 推导 →
+              <code>--cx-*</code> 变量
+            </div>
+            <div class="files">纯数据 + 纯函数，不依赖 DOM，可单测</div>
+          </div>
+        </div>
+        <div class="arrow">▲ 只读变量与选择器</div>
+
+        <div class="layer">
+          <span class="tag t-layout">布局层</span>
+          <div>
+            <div class="desc">
+              <b>styles/*.js</b> —— rail / 侧栏两级 / 输入卡 / 会话卡 / 浮层 / 设置页样式
+            </div>
+            <div class="files">全部包在 @supports(:has + 嵌套) + 结构签名门控内</div>
+          </div>
+        </div>
+        <div class="arrow">▲</div>
+
+        <div class="layer">
+          <span class="tag t-feature">特性层</span>
+          <div>
+            <div class="desc">
+              <b>features/*.js</b> —— 少量 DOM 行为：面板切换守卫、最近会话浮层、输入框拖拽
+            </div>
+            <div class="files">每个 install 返回 disposer，卸载即完整回滚</div>
+          </div>
+        </div>
+        <div class="arrow">▲</div>
+
+        <div class="layer">
+          <span class="tag t-settings">设置层</span>
+          <div>
+            <div class="desc">
+              <b>settings/*.js</b> —— model（默认值/归一化/previewStyle）→ apply（写 CSS 变量）→
+              ui（设置页）
+            </div>
+            <div class="files">localStorage 版本化存储 · 损坏回默认 · 可导出 JSON</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="guard">
+          <b>🛡 机械守卫（约定 → 会红的测试）</b>
+          上游哈希类名收口断言 · <span class="k">--cx-*</span> 变量双向校验（防漂移、防死条目）·
+          z-index 层叠契约断言（浮层 120 &lt; tip 130）· 嵌套基线等价性校验
+        </div>
+        <div class="guard">
+          <b>🔄 生命周期（fail-closed）</b>
+          宿主缺 <span class="k">ctx.effect</span> → 什么都不装；任一 install 抛错 →
+          已装资源逆序回滚；样式表带 <span class="k">data-plugin</span> 标记，禁用插件 = 完整回滚
+        </div>
+      </div>
+
+      <div class="flowline">
+        <b>一次设置改动的数据流：</b>
+        设置页点一下 → <code>model.js</code> 归一化并存 localStorage → <code>apply.js</code> 写
+        <code>&lt;html&gt;</code> 数据属性 / CSS 变量 → 布局层 <code>var(--cx-*, 原生值)</code> 消费
+        → <b>主界面当场变色，无需刷新</b>
+      </div>
+
+      <h2><span class="dot" style="background: var(--red)"></span>当前项目最大的问题</h2>
+      <div class="cards">
+        <div class="card problem">
+          <span class="no">1</span>
+          <h3>与宿主 DOM 的持续对抗（最大长期税）</h3>
+          <p>
+            布局层强依赖宿主<b>类名哈希前缀 + DOM 嵌套结构</b>。DSH
+            每次升级都可能改结构，届时需要改签名、重生成嵌套基线、重新验证。安全机制能兜底，但"兜底
+            = 布局功能整体消失"，<b>用户感知是插件突然失效</b>。
+          </p>
+        </div>
+        <div class="card problem">
+          <span class="no">2</span>
+          <h3>没有浏览器级 / 渲染级测试</h3>
+          <p>
+            现有测试全是"产物与契约文本断言"，<b>没有真实渲染验证</b>：<code>:has()</code>、<code>@container</code>、层叠效果在真实引擎里的表现只能靠手工截图取证。布局"是否真的对"目前无法自动回归。
+          </p>
+        </div>
+        <div class="card problem">
+          <span class="no">3</span>
+          <h3>平台验证窄 + 测试基建手写</h3>
+          <p>
+            只在 macOS 验证过，<b>Windows / Linux 未验证</b>。测试无框架，<code>npm test</code>
+            是一长串 node 脚本串联，smoke 已 2139 行，随功能增长维护成本上升。
+          </p>
+        </div>
+        <div class="card problem">
+          <span class="no">4</span>
+          <h3>样张联动是"用户看不见的功能"</h3>
+          <p>
+            1.15.4 主打的设置页样张需要面板 ≥720px 才渲染，而宿主设置面板实际约 564px ——
+            <b>用户默认看不到</b
+            >。代码复杂度仍在，属已知沉没成本，也提醒：真实界面才是唯一反馈通道。
+          </p>
+        </div>
+      </div>
+
+      <h2><span class="dot" style="background: var(--sage)"></span>对用户最大的价值</h2>
+      <div class="cards">
+        <div class="card value">
+          <span class="no">1</span>
+          <h3>不会把界面搞坏（安全感第一）</h3>
+          <p>
+            结构失配自动整体回退原生布局，不存在"半新半旧"错位；<b>禁用插件即完整还原</b>，所有对话、工具、快捷键照旧。这是主题类插件里少见的失效安全设计。
+          </p>
+        </div>
+        <div class="card value">
+          <span class="no">2</span>
+          <h3>改外观零门槛、即时生效</h3>
+          <p>
+            四页设置全在 DSH
+            里点选，<b>点完当场生效</b>，不用翻配置文件、不用刷新重启；每个分区可单独恢复默认，可导出
+            JSON 备份。
+          </p>
+        </div>
+        <div class="card value">
+          <span class="no">3</span>
+          <h3>看久了不累的配色系统</h3>
+          <p>
+            8 套调色板 + 4 强调色 + 自定义色值，<b>按 OKLCH 空间推导</b
+            >、深浅两套独立取值，还区分色温 / 对比度 / 侧栏层次 ——
+            不是简单换个背景色。语义色（错误/警告）不动，明暗跟随系统。
+          </p>
+        </div>
+        <div class="card value">
+          <span class="no">4</span>
+          <h3>只改外观，绝不碰数据</h3>
+          <p>
+            插件<b>不读不写会话内容</b>，设置存本机，卸载不丢；随时可装回。对"不想为换皮肤承担任何数据风险"的用户是最干净的承诺。
+          </p>
+        </div>
+      </div>
+
+      <div class="foot">
+        依据 README.md · docs/architecture.md · CHANGELOG.md · CI 配置整理 · 2026-12-11
+      </div>
+    </div>
+  </body>
+</html>

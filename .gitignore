@@ -26,3 +26,6 @@ artifacts/
 
 # 打包产物（npm pack 生成，按需重打）
 *.tgz
+
+# 编排工具运行态（agent 会话/指标，非仓库内容）
+.orchestrator/
