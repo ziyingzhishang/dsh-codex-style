@@ -8,6 +8,12 @@
 > 1.14.0 之前的版本是本地迭代，未发布到 npm；此处补记主要节点，便于对照 git 历史。
 > 每个版本的用户侧升级方式都一样：在 DSH 插件页点「更新」（见 README「更新」一节）。
 
+## [1.15.8] — 2026-12-15
+
+### Fixed
+
+- **「最近会话」浮层点击不切换会话**（1.15.7 引入的回归）：宿主 `uiWorkspace.openSession` 与 `layout.toggleSidebar` 都是**依赖 `this` 的方法**（`openSession(){ this.replaceMain(...) }`），而 1.15.7 为补 inject 守卫把调用重构成 `const open = prop(uiWorkspace, "openSession")` + `open(id)`——方法被抽出后 `this === undefined`，抛 `TypeError`，又被 `activate()` 的 `try/catch` 降级成 `return false`。于是表现成「浮层正常弹出、点一下浮层关了但会话没切」：`typeof fn === "function"` 的可用性检查照样通过，界面上没有任何报错线索。现新增 `invokeOn(owner, key, ...args)` 以 `fn.call(owner, ...)` **保留接收者**调用，两处导航（行点击、「全部会话」按钮）统一收敛到它；导航异常改为记入 `FLYOUT_DIAG.activateError`（selfcheck 报告同步暴露），同类故障今后不再静默。附回归锁：单测用「原型方法 + 读 `this`」的假服务，裸调用必然失败；smoke 断言禁止重新出现 `prop(uiWorkspace, "openSession")` 式的方法抽取。
+
 ## [1.15.7] — 2026-12-14
 
 ### Fixed

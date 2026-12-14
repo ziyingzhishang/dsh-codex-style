@@ -22,6 +22,7 @@ import {
   scrollMovesAnchor,
   directoryNameOf,
   groupRecentSessions,
+  invokeOn,
 } from "../../src/features/session-flyout.js";
 
 let failures = 0;
@@ -306,6 +307,71 @@ eq(
   [ungrouped],
   "no workspace snapshot and no cwd degrades to the ungrouped label"
 );
+
+// ---------- 7. invokeOn：服务方法必须保留接收者（1.15.7 回归锁） ----------
+// 宿主 openSession/toggleSidebar 都是依赖 this 的方法；抽成局部常量再裸调用会
+// 抛 TypeError，而外层 try/catch 把它降级成「浮层关了、会话没切」。这里的假服务
+// 刻意用「原型方法 + 读 this」的形态，裸调用必然失败，从而锁住该回归。
+class FakeWorkspaceService {
+  constructor() {
+    this.opened = [];
+    this.calls = 0;
+  }
+  openSession(id) {
+    this.calls += 1;
+    this.opened.push(id);
+    return "ok";
+  }
+  get ghost() {
+    throw new Error('cannot get property "ghost" without inject');
+  }
+}
+
+const fakeService = new FakeWorkspaceService();
+eq(invokeOn(fakeService, "openSession", "s-1"), true, "invokeOn calls a prototype method");
+eq(fakeService.opened, ["s-1"], "invokeOn keeps the receiver (this === owner)");
+
+const detached = fakeService.openSession;
+let detachedThrew = false;
+try {
+  // 演示被锁住的旧写法：抽出来裸调用 ⇒ this undefined ⇒ TypeError
+  detached("s-2");
+} catch (error) {
+  detachedThrew = error instanceof TypeError;
+}
+eq(detachedThrew, true, "control: the old `const m = o.m; m()` form really does throw");
+eq(
+  fakeService.opened,
+  ["s-1"],
+  "control: the detached call never reached the receiver (the 1.15.7 bug)"
+);
+
+eq(invokeOn({}, "openSession", "x"), false, "missing method reports false instead of throwing");
+eq(invokeOn(null, "openSession", "x"), false, "null owner reports false");
+eq(invokeOn(undefined, "openSession", "x"), false, "undefined owner reports false");
+eq(
+  invokeOn({ openSession: "nope" }, "openSession", "x"),
+  false,
+  "non-function member reports false"
+);
+eq(invokeOn(fakeService, "ghost"), false, "throwing getter (inject guard) degrades to false");
+
+// 调用期异常不吞：交给上层登记 FLYOUT_DIAG.activateError
+let callThrew = null;
+try {
+  invokeOn(
+    {
+      openSession() {
+        throw new Error("boom");
+      },
+    },
+    "openSession",
+    "x"
+  );
+} catch (error) {
+  callThrew = error;
+}
+eq(callThrew && callThrew.message, "boom", "invoke-time errors surface to the caller (observable)");
 
 console.log(
   failures === 0 ? "\nALL FLYOUT UNIT CHECKS PASSED" : `\n${failures} FLYOUT UNIT CHECKS FAILED`

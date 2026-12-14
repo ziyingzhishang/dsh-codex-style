@@ -338,6 +338,37 @@ function copyFor(lang) {
 }
 
 /**
+ * 以「保留接收者」的方式调用宿主服务方法（一行都不能省成 `const m = x.m; m()`）。
+ *
+ * 背景（2026-12-15，1.15.7 回归）：0.3.0 的 `ctx.get('uiWorkspace')` 返回的是
+ * 可追溯代理，`uiWorkspace.openSession` 取出来的是**未绑定方法**；而宿主
+ * `openSession(target){ this.replaceMain(...) }`、`toggleSidebar(){ this.panels... }`
+ * 都依赖 `this`。抽成局部常量再裸调用 ⇒ `this === undefined` ⇒ TypeError：
+ *   ① `typeof fn === "function"` 判断照样通过，浮层正常弹出；
+ *   ② 异常被上层 try/catch 降级成 `return false`，界面上只剩「浮层关了、会话没切」。
+ * 因此服务方法一律经此调用（`fn.call(owner, ...)` 在代理与裸实例下都能正确解析）。
+ *
+ * 读取期异常（inject 守卫）按「该能力不可用」处理返回 false；**调用期异常不吞**，
+ * 交给上层登记诊断——能力失效必须可观测。
+ * @param {any} owner 服务实例（可为代理、可为裸对象）。
+ * @param {string} key 方法名。
+ * @param {...any} args 透传参数。
+ * @returns {boolean} 是否真的调用到了方法。
+ */
+export function invokeOn(owner, key, ...args) {
+  if (owner === undefined || owner === null) return false;
+  let fn;
+  try {
+    fn = owner[key];
+  } catch (error) {
+    return false;
+  }
+  if (typeof fn !== "function") return false;
+  fn.call(owner, ...args);
+  return true;
+}
+
+/**
  * 浮层打开链路的现场诊断（模块级、跨安装共享，只读快照给 selfcheck 读）。
  *
  * 背景（2026-12-14）：0.3.0 上「悬停不弹」在外部只能观测到 present=false，
@@ -363,6 +394,8 @@ export const FLYOUT_DIAG = {
   mounted: 0,
   /** 打开链路抛出的最近一次异常文案（含 paint/appendChild 阶段）。 */
   lastError: /** @type {string | null} */ (null),
+  /** 点击行/「全部会话」时导航调用抛出的最近一次异常文案（空 = 未发生）。 */
+  activateError: /** @type {string | null} */ (null),
   /** 清空诊断计数（探针在自驱动悬停前调用，保证读数对应当次动作）。 */
   reset() {
     FLYOUT_DIAG.pointerEvents = 0;
@@ -373,6 +406,7 @@ export const FLYOUT_DIAG = {
     FLYOUT_DIAG.blocked = null;
     FLYOUT_DIAG.mounted = 0;
     FLYOUT_DIAG.lastError = null;
+    FLYOUT_DIAG.activateError = null;
   },
 };
 
@@ -498,13 +532,12 @@ export function installSessionFlyout(ctx) {
 
   /** 打开一个会话（宿主公开导航入口）。 */
   const activate = (id) => {
-    const uiWorkspace = service("uiWorkspace");
-    const open = prop(uiWorkspace, "openSession");
-    if (typeof open !== "function") return false;
     try {
-      open(id);
-      return true;
+      return invokeOn(service("uiWorkspace"), "openSession", id);
     } catch (error) {
+      // 静默失败是上次回归的放大器：保留 this 修复前，这里的异常被吞掉，
+      // 表现为「浮层关了、会话没切」。记进诊断，同类故障不再无声。
+      FLYOUT_DIAG.activateError = String(error && error.message ? error.message : error);
       return false;
     }
   };
@@ -735,10 +768,8 @@ export function installSessionFlyout(ctx) {
     if (shell.all !== null) {
       shell.all.addEventListener("click", () => {
         close();
-        const toggle = prop(layout, "toggleSidebar");
-        if (typeof toggle !== "function") return;
         try {
-          toggle();
+          invokeOn(layout, "toggleSidebar");
         } catch (error) {
           /* 展开失败不影响已完成的收起动作 */
         }

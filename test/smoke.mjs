@@ -1738,6 +1738,40 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (flyoutModule.includes("export function scrollMovesAnchor"))
     ok("session-flyout exports the pure scroll-attribution predicate (unit-tested)");
   else fail("session-flyout must export scrollMovesAnchor for unit testing");
+  // 导航调用契约（1.15.7 回归锁）：宿主 openSession / toggleSidebar 依赖 this，
+  // 抽成局部常量再裸调用会抛 TypeError，被外层 catch 降级成「浮层关了、会话没切」。
+  // 只允许经 invokeOn 以「保留接收者」的方式调用。
+  {
+    const navCalls = [
+      'invokeOn(service("uiWorkspace"), "openSession", id)',
+      'invokeOn(layout, "toggleSidebar")',
+    ];
+    const missing = navCalls.filter((call) => !flyoutModule.includes(call));
+    // 只禁「抽成局部常量再裸调用」这一种写法；`typeof prop(x, "m") === "function"`
+    // 的可用性门控不持有方法引用，允许存在。
+    const detached = [
+      'const open = prop(uiWorkspace, "openSession")',
+      'const toggle = prop(layout, "toggleSidebar")',
+    ].filter((pattern) => flyoutModule.includes(pattern));
+    if (missing.length === 0 && detached.length === 0)
+      ok(
+        "session-flyout navigates through invokeOn (receiver preserved: openSession / toggleSidebar are this-dependent)"
+      );
+    else
+      fail(
+        "session-flyout navigation must go through invokeOn" +
+          (missing.length ? " — missing: " + missing.join(", ") : "") +
+          (detached.length ? " — detached method extraction: " + detached.join(", ") : "")
+      );
+    if (flyoutModule.includes("export function invokeOn"))
+      ok("session-flyout exports invokeOn for unit testing (receiver-preserving invocation)");
+    else fail("session-flyout must export invokeOn");
+    if (flyoutModule.includes("FLYOUT_DIAG.activateError"))
+      ok(
+        "session-flyout records navigation failures in FLYOUT_DIAG.activateError (no silent death)"
+      );
+    else fail("session-flyout must record navigation errors in FLYOUT_DIAG.activateError");
+  }
 
   // ---- 浮层 token 契约（v1.10.8 用户反馈"悬浮 tips 白字白底不可见"）----
   {

@@ -316,6 +316,7 @@ export function installSelfcheck(ctx) {
       blocked: FLYOUT_DIAG.blocked,
       mounted: FLYOUT_DIAG.mounted,
       lastError: FLYOUT_DIAG.lastError,
+      activateError: FLYOUT_DIAG.activateError,
     };
 
     // 浮层现状：body 上是否已有节点（区分「没打开」与「打开但不可见」）。
