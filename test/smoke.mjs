@@ -11,6 +11,7 @@ import {
   FRAME_ATTRS as FA,
   LEADING as L,
   OWN,
+  OWN_ATTRS,
   STORAGE_KEYS,
   OWN_VARS,
   VARS,
@@ -595,6 +596,46 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   const allRemoved = createdStyles.every((s) => s.removed === true);
   if (allRemoved) ok("effect teardown removes all stylesheets");
   else fail("stylesheet not removed at teardown");
+
+  // ---- 减弱档 loading 豁免（2026-12-16：减弱档曾把 ongoing 转圈压成静态圆环） ----
+  {
+    const prefCss = (preferencesSheets[0] || {}).textContent || "";
+    const keepChain = [
+      '[data-state="ongoing"]',
+      '[class*="spinner" i]',
+      '[role="progressbar"]',
+      '[aria-busy="true"]',
+    ]
+      .map((selector) => ":not(" + selector + "):not(" + selector + " *)")
+      .join("");
+    const manualPrefix = "body[" + OWN_ATTRS.motion + '="reduced"]';
+    const expectedLines = [
+      manualPrefix + " *" + keepChain + ",",
+      manualPrefix + " *" + keepChain + "::before,",
+      manualPrefix + " *" + keepChain + "::after {",
+    ];
+    if (expectedLines.every((line) => prefCss.includes(line)))
+      ok(
+        "reduced motion: loading indicators (ongoing/spinner/progress/aria-busy) are exempt from flattening"
+      );
+    else fail("reduced motion flatten must exempt loading indicators and their subtrees");
+
+    // 两路压平（手动属性 + 系统媒体查询）都要豁免；且其余元素仍被压平。
+    const keepHits = prefCss.split(keepChain).length - 1;
+    if (keepHits === 6)
+      ok("reduced motion: both manual and media-query flatten blocks carry the loading exemption");
+    else
+      fail(
+        "loading exemption should appear on all 3 selectors of both flatten blocks, got " + keepHits
+      );
+    if (
+      prefCss.includes("animation-duration: 0.001ms !important;") &&
+      prefCss.includes("animation-iteration-count: 1 !important;") &&
+      prefCss.includes("transition-duration: 0.001ms !important;")
+    )
+      ok("reduced motion: non-loading motion is still flattened");
+    else fail("reduced motion flatten declarations missing after loading exemption");
+  }
 
   // 字体契约（原断言保留）
   const fontCss = (fontSheets[0] || {}).textContent || "";

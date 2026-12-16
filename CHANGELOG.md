@@ -8,6 +8,21 @@
 > 1.14.0 之前的版本是本地迭代，未发布到 npm；此处补记主要节点，便于对照 git 历史。
 > 每个版本的用户侧升级方式都一样：在 DSH 插件页点「更新」（见 README「更新」一节）。
 
+## [1.15.9] — 2026-12-16
+
+### Fixed
+
+- **「动效：减弱」把运行中的 loading 图标压成静态圆环**：减弱档的全局压平规则
+  （`animation-duration: 0.001ms !important; animation-iteration-count: 1 !important`）
+  不区分装饰动效与功能指示，宿主 `StateDot` 的 `ongoing` 转圈（`spinnerRotor` 1.5s
+  无限旋转 + 两段弧的呼吸）被一起按停——侧栏「进行中」会话行等处的 loading 图标
+  只剩一张静止的圆环（状态仍是运行中，只是动画被压成 1 帧）。现在压平规则显式豁免
+  loading / 进度指示及其子树：`[data-state="ongoing"]`、`[class*="spinner" i]`、
+  `[role="progressbar"]`、`[aria-busy="true"]`（手动减弱档与 `prefers-reduced-motion`
+  媒体查询两路同步）；其余 transition / 动画仍照旧减弱。系统级「减少动态效果」下
+  宿主自己仍会停止转圈，那是宿主的无障碍行为，不受本插件开关影响。附 smoke 回归锁：
+  三处选择器必须带豁免链、两路压平都生效，且其余元素仍需被压平。
+
 ## [1.15.8] — 2026-12-15
 
 ### Fixed
