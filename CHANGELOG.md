@@ -22,6 +22,9 @@
   媒体查询两路同步）；其余 transition / 动画仍照旧减弱。系统级「减少动态效果」下
   宿主自己仍会停止转圈，那是宿主的无障碍行为，不受本插件开关影响。附 smoke 回归锁：
   三处选择器必须带豁免链、两路压平都生效，且其余元素仍需被压平。
+- **英文设置页调色板标签被截断**：`Paper` / `Graphite` 的标签原来与右侧提示挤在同一行，
+  在四列卡片里被省略成 `Pap…` / `Gra…`。色板 meta 现在允许提示换到第二行，8 个标签
+  均完整显示，4×2 卡片仍等高对齐；英文 `settings.png` 同时重拍为 1920×1200（16:10）。
 
 ### Changed（文档）
 
@@ -33,6 +36,9 @@
 - 版本徽章与 `docs/architecture-overview.html` 同步到 1.15.9；`locale/en.json` /
   `locale/zh.json` 的包描述补全 8 套调色板；`docs/releasing.md` 的 tarball 清单更新为
   12 个文件，并补记 i18n 与文档门禁。
+- 仓库根新增 `screenshots.json`、`assets/icon-512.png` 与 `assets/icon-180.png`，并更新
+  npm description / author / keywords；新增 `marketplace-assets` 单测锁住截图清单的路径、
+  16:10 首图与重拍后的 `settings.png`、RGBA 图标及市场检索词。
 
 ## [1.15.8] — 2026-12-15
 

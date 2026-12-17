@@ -67,6 +67,22 @@ check(
 const panelBody = ruleBody("." + OWN.settings + "-panel");
 check("panel 不自带 container-type", /container-type/.test(panelBody ?? ""), false);
 
+// 英文调色板卡：Graphite + Low contrast 在原单行 flex 里放不下，标签被缩成省略号
+// （CDP 实测 label clientWidth 38 / scrollWidth 49）。meta 必须允许 hint 换行，
+// 且保留横向 4px 间距；换行后两行等高的 4×2 色板卡仍保持整齐。
+const paletteMetaBody = ruleBody("." + OWN.settings + " .cx-settings-palette-meta");
+check("色板 meta 规则存在", paletteMetaBody === null, false);
+check(
+  "色板 meta 允许文案换行（英文标签不再被压缩成省略号）",
+  /(^|\n)\s*flex-wrap:\s*wrap;/.test(paletteMetaBody ?? ""),
+  true
+);
+check(
+  "色板 meta 保留横向 4px 间距并提供 2px 行距",
+  /(^|\n)\s*gap:\s*2px\s+4px;/.test(paletteMetaBody ?? ""),
+  true
+);
+
 if (failures > 0) {
   console.log("\n" + failures + " CHECK(S) FAILED");
   process.exit(1);

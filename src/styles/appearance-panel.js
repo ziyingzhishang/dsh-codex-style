@@ -924,9 +924,12 @@ export function appearancePanelCss() {
     "}",
     root + " .cx-settings-palette-meta {",
     "  display: flex;",
+    /* 英文标签与提示在一行放不下时（如 Graphite + Low contrast），让提示换到
+       第二行，而不是把标签缩成省略号。两行卡同高，整组 4×2 仍然齐平。 */
+    "  flex-wrap: wrap;",
     "  align-items: center;",
     "  justify-content: space-between;",
-    "  gap: 4px;",
+    "  gap: 2px 4px;",
     "  padding: 7px 9px 8px;",
     "  min-width: 0;",
     "}",
