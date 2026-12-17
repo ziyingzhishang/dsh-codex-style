@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Codex Style",
-    "description": "Rewrites the Harness Web UI in a Codex style: curated palettes (paper/graphite/slate/sage/indigo/native, derived in OKLCH, light+dark, contrast-tested) with accent colors, fonts and sizes, transcript width, density, corner style, reduced motion, composer grabber toggle and a custom sidebar mark; ships a sectioned appearance page (live preview, import/export) plus a footer shortcut."
+    "description": "Rewrites the Harness Web UI in a Codex style: eight curated palettes (Paper, Sepia, Sage, Mint, Slate, Graphite, Indigo, Native; derived in OKLCH, light+dark, contrast-tested), four accent colors plus custom hex, body font and size, content width, line height, density, corner radius, motion, composer grabber toggle and a custom sidebar mark; ships a sectioned appearance page (live preview, import/export) plus a footer shortcut."
   }
 }

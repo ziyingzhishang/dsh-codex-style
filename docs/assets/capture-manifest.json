@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "source": "README screenshot capture (local DSH web, mock workspace only; no real accounts or conversations)",
+  "sets": {
+    "en": {
+      "locale": "en",
+      "capturedAt": "2026-12-17T10:05:00+08:00",
+      "capture": {
+        "dshVersion": "0.3.0-rc.3",
+        "workspace": "cx-demo-ws",
+        "hostLocale": "en",
+        "pluginUiLang": "en",
+        "conversationLang": "en"
+      },
+      "assets": {
+        "screenshot-light.png": "040b44fdbcaf076e34a19ea8dfe8bed0d6e63e1054b5d9d33be4ef36b4a0a323",
+        "settings.png": "1cf559b81f0145388b03e38b8519fea672152a34c81561166275a0767f1174e4",
+        "palette-demo.gif": "811a41378e0b403bcce94b33a072dd9a37281ae0eedb793a7c5d2beaba03711c",
+        "screenshot-dark.png": "d9dc9aefe57061e886d5e3a36f591be27a8964841b566d6d5440d3f1e4e635f7"
+      },
+      "viewports": {
+        "screenshot-light.png": "1920x1200",
+        "settings.png": "1600x1600",
+        "palette-demo.gif": "1080x675 (captured at 1920x1200)",
+        "screenshot-dark.png": "1920x1200"
+      },
+      "scenes": {
+        "screenshot-light.png": "Paper, light theme: cx-demo-ws English mock conversation",
+        "settings.png": "Codex style appearance settings, Color tab, eight palette cards",
+        "palette-demo.gif": "Paper -> Slate -> Sage -> Graphite -> Paper",
+        "screenshot-dark.png": "Graphite, dark theme: same English mock conversation"
+      },
+      "gif": {
+        "frames": 5,
+        "frameDurationMs": [900, 900, 900, 900, 900],
+        "loop": 0,
+        "paletteOrder": ["Paper", "Slate", "Sage", "Graphite", "Paper"]
+      }
+    },
+    "zh-CN": {
+      "locale": "zh-CN",
+      "assets": {
+        "screenshot-light.png": "74d0fa2a9394cbd5ea49911ea7f5ec435deb24c1c4cf5fd8e06a3383d18c0051",
+        "settings.png": "17146f7e0f8963afe0274388460229efe48b8e106d134b503ac14fcef52ccba6",
+        "palette-demo.gif": "bafd997b1c7ea31f60ef2bc2100d8868496e718521e7c926d63e8ab48376523a",
+        "screenshot-dark.png": "4b2d93b71c653e669ffe20077136bc500598c322ab31c9a151efd8680afb0589"
+      },
+      "note": "Original Chinese screenshots migrated unchanged from docs/assets/*; SHA-256 matches HEAD."
+    }
+  }
+}

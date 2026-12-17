@@ -23,6 +23,17 @@
   宿主自己仍会停止转圈，那是宿主的无障碍行为，不受本插件开关影响。附 smoke 回归锁：
   三处选择器必须带豁免链、两路压平都生效，且其余元素仍需被压平。
 
+### Changed（文档）
+
+- **文档默认改为英文，中英双语并列**：`README.md` 为英文默认入口，`README.zh-CN.md` 为中文版，
+  `README.en.md` 保留兼容跳转页；两份 README 的四张截图分别改用 `docs/assets/en/` 与
+  `docs/assets/zh-CN/`；英文 README 的界面术语对齐实际英文 UI（`Color / Type` 页签、
+  `Sepia` / `Sage` 调色板、`Surface temperature` 等），Docs 表对中文维护者文档逐项标注
+  `(Chinese)`。
+- 版本徽章与 `docs/architecture-overview.html` 同步到 1.15.9；`locale/en.json` /
+  `locale/zh.json` 的包描述补全 8 套调色板；`docs/releasing.md` 的 tarball 清单更新为
+  12 个文件，并补记 i18n 与文档门禁。
+
 ## [1.15.8] — 2026-12-15
 
 ### Fixed

@@ -6,15 +6,15 @@
 
 - 版本号是**稳定版**（不带 `-rc` / `-beta` 等预发布后缀；DSH 检查更新时默认跳过预发布）；
 - 已发布到 npm 注册表，`dist-tags.latest` 指向它，且未被弃用；
-- 包内容完整（`index.js / client.js / cordis.patch.yml / locale / icon / README / LICENSE`）；
+- 包内容完整（`index.js / client.js / cordis.patch.yml / locale / icon / README.md / README.zh-CN.md / README.en.md / LICENSE`）；
 - 安装来源是**注册表**（`file:` / `link:` / git / tgz 安装的版本不会出现「版本」区块）。
 
 ## 0. 改了什么就记什么
 
-发版前先更新 [CHANGELOG.md](../CHANGELOG.md) 与（必要时）[README.md](../README.md)：
+发版前先更新 [CHANGELOG.md](../CHANGELOG.md) 与（必要时）[README.md](../README.md) / [README.zh-CN.md](../README.zh-CN.md)（英文默认，中文并列；`README.en.md` 只是兼容跳转页）：
 
 - 用户能感知的改动写进 CHANGELOG 对应版本段；
-- 新增设置项 / 改了默认行为，README 的「特性」与「维护须知」要同步；
+- 新增设置项 / 改了默认行为，两份 README（英文 `README.md`、中文 `README.zh-CN.md`）的「特性」与「维护须知」要同步；
 - 新增宿主契约（选择器、`--cx-*` 变量）要同时更新 `src/dom-contract.js`。
 
 > 文档跟着版本走，是判断仓库「还活着」的第一证据。宁可一句话，也不要空着。
@@ -24,7 +24,7 @@
 ```bash
 npm run build          # 确保 client.js 与 src/ 同步（产物随仓库提交）
 npm run check          # 只校验产物是否与源码同步
-npm test               # typecheck + smoke + 单测 + 嵌套等价性
+npm test               # typecheck + smoke + 单测 + i18n 门禁 + 嵌套等价性 + 文档门禁（check-docs）
 npm run audit:host     # 上游 DOM 契约是否仍对齐当前安装的 DSH
 npm pack --dry-run     # 核对 tarball 清单：不应出现源码 / 测试 / bench / artifacts
 ```
@@ -33,11 +33,11 @@ npm pack --dry-run     # 核对 tarball 清单：不应出现源码 / 测试 / b
 
 `npm publish` 会自动执行 `prepublishOnly`（= build + test），但仍建议先手动跑一遍 —— 失败能省掉一次「版本号已被占用」的返工。
 
-tarball 里应当只有 10 个文件：
+tarball 里应当只有 12 个文件：
 
 ```
 package.json  index.js  client.js  cordis.patch.yml  CHANGELOG.md
-locale/zh.json  locale/en.json  icon.svg  README.md  LICENSE
+locale/zh.json  locale/en.json  icon.svg  README.md  README.zh-CN.md  README.en.md  LICENSE
 ```
 
 ## 2. 升版本
@@ -78,7 +78,7 @@ curl -sI <上面那个 tarball 地址> | head -1                   # 必须是 2
 ```bash
 mkdir /tmp/pkgcheck && cd /tmp/pkgcheck
 npm pack @ziyingzhishang/dsh-codex-style@x.y.z
-tar -tzf ziyingzhishang-dsh-codex-style-x.y.z.tgz | sort    # 对照上面的 10 个文件
+tar -tzf ziyingzhishang-dsh-codex-style-x.y.z.tgz | sort    # 对照上面的 12 个文件
 ```
 
 > ⚠️ **元数据比 tarball 先到**：`npm view` 已经能看到新版本时，tarball 仍可能 404 数分钟。先等 1～3 分钟再重试，不要在第一时间宣布失败，更不要因此重复发版。
