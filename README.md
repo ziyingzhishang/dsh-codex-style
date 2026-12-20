@@ -4,8 +4,8 @@ English | [简体中文](./README.zh-CN.md)
 
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
 [![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-1f6feb)](https://github.com/deepseek-ai)
-[![changelog](https://img.shields.io/badge/changelog-1.15.9-informational)](./CHANGELOG.md)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-1f6feb)](https://github.com/deepseek-ai)
+[![changelog](https://img.shields.io/badge/changelog-1.15.10-informational)](./CHANGELOG.md)
 
 A **DeepSeek Harness (DSH) UI theme plugin**: swaps the default interface for a restrained, clean Codex-like warm look — a rice-paper canvas, white cards, hairline warm borders, a left icon rail, plus a four-tab appearance settings page where every change applies instantly.
 
@@ -122,9 +122,10 @@ You can reinstall at any time the same way as **Install**; **appearance settings
 
 ## Compatibility & fallback
 
-- Targets the **DSH 0.2.x** web client (desktop and web), currently verified on the 0.2.2 series;
-- Layout rules hang entirely off **structural signatures** of the host DOM: when a DSH upgrade breaks the signatures, all layout rules disable together and the **native layout takes over automatically**; the theme layer and icon rail are unaffected either way;
-- Verified on real macOS hardware only; Windows / Linux unverified. If the layout misbehaves, disable the plugin to fall back to the native look.
+- Supports **DSH `>=0.3.0-rc.3 <0.4.0-0`** (declared as `engines.dsh`); verified on the official npm 0.3.0-rc.4 Web client and 0.3.0-rc.3 packages, plus a 0.3.0-rc.3 desktop build. DSH 0.2.x is not supported or claimed. macOS only; Windows / Linux unverified.
+- Official npm clients and the tested desktop build use two different generations of CSS Modules hashes. v1.15.10 matches both generations; it does not choose a rule set by host version.
+- Layout relies on host DOM structure and hashed class names. When structural signatures do not match, the layout rules stay inert so the native layout remains. **The icon rail shares the same hashed class contract, so a future host hash change can disable the rail and layout together, quietly, with no error or warning.** Theme tokens, the settings page, the logo, and font/size controls may still work. If the rail or layout disappears after a DSH upgrade, disable the plugin or wait for a compatible release.
+- Enable only one theme plugin at a time; two plugins overriding the same host theme tokens will fight.
 
 ## FAQ
 
@@ -138,7 +139,7 @@ Yes. Colors and layout are two independent rule layers — disable the layout la
 No. The plugin only injects styles and appearance settings; it never reads or writes conversation content, and settings stay on your machine.
 
 **The interface reverted to default after a DSH upgrade?**
-That's the designed safety behavior: when structural signatures mismatch, layout rules disable entirely. Once the plugin ships an update, click "Update" in DSH.
+The layout gates fail closed on a signature mismatch, and a changed host class hash can also leave layout rules pointing at missing nodes. The result looks like the native layout, but only the former is a deliberate fallback. Disable the plugin to confirm and wait for a compatible release; then click "Update" in DSH.
 
 **Can I use it with other theme plugins?**
 They modify the same set of variables on the same surface — enable only one theme plugin at a time to avoid overrides.
@@ -224,7 +225,7 @@ When adding appearance settings, wire new items into both `previewStyle()` in `s
 
 ## Version & release
 
-- Package name `@ziyingzhishang/dsh-codex-style`, published as a proper npm package since **1.14.0**; current **1.15.9**;
+- Package name `@ziyingzhishang/dsh-codex-style`, published as a proper npm package since **1.14.0**; current **1.15.10**;
 - Releases are stable (no `-rc` or other pre-release suffixes); DSH's "Update" only offers the newest non-prerelease version;
 - The `name` in the plugin entry of `cordis.patch.yml` must equal the `name` in `package.json` (the bundle resolves modules by it after install), and `npm test` verifies they match;
 - Every version's changes are recorded in [CHANGELOG.md](./CHANGELOG.md) (Chinese).

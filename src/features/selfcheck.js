@@ -224,7 +224,7 @@ export function installSelfcheck(ctx) {
     }
 
     // 分态几何台账（见 stateHistory 注释）：each 快照只记自己那一态。
-    const stateKey = root.classList.contains(S.collapsed.slice(1)) ? "collapsed" : "wide";
+    const stateKey = root.matches(S.collapsed) ? "collapsed" : "wide";
     stateHistory[stateKey] = {
       firstRowY: firstRow === null ? null : rectOf(firstRow).y,
       newSessionRowY: (() => {
@@ -273,7 +273,7 @@ export function installSelfcheck(ctx) {
 
     // 浮层门控的四个条件（与 session-flyout.isRailMode 同构，逐项求值）。
     report.railGate = {
-      collapsedClass: root.classList.contains(S.collapsed.slice(1)),
+      collapsedClass: root.matches(S.collapsed),
       shortcutModal: root.hasAttribute(S.shortcutModal.slice(1, -1)),
       windowsTitlebar: doc.documentElement.hasAttribute(S.windowsTitlebar.slice(1, -1)),
       mediaMatch: typeof win.matchMedia === "function" ? win.matchMedia(RAIL_MEDIA).matches : null,

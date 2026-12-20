@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import {
   SIDEBAR as S,
+  SIDEBAR_CURRENT_ROOT,
   ACCOUNT as A,
   INDICATOR as I,
   CORDIS as C,
@@ -40,6 +41,10 @@ const fail = (msg) => {
   console.log("FAIL:", msg);
 };
 const ok = (msg) => console.log("ok:", msg);
+/** 把完整选择器安全拼进 RegExp（:is(...) 的括号必须转义）。 */
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** 兼容旧断言：裸类选择器去掉前导点；:is()/属性选择器保持原样。 */
+const selectorMarker = (selector) => (selector.startsWith(".") ? selector.slice(1) : selector);
 
 // ---------- WCAG 对比度工具（2.x 相对亮度公式） ----------
 const lum = (hex) => {
@@ -83,6 +88,31 @@ else fail("cordis.patch.yml shape: " + patchText);
 // 2. manifest checks
 if (pkg.dsh?.bundle?.patch === "./cordis.patch.yml") ok("dsh.bundle.patch");
 if (pkg.dsh?.client?.platform === "web") ok("dsh.client.platform");
+if (pkg.engines?.dsh === ">=0.3.0-rc.3 <0.4.0-0") ok("engines.dsh 如实声明支持范围");
+else fail("engines.dsh must be >=0.3.0-rc.3 <0.4.0-0");
+if (Object.hasOwn(pkg.dsh?.client || {}, "immediately")) fail("dsh.client.immediately 应移除");
+else ok("dsh.client.immediately 未设置");
+const clientInject = Array.isArray(pkg.dsh?.client?.inject) ? pkg.dsh.client.inject : [];
+const requiredInject = [
+  "@deepseek-ai/dsh-client-ui-theme",
+  "@deepseek-ai/dsh-client-ui-session",
+  "@deepseek-ai/dsh-client-ui-session-status",
+  "@deepseek-ai/dsh-client-ui-slots",
+  "@deepseek-ai/dsh-client-locale",
+  "@deepseek-ai/dsh-client-ui-layout",
+  "@deepseek-ai/dsh-client-shortcuts",
+  "@deepseek-ai/dsh-api-session-controller",
+  "@deepseek-ai/dsh-api-workspace-controller",
+  "@deepseek-ai/dsh-client-ui-workspace",
+  "@deepseek-ai/dsh-client-ui-plugin-manager",
+];
+for (const dep of requiredInject) {
+  if (clientInject.includes(dep)) ok(`dsh.client.inject includes ${dep}`);
+  else fail(`dsh.client.inject missing ${dep}`);
+}
+const extraInject = clientInject.filter((dep) => !requiredInject.includes(dep));
+if (extraInject.length === 0) ok("dsh.client.inject 无多余依赖");
+else fail(`dsh.client.inject has unexpected: ${extraInject.join(", ")}`);
 const filesListed = pkg.files || [];
 for (const f of [
   "index.js",
@@ -685,30 +715,30 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (balanced && depth === 0) ok("rail CSS braces balanced");
     else fail("rail CSS braces unbalanced");
     for (const marker of [
-      S.root.slice(1),
-      S.scrollArea.slice(1),
-      S.scrollRegion.slice(1),
-      S.panelEntry.slice(1),
-      S.panelUnpin.slice(1),
-      S.panelRow.slice(1),
+      selectorMarker(S.root),
+      selectorMarker(S.scrollArea),
+      selectorMarker(S.scrollRegion),
+      selectorMarker(S.panelEntry),
+      selectorMarker(S.panelUnpin),
+      selectorMarker(S.panelRow),
       "56px",
       "anchor-name",
       "aria-label",
       S.shortcutModal,
       S.windowsTitlebar,
       "min-width: 768px",
-      S.panelRow.slice(1) + ":hover::after",
+      selectorMarker(S.panelRow) + ":hover::after",
       A.trigger,
       A.label,
       ":has(> " + S.scrollRegion,
-      S.footerActions.slice(1),
-      C.badge.slice(1),
-      C.badgeLabel.slice(1),
+      selectorMarker(S.footerActions),
+      selectorMarker(C.badge),
+      selectorMarker(C.badgeLabel),
       C.hoverBadge,
       A.triggerRow,
       I.updateRoot,
       I.connectionRoot,
-      I.connectionLabel.slice(1),
+      selectorMarker(I.connectionLabel),
     ]) {
       if (!css.includes(marker)) fail("rail CSS missing marker: " + marker);
     }
@@ -729,12 +759,12 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     else fail("icon size tokens missing on root: " + String(rootLine).slice(0, 140));
     const iconLine = css
       .split("\n")
-      .find((l) => l.includes("panelList svg") && l.includes("width: var(--cx-icon)"));
+      .find((l) => l.includes(S.panelList + " svg") && l.includes("width: var(--cx-icon)"));
     if (
       iconLine &&
-      iconLine.includes("footArea svg") &&
-      iconLine.includes("logoRow svg") &&
-      !iconLine.includes("newSession svg")
+      iconLine.includes(S.footArea + " svg") &&
+      iconLine.includes(S.logoRow + " svg") &&
+      !iconLine.includes(S.newSession + " svg")
     ) {
       ok(
         "rail icons unified at --cx-icon (logo/entries/foot; new-session chip icon scoped to collapsed below)"
@@ -751,10 +781,10 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       fail("collapsed new-session chip icon rule missing: " + String(chipIconLine).slice(0, 140));
     const denseLine = css
       .split("\n")
-      .find((l) => l.includes("topStrip svg") && l.includes("--cx-icon-dense"));
+      .find((l) => l.includes(S.topStrip + " svg") && l.includes("--cx-icon-dense"));
     if (denseLine) ok("titlebar buttons use dense 20px variant (28px button, 4px inset)");
     else fail("dense titlebar icon rule missing");
-    const unpinLine = css.split("\n").find((l) => l.includes("panelUnpin svg"));
+    const unpinLine = css.split("\n").find((l) => l.includes(S.panelUnpin + " svg"));
     if (unpinLine && unpinLine.includes("calc(var(--cx-icon) / 2)"))
       ok("unpin glyph is half-grid 12px");
     else fail("unpin glyph override missing");
@@ -875,9 +905,8 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     if (unscoped.length === 0) ok("every root rule is structure-gated via :has() signature");
     else fail("ungated root rule found: " + unscoped[0].slice(0, 120));
     // 单门控契约：签名只声明一次，子规则 & 继承
-    const gateCount = (
-      css.match(new RegExp(":has\\(> " + S.scrollRegion.replace(/\./g, "\\."), "g")) || []
-    ).length;
+    const gateCount = (css.match(new RegExp(":has\\(> " + escapeRegExp(S.scrollRegion), "g")) || [])
+      .length;
     if (gateCount === 1)
       ok("structure gate declared exactly once (nested rules inherit fail-closed signature)");
     else fail(`structure gate must appear exactly once, found ${gateCount}`);
@@ -1037,6 +1066,9 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     // δ 不是魔数，必须等于两态首行起排差（2026-12-14 节奏归正后 42→30）：
     //   收起 6(padding) + 88(顶带) + 36(新会话行) + 4(面板 padding) = 134
     //   宽态 104（探针 states.wide.firstRowY 实测；顶带 52 + 行 2 起排 52）
+    //   旧前缀桌面构建：以上实测 => 30。
+    //   官方 npm 新前缀 Web 构建（rc.3/rc.4）：无 topStrip，宽态 82、收起 94
+    //   => 12（真宿主 rc.4 自检 states.deltaShouldBe 实测）。
     const deltaMatch = css.match(/--cx-rail-delta:\s*(\d+)px/);
     const deltaPx = deltaMatch ? Number(deltaMatch[1]) : Number.NaN;
     const collapsedStart = 6 + 88 + 36 + 4;
@@ -1076,6 +1108,21 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
         "collapsed rail ground transitions to conversation surface (bg-base; expanded restores host tint)"
       );
     } else fail("collapsed rail background hand-off missing");
+    const currentDeltaRule = css
+      .split("\n")
+      .find((l) => l.includes(SIDEBAR_CURRENT_ROOT) && l.includes("--cx-rail-delta:"));
+    if (
+      currentDeltaRule &&
+      new RegExp("--cx-rail-delta:\\s*" + (6 + 48 + 36 + 4 - 82) + "px").test(currentDeltaRule) &&
+      currentDeltaRule.includes(SIDEBAR_CURRENT_ROOT)
+    ) {
+      ok(
+        "new-prefix npm host overrides rail δ=12px (measured wide 82 → collapsed 94) without dropping legacy δ=30px"
+      );
+    } else
+      fail(
+        "new-prefix rail δ override missing or wrong: " + String(currentDeltaRule).slice(0, 240)
+      );
     if (
       css.includes("@media (prefers-reduced-motion: reduce)") &&
       css.includes("transition: none !important; animation: none !important;")
@@ -1105,7 +1152,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       .split("\n")
       .filter(
         (l) =>
-          new RegExp(S.root.slice(1).replace(/\./g, "\\.")).test(l) &&
+          new RegExp(escapeRegExp(selectorMarker(S.root))).test(l) &&
           !l.includes("&") &&
           !l.includes(":has(> " + S.scrollRegion) &&
           !l.trim().startsWith("/*")
@@ -1149,8 +1196,8 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
     OWN.hot,
     OWN.dragging,
     "min(40vh, 480px)",
-    P.scroll.slice(1),
-    P.input.slice(1),
+    selectorMarker(P.scroll),
+    selectorMarker(P.input),
     P.card + ":has(",
     "3 * (24px",
   ]) {
@@ -1198,7 +1245,7 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   ).length;
   const compLines = compCss
     .split("\n")
-    .filter((l) => l.includes(P.scroll.slice(1)) || l.includes(P.input.slice(1)));
+    .filter((l) => l.includes(selectorMarker(P.scroll)) || l.includes(selectorMarker(P.input)));
   const bareComp = compLines.filter(
     (l) => !l.includes("&") && !l.includes(P.card + ":has(") && !l.trim().startsWith("/*")
   );
@@ -1216,13 +1263,12 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       "conversation-card gate matches AppFrame structure signature (frame > centerCol > mainPanel)"
     );
   else fail("conversation-card gate missing or wrong: " + cardCssText.slice(0, 160));
-  const cardGateCount = (cardCssText.match(new RegExp(F.frame.replace(/\./g, "\\."), "g")) || [])
-    .length;
+  const cardGateCount = (cardCssText.match(new RegExp(escapeRegExp(F.frame), "g")) || []).length;
   const cardBare = cardCssText
     .split("\n")
     .filter(
       (l) =>
-        l.includes(F.frame.slice(1)) &&
+        l.includes(selectorMarker(F.frame)) &&
         !l.includes("&") &&
         !l.includes(":has(") &&
         !l.trim().startsWith("/*")
@@ -1291,13 +1337,12 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
       "sidebar-levels gate matches frame > sidebarCol ⊃ sidebar root (drawer excluded, root level relaxed for slot wrappers)"
     );
   else fail("sidebar-levels gate missing or wrong: " + levelsCss.slice(0, 160));
-  const levelsGateCount = (levelsCss.match(new RegExp(F.frame.replace(/\./g, "\\."), "g")) || [])
-    .length;
+  const levelsGateCount = (levelsCss.match(new RegExp(escapeRegExp(F.frame), "g")) || []).length;
   const levelsBare = levelsCss
     .split("\n")
     .filter(
       (l) =>
-        l.includes(F.frame.slice(1)) &&
+        l.includes(selectorMarker(F.frame)) &&
         !l.includes("&") &&
         !l.includes(":has(") &&
         !l.trim().startsWith("/*")
@@ -1419,13 +1464,12 @@ if (effectCleanup && typeof effectCleanup.returned === "function") {
   if (panelCss.includes(F.frame + ":has(> " + F.centerCol + " > " + F.mainPanel + ")"))
     ok("panel-switch gate matches AppFrame structure signature (frame > centerCol > mainPanel)");
   else fail("panel-switch gate missing or wrong: " + panelCss.slice(0, 160));
-  const panelGateCount = (panelCss.match(new RegExp(F.frame.replace(/\./g, "\\."), "g")) || [])
-    .length;
+  const panelGateCount = (panelCss.match(new RegExp(escapeRegExp(F.frame), "g")) || []).length;
   const panelBare = panelCss
     .split("\n")
     .filter(
       (l) =>
-        l.includes(F.frame.slice(1)) &&
+        l.includes(selectorMarker(F.frame)) &&
         !l.includes("&") &&
         !l.includes(":has(") &&
         !l.trim().startsWith("/*")

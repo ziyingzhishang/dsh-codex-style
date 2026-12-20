@@ -16,9 +16,8 @@ assert.ok(
   css.includes(SIDEBAR.panelTrailing),
   "rail 样式必须引用契约表 panelTrailing（不得手写哈希类名）"
 );
-assert.match(
-  css,
-  new RegExp(SIDEBAR.panelTrailing.replace(/[-]/g, "\\-") + " \\{ display: none; \\}"),
+assert.ok(
+  css.includes(SIDEBAR.panelTrailing + " { display: none; }"),
   "panelTrailing 必须被 display:none 中和（flow 内 auto margin 是错位根因）"
 );
 assert.ok(css.includes(SIDEBAR.panelEntry + " { width: 40px"), "芯片几何规则不得在中和改动中丢失");

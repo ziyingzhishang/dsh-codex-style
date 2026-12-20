@@ -497,7 +497,7 @@ export function installSessionFlyout(ctx) {
   const isRailMode = (button) => {
     const root = button.closest(S.root);
     if (root === null) return false;
-    if (!root.classList.contains(S.collapsed.slice(1))) return false;
+    if (!root.matches(S.collapsed)) return false;
     if (root.hasAttribute(S.shortcutModal.slice(1, -1))) return false;
     if (doc.documentElement.hasAttribute(S.windowsTitlebar.slice(1, -1))) return false;
     if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches)
@@ -798,7 +798,7 @@ export function installSessionFlyout(ctx) {
     const root = button.closest(S.root);
     if (root !== null && typeof MutationObserver === "function") {
       state.observer = new MutationObserver(() => {
-        if (state === null || root.classList.contains(S.collapsed.slice(1))) return;
+        if (state === null || root.matches(S.collapsed)) return;
         close();
       });
       state.observer.observe(root, { attributes: true, attributeFilter: ["class"] });

@@ -1,5 +1,5 @@
 /* ==========================================================================
- * 上游 DOM 契约（DSH 0.2.2 实测）—— 本插件引用的全部上游类名/选择器/键名
+ * 上游 DOM 契约（DSH 0.2.2 / 0.3.0-rc.3 / 0.3.0-rc.4 实测）—— 本插件引用的全部上游类名/选择器/键名
  * 的唯一出处（单一变更面）。
  *
  * 契约面共三张表，DSH 升级时同批维护：
@@ -15,11 +15,58 @@
 export const SOURCE = "@ziyingzhishang/dsh-codex-style";
 
 /**
+ * CSS Module 哈希前缀兼容表：旧桌面前缀 → 官方 npm 客户端前缀。
+ *
+ * 实测（v1.15.10 发布前）：官方 npm 0.2.2-rc.5 起的客户端包已使用新前缀，
+ * 0.3.0-rc.4 仍沿用；本机 0.3.0-rc.3 桌面 asar 内嵌的客户端构建却是旧前缀。
+ * 两代前缀必须同时可用，不能按宿主版本号选边。声明式写法的类名经 hostTable()
+ * 自动展开为 `:is(.旧前缀_suffix, .新前缀_suffix)`；`classList` 用法必须改为
+ * `Element.matches(双前缀选择器)`，否则旧版正常、新版静默失效。
+ * 升级宿主时先跑 `npm run audit:host -- <asar 或已解包 npm 包目录>` 确认这批
+ * 映射（输入须含 dsh-client-ui-sidebar-right，否则右侧栏属性会被误报缺失）。
+ * 若某个模块的 suffix 也改名，必须同时更新对应契约字段。
+ */
+export const HOST_CLASS_ALIASES = Object.freeze({
+  kB3qhq: "hHd-Xa",
+  xoYuoq: "IW6AQa",
+  hjANda: "yHnPSG",
+  _77Pn0W: "VOzbGW",
+  "G-tjAW": "DOUpOa",
+  sB3NaG: "Nqubda",
+  ZITbJG: "xzv4MW",
+  ijfCxa: "lcKema",
+  JZLxKW: "uV2eYG",
+  PIRFFq: "pI_x6G",
+});
+
+const HOST_CLASS_TOKEN = /\.(-?[_a-zA-Z][\w-]*)_([A-Za-z][\w-]*)/g;
+
+/** 把字符串里出现的旧哈希类名就地扩成新旧两代的选择器并集。 */
+function withHostAliases(selector) {
+  return selector.replace(HOST_CLASS_TOKEN, (whole, prefix, suffix) => {
+    const alias = HOST_CLASS_ALIASES[prefix];
+    return alias ? `:is(.${prefix}_${suffix}, .${alias}_${suffix})` : whole;
+  });
+}
+
+/**
+ * 上游类名表统一经此冻结：消费方拿到的都是可直接用于 CSS / Element.matches 的选择器。
+ * 返回值显式标注为 string：避免把选择器字面量交给 TS 的 DOM 类型收窄后误判成 never。
+ * @param {Record<string, string>} entries
+ * @returns {Readonly<Record<string, string>>}
+ */
+function hostTable(entries) {
+  return Object.freeze(
+    Object.fromEntries(Object.entries(entries).map(([key, value]) => [key, withHostAliases(value)]))
+  );
+}
+
+/**
  * 侧栏（dsh-client-ui-sidebar）类名哈希前缀。
  * 注意：哈希按源文件路径稳定，DSH 升级只可能改嵌套结构，不可能在不改
  * 路径的前提下改类名；结构门控签名见 styles/rail.js。
  */
-export const SIDEBAR = Object.freeze({
+export const SIDEBAR = hostTable({
   root: ".kB3qhq_root",
   collapsed: ".kB3qhq_collapsed",
   fading: ".kB3qhq_fading",
@@ -61,20 +108,30 @@ export const SIDEBAR = Object.freeze({
 });
 
 /**
+ * 仅官方 npm 新前缀世代的 SidebarRoot 选择器。
+ *
+ * 只用于声明「新宿主专属的布局常量」（例如 --cx-rail-delta）：这些数值随
+ * 宿主真实 DOM 几何变化，不能对旧前缀桌面构建一并覆盖。门控与常规选择器
+ * 仍使用上面的双前缀 SIDEBAR.root；此常量从同一 HOST_CLASS_ALIASES 派生，
+ * 避免两处维护同一代哈希。
+ */
+export const SIDEBAR_CURRENT_ROOT = "." + HOST_CLASS_ALIASES["kB3qhq"] + "_root";
+
+/**
  * 窗口 chrome 档（dsh-client-ui-sidebar · HeaderLeadingControls，挂在
  * AppFrame 的 shell.leading 座内，frame 的直接后代、不在 sidebar root 下）。
  * darwin 收起态宿主原生挂载：重开钮（[data-sidebar-opener]）+ New Session，
  * 座几何 = 放大图标右侧（AppFrame 自述 "traffic lights to x 68,
  * controls at x 88"）。
  */
-export const LEADING = Object.freeze({
+export const LEADING = hostTable({
   controls: ".xoYuoq_controls",
   iconButton: ".xoYuoq_iconButton",
   opener: "[data-sidebar-opener]",
 });
 
 /** 账户区（hjANda）与设置壳（_77Pn0W）类名。 */
-export const ACCOUNT = Object.freeze({
+export const ACCOUNT = hostTable({
   trigger: ".hjANda_trigger",
   label: ".hjANda_label",
   avatar: ".hjANda_avatar",
@@ -95,7 +152,7 @@ export const ACCOUNT = Object.freeze({
  * 故锚定**状态属性**（跨构建稳定），子节点按 aria-hidden 区分图标/文案。
  * 使用方务必以 triggerRow 直接子级收窄作用域（见 styles/rail.js）。
  */
-export const INDICATOR = Object.freeze({
+export const INDICATOR = hostTable({
   connectionRoot: ":is([data-phase], [role='status'][aria-label])",
   connectionIcon: "span[aria-hidden='true']",
   connectionLabel: "span:not([aria-hidden])",
@@ -105,7 +162,7 @@ export const INDICATOR = Object.freeze({
 });
 
 /** Cordis 插件面板按钮（sidebar.footer.action 占位）。 */
-export const CORDIS = Object.freeze({
+export const CORDIS = hostTable({
   layer: ".sB3NaG_layer",
   footerButtons: ".sB3NaG_footerButtons",
   badge: ".sB3NaG_badge",
@@ -128,7 +185,7 @@ export const CORDIS = Object.freeze({
  *  - ReasoningRow 摘要行 `.ijfCxa_summary` 被 `.ijfCxa_root:not([data-preview])`
  *    下的 display:none 关掉（仅流式中显示），分隔点 `.ijfCxa_separator` 同理。
  */
-export const MESSAGE = Object.freeze({
+export const MESSAGE = hostTable({
   actionsBar: ".ZITbJG_actions",
   action: ".ZITbJG_action",
   reasoningRoot: ".ijfCxa_root",
@@ -137,7 +194,7 @@ export const MESSAGE = Object.freeze({
 });
 
 /** 输入框（InputBar）：卡片标记与内部滚动盒/输入区。 */
-export const COMPOSER = Object.freeze({
+export const COMPOSER = hostTable({
   card: "[data-composer-card]",
   scroll: ".JZLxKW_scroll",
   input: ".JZLxKW_input",
@@ -158,7 +215,7 @@ export const CONVERSATION = Object.freeze({
  * 会话卡（styles/conversation-card.js）与两级侧栏（styles/sidebar-levels.js）
  * 的结构签名与作用对象。
  */
-export const APPFRAME = Object.freeze({
+export const APPFRAME = hostTable({
   frame: ".PIRFFq_frame",
   sidebarCol: ".PIRFFq_sidebarCol",
   centerCol: ".PIRFFq_centerCol",

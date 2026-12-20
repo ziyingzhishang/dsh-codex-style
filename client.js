@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @ziyingzhishang/dsh-codex-style@1.15.9 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.15.10 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"6fc16bd2fa897e57ffae69d0908fc03edb929f42e9a525e12b4b5a07bb141d0a","src/entry.js":"9e8623374ed03a5b67d6dc727057b291a98efda73cfbfe5252b8b39ee2bbfd56","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/selfcheck.js":"ab8eaf9bed6b285c2183355055d60bb1222537bc21d4501f567315e7477708d5","src/features/session-flyout.js":"39b97b14e4268b24847aa03976ecb6119388c61d6afc31fb5d51056c39b81f70","src/host-languages.js":"536b1bf59fc3670ee0f2bf30b658846cb365e31197ee726953e4260b758ceb9e","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"8575efa123b2f4ce964276398d6312f6f3ac4e0a7e2b3e6101c139f7927f1c2b","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"19d872dbaacbe4579f3fdad1ad87dc353f67237acce9a297f02cb367b6d1964a","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"8ccf0779290cbd8b4ec93812517566be723a61c63b10c4f139f0634f58381fc4","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"3fed8a9f7b70489ca83623318da86695683c15d8e83028053f4f8adfbe65e51a","src/styles/rail.js":"b33ac34f988b849b25f54c74baf0ede69597a7bca888c7fffb2d65c2252ea951","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"787cfe4b56888d601b7cd4077bf275015955347997ba617373945d79b96bbd2c","src/entry.js":"9e8623374ed03a5b67d6dc727057b291a98efda73cfbfe5252b8b39ee2bbfd56","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/selfcheck.js":"ac70f8f9c566419e97c0b0b28d5986f7b2785d6f1f8a62ddf440cdc4f9c3559e","src/features/session-flyout.js":"364a2989368ed44ae092ae0689a4ef1dbe4b8567c905753e96760b3378e1d202","src/host-languages.js":"536b1bf59fc3670ee0f2bf30b658846cb365e31197ee726953e4260b758ceb9e","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"8575efa123b2f4ce964276398d6312f6f3ac4e0a7e2b3e6101c139f7927f1c2b","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"19d872dbaacbe4579f3fdad1ad87dc353f67237acce9a297f02cb367b6d1964a","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"8ccf0779290cbd8b4ec93812517566be723a61c63b10c4f139f0634f58381fc4","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"3fed8a9f7b70489ca83623318da86695683c15d8e83028053f4f8adfbe65e51a","src/styles/rail.js":"ac9767ff17c759cbaab062580c0bcdd94f6ba487eae11d79f88b2c6ce2fe3d65","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -47,7 +47,33 @@ window.__ModuleLoader__.load({
 
     // src/dom-contract.js
     var SOURCE = "@ziyingzhishang/dsh-codex-style";
-    var SIDEBAR = Object.freeze({
+    var HOST_CLASS_ALIASES = Object.freeze({
+      kB3qhq: "hHd-Xa",
+      xoYuoq: "IW6AQa",
+      hjANda: "yHnPSG",
+      _77Pn0W: "VOzbGW",
+      "G-tjAW": "DOUpOa",
+      sB3NaG: "Nqubda",
+      ZITbJG: "xzv4MW",
+      ijfCxa: "lcKema",
+      JZLxKW: "uV2eYG",
+      PIRFFq: "pI_x6G"
+    });
+    var HOST_CLASS_TOKEN = /\.(-?[_a-zA-Z][\w-]*)_([A-Za-z][\w-]*)/g;
+    function withHostAliases(selector) {
+      return selector.replace(HOST_CLASS_TOKEN, (whole, prefix, suffix) => {
+        const alias = HOST_CLASS_ALIASES[prefix];
+        return alias ? `:is(.${prefix}_${suffix}, .${alias}_${suffix})` : whole;
+      });
+    }
+    __name(withHostAliases, "withHostAliases");
+    function hostTable(entries) {
+      return Object.freeze(
+        Object.fromEntries(Object.entries(entries).map(([key, value]) => [key, withHostAliases(value)]))
+      );
+    }
+    __name(hostTable, "hostTable");
+    var SIDEBAR = hostTable({
       root: ".kB3qhq_root",
       collapsed: ".kB3qhq_collapsed",
       fading: ".kB3qhq_fading",
@@ -87,18 +113,19 @@ window.__ModuleLoader__.load({
       footerActions: ".kB3qhq_footerActions",
       settingsArea: ".kB3qhq_settingsArea"
     });
-    var LEADING = Object.freeze({
+    var SIDEBAR_CURRENT_ROOT = "." + HOST_CLASS_ALIASES["kB3qhq"] + "_root";
+    var LEADING = hostTable({
       controls: ".xoYuoq_controls",
       iconButton: ".xoYuoq_iconButton",
       opener: "[data-sidebar-opener]"
     });
-    var ACCOUNT = Object.freeze({
+    var ACCOUNT = hostTable({
       trigger: ".hjANda_trigger",
       label: ".hjANda_label",
       avatar: ".hjANda_avatar",
       triggerRow: "._77Pn0W_triggerRow"
     });
-    var INDICATOR = Object.freeze({
+    var INDICATOR = hostTable({
       connectionRoot: ":is([data-phase], [role='status'][aria-label])",
       connectionIcon: "span[aria-hidden='true']",
       connectionLabel: "span:not([aria-hidden])",
@@ -106,7 +133,7 @@ window.__ModuleLoader__.load({
       updateIcon: ".G-tjAW_icon",
       updateLabel: ".G-tjAW_indicator > span + span"
     });
-    var CORDIS = Object.freeze({
+    var CORDIS = hostTable({
       layer: ".sB3NaG_layer",
       footerButtons: ".sB3NaG_footerButtons",
       badge: ".sB3NaG_badge",
@@ -114,14 +141,14 @@ window.__ModuleLoader__.load({
       badgeCount: ".sB3NaG_badgeCount",
       hoverBadge: "[data-cordis-badge]"
     });
-    var MESSAGE = Object.freeze({
+    var MESSAGE = hostTable({
       actionsBar: ".ZITbJG_actions",
       action: ".ZITbJG_action",
       reasoningRoot: ".ijfCxa_root",
       reasoningSummary: ".ijfCxa_summary",
       reasoningSeparator: ".ijfCxa_separator"
     });
-    var COMPOSER = Object.freeze({
+    var COMPOSER = hostTable({
       card: "[data-composer-card]",
       scroll: ".JZLxKW_scroll",
       input: ".JZLxKW_input"
@@ -130,7 +157,7 @@ window.__ModuleLoader__.load({
       root: "[data-conversation-session]",
       sessionAttr: "data-conversation-session"
     });
-    var APPFRAME = Object.freeze({
+    var APPFRAME = hostTable({
       frame: ".PIRFFq_frame",
       sidebarCol: ".PIRFFq_sidebarCol",
       centerCol: ".PIRFFq_centerCol",
@@ -320,6 +347,10 @@ window.__ModuleLoader__.load({
         // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
         // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
         "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 30px;",
+        // 官方 npm 0.3.0-rc.3/rc.4 的 Web 侧栏没有 Darwin topStrip；实测
+        // 宽态首行 y=82、收起态 y=94，纵向接力应为 12px。旧前缀桌面构建
+        // 保留上面的 30px 实测值。仅按哈希世代覆盖布局常量，不按版本号选边。
+        "  &:is(" + SIDEBAR_CURRENT_ROOT + ") { --cx-rail-delta: 12px; }",
         "  & > * { grid-column: 2; }",
         "  & > " + SIDEBAR.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
         // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
@@ -1661,7 +1692,7 @@ window.__ModuleLoader__.load({
       const isRailMode = /* @__PURE__ */ __name((button) => {
         const root = button.closest(SIDEBAR.root);
         if (root === null) return false;
-        if (!root.classList.contains(SIDEBAR.collapsed.slice(1))) return false;
+        if (!root.matches(SIDEBAR.collapsed)) return false;
         if (root.hasAttribute(SIDEBAR.shortcutModal.slice(1, -1))) return false;
         if (doc.documentElement.hasAttribute(SIDEBAR.windowsTitlebar.slice(1, -1))) return false;
         if (typeof window.matchMedia === "function" && !window.matchMedia(RAIL_MEDIA).matches)
@@ -1898,7 +1929,7 @@ window.__ModuleLoader__.load({
         const root = button.closest(SIDEBAR.root);
         if (root !== null && typeof MutationObserver === "function") {
           state.observer = new MutationObserver(() => {
-            if (state === null || root.classList.contains(SIDEBAR.collapsed.slice(1))) return;
+            if (state === null || root.matches(SIDEBAR.collapsed)) return;
             close();
           });
           state.observer.observe(root, { attributes: true, attributeFilter: ["class"] });
@@ -2208,7 +2239,7 @@ window.__ModuleLoader__.load({
           const pitch = (rectOf(lastRow).y - rectOf(firstRow).y) / (rows.length - 1);
           report.rowPitch = round(pitch);
         }
-        const stateKey = root.classList.contains(SIDEBAR.collapsed.slice(1)) ? "collapsed" : "wide";
+        const stateKey = root.matches(SIDEBAR.collapsed) ? "collapsed" : "wide";
         stateHistory[stateKey] = {
           firstRowY: firstRow === null ? null : rectOf(firstRow).y,
           newSessionRowY: (() => {
@@ -2242,7 +2273,7 @@ window.__ModuleLoader__.load({
         };
         report.hover = hoverProbe;
         report.railGate = {
-          collapsedClass: root.classList.contains(SIDEBAR.collapsed.slice(1)),
+          collapsedClass: root.matches(SIDEBAR.collapsed),
           shortcutModal: root.hasAttribute(SIDEBAR.shortcutModal.slice(1, -1)),
           windowsTitlebar: doc.documentElement.hasAttribute(SIDEBAR.windowsTitlebar.slice(1, -1)),
           mediaMatch: typeof win.matchMedia === "function" ? win.matchMedia(RAIL_MEDIA2).matches : null

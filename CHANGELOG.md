@@ -8,6 +8,37 @@
 > 1.14.0 之前的版本是本地迭代，未发布到 npm；此处补记主要节点，便于对照 git 历史。
 > 每个版本的用户侧升级方式都一样：在 DSH 插件页点「更新」（见 README「更新」一节）。
 
+## [1.15.10] — 2026-12-20
+
+### Fixed
+
+- **DSH 0.3.0-rc.4 官方 npm Web 宿主下，图标侧栏、两级侧栏、最近会话浮层、
+  输入框拖拽、消息常显、会话卡与面板切换整体静默失效**：rc.4 的 10 个 UI 模块
+  换了 CSS Modules 哈希前缀（例如 `.kB3qhq_root` → `.hHd-Xa_root`），而本机
+  0.3.0-rc.3 桌面构建仍用旧前缀；1.15.9 只认旧前缀，59 个宿主类名在 rc.4 实测
+  0/59 命中。DOM 契约现在把 10 组前缀同时展开为 `:is(.旧前缀_*, .新前缀_*)`，
+  官方 npm 0.3.0-rc.3 / 0.3.0-rc.4 与本机桌面构建均为 59/59 命中。折叠态门控
+  改用 `Element.matches(双前缀选择器)`，同时修掉 `classList.contains(':is(...)')`
+  这一在旧版上凑巧正常的单类假设。
+- **README 的兼容性/回退说明与实际能力不符**：删除“主题层与图标轨道互不影响”的
+  说法，写明图标轨与布局共用同一套宿主哈希类名契约，未来哈希变化仍可能一起静默
+  失效；签名门控的 fail-closed 回退也改成分开、如实的描述。同步补上同一时间只
+  启用一个主题插件的互斥提示。
+- **审计工具属性锚点误报**：CSS 的 `[data-*]` 写法没被旧正则识别，导致
+  `data-windows-titlebar` 和 `data-sidebar-right-open` 被误报缺失。现两侧边界
+  都接受方括号，并提示输入需包含 `dsh-client-ui-sidebar-right`；双端属性锚点
+  实测 17/17。
+
+### Changed
+
+- 补上 top-level `engines.dsh: ">=0.3.0-rc.3 <0.4.0-0"`，与宿主的
+  `semver.satisfies(..., { includePrerelease: true })` 判定口径对齐，并把旧的
+  0.2.x 兼容声明收窄到实测支持线；0.2.x 不再声明支持。移除对普通 UI 插件不必要
+  的 `dsh.client.immediately`；`dsh.client.inject` 按实际消费的服务补为其提供包
+  （uiSession / sessionStatus / slots / locale / layout / shortcuts / sessions /
+  workspaces / uiWorkspace / pluginNavigation）。
+- 用双前缀契约重建 `client.js` 与嵌套等价基线；市场文案同步新版本与限制披露。
+
 ## [1.15.9] — 2026-12-16
 
 ### Fixed

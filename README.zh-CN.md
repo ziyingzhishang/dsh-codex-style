@@ -4,8 +4,8 @@
 
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
 [![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-1f6feb)](https://github.com/deepseek-ai)
-[![changelog](https://img.shields.io/badge/changelog-1.15.9-informational)](./CHANGELOG.md)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-1f6feb)](https://github.com/deepseek-ai)
+[![changelog](https://img.shields.io/badge/changelog-1.15.10-informational)](./CHANGELOG.md)
 
 一款 **DeepSeek Harness（DSH）界面主题插件**：把默认界面换成像 Codex 那样克制、干净的暖色外观 —— 米纸画布、白卡片、发丝级暖色边框、左侧图标轨道，配一套四页外观设置，改完当场生效。
 
@@ -122,9 +122,10 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 
 ## 兼容性与回退
 
-- 面向 **DSH 0.2.x** Web 客户端（桌面版与 Web 版均可用），当前在 0.2.2 系列上验证；
-- 布局规则整体挂在宿主 DOM 的**结构签名**下：DSH 升级导致结构失配时，布局类规则整体失效并**自动回退到原生布局**，主题层与图标轨道互不影响；
-- 目前只在 macOS 真机验证过，Windows / Linux 未验证。遇到布局异常，先禁用插件回退原生外观即可。
+- 支持 **DSH `>=0.3.0-rc.3 <0.4.0-0`**（已在 `engines.dsh` 声明）；在官方 npm 0.3.0-rc.4 Web 客户端、0.3.0-rc.3 客户端包及本机 0.3.0-rc.3 桌面构建上验证。不再声明支持 DSH 0.2.x；仅 macOS 验证，Windows / Linux 未验证。
+- 官方 npm 客户端与本次验证的桌面构建使用两代不同的 CSS Modules 哈希。v1.15.10 同时匹配两代，不按宿主版本号选边。
+- 布局依赖宿主 DOM 结构与哈希类名；结构签名不匹配时布局规则保持静默不生效，原生布局仍可用。**图标轨共用同一套哈希类名契约，因此未来宿主若再次更换哈希，图标轨与布局可能一起静默失效，且没有报错或提示。** 配色 token、设置页、Logo 与字体/字号控制仍可能正常。DSH 升级后若图标轨或布局消失，请先禁用插件或等待兼容版本。
+- 同一时间只启用一个主题插件；两个插件覆盖同一套宿主主题 token 时会互相争抢。
 
 ## 常见问题
 
@@ -138,7 +139,7 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 不会。插件只注入样式和外观设置，不读不写会话内容，设置存在本机。
 
 **DSH 升级后界面变回原样了？**
-这是设计内的安全行为：结构签名失配时布局规则整体失效。等插件发版适配后，在 DSH 里点一次「更新」即可。
+结构签名失配时布局门控会整体失效，宿主类名哈希变化也可能让布局规则指向不存在的节点：两者都可能看起来像原生界面，但只有前者是设计内的回退。可先禁用插件确认原因，等插件发布兼容版本后，再在 DSH 里点一次「更新」。
 
 **和我别的主题插件能一起用吗？**
 同一个界面改同一批变量，建议只启用一个主题插件，避免互相覆盖。
@@ -219,7 +220,7 @@ DSH 升级会重构侧栏 DOM：类名哈希按文件路径稳定，但嵌套结
 
 ## 版本与发布
 
-- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；当前 **1.15.9**；
+- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；当前 **1.15.10**；
 - 发布为稳定版（不带 `-rc` 等预发布后缀），DSH 的「更新」只提供非预发布的最新版本；
 - `cordis.patch.yml` 中的插件行 `name` 必须等于 `package.json` 的 `name`（安装后组合包按它解析模块），`npm test` 会校验两者一致；
 - 每个版本的改动记录在 [CHANGELOG.md](./CHANGELOG.md)。

@@ -23,6 +23,7 @@
  * ========================================================================== */
 import {
   SIDEBAR as S,
+  SIDEBAR_CURRENT_ROOT,
   ACCOUNT as A,
   INDICATOR as I,
   CORDIS as C,
@@ -95,6 +96,10 @@ export function railCss() {
     // 因为 topStrip 的盒子在两态不同（宽态 margin-top -6px / margin-right -8px，
     // 收齐态 margin 0）——挂在 topStrip 上会让芯片几何随盒子跳 6~8px。
     "  display: grid; grid-template-columns: var(--cx-rail-w, 56px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 6px 8px 6px 0; position: relative; --cx-icon: 24px; --cx-icon-dense: 20px; --cx-rail-delta: 30px;",
+    // 官方 npm 0.3.0-rc.3/rc.4 的 Web 侧栏没有 Darwin topStrip；实测
+    // 宽态首行 y=82、收起态 y=94，纵向接力应为 12px。旧前缀桌面构建
+    // 保留上面的 30px 实测值。仅按哈希世代覆盖布局常量，不按版本号选边。
+    "  &:is(" + SIDEBAR_CURRENT_ROOT + ") { --cx-rail-delta: 12px; }",
     "  & > * { grid-column: 2; }",
     "  & > " + S.topStrip + " { grid-column: 1 / -1; grid-row: 1; }",
     // ---- 折叠开关运动学（2026-12-02 用户反馈：展开时开关先"穿"到 chrome 线
