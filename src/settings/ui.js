@@ -82,7 +82,7 @@ const SECTIONS = [
     titleKey: "sectionDataTitle",
     descKey: "sectionDataDesc",
     preview: true,
-    fields: ["ts", "digest"],
+    fields: ["ts"],
   },
 ];
 
@@ -958,9 +958,6 @@ export function createAppearanceUi(React, options) {
                 t("previewAssistant")
               ),
               h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
-              values.digest
-                ? h("div", { className: "cx-settings-preview-digest" }, t("previewDigest"))
-                : null,
               h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
               h(
                 "div",
@@ -1209,7 +1206,7 @@ export function createAppearanceUi(React, options) {
         : null,
       /* 行组单独占一段 card-body：原型里这几个行属于「数据」卡片内的第二个 card-body，
          与外层 flush 的 SectionCard body 嵌套，才能拿到 2px 4px 6px 的行内缩。 */
-      /* 消息区常显开关（宿主无对应渲染逻辑，纯 CSS 覆写，见 styles/message-extras.js） */
+      /* 消息区时间戳常显（纯 CSS 覆写，见 styles/message-extras.js） */
       h(
         "div",
         { className: "cx-settings-card-body" },
@@ -1218,12 +1215,6 @@ export function createAppearanceUi(React, options) {
           hint: t("tsHint"),
           checked: values.ts === true,
           onChange: (next) => store.update({ ts: next }),
-        }),
-        h(Switch, {
-          label: t("digestLabel"),
-          hint: t("digestHint"),
-          checked: values.digest === true,
-          onChange: (next) => store.update({ digest: next }),
         })
       ),
       h("input", {

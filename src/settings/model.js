@@ -13,7 +13,7 @@ import { APPFRAME, STORAGE_KEYS } from "../dom-contract.js";
 
 /**
  * 归一后的外观设置值。
- * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null, palette: string, accent: string, accentCustom: string, density: string, width: string, lineHeight: string, radius: string, motion: string, contrast: string, temp: string, layered: string, rail: string, flyoutDots: boolean, grabber: boolean, ts: boolean, digest: boolean, previewOpen: boolean, uiLang: string}} AppearanceValues
+ * @typedef {{logo: {dataUrl: string, name: string}|null, textFont: string, codeFont: string, textSize: number|null, codeSize: number|null, palette: string, accent: string, accentCustom: string, density: string, width: string, lineHeight: string, radius: string, motion: string, contrast: string, temp: string, layered: string, rail: string, flyoutDots: boolean, grabber: boolean, ts: boolean, previewOpen: boolean, uiLang: string}} AppearanceValues
  */
 
 /**
@@ -74,12 +74,6 @@ export const APPEARANCE_DEFAULTS = Object.freeze({
    * 打开后由 CSS 把消息操作栏整体常显，时间戳自然跟随——不改宿主渲染。
    */
   ts: false,
-  /**
-   * 折叠的「思考 / 工具」摘要标题行常显。
-   * 宿主默认只在流式进行中（data-preview）显示这段摘要，结束后收起；
-   * 打开后由 CSS 取消这条限制，让摘要行在每条推理块上都可见。
-   */
-  digest: false,
   /**
    * 外观页右栏实时预览的折叠状态（true = 展开）。
    * 不是「跟随宿主」类偏好，默认值即展开；旧用户首次读到 v2 数据时由
@@ -388,7 +382,6 @@ export function normalizeAppearance(raw) {
     flyoutDots: normalizeBoolean(source.flyoutDots, true),
     grabber: normalizeBoolean(source.grabber, true),
     ts: normalizeBoolean(source.ts, APPEARANCE_DEFAULTS.ts),
-    digest: normalizeBoolean(source.digest, APPEARANCE_DEFAULTS.digest),
     previewOpen: normalizeBoolean(source.previewOpen, APPEARANCE_DEFAULTS.previewOpen),
     uiLang: normalizeEnum(source.uiLang, LANG_IDS, "uiLang"),
   });

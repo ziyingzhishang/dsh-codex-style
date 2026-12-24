@@ -1,7 +1,7 @@
 /* ==========================================================================
- * @ziyingzhishang/dsh-codex-style@1.15.10 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
+ * @ziyingzhishang/dsh-codex-style@1.15.11 — Client 工件（由 scripts/build.mjs 从 src/ 生成）
  * 本文件是构建产物：请勿直接编辑。修改 src/ 后运行 `npm run build`。
- * src-manifest: {"src/dom-contract.js":"787cfe4b56888d601b7cd4077bf275015955347997ba617373945d79b96bbd2c","src/entry.js":"9e8623374ed03a5b67d6dc727057b291a98efda73cfbfe5252b8b39ee2bbfd56","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/selfcheck.js":"ac70f8f9c566419e97c0b0b28d5986f7b2785d6f1f8a62ddf440cdc4f9c3559e","src/features/session-flyout.js":"364a2989368ed44ae092ae0689a4ef1dbe4b8567c905753e96760b3378e1d202","src/host-languages.js":"536b1bf59fc3670ee0f2bf30b658846cb365e31197ee726953e4260b758ceb9e","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"adb92389e5bab0ec3f7eee1b52f3a24bcab9c7d1bcacc735893c327a6182981e","src/settings/copy.js":"8575efa123b2f4ce964276398d6312f6f3ac4e0a7e2b3e6101c139f7927f1c2b","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"19d872dbaacbe4579f3fdad1ad87dc353f67237acce9a297f02cb367b6d1964a","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"ed715311c0f06cb8586d983e43a701bb2a01628482baffa408abe668d86a77ae","src/styles/appearance-panel.js":"8ccf0779290cbd8b4ec93812517566be723a61c63b10c4f139f0634f58381fc4","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"553757901fe6ca07625f79252ec95bd84181bcc6d39f35118312774608a2cece","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"3fed8a9f7b70489ca83623318da86695683c15d8e83028053f4f8adfbe65e51a","src/styles/rail.js":"ac9767ff17c759cbaab062580c0bcdd94f6ba487eae11d79f88b2c6ce2fe3d65","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
+ * src-manifest: {"src/dom-contract.js":"f3b810fe219fe77a0df6d839d51af7e37ca7bf3c62748d9bf38f9b97b0ebb77d","src/entry.js":"9e8623374ed03a5b67d6dc727057b291a98efda73cfbfe5252b8b39ee2bbfd56","src/features/composer-resize.js":"1aafbd8f87374c8cc16cfc1346d1aefce2fe9a7c81b5e35c2c18f8201da7df73","src/features/panel-switch.js":"877dbfbf6db9faaab8af9619a176b72bbf9173b02be24b6207c5cd79e7b93286","src/features/selfcheck.js":"ac70f8f9c566419e97c0b0b28d5986f7b2785d6f1f8a62ddf440cdc4f9c3559e","src/features/session-flyout.js":"364a2989368ed44ae092ae0689a4ef1dbe4b8567c905753e96760b3378e1d202","src/host-languages.js":"536b1bf59fc3670ee0f2bf30b658846cb365e31197ee726953e4260b758ceb9e","src/i18n.js":"81f8d8f5c3e0fdd9668cc6bc35c300e238b2b2819dd8a0d3b25f293c2b7ff80c","src/settings/apply.js":"432eabb92398c560b826eb0b73cc298cb0fafdf7f88872163915fc7345b68b5e","src/settings/copy.js":"a0163d85c5f10fb7b926fe824e53037e3539700b0fc239d3eaeab5901ab2ec65","src/settings/files.js":"5889e93a4b84f3ebf692d7c15d62375c5620cd2f8d663c3e5151f1ea25bb25b5","src/settings/model.js":"4db210098b2bee396a227b19d0485aa33008f5b781770d6953763586f2d76454","src/settings/register.js":"11a1c1e6c246c1beb15bafc4afafb45d799c6fbe9c87e72d4b7e9d36cf84aa5d","src/settings/tabs.js":"ae1fdfe28cf7fd4a5baacb3de5b15764ac4b2e8327debb0bf52ce5a59ec6ccde","src/settings/theme.js":"10bad4d94c2ddb71e2d67ab04f471de84b68d910c575ddc0fc30e65227113354","src/settings/ui.js":"73d06368f78f32b1b5e0cead07f528a31e43be1c2f9ef53106bb0529b012a2c4","src/styles/appearance-panel.js":"e1cef2bfa9485533873520ffced96172a1c3aa9275efc288862b92bd53019a46","src/styles/composer.js":"33f771aea4dead543400f045c197cfc03ff834868a1190de5a6d19c2c3969a92","src/styles/conversation-card.js":"fbae06ff2f9f11ef90bb70339000431cd0d49c2b9ec1e6caafa77ab27f6866f4","src/styles/fonts.js":"9453e6b26a6bcfbff9fd5cafb78338ccd5cc3bbb0c5931ae15b03e953c05b594","src/styles/message-extras.js":"df40599339fc01ddbcd6ca267fc8ffc5a5e7d6e9d1b4e0f5a7936e11b45a4018","src/styles/panel-switch.js":"6e3d55cf1f28ac8d4dc2249b0b4c9953da93cd40e119eb2f81a8b02d3087bc63","src/styles/preferences.js":"3fed8a9f7b70489ca83623318da86695683c15d8e83028053f4f8adfbe65e51a","src/styles/rail.js":"ac9767ff17c759cbaab062580c0bcdd94f6ba487eae11d79f88b2c6ce2fe3d65","src/styles/session-flyout.js":"8bc29f1204bb2d468252c2449c40dba74afc5acb07f674edc71e2589be58a2da","src/styles/sidebar-levels.js":"181bd266a49de40a13d73bfd03a77d2e9549d774cf9593793de56fdd44ccf0cc","src/stylesheet.js":"b3f2c14402bde133fe2660dab6f30f1eb14eeefb04069af0f07f30678006491a","src/theme/color.js":"75fdff1b4f0c1c2662f5f5f1a147f4bef77906d6f17c554e35bbadce93fc00cd","src/theme/palette.js":"bf854de948ef74c70b58832e5fe0b7b85d3528760fb701c05ff18135042057bc","src/theme-tokens.js":"8ba386c1e47a34ba7d780284f155a7b4b1fb6a13148c8f6519fd3e047eda89f7"}
  * ========================================================================== */
 window.__ModuleLoader__.load({
   id: "@ziyingzhishang/dsh-codex-style",
@@ -57,7 +57,8 @@ window.__ModuleLoader__.load({
       ZITbJG: "xzv4MW",
       ijfCxa: "lcKema",
       JZLxKW: "uV2eYG",
-      PIRFFq: "pI_x6G"
+      PIRFFq: "pI_x6G",
+      _5JWOia: "_8_XoUG"
     });
     var HOST_CLASS_TOKEN = /\.(-?[_a-zA-Z][\w-]*)_([A-Za-z][\w-]*)/g;
     function withHostAliases(selector) {
@@ -144,9 +145,7 @@ window.__ModuleLoader__.load({
     var MESSAGE = hostTable({
       actionsBar: ".ZITbJG_actions",
       action: ".ZITbJG_action",
-      reasoningRoot: ".ijfCxa_root",
-      reasoningSummary: ".ijfCxa_summary",
-      reasoningSeparator: ".ijfCxa_separator"
+      feedbackAction: "._5JWOia_action"
     });
     var COMPOSER = hostTable({
       card: "[data-composer-card]",
@@ -281,8 +280,6 @@ window.__ModuleLoader__.load({
       flyoutDots: "data-cx-flyout-dots",
       /** 消息时间戳常显（on 档操作栏整体常显）。 */
       ts: "data-cx-ts",
-      /** 推理/工具摘要行常显（on 档取消「仅流式中显示」）。 */
-      digest: "data-cx-digest",
       /** 浮层是否打开（行为 JS 自己写自己读，用于 Tooltip 撤除互斥）。 */
       flyout: "data-cx-flyout",
       /** 宿主升级后的现场自检快照（JSON；自检探针写，排障时读）。 */
@@ -293,8 +290,7 @@ window.__ModuleLoader__.load({
       motion: OWN_ATTRS.motion,
       grabber: OWN_ATTRS.grabber,
       flyoutDots: OWN_ATTRS.flyoutDots,
-      ts: OWN_ATTRS.ts,
-      digest: OWN_ATTRS.digest
+      ts: OWN_ATTRS.ts
     });
     var STORAGE_KEYS = Object.freeze({
       composerHeight: "cx-composer-height",
@@ -960,16 +956,19 @@ window.__ModuleLoader__.load({
     // src/styles/message-extras.js
     var ACTIONS = MESSAGE.actionsBar;
     var ACTION = MESSAGE.action;
-    var REASONING_ROOT = MESSAGE.reasoningRoot;
-    var REASONING_SUMMARY = MESSAGE.reasoningSummary;
-    var REASONING_SEPARATOR = MESSAGE.reasoningSeparator;
+    var FEEDBACK_ACTION = MESSAGE.feedbackAction;
+    var ICON = ":is(" + ACTION + ", " + FEEDBACK_ACTION + ")";
     var gate = /* @__PURE__ */ __name((attr) => "body[" + attr + "=on] ", "gate");
     var TS_GATE = gate(OWN_ATTRS.ts);
-    var DIGEST_GATE = gate(OWN_ATTRS.digest);
+    var USER_ROW = ":is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering'])";
+    var EARLIER_USER_ROW = USER_ROW + ":has(~ " + USER_ROW + ")";
+    var HOST_HIDDEN_ROW = ":is([data-actions-reveal='hover'], " + EARLIER_USER_ROW + ")";
     function messageExtrasCss() {
-      return "/* ts: \u6D88\u606F\u64CD\u4F5C\u680F\u5E38\u663E\uFF0C\u65F6\u95F4\u6233\u968F\u4E4B\u53EF\u89C1 */\n" + TS_GATE + ACTIONS + " { opacity: 1 !important; }\n" + /* 图标按钮仍保持「悬停才浮现」，只留下时间戳常显 */
-      TS_GATE + ACTIONS + " " + ACTION + " {\n  opacity: 0; transition: opacity 80ms;\n}\n" + TS_GATE + ACTIONS + ":hover " + ACTION + ",\n" + TS_GATE + ACTIONS + ":focus-within " + ACTION + " {\n  opacity: 1;\n}\n@media (hover: none) {\n  " + TS_GATE + ACTIONS + " " + ACTION + " { opacity: 1; }\n}\n\n/* digest: \u53D6\u6D88\u300C\u4EC5\u6D41\u5F0F\u4E2D\u663E\u793A\u6458\u8981\u300D\u7684\u9650\u5236 */\n" + DIGEST_GATE + REASONING_ROOT + ":not([data-preview]) " + REASONING_SUMMARY + ",\n" + DIGEST_GATE + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: block;\n}\n" + /* 分隔点原本是 2\u00d72 的 inline 方块，display:block 会拉成竖条，用 inline-block 还原 */
-      DIGEST_GATE + REASONING_ROOT + ":not([data-preview]) " + REASONING_SEPARATOR + " {\n  display: inline-block;\n}\n";
+      return "/* ts: \u6D88\u606F\u64CD\u4F5C\u680F\u5E38\u663E\uFF0C\u65F6\u95F4\u6233\u968F\u4E4B\u53EF\u89C1\uFF1B\u56FE\u6807\u663E\u9690\u4ECD\u670D\u4ECE\u5BBF\u4E3B\u4E0A\u4E0B\u6587 */\n" + TS_GATE + ACTIONS + " { opacity: 1 !important; }\n@media (hover: hover) {\n  " + TS_GATE + HOST_HIDDEN_ROW + " " + ACTIONS + " " + ICON + " {\n    opacity: 0;\n    transition: opacity 80ms;\n  }\n  " + TS_GATE + HOST_HIDDEN_ROW + ":hover " + ACTIONS + " " + ICON + ",\n  " + TS_GATE + HOST_HIDDEN_ROW + ":focus-within " + ACTIONS + " " + ICON + " {\n    opacity: 1;\n  }\n}\n" + /* 进行中的操作（如朗读）在静止态也必须可点，宿主 0.3+ 已有同口径规则。
+       * !important 必须保留：上面的 hover 行选择器含 [data-actions-reveal='hover']
+       * 与 :has(~ user) 两组上下文，优先级高于本分支；只写普通声明时即使本分支
+       * 在后面，静止态图标仍会被压成 opacity:0（0.4.0-alpha.1 实测）。 */
+      TS_GATE + ACTIONS + ":has([data-action-ongoing]) " + ICON + " {\n  opacity: 1 !important;\n}\n";
     }
     __name(messageExtrasCss, "messageExtrasCss");
 
@@ -3731,21 +3730,6 @@ window.__ModuleLoader__.load({
         "  font-size: calc(var(--cx-pv-ts-size, 8.5px) * var(--cx-pv-text-scale, 1));",
         "  line-height: 1.5;",
         "}",
-        /* 过程摘要行（原型无此节点，只在「摘要常显」打开时出现）：一眼看出开关
-           真的作用到消息上，样式贴着代码块走，不新增视觉噪音。 */
-        root + " .cx-settings-preview-digest {",
-        "  align-self: flex-start;",
-        "  max-width: var(--cx-pv-measure, 88%);",
-        "  padding: 5px 8px;",
-        "  border-radius: var(--cx-pv-radius-md, 7px);",
-        "  background: var(--dsw-alias-bg-layer-2);",
-        "  color: var(--dsw-alias-label-secondary);",
-        "  font-size: calc(9px * var(--cx-pv-text-scale, 1));",
-        "  line-height: 1.5;",
-        "  white-space: nowrap;",
-        "  overflow: hidden;",
-        "  text-overflow: ellipsis;",
-        "}",
         root + " .cx-settings-preview-placeholder {",
         "  color: var(--dsw-alias-label-tertiary);",
         "  font-size: calc(9.5px * var(--cx-pv-text-scale, 1));",
@@ -4212,12 +4196,6 @@ window.__ModuleLoader__.load({
        */
       ts: false,
       /**
-       * 折叠的「思考 / 工具」摘要标题行常显。
-       * 宿主默认只在流式进行中（data-preview）显示这段摘要，结束后收起；
-       * 打开后由 CSS 取消这条限制，让摘要行在每条推理块上都可见。
-       */
-      digest: false,
-      /**
        * 外观页右栏实时预览的折叠状态（true = 展开）。
        * 不是「跟随宿主」类偏好，默认值即展开；旧用户首次读到 v2 数据时由
        * store 的迁移逻辑显式置 false（保持他们习惯的纵向长页），见 createAppearanceStore。
@@ -4421,7 +4399,6 @@ window.__ModuleLoader__.load({
         flyoutDots: normalizeBoolean(source.flyoutDots, true),
         grabber: normalizeBoolean(source.grabber, true),
         ts: normalizeBoolean(source.ts, APPEARANCE_DEFAULTS.ts),
-        digest: normalizeBoolean(source.digest, APPEARANCE_DEFAULTS.digest),
         previewOpen: normalizeBoolean(source.previewOpen, APPEARANCE_DEFAULTS.previewOpen),
         uiLang: normalizeEnum(source.uiLang, LANG_IDS, "uiLang")
       });
@@ -4692,8 +4669,7 @@ window.__ModuleLoader__.load({
         motion: values.motion === "reduced" ? "reduced" : null,
         grabber: values.grabber === false ? "off" : null,
         flyoutDots: values.flyoutDots === false ? "off" : null,
-        ts: values.ts === true ? "on" : null,
-        digest: values.digest === true ? "on" : null
+        ts: values.ts === true ? "on" : null
       };
     }
     __name(toAttrs, "toAttrs");
@@ -5443,7 +5419,6 @@ window.__ModuleLoader__.load({
         previewUser: "\u628A\u8FD9\u4E2A\u9875\u9762\u6362\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7D27\u51D1\u4E00\u70B9",
         previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u5E94\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u84DD\u5F3A\u8C03\u3001\u7D27\u51D1\u5BC6\u5EA6\u3002",
         previewNow: "\u521A\u521A",
-        previewDigest: "\u601D\u8003 / \u5DE5\u5177\u6458\u8981 \xB7 4 \u6B65",
         modifiedCount: "\u5DF2\u6539 {count} \u9879",
         unchanged: "\u672A\u6539\u52A8",
         followThemeNote: "\u660E\u6697\u8DDF\u968F DSH \u5916\u89C2",
@@ -5454,8 +5429,6 @@ window.__ModuleLoader__.load({
         resetAllDone: "\u5DF2\u6062\u590D\u5168\u90E8\u9ED8\u8BA4",
         tsLabel: "\u663E\u793A\u65F6\u95F4\u6233",
         tsHint: "\u6BCF\u6761\u6D88\u606F\u65C1\u5E38\u663E\u53D1\u9001\u65F6\u95F4\uFF08\u9ED8\u8BA4\u60AC\u505C\u624D\u663E\uFF09\u3002",
-        digestLabel: "\u8FC7\u7A0B\u6458\u8981\u5E38\u663E",
-        digestHint: "\u6298\u53E0\u7684\u300C\u601D\u8003 / \u5DE5\u5177\u300D\u6458\u8981\u6807\u9898\u884C\u9ED8\u8BA4\u5C55\u5F00\u53EF\u89C1\u3002",
         sectionReset: "\u672C\u533A\u6062\u590D\u9ED8\u8BA4",
         paletteLabel: "\u9875\u9762\u8272\u5F69",
         paletteDesc: "8 \u6863\u914D\u8272\uFF0C\u6BCF\u6863\u6D45\u6DF1\u5404\u4E00\u7EC4\uFF0C\u6DF1\u8272\u4E0B\u81EA\u52A8\u964D\u5230\u4F4E\u4EAE\u5EA6\u3002",
@@ -5631,7 +5604,6 @@ window.__ModuleLoader__.load({
         previewSidebar: "New session",
         previewAssistant: "Applied: slate surfaces, indigo accent, compact density.",
         previewNow: "just now",
-        previewDigest: "Thought / tool summary \xB7 4 steps",
         previewUser: "Switch this page to slate and tighten the density",
         modifiedCount: "{count} changed",
         unchanged: "Unchanged",
@@ -5643,8 +5615,6 @@ window.__ModuleLoader__.load({
         resetAllDone: "All settings reset",
         tsLabel: "Show timestamps",
         tsHint: "Always show the send time beside each message (hover-only by default).",
-        digestLabel: "Keep process summary visible",
-        digestHint: "The collapsed \u201Cthinking / tool\u201D summary line stays visible by default.",
         sectionReset: "Reset section",
         paletteLabel: "Page color",
         paletteDesc: "Eight palettes, each with light and dark; dark auto-dims.",
@@ -5823,7 +5793,6 @@ window.__ModuleLoader__.load({
         previewUser: "\u628A\u9019\u500B\u9801\u9762\u63DB\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7DCA\u6E4A\u4E00\u9EDE",
         previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u61C9\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u85CD\u5F37\u8ABF\u3001\u7DCA\u6E4A\u5BC6\u5EA6\u3002",
         previewNow: "\u525B\u525B",
-        previewDigest: "\u601D\u8003 / \u5DE5\u5177\u6458\u8981 \xB7 4 \u6B65",
         modifiedCount: "\u5DF2\u6539 {count} \u9805",
         unchanged: "\u672A\u6539\u52D5",
         followThemeNote: "\u660E\u6697\u8DDF\u96A8 DSH \u5916\u89C0",
@@ -5834,8 +5803,6 @@ window.__ModuleLoader__.load({
         resetAllDone: "\u5DF2\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
         tsLabel: "\u986F\u793A\u6642\u9593\u6233",
         tsHint: "\u6BCF\u689D\u8A0A\u606F\u65C1\u5E38\u986F\u793A\u767C\u9001\u6642\u9593\uFF08\u9ED8\u8A8D\u61F8\u505C\u624D\u986F\uFF09\u3002",
-        digestLabel: "\u904E\u7A0B\u6458\u8981\u5E38\u986F",
-        digestHint: "\u6298\u758A\u7684\u300C\u601D\u8003 / \u5DE5\u5177\u300D\u6458\u8981\u6A19\u984C\u884C\u9ED8\u8A8D\u5C55\u958B\u53EF\u898B\u3002",
         sectionReset: "\u672C\u5340\u6062\u5FA9\u9ED8\u8A8D",
         paletteLabel: "\u9801\u9762\u8272\u5F69",
         paletteDesc: "8 \u6A94\u914D\u8272\uFF0C\u6BCF\u6A94\u6DFA\u6DF1\u5404\u4E00\u7D44\uFF0C\u6DF1\u8272\u4E0B\u81EA\u52D5\u964D\u5230\u4F4E\u4EAE\u5EA6\u3002",
@@ -6014,7 +5981,6 @@ window.__ModuleLoader__.load({
         previewUser: "\u628A\u9019\u500B\u9801\u9762\u63DB\u6210\u9752\u7070\u914D\u8272\uFF0C\u5BC6\u5EA6\u7DCA\u6E4A\u4E00\u9EDE",
         previewAssistant: "\u597D\u7684\uFF0C\u5DF2\u61C9\u7528\uFF1A\u9752\u7070\u8868\u9762\u3001\u975B\u85CD\u5F37\u8ABF\u3001\u7DCA\u6E4A\u5BC6\u5EA6\u3002",
         previewNow: "\u525B\u525B",
-        previewDigest: "\u601D\u8003 / \u5DE5\u5177\u6458\u8981 \xB7 4 \u6B65",
         modifiedCount: "\u5DF2\u6539 {count} \u9805",
         unchanged: "\u672A\u6539\u52D5",
         followThemeNote: "\u660E\u6697\u8DDF\u96A8 DSH \u5916\u89C0",
@@ -6025,8 +5991,6 @@ window.__ModuleLoader__.load({
         resetAllDone: "\u5DF2\u6062\u5FA9\u5168\u90E8\u9ED8\u8A8D",
         tsLabel: "\u986F\u793A\u6642\u9593\u6233",
         tsHint: "\u6BCF\u689D\u8A0A\u606F\u65C1\u5E38\u986F\u793A\u767C\u9001\u6642\u9593\uFF08\u9ED8\u8A8D\u61F8\u505C\u624D\u986F\uFF09\u3002",
-        digestLabel: "\u904E\u7A0B\u6458\u8981\u5E38\u986F",
-        digestHint: "\u6298\u758A\u7684\u300C\u601D\u8003 / \u5DE5\u5177\u300D\u6458\u8981\u6A19\u984C\u884C\u9ED8\u8A8D\u5C55\u958B\u53EF\u898B\u3002",
         sectionReset: "\u672C\u5340\u6062\u5FA9\u9ED8\u8A8D",
         paletteLabel: "\u9801\u9762\u8272\u5F69",
         paletteDesc: "8 \u6A94\u914D\u8272\uFF0C\u6BCF\u6A94\u6DFA\u6DF1\u5404\u4E00\u7D44\uFF0C\u6DF1\u8272\u4E0B\u81EA\u52D5\u964D\u5230\u4F4E\u4EAE\u5EA6\u3002",
@@ -6259,7 +6223,7 @@ window.__ModuleLoader__.load({
         titleKey: "sectionDataTitle",
         descKey: "sectionDataDesc",
         preview: true,
-        fields: ["ts", "digest"]
+        fields: ["ts"]
       }
     ];
     var TEMP_COPY_KEYS = {
@@ -6982,7 +6946,6 @@ window.__ModuleLoader__.load({
                 t("previewAssistant")
               ),
               h("div", { className: "cx-settings-preview-ts" }, t("previewNow")),
-              values.digest ? h("div", { className: "cx-settings-preview-digest" }, t("previewDigest")) : null,
               h("div", { className: "cx-settings-preview-code" }, t("previewCode")),
               h(
                 "div",
@@ -7206,7 +7169,7 @@ window.__ModuleLoader__.load({
           ) : null,
           /* 行组单独占一段 card-body：原型里这几个行属于「数据」卡片内的第二个 card-body，
              与外层 flush 的 SectionCard body 嵌套，才能拿到 2px 4px 6px 的行内缩。 */
-          /* 消息区常显开关（宿主无对应渲染逻辑，纯 CSS 覆写，见 styles/message-extras.js） */
+          /* 消息区时间戳常显（纯 CSS 覆写，见 styles/message-extras.js） */
           h(
             "div",
             { className: "cx-settings-card-body" },
@@ -7215,12 +7178,6 @@ window.__ModuleLoader__.load({
               hint: t("tsHint"),
               checked: values.ts === true,
               onChange: /* @__PURE__ */ __name((next) => store.update({ ts: next }), "onChange")
-            }),
-            h(Switch, {
-              label: t("digestLabel"),
-              hint: t("digestHint"),
-              checked: values.digest === true,
-              onChange: /* @__PURE__ */ __name((next) => store.update({ digest: next }), "onChange")
             })
           ),
           h("input", {

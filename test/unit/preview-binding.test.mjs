@@ -131,7 +131,7 @@ const px = (value) => parseFloat(value);
   );
 }
 
-// ---------- 6. 数据页：时间戳 / 摘要 ----------
+// ---------- 6. 数据页：时间戳 ----------
 {
   const ts = previewStyle(at({ ts: true }));
   check(
@@ -142,10 +142,6 @@ const px = (value) => parseFloat(value);
   check(
     "ts off → no vars (tertiary 8.5px baseline)",
     previewStyle(at({ ts: false }))["--cx-pv-ts-color"] === undefined
-  );
-  check(
-    "digest is a render switch, not a CSS var",
-    previewStyle(at({ digest: true }))["--cx-pv-digest"] === undefined
   );
 }
 
@@ -175,10 +171,6 @@ const px = (value) => parseFloat(value);
     consumed.filter((v) => !css.includes("var(" + v + ",")).join(",")
   );
   check("preview window receives the mapping", ui.includes("style: previewStyle(values)"));
-  check(
-    "digest row is gated by the setting",
-    ui.includes("values.digest") && ui.includes("cx-settings-preview-digest")
-  );
   /* 窄容器断点块：从 @container(720px) 到下一个区块注释之间的源码片段 */
   const narrowStart = css.indexOf("@container (max-width: 720px)");
   const narrowEnd = css.indexOf("/* ---- 预览折叠按钮", narrowStart);

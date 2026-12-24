@@ -66,7 +66,6 @@ function toAttrs(values) {
     grabber: values.grabber === false ? "off" : null,
     flyoutDots: values.flyoutDots === false ? "off" : null,
     ts: values.ts === true ? "on" : null,
-    digest: values.digest === true ? "on" : null,
   };
 }
 

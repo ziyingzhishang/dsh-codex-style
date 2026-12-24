@@ -25,6 +25,7 @@ const OLD_TO_NEW = {
   ijfCxa: "lcKema",
   JZLxKW: "uV2eYG",
   PIRFFq: "pI_x6G",
+  _5JWOia: "_8_XoUG",
 };
 
 /** 从全部导出的字符串字段中收集 `.<host-prefix>_<suffix>`。 */
@@ -50,7 +51,17 @@ function hostClassesInContract() {
 }
 
 const found = hostClassesInContract();
-assert.equal(found.size, 59, "契约表应覆盖 59 个上游类名（旧前缀基线）");
+assert.equal(
+  found.size,
+  57,
+  "契约表应覆盖 57 个上游类名（旧前缀基线；digest 节点退场，新增消息反馈按钮）"
+);
+
+assert.equal(
+  contract.MESSAGE.feedbackAction,
+  ":is(._5JWOia_action, ._8_XoUG_action)",
+  "0.4.0-alpha.1 的赞/踩按钮由独立模块渲染，须保留桌面旧前缀与官方新前缀"
+);
 
 const missing = [];
 for (const cls of found.keys()) {

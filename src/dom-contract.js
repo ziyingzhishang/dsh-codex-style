@@ -37,6 +37,7 @@ export const HOST_CLASS_ALIASES = Object.freeze({
   ijfCxa: "lcKema",
   JZLxKW: "uV2eYG",
   PIRFFq: "pI_x6G",
+  _5JWOia: "_8_XoUG",
 });
 
 const HOST_CLASS_TOKEN = /\.(-?[_a-zA-Z][\w-]*)_([A-Za-z][\w-]*)/g;
@@ -172,25 +173,26 @@ export const CORDIS = hostTable({
 });
 
 /**
- * 消息区（MessageIconActions / ReasoningRow）——「常显」开关的作用对象
+ * 消息区（MessageIconActions）——时间戳常显开关的作用对象
  * （styles/message-extras.js 消费）。
  *
  * 与其它上游类名同属第一契约面：命中的是**宿主已编译样式表里的真实类名**，
  * 哈希前缀随上游版本变，属签名门控策略的一部分（失配 ⇒ 规则自然失效 ⇒
  * 回退宿主默认外观，不报错、不阻断）。
  *
- * 层级关系（0.2.2 实测）：
- *  - MessageIconActions 操作栏 `.ZITbJG_actions` 内含 `.ZITbJG_action` 图标钮，
- *    clock === "end" 时尾部另有 `.ZITbJG_endInfo`；
- *  - ReasoningRow 摘要行 `.ijfCxa_summary` 被 `.ijfCxa_root:not([data-preview])`
- *    下的 display:none 关掉（仅流式中显示），分隔点 `.ijfCxa_separator` 同理。
+ * 层级关系（0.2.2 / 0.4.0-alpha.1 实测）：MessageIconActions 操作栏
+ * `.ZITbJG_actions` 内含 `.ZITbJG_action` 图标钮，clock === "end" 时尾部另有
+ * `.ZITbJG_endInfo`。0.4.0-alpha.1 的赞/踩按钮由独立模块
+ * dsh-client-ui-message-feedback 渲染，官方新前缀为 `_8_XoUG_action`，本机
+ * 桌面 alpha.1 构建仍为旧前缀 `_5JWOia_action`；ts 只压暗第一族会让同一栏
+ * 「复制/分支」渐隐而「赞/踩」保持常亮，故两族都必须登记并共同消费。
+ * 1.15.11 退场了依赖 ReasoningRow 内部节点的 digest 覆写：0.3+ 的完成轮次由
+ * 宿主 JS 整轮折叠，继续引用这些类名只会制造「CSS 命中但功能不可见」的假象。
  */
 export const MESSAGE = hostTable({
   actionsBar: ".ZITbJG_actions",
   action: ".ZITbJG_action",
-  reasoningRoot: ".ijfCxa_root",
-  reasoningSummary: ".ijfCxa_summary",
-  reasoningSeparator: ".ijfCxa_separator",
+  feedbackAction: "._5JWOia_action",
 });
 
 /** 输入框（InputBar）：卡片标记与内部滚动盒/输入区。 */
@@ -376,8 +378,6 @@ export const OWN_ATTRS = Object.freeze({
   flyoutDots: "data-cx-flyout-dots",
   /** 消息时间戳常显（on 档操作栏整体常显）。 */
   ts: "data-cx-ts",
-  /** 推理/工具摘要行常显（on 档取消「仅流式中显示」）。 */
-  digest: "data-cx-digest",
   /** 浮层是否打开（行为 JS 自己写自己读，用于 Tooltip 撤除互斥）。 */
   flyout: "data-cx-flyout",
   /** 宿主升级后的现场自检快照（JSON；自检探针写，排障时读）。 */
@@ -385,7 +385,7 @@ export const OWN_ATTRS = Object.freeze({
 });
 
 /**
- * 设置驱动属性子表 —— apply.js 按表循环 set/removeAttribute 的那 6 个。
+ * 设置驱动属性子表 —— apply.js 按表循环 set/removeAttribute 的那 5 个。
  *
  * 必须与 OWN_ATTRS 分开：apply.js 是**按键循环写入**的，若直接迭代全表，
  * 行为 JS 自用的标记（如 flyout）会被当作设置项写成 "undefined"。子表只
@@ -397,7 +397,6 @@ export const PREF_ATTRS = Object.freeze({
   grabber: OWN_ATTRS.grabber,
   flyoutDots: OWN_ATTRS.flyoutDots,
   ts: OWN_ATTRS.ts,
-  digest: OWN_ATTRS.digest,
 });
 
 /**

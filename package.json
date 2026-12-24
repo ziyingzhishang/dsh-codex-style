@@ -1,12 +1,12 @@
 {
   "name": "@ziyingzhishang/dsh-codex-style",
-  "version": "1.15.10",
+  "version": "1.15.11",
   "description": "Codex-style theme and appearance settings for the DeepSeek Harness Web UI: 8 paired light/dark palettes, an icon rail, a custom sidebar logo, and live controls for fonts, sizes, content width, contrast, and motion.",
   "author": "ziyingzhishang",
   "type": "module",
   "license": "MIT",
   "engines": {
-    "dsh": ">=0.3.0-rc.3 <0.4.0-0"
+    "dsh": ">=0.3.0-rc.3 <0.4.0-0 || =0.4.0-alpha.1"
   },
   "repository": {
     "type": "git",
@@ -49,7 +49,7 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
     "typecheck": "tsc -p jsconfig.json",
-    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node test/unit/session-flyout.test.mjs && node test/unit/appearance-settings.test.mjs && node test/unit/settings-tabs.test.mjs && node test/unit/settings-layout-contain.test.mjs && node test/unit/preview-binding.test.mjs && node test/unit/selfcheck-gate.test.mjs && node test/unit/rail-trailing.test.mjs && node test/unit/dom-contract-compat.test.mjs && node test/unit/palette.test.mjs && node test/unit/i18n.test.mjs && node test/unit/host-languages.test.mjs && node test/unit/marketplace-assets.test.mjs && node test/unit/docs.test.mjs && node scripts/check-docs.mjs && node scripts/check-i18n.mjs && node scripts/check-nesting-equivalence.mjs",
+    "test": "npm run typecheck && node test/smoke.mjs && node test/unit/composer-resize.test.mjs && node test/unit/panel-switch.test.mjs && node test/unit/session-flyout.test.mjs && node test/unit/appearance-settings.test.mjs && node test/unit/settings-tabs.test.mjs && node test/unit/settings-layout-contain.test.mjs && node test/unit/preview-binding.test.mjs && node test/unit/message-extras.test.mjs && node test/unit/selfcheck-gate.test.mjs && node test/unit/rail-trailing.test.mjs && node test/unit/dom-contract-compat.test.mjs && node test/unit/palette.test.mjs && node test/unit/i18n.test.mjs && node test/unit/host-languages.test.mjs && node test/unit/marketplace-assets.test.mjs && node test/unit/docs.test.mjs && node scripts/check-docs.mjs && node scripts/check-i18n.mjs && node scripts/check-nesting-equivalence.mjs",
     "audit:host": "node scripts/audit-host-contract.mjs",
     "prepublishOnly": "npm run build && npm run test",
     "pack:check": "npm run build && npm pack --dry-run",

@@ -88,8 +88,9 @@ else fail("cordis.patch.yml shape: " + patchText);
 // 2. manifest checks
 if (pkg.dsh?.bundle?.patch === "./cordis.patch.yml") ok("dsh.bundle.patch");
 if (pkg.dsh?.client?.platform === "web") ok("dsh.client.platform");
-if (pkg.engines?.dsh === ">=0.3.0-rc.3 <0.4.0-0") ok("engines.dsh 如实声明支持范围");
-else fail("engines.dsh must be >=0.3.0-rc.3 <0.4.0-0");
+if (pkg.engines?.dsh === ">=0.3.0-rc.3 <0.4.0-0 || =0.4.0-alpha.1")
+  ok("engines.dsh 如实声明支持范围（0.4 仅精确放行 alpha.1）");
+else fail("engines.dsh must be >=0.3.0-rc.3 <0.4.0-0 || =0.4.0-alpha.1");
 if (Object.hasOwn(pkg.dsh?.client || {}, "immediately")) fail("dsh.client.immediately 应移除");
 else ok("dsh.client.immediately 未设置");
 const clientInject = Array.isArray(pkg.dsh?.client?.inject) ? pkg.dsh.client.inject : [];
