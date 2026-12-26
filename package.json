@@ -1,12 +1,12 @@
 {
   "name": "@ziyingzhishang/dsh-codex-style",
-  "version": "1.15.11",
+  "version": "1.15.12",
   "description": "Codex-style theme and appearance settings for the DeepSeek Harness Web UI: 8 paired light/dark palettes, an icon rail, a custom sidebar logo, and live controls for fonts, sizes, content width, contrast, and motion.",
   "author": "ziyingzhishang",
   "type": "module",
   "license": "MIT",
   "engines": {
-    "dsh": ">=0.3.0-rc.3 <0.4.0-0 || =0.4.0-alpha.1"
+    "dsh": ">=0.3.0-rc.3"
   },
   "repository": {
     "type": "git",

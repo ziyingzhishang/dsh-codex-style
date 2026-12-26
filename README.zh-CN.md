@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
 [![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-1f6feb)](https://github.com/deepseek-ai)
-[![changelog](https://img.shields.io/badge/changelog-1.15.11-informational)](./CHANGELOG.md)
+[![changelog](https://img.shields.io/badge/changelog-1.15.12-informational)](./CHANGELOG.md)
 
 一款 **DeepSeek Harness（DSH）界面主题插件**：把默认界面换成像 Codex 那样克制、干净的暖色外观 —— 米纸画布、白卡片、发丝级暖色边框、左侧图标轨道，配一套四页外观设置，改完当场生效。
 
@@ -121,7 +121,7 @@ dsh plugin --profile desktop update @ziyingzhishang/dsh-codex-style@latest
 
 ## 兼容性与回退
 
-- 支持 **DSH `>=0.3.0-rc.3 <0.4.0-0 || =0.4.0-alpha.1`**（已在 `engines.dsh` 声明）；在官方 npm 0.3.0-rc.4 / 0.4.0-alpha.1 Web 客户端、0.3.0-rc.3 客户端包、本机 0.3.0-rc.3 桌面构建及本机 0.4.0-alpha.1 桌面构建上验证。不再声明支持 DSH 0.2.x；后续 0.4 预发布与 0.4 正式版尚未验证，不提前声明支持。仅 macOS 验证，Windows / Linux 未验证。
+- 支持 **DSH `>=0.3.0-rc.3`**（已在 `engines.dsh` 声明）：清单只设置最低兼容基线、不设上限，因此 `0.4.0-alpha.2`、后续 0.4 预发布 / 正式版及更高版本默认通过宿主静态版本门禁；已知不支持的 DSH 0.2.x 仍会被拒绝。在官方 npm 0.3.0-rc.4 / 0.4.0-alpha.1 Web 客户端、0.3.0-rc.3 客户端包，以及本机 0.3.0-rc.3 / 0.4.0-alpha.1 / 0.4.0-alpha.2 桌面构建上验证（alpha.2 为只读 DOM 契约审计：57/57 类名、17/17 属性锚点）。开放上界不代表对每个未来版本的功能认证：若未来宿主改变必需的 DOM 契约，仍由现有签名门控回退，并保留诊断工具用于定位。仅 macOS 验证，Windows / Linux 未验证。
 - **「过程摘要常显」（`digest`）已在 1.15.11 移除。** DSH 0.3+ 会用 React 状态把已完成轮次整轮折叠，且宿主自身已经有「已完成 · 用时」摘要分组；旧 CSS 开关无法穿过宿主的 `hidden` 状态，在全部声明支持的宿主上都不能兑现承诺。请使用宿主的工作详情控件展开某一轮。旧导出 JSON 仍可能带有 `digest` 字段，导入时会被忽略。
 - 官方 npm 客户端与本次验证的桌面构建使用两代不同的 CSS Modules 哈希。v1.15.11 同时匹配两代，不按宿主版本号选边。
 - 布局依赖宿主 DOM 结构与哈希类名；结构签名不匹配时布局规则保持静默不生效，原生布局仍可用。**图标轨共用同一套哈希类名契约，因此未来宿主若再次更换哈希，图标轨与布局可能一起静默失效，且没有报错或提示。** 配色 token、设置页、Logo 与字体/字号控制仍可能正常。DSH 升级后若图标轨或布局消失，请先禁用插件或等待兼容版本。
@@ -220,7 +220,7 @@ DSH 升级会重构侧栏 DOM：类名哈希按文件路径稳定，但嵌套结
 
 ## 版本与发布
 
-- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；当前 **1.15.11**；
+- 包名 `@ziyingzhishang/dsh-codex-style`，自 **1.14.0** 起以 npm 正式包发布；当前 **1.15.12**；
 - 发布为稳定版（不带 `-rc` 等预发布后缀），DSH 的「更新」只提供非预发布的最新版本；
 - `cordis.patch.yml` 中的插件行 `name` 必须等于 `package.json` 的 `name`（安装后组合包按它解析模块），`npm test` 会校验两者一致；
 - 每个版本的改动记录在 [CHANGELOG.md](./CHANGELOG.md)。

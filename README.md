@@ -5,7 +5,7 @@ English | [简体中文](./README.zh-CN.md)
 [![npm](https://img.shields.io/npm/v/@ziyingzhishang/dsh-codex-style.svg)](https://www.npmjs.com/package/@ziyingzhishang/dsh-codex-style)
 [![license](https://img.shields.io/npm/l/@ziyingzhishang/dsh-codex-style.svg)](./LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x-1f6feb)](https://github.com/deepseek-ai)
-[![changelog](https://img.shields.io/badge/changelog-1.15.11-informational)](./CHANGELOG.md)
+[![changelog](https://img.shields.io/badge/changelog-1.15.12-informational)](./CHANGELOG.md)
 
 A **DeepSeek Harness (DSH) UI theme plugin**: swaps the default interface for a restrained, clean Codex-like warm look — a rice-paper canvas, white cards, hairline warm borders, a left icon rail, plus a four-tab appearance settings page where every change applies instantly.
 
@@ -121,7 +121,7 @@ You can reinstall at any time the same way as **Install**; **appearance settings
 
 ## Compatibility & fallback
 
-- Supports **DSH `>=0.3.0-rc.3 <0.4.0-0 || =0.4.0-alpha.1`** (declared as `engines.dsh`); verified on the official npm 0.3.0-rc.4 / 0.4.0-alpha.1 Web clients and 0.3.0-rc.3 packages, plus a 0.3.0-rc.3 desktop build and the local 0.4.0-alpha.1 desktop build. DSH 0.2.x is not supported or claimed. Later 0.4 prereleases and the 0.4 final release are not yet claimed until audited. macOS only; Windows / Linux unverified.
+- Supports **DSH `>=0.3.0-rc.3`** (declared as `engines.dsh`): the manifest sets only the minimum compatible baseline and no upper bound, so `0.4.0-alpha.2`, later 0.4 prereleases/finals, and newer versions pass the host's static version gate by default; known-unsupported DSH 0.2.x is still rejected. Verified on the official npm 0.3.0-rc.4 / 0.4.0-alpha.1 Web clients and 0.3.0-rc.3 packages, plus local 0.3.0-rc.3 / 0.4.0-alpha.1 / 0.4.0-alpha.2 desktop builds (alpha.2 by read-only DOM contract audit: 57/57 classes and 17/17 attribute anchors). The open upper bound is not a per-version functional certification: if a future host changes a required DOM contract, the existing signature gates fall back and diagnostics remain available. macOS only; Windows / Linux unverified.
 - **`digest` (always-visible process summaries) was removed in 1.15.11.** DSH 0.3+ folds completed turns with React state and already renders its own "Completed in…" summary group; the old CSS switch cannot pass through the host's `hidden` state on any supported host. Use the host's work-details controls to expand a turn. Old exported JSON may still contain `digest`; the field is ignored.
 - Official npm clients and the tested desktop builds use two different generations of CSS Modules hashes. v1.15.11 matches both generations; it does not choose a rule set by host version.
 - Layout relies on host DOM structure and hashed class names. When structural signatures do not match, the layout rules stay inert so the native layout remains. **The icon rail shares the same hashed class contract, so a future host hash change can disable the rail and layout together, quietly, with no error or warning.** Theme tokens, the settings page, the logo, and font/size controls may still work. If the rail or layout disappears after a DSH upgrade, disable the plugin or wait for a compatible release.
@@ -225,7 +225,7 @@ When adding appearance settings, wire new items into both `previewStyle()` in `s
 
 ## Version & release
 
-- Package name `@ziyingzhishang/dsh-codex-style`, published as a proper npm package since **1.14.0**; current **1.15.11**;
+- Package name `@ziyingzhishang/dsh-codex-style`, published as a proper npm package since **1.14.0**; current **1.15.12**;
 - Releases are stable (no `-rc` or other pre-release suffixes); DSH's "Update" only offers the newest non-prerelease version;
 - The `name` in the plugin entry of `cordis.patch.yml` must equal the `name` in `package.json` (the bundle resolves modules by it after install), and `npm test` verifies they match;
 - Every version's changes are recorded in [CHANGELOG.md](./CHANGELOG.md) (Chinese).
